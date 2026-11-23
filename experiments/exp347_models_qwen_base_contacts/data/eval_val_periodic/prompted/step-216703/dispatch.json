@@ -1,0 +1,26 @@
+{
+  "request": {
+    "run_id": "exp347-qwen35-4b-prompted-corpus235m-100bt",
+    "step": 216703,
+    "tokens": 10000061431,
+    "format": "prompted",
+    "checkpoint": "s3://marin-rno2a/MarinFold/exp347_qwen_base_contacts/checkpoints/exp347-qwen35-4b-prompted-corpus235m-100bt/hf/step-216703",
+    "final": false
+  },
+  "jobs": [
+    "/timodonnell/exp347-4b-prompted-corpus235m-eval-val-a06/exp347-eval-be6deaef3a05-s00",
+    "/timodonnell/exp347-4b-prompted-corpus235m-eval-val-a06/exp347-eval-be6deaef3a05-s01",
+    "/timodonnell/exp347-4b-prompted-corpus235m-eval-val-a06/exp347-eval-be6deaef3a05-s02",
+    "/timodonnell/exp347-4b-prompted-corpus235m-eval-val-a06/exp347-eval-be6deaef3a05-s03",
+    "/timodonnell/exp347-4b-prompted-corpus235m-eval-val-a06/exp347-eval-be6deaef3a05-s04",
+    "/timodonnell/exp347-4b-prompted-corpus235m-eval-val-a06/exp347-eval-be6deaef3a05-s05",
+    "/timodonnell/exp347-4b-prompted-corpus235m-eval-val-a06/exp347-eval-be6deaef3a05-s06",
+    "/timodonnell/exp347-4b-prompted-corpus235m-eval-val-a06/exp347-eval-be6deaef3a05-s07",
+    "/timodonnell/exp347-4b-prompted-corpus235m-eval-val-a06/exp347-eval-be6deaef3a05-s08",
+    "/timodonnell/exp347-4b-prompted-corpus235m-eval-val-a06/exp347-eval-be6deaef3a05-s09",
+    "/timodonnell/exp347-4b-prompted-corpus235m-eval-val-a06/exp347-eval-be6deaef3a05-s10",
+    "/timodonnell/exp347-4b-prompted-corpus235m-eval-val-a06/exp347-eval-be6deaef3a05-s11"
+  ],
+  "shards": 12,
+  "image": "vllm/vllm-openai@sha256:5f5e535216848d0c52159c8c13a0af04be5f6fe1a84e79914300610796f76d40"
+}
