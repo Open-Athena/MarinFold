@@ -17,33 +17,32 @@ Exclude the same 5.11% of source rows when either complete document exceeds 16K.
 The pool has 4.493B raw tokens versus 1.290B prompted tokens.
 Equal token budgets imply different protein exposure.
 
-## Latest R-precision results — checked November 23
+## Latest R-precision results — checked November 30
 
-Four new checkpoints: raw 26B and 27B; prompted 9B and 10B.
-Latest raw +27B: all R=0.38667, long R=0.36119; gains from 25B are +0.01228 / +0.01628.
-Latest prompted +10B: all R=0.35224, long R=0.32557; gains from 8B are +0.03438 / +0.03838.
-Both evaluators are running and caught up; next milestones are raw 28B and prompted 11B.
+Nine new checkpoints: raw 28B through 34B; prompted 11B and 12B.
+Latest raw +34B: all R=0.40798, long R=0.38522; gains from 27B are +0.02131 / +0.02403.
+Latest prompted +12B: all R=0.36008, long R=0.33660; gains from 10B are +0.00784 / +0.01103.
+Both evaluators are running and caught up; next milestones are raw 35B and prompted 13B.
 Same 97 eval-val proteins × 100 terminated rollouts; all result I/O stays in RNO2A.
-Periodic record: 37 checkpoints, 3,589 timing rows, 71,780 metric rows, 340 provenance files.
-The curve retains 41 complete pilot/interim/periodic checkpoints, with CSV and SVG exports.
+Periodic record: 46 checkpoints, 4,462 timing rows, 89,240 metric rows, 448 provenance files.
+The curve retains 50 complete pilot/interim/periodic checkpoints, with CSV and SVG exports.
 Dotted reference: current default exp277 1.5B, step 266344; all R=0.55375, long R=0.53802.
-Reference uses the same 97 eval-val proteins; registry rechecked November 23.
+Reference uses the same 97 eval-val proteins; registry rechecked November 30.
 Equal native tokens imply different protein exposure. Eval-test remains untouched.
 An exact expanded-corpus sequence-KNN null is unavailable.
 
-## Execution and capacity — November 23
+## Execution and capacity — November 30
 
-At 21:01 UTC, both GPU roots are live but tasks are scheduling-gated after preemption.
-Raw: 27.922B / step 176970, last metric today at 12:14 UTC.
-Prompted: 10.151B / step 219020, last metric today at 09:42 UTC.
-Since November 19, they advanced by 2.652B / 1.167B tokens. Neither is computing now.
-Raw a09 has 107 preemptions; prompted a11 has 102. Neither has an application failure.
-Verified complete 20-object checkpoints at raw step 176961 and prompted step 218988.
-RNO2A reports 16 free / 512 H100s; this does not guarantee whole-node admission.
-Retain the existing dispatches for automatic scheduler recovery; no replacement submitted.
+At 19:27 UTC, both GPU tasks are running with metrics less than one minute old.
+Raw: 34.227B / step 216518. Prompted: 12.736B / step 274070.
+Since November 23, they advanced by 6.305B / 2.586B tokens.
+Each current allocation has lasted about 25 hours.
+Raw a09 has 130 preemptions; prompted a11 has 129. Neither has an application failure.
+Verified complete 20-object checkpoints at raw step 216506 and prompted step 274058.
+RNO2A reports 44 free / 512 H100s. Preserve these progressing dispatches.
 Keep 100B targets, eight-H100 profiles, and all new checkpoint writes in RNO2A.
 
-## TPU forks — still stopped as of November 23
+## TPU forks — still stopped as of November 30
 
 Approved transfer complete: 9,668 objects / 579.87GB; all future TPU I/O stays in us-east5.
 Frozen parents: raw step 59319 / 9.122B; prompted step 87360 / 4.026B.
@@ -56,6 +55,7 @@ Loading jit_loss_fn required 81.17G with 80.05G available; output sharding alone
 The two-stage gate prevented production from starting. No hardware optimizer update exists.
 Do not retry the same configuration unchanged; compiler memory still needs reduction.
 No replacement was launched after a10. Production W&B identities remain absent.
+W&B still records the a10 failure; its old Iris job ID now returns not found.
 Neither production TPU fork is training; regional periodic evaluator remains unfinished.
 
 ## Pilot execution

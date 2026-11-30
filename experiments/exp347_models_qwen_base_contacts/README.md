@@ -512,6 +512,50 @@ Before admitting production forks, the remaining gates are:
 
 ## Results
 
+### Both GPU runs actively training; nine new evaluations — November 30
+
+At **19:27 UTC (14:27 EST)**, both GPU tasks were running with metrics less than
+a minute old. Raw reached **34,227,186,061 tokens / step 216518** and prompted
+**12,736,441,847 / step 274070**, or **34.23% / 12.74%** of their respective
+100B additional-token targets. Since November 23 they advanced by
+**6.305B / 2.586B tokens**. Each current allocation has lasted about 25 hours.
+The existing raw a09 / prompted a11 roots have 130 / 129 preemptions and zero
+application failures; preserve these progressing dispatches. RNO2A reported
+44 free of 512 H100s. Both training runs continue on eight H100s each.
+
+Complete local recovery checkpoints were independently verified at raw
+**step 216506 / 34.225012202B** and prompted **step 274058 / 12.736070427B**:
+20 nonempty objects each, including indexed model weights, tokenizer and all
+eight optimizer shards. Both periodic evaluators are running and caught up.
+
+| Format | Evaluated phase tokens | Step | All R-precision | Long R-precision |
+| --- | ---: | ---: | ---: | ---: |
+| contacts-v1 | 34,000,005,843 | 215263 | 0.40798 | 0.38522 |
+| Prompted | 12,000,004,337 | 258811 | 0.36008 | 0.33660 |
+| Current default: exp277 1.5B | — | 266344 | 0.55375 | 0.53802 |
+
+New milestones are raw **28B through 34B** and prompted **11B / 12B**.
+Relative to the previous latest scores, raw gains **0.02131 all / 0.02403 long**
+(27B to 34B), and prompted gains **0.00784 / 0.01103** (10B to 12B).
+The raw curve has intermediate dips; these are endpoint changes, not monotonic
+gains at every checkpoint. Both remain below the default-model reference,
+rechecked against the registry today. Equal native tokens imply different
+protein exposure, so the curves do not isolate a causal prompt effect.
+
+All **46 periodic checkpoints** validate against the same 97 eval-val proteins
+and 100 terminated rollouts per protein: **4,462 timing rows, 89,240 metric rows,
+448 worker provenance files**. The updated curve contains 50 total
+pilot/interim/periodic points. Latest viral/nonviral all-range means are
+**0.36057 / 0.41111 raw** and **0.26464 / 0.36638 prompted** (6 / 91 proteins).
+Next milestones are **raw 35B / prompted 13B**. Eval-test remains untouched;
+the exact expanded-corpus sequence-KNN null remains unavailable.
+
+TPU training remains stopped. Validation a10 is still failed in W&B, and the
+production group has no runs. Its old Iris job ID now returns not found; the
+November 19 failure receipt preserves the first-microbatch memory error
+(81.17G required, 80.05G available). No replacement was launched. Further
+memory repair and the regional periodic evaluator remain unfinished.
+
 ### Four new evaluations; GPU jobs awaiting allocation — November 23
 
 Checked at **21:01 UTC (16:01 EST)**. Since November 19, raw advanced by
