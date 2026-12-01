@@ -1,0 +1,20 @@
+{
+  "advertised_provider_metadata_verified": 16,
+  "authorized_maximum_usd": "100",
+  "completion_allowance": 16384,
+  "dispatch_ceiling_usd": "80",
+  "items": 300,
+  "live_inference_qualified": false,
+  "max_prompt_bytes": 752,
+  "models": 16,
+  "new_paid_calls": 0,
+  "new_paid_spend_usd": "0",
+  "planned_physical_pairs": 4800,
+  "protocol_sha256": "45cb0993a674bb222fb4c581a8f14e3144b2a8b9f776d0349612df3fc188c19a",
+  "rights_cleared": false,
+  "scientific_validation": false,
+  "selected_source_components": 77,
+  "source_hashes_verified": true,
+  "stage": "prepared_blocked_on_credential",
+  "timestamp_utc": "2026-12-01T20:28:09.224702+00:00"
+}

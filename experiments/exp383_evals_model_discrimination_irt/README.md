@@ -1,0 +1,196 @@
+---
+marinfold_experiment:
+  issue: 383
+  title: 'exp: calibrate task difficulty with model-discrimination IRT'
+  kind: evals
+  branch: exp/383-model-discrimination-irt
+---
+
+# exp: calibrate task difficulty with model-discrimination IRT
+
+**Issue:** [#383](https://github.com/Open-Athena/MarinFold/issues/383)
+
+## Question
+
+Can a reusable respondent panel rank new biology MCQs with substantially fewer
+than 16 probes, using anchored 1PL or model-discrimination (transposed) 2PL?
+
+## Status
+
+**Prepared; collection blocked on an OpenRouter credential.** No new solver
+request has been made and no new API spend has occurred. All reported source
+and route checks are offline/public-metadata checks, not live inference
+qualification. The implementation passes 49 offline tests, Ruff and Pyrefly.
+See `data/readiness.json` and `data/collection_protocol.json`.
+
+## Hypothesis
+
+Fit respondent thresholds and positive slopes on approximately 90% of a bank,
+freeze them, then infer one difficulty per new item with sparse probes. Model
+slopes may improve predictive performance and rank recovery over 1PL when
+respondents differ in reliability across item difficulty. Failure of a
+one-dimensional model is a possible outcome, not something to hide by dropping
+inconvenient items after observing responses.
+
+## Source and scientific limitations
+
+The frozen gamma government-biology v3 projection contains 630 provisional,
+model-screened MCQs. Its manifest, TaskSpec JSONL and option mapping were
+hash-verified before selection. A deterministic identity-hash sample, seed 383,
+selects **300 items**, spanning **77 source components**. Options and keys retain
+gamma's frozen remapping; the selected key counts A/B/C/D are 85/71/73/71.
+The longest selected prompt is 752 UTF-8 bytes. Selection does not inspect any
+respondent outcome. The cohort bytes have SHA-256
+`b441c3f4048b83a097b62f304cad023e836d40b05bc0348c0cbaa18c33f8ce9c`.
+
+**These items are not independently scientifically validated or rights-cleared.**
+The response variable is agreement with a provisional frozen key, not certified
+biology correctness. Same-family model screening cannot establish correctness,
+ambiguity-free distractors, conceptual uniqueness or independent references.
+No question, reference, original task ID, source URL or raw response is committed
+or published. No Stage 60 approval, training export or validated-exam claim is
+made. Source-rights and domain-expert reviews remain separate gates.
+
+The pre-existing BioTasks training/evaluation split is not an input to this
+experiment. In particular, its frozen 50-task held-out set must not be read for
+cohort selection, calibration, probing or debugging. Results here do not establish
+transfer to tool-using BioTasks, the qualified GRPO scaffold or other task banks.
+
+## Collection protocol
+
+One direct, text-only, tool-free request for every item/respondent pair:
+**300 × 16 = 4,800 planned physical requests**, not two full passes. This is a
+new one-shot MCQ profile, not a claim to reproduce every detail of TaskForge's
+Stage 50 shell-agent scaffold.
+
+`panel_selection.json` records the 16 public model/provider selections and price
+quotes. The frozen protocol additionally records advertised generation names,
+provider model IDs, quantization, context allowances and pricing. This pins
+advertised identities, not a cryptographic guarantee of third-party weights.
+All 16 routes passed public metadata/capability checks. Live route attribution
+is still unqualified until actual responses arrive.
+
+Temperature is zero, top-p one, provider defaults govern reasoning, and the
+completion allowance is **16,384 tokens on every respondent**. Returned reasoning
+is kept privately; billing must include it. We do not perform a series of paid,
+undersized-cap probes or shorten prompts to force completion. A high allowance
+is not itself a charge for unused tokens. Profile changes after collection
+starts require a separate explicit decision, not an automatic repair pass.
+
+The receiver requires an attributed model/provider, token usage and one naturally
+terminated JSON object containing only a single A/B/C/D choice. Duplicate keys,
+fences, extra fields and non-JSON outputs are format failures. Decoded wrong
+choices score zero; infrastructure, unknown, nonterminal and length-truncated
+outcomes remain missing. Primary analysis also leaves format failures missing;
+a separately labeled format-as-zero sensitivity measures that scoring choice.
+There are no response-repair calls or automatic model/provider substitutions.
+
+### Spend and exactly-once intent
+
+The dispatch ceiling is **$80**, inside the user's **$100 maximum**. It does not
+promise that all 4,800 requests finish if consumption is unexpectedly high.
+The experiment must stop rather than spend beyond its bound to fill the matrix.
+
+An exclusive campaign lock prevents concurrent collectors. An fsynced SQLite
+intent precedes every POST, with a unique item/model key and protocol digest.
+Reservations include the entire advertised context at the maximum quoted input
+or cache-write rate, the full completion allowance and fixed request fees.
+Pending and crashed/unknown requests retain their reservations; missing costs
+are never assumed zero. Known actual charges replace reservations, and shared-key
+usage is an additional conservative budget floor. Provider prices/capabilities
+are revalidated before dispatch; request-level maximum prices constrain routing.
+
+A POST timeout is ambiguous, not an invitation to retry. A crash after receipt
+but before ledger completion is reconciled from the saved result without a new
+request. An intent with no saved result is left unresolved and never replayed.
+Route, identity, infrastructure or missing-cost failures stop further dispatch;
+already submitted requests finish and retain their evidence. There is no SDK
+retry, physical retry or fallback route. This is at-most-one request per pair
+within the campaign, not a claim that every intent reached a provider.
+
+Per-call timing is captured during evaluation, including request wall time and
+receipt-dump time. Remote GPU/model-load metadata is unknown, not invented.
+`elapsed_seconds` includes provider queue/network latency, so it is not a pure
+GPU-forward benchmark. The exporter uses fixed labels, anonymous ordinals and
+numeric counters only; arbitrary provider exceptions/response text are not
+redacted into public artifacts.
+
+## Analysis
+
+The identified models are:
+
+- **1PL:** probability = sigmoid(theta_m − b_i).
+- **Model-discrimination 2PL:** probability = sigmoid(a_m × (theta_m − b_i)),
+  with positive respondent slopes a_m.
+
+Thresholds sum to zero; log-slopes sum to zero (geometric mean slope one).
+This fixes location/scale and nests 1PL at unit slopes. Fits are
+**Gaussian-regularized MAP, not MCMC**: threshold SD 2, difficulty SD 2.5,
+log-slope SD 0.35. These priors are prespecified, not fitted to held-out outcomes.
+New-item posterior intervals use a proper scalar grid prior and condition on
+the frozen respondent parameters. Source resampling separately varies calibration
+fits; conditional intervals must not be presented as full parameter uncertainty.
+
+For every split, respondent thresholds/slopes and prospective per-model costs
+are learned **only from the calibration partition**. New-item probing can see
+only its already attempted responses. Compare random, ability-spanning and
+posterior-expected-Fisher-information-per-dollar selection at budgets 2/4/8/16.
+A missing response consumes a probe without supplying a label. Compare a
+Beta-smoothed raw failure-fraction rank baseline on the same selected probes.
+
+Primary comparisons include held-out, **unprobed respondent-response** Brier
+score/log loss, and tie-aware rank recovery against common full-bank reference
+fits. Report both common 1PL and common model-2PL references so the estimators
+are not judged solely against different self-defined targets. Conditional
+within-model full-panel recovery is also reported, but perfect recovery at the
+full budget is an implementation check, not evidence of predictive accuracy.
+No-observation reference items are excluded from rank comparisons; complete-panel
+and partial-coverage results are separately counted/reported. Student-band
+agreement uses OpenRouter Qwen3.5-9B (ordinal 5) as a **MCQ-only proxy**, with
+success-probability cutoffs 0.2/0.8, not the qualified GRPO policy's ability.
+
+For a common complete panel, 1PL ranks depend only on the total correct count.
+The fixed-slope model-2PL ranks use weighted correct counts. We therefore need
+response thinning/differing panels and unprobed-response prediction to test
+whether anchoring actually saves calls. Full-panel reference fits are not ground
+truth, and reuse of probed responses makes rank agreement optimistic.
+
+### Source resampling
+
+Whole source components join shared page URLs, identical archived page bytes,
+and exact passage hashes, including aliases/versions. This does not prove the
+absence of semantic duplicates. Approximately 10% of items are held out by
+whole components, so exact fold sizes vary.
+
+- **Repeated grouped 90/10 splits:** paired splits/seeds across fits and policies.
+- **Source-cluster bootstrap:** resample whole components with replacement;
+  all copies of an original source stay on one side of a split. This varies
+  both the sampled bank and split. Full-bank reference fits stay fixed as
+  evaluation comparators, never probe inputs.
+- **Leave-source-out jackknife:** rerun the split/fitting/probing functional after
+  deleting each original source. These are deletion-sensitivity estimates, not
+  automatically calibrated jackknife confidence intervals.
+
+None of these resamples creates independent new model responses or measures
+fresh-response randomness. Missingness, ceiling effects, provider failures,
+item ambiguity, guessing floors and respondent-family correlations can invalidate
+simple IRT interpretations and must remain visible.
+
+## Reproduction
+
+See [RUNBOOK.md](RUNBOOK.md). Collection, analysis and plotting are separate
+entry points. Private sources, receipts, keys and SQLite files remain outside
+git; only ordinal/counter exports may be reviewed for publication. The pinned
+`uv.lock` reproduces the lightweight CPU/HTTP environment; no training stack
+or GPU allocation is needed.
+
+## Results
+
+No new response matrix or IRT result yet. Prepared cohort and public-metadata
+checks are recorded in `data/`. Tests use synthetic data and mock HTTP only.
+
+## Conclusion
+
+Pending collection and offline comparison. The immediate execution blocker is
+an OpenRouter API credential; scientific validation and rights clearance remain
+blockers to later training/release, regardless of this diagnostic's results.

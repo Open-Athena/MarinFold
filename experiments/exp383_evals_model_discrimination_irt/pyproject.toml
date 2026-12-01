@@ -1,0 +1,15 @@
+[project]
+name = "exp383-model-discrimination-irt"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = ["httpx>=0.28,<0.29", "numpy>=2,<3", "scipy>=1.14,<2", "matplotlib>=3.9,<4"]
+
+[dependency-groups]
+dev = ["pytest>=8,<9", "ruff>=0.12", "pyrefly"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
