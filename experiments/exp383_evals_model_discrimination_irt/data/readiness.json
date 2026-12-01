@@ -2,19 +2,24 @@
   "account_credit_access_required": false,
   "advertised_provider_metadata_verified": 16,
   "authorized_maximum_usd": "100",
-  "automatic_next_action": false,
+  "automatic_next_action": "bounded explicit-429 retries authorized by user, max backoff 8 seconds",
   "collection_snapshot": {
-    "dispatch_stop": "cost_missing_stop",
-    "known_cost_usd": "0.096913038",
-    "physical_intents": 366,
-    "remaining_unattempted": 4434,
-    "status_counts": {
-      "format_failure": 132,
-      "graded": 232,
-      "provider_error": 2
+    "dispatch_stop": null,
+    "in_flight": 7,
+    "known_cost_usd": "0.160411491",
+    "logical_pairs_attempted": 598,
+    "max_backoff_seconds": 8.0,
+    "physical_intents": 611,
+    "physical_retries": 13,
+    "queued_attempts": 4202,
+    "queued_retries": 0,
+    "selected_status_counts": {
+      "format_failure": 214,
+      "graded": 377,
+      "intent": 7
     },
-    "unresolved_reserve_usd": "0.03145728",
-    "upper_accounted_usd": "0.128370318"
+    "unresolved_reserve_usd": "1.18514624",
+    "upper_accounted_usd": "1.345557731"
   },
   "completion_allowance": 16384,
   "credential_validated": true,
@@ -25,9 +30,9 @@
   "max_prompt_bytes": 752,
   "models": 16,
   "new_paid_calls": 366,
-  "new_paid_spend_usd": "0.096913038",
-  "offline_tests": 60,
-  "physical_retries": 0,
+  "new_paid_spend_usd": "0.160411491",
+  "offline_tests": 74,
+  "physical_retries": 13,
   "planned_physical_pairs": 4800,
   "protocol_sha256": "e1f35d7a27f83f12a4a2dcacbae4d8a3d75a93342914b0a7da5b495d632d2335",
   "remaining_unattempted": 4434,
@@ -35,6 +40,6 @@
   "scientific_validation": false,
   "selected_source_components": 77,
   "source_hashes_verified": true,
-  "stage": "stopped_after_repeated_upstream_429",
-  "timestamp_utc": "2026-12-01T21:26:26.532142+00:00"
+  "stage": "collecting_user_authorized_429_retries",
+  "timestamp_utc": "2026-12-01T21:49:07.530909+00:00"
 }

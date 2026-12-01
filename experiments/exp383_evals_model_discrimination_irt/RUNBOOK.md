@@ -37,7 +37,36 @@ allowlist suitable for review/publication. Once any physical intent exists,
 do not create a new campaign directory to bypass its ledger or change its code
 fingerprint. The preserved experiment code must match the frozen protocol.
 
-## Collect one pass
+## Authorized 429-retry continuation (current entry point)
+
+The user authorized explicit HTTP429 retries after the initial partial run.
+Use the SAME original campaign root; do not reset its ledger, metadata or receipts.
+
+```bash
+uv run retry_collect.py --campaign "$PRIVATE_ROOT/campaign" --concurrency 8
+```
+
+This creates `retry_policy.json` and an attempt-indexed `retry_ledger.sqlite3`,
+importing all original attempts, actual costs, unknown-charge reserves and the
+original billing baseline. Original receipts and the original SQLite ledger
+stay byte-for-byte unchanged. Every new POST has its own reserved/fsynced intent
+and receipt directory. Maximum eight attempts per cell; only explicit HTTP429
+responses qualify. Backoff uses jittered 1/2/4/8-second ceilings (never more than
+8 seconds), with a shared dispatch cooldown to avoid hammering the same account.
+A due retry takes priority over fresh cells. Exhausted cells remain missing;
+non-429 evidence/transport/cost failures still stop dispatch. Successful, wrong,
+malformed and truncated answers are not resampled.
+
+Resume this entry point, NOT `collect.py`, once the retry ledger exists. A result
+saved before ledger completion is reconciled without another POST. An intent
+without a response stays ambiguous and is not retried. `retry_state.json` reports
+both physical attempts and logical pairs. The final `retry_export_pointer.json`
+points to an immutable selected-outcome view and separate numeric exports; the
+physical-attempt audit includes every failure and retry. Selected response costs
+alone are not the full campaign bill; use all-attempt accounting/reservations.
+The $80 dispatch bound includes original work and every retry.
+
+## Original one-pass collector (historical; do not relaunch after retry migration)
 
 An authorized key must permit inference and read-only `/key` billing queries,
 with a finite `limit_remaining`. Account-wide `/credits` access is management-only
@@ -147,7 +176,8 @@ The prepared private campaign path and exact launch command are in the matching
 beta workspace's gitignored `scratch/exp383/operator_state.json`. Public
 `data/readiness.json` records the latest public status snapshot. The credential
 was found privately; the collector stopped after a second upstream 429 with
-366 existing intents/results and 4,434 unattempted cells. No collector is running.
-A private, hash-verified receipt archive and continuation history are recorded
-in operator state. Obtain a decision before another lower-rate continuation;
-never retry either failed pair, delete reservations, or create a new campaign root.
+366 existing intents/results and 4,434 unattempted cells. That initial collector is no longer running.
+A private, hash-verified initial receipt archive and continuation history are
+recorded in operator state. The user then authorized the 429-only continuation
+above, which is now running under beta monitoring ownership. Do not launch the
+historical collector, delete reservations, or create a new campaign root.

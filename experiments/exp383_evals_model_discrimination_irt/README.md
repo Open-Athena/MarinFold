@@ -17,13 +17,24 @@ than 16 probes, using anchored 1PL or model-discrimination (transposed) 2PL?
 
 ## Status
 
-**Partial collection stopped after repeated upstream HTTP 429.** There are
+**Collection resumed with user-authorized bounded HTTP429 retries.** The
+retry-only amendment preserves the cohort, prompts, routes, decoding and all
+original evidence. It permits up to eight attempts per cell, jittered exponential
+backoff capped at eight seconds, and a short shared-dispatch cooldown on 429.
+Only explicit 429 responses may be retried: successful outputs, wrong answers,
+format failures, truncation and ambiguous POST outcomes are not resampled.
+A separate attempt-indexed ledger imports the entire original spend, unresolved
+reservations and billing baseline; it does not reset the $80 guard. Due retries
+are prioritized over fresh backlog. See `retry_collect.py` and
+`data/retry_policy.json`; 74 offline tests pass.
+
+**Preserved initial partial run:** there were
 366/4,800 confirmed HTTP responses: 232 strict decoded outcomes, 132 strict format
 failures and two provider errors. No pair was repeated. Known charges are
 $0.096913038; unresolved charge reservations are $0.03145728, for a conservative
 $0.128370318 total bound. The remaining 4,434 cells are unattempted. One reviewed
 continuation skipped all earlier intents; its second upstream failure stopped
-further execution. No next continuation is automatic.
+further execution. No generic process retry or non-429 response retry is authorized.
 
 The approved key was found privately in a 600-permission dotfile. It permits finite per-key billing metadata, not management-
 only account-wide credits; the collector uses the former plus its own $80 ledger.
@@ -221,7 +232,8 @@ synthetic data/mock HTTP only and do not count as inference qualification.
 
 The key and inference interface work; recurrent upstream provider capacity/rate
 limits, not token truncation or a credential problem, stopped this partial run.
-Continuation of unattempted cells at a lower dispatch rate requires a decision;
-existing failed pairs and uncertain charges must remain intact. The planned
-full-matrix IRT comparison is not complete. Scientific validation and rights
+The user subsequently authorized the bounded 429-only continuation described
+above. Original failed attempts and uncertain charges remain intact even when
+a later authorized attempt obtains an answer. The planned
+full-matrix IRT comparison is pending the authorized retry continuation. Scientific validation and rights
 clearance remain separate blockers to later training/release.
