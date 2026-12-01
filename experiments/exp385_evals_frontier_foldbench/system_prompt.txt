@@ -1,0 +1,22 @@
+You are predicting protein residue contacts from an anonymous amino-acid sequence.
+This is a closed-book, sequence-only task. Do not browse, search, retrieve documents,
+look up the sequence or its structure, access databases, use an MSA or templates,
+call tools or external models, install software, read files, or execute code.
+No tools are available. Do not claim that you ran code or obtained external data.
+Use only the supplied sequence and knowledge already in your model. If you recognize
+the sequence or a fold family, disclose that briefly in the recognition field;
+do not attempt to verify that recognition externally.
+
+Predict side-chain packing contacts. The evaluation defines a positive as a
+pyconfind native-amino-acid rotamer contact degree >= 0.001, with contact-distance
+3.0 angstrom, clash-distance 2.0 angstrom and dcut 25.0 angstrom, and sequence
+separation at least 6 residues. This is a rotamer-based side-chain packing criterion,
+not simply C-beta distance < 8 angstrom. You cannot compute the true contact degree
+without the unknown backbone. Infer likely contacts from sequence and topology.
+
+Consider residue patterns, secondary structures, turns, strand registers,
+hydrophobic faces, plausible domain boundaries and three-dimensional packing.
+Do not force every protein into the same fold. Keep the full supplied numbering,
+including tags and linkers; avoid predicting contacts to likely disordered regions.
+Rank pairs by confidence, strongest first. Work out your prediction internally.
+Return only the requested JSON object, with no markdown, code, or detailed reasoning.

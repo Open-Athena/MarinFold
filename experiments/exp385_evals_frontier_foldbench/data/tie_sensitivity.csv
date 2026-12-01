@@ -1,0 +1,33 @@
+stem,model,range,tie_expected_r,positive_r_coverage,eval_set,stage,L,is_viral
+7t9r_A,Claude Fable 5.2,all,0.20833333333333334,1.0,eval-val,pilot,38,0
+7t9r_A,Claude Fable 5.2,long,0.14285714285714285,1.0,eval-val,pilot,38,0
+7t9r_A,GPT-6.2 Astra,all,0.25,1.0,eval-val,pilot,38,0
+7t9r_A,GPT-6.2 Astra,long,0.14285714285714285,1.0,eval-val,pilot,38,0
+7znz_A,Claude Fable 5.2,all,0.07742835499852047,0.9420600858369099,eval-val,pilot,761,0
+7znz_A,Claude Fable 5.2,long,0.010559366443901434,0.3214814814814815,eval-val,pilot,761,0
+7znz_A,GPT-6.2 Astra,all,0.06974248927038626,1.0,eval-val,pilot,761,0
+7znz_A,GPT-6.2 Astra,long,0.01243085495112393,0.16148148148148148,eval-val,pilot,761,0
+8add_A,Claude Fable 5.2,all,0.06666666666666667,1.0,eval-val,pilot,213,0
+8add_A,Claude Fable 5.2,long,0.013888888888888888,1.0,eval-val,pilot,213,0
+8add_A,GPT-6.2 Astra,all,0.09523809523809523,1.0,eval-val,pilot,213,0
+8add_A,GPT-6.2 Astra,long,0.041666666666666664,1.0,eval-val,pilot,213,0
+8ak2_A,Claude Fable 5.2,all,0.0,0.0,eval-val,pilot,297,0
+8ak2_A,Claude Fable 5.2,long,0.0,0.0,eval-val,pilot,297,0
+8ak2_A,GPT-6.2 Astra,all,0.03503184713375796,1.0,eval-val,pilot,297,0
+8ak2_A,GPT-6.2 Astra,long,0.018119758227864595,0.2183406113537118,eval-val,pilot,297,0
+8akh_A,Claude Fable 5.2,all,0.0,0.0,eval-val,pilot,374,0
+8akh_A,Claude Fable 5.2,long,0.0,0.0,eval-val,pilot,374,0
+8akh_A,GPT-6.2 Astra,all,0.04984423676012461,1.0,eval-val,pilot,374,0
+8akh_A,GPT-6.2 Astra,long,0.015270134957370604,0.5764192139737991,eval-val,pilot,374,0
+8b2e_A,Claude Fable 5.2,all,0.1,1.0,eval-val,pilot,143,0
+8b2e_A,Claude Fable 5.2,long,0.12,1.0,eval-val,pilot,143,0
+8b2e_A,GPT-6.2 Astra,all,0.038461538461538464,1.0,eval-val,pilot,143,0
+8b2e_A,GPT-6.2 Astra,long,0.0,1.0,eval-val,pilot,143,0
+8ka7_A,Claude Fable 5.2,all,0.04597701149425287,1.0,eval-denovo,pilot,124,0
+8ka7_A,Claude Fable 5.2,long,0.0392156862745098,1.0,eval-denovo,pilot,124,0
+8ka7_A,GPT-6.2 Astra,all,0.14942528735632185,1.0,eval-denovo,pilot,124,0
+8ka7_A,GPT-6.2 Astra,long,0.19607843137254902,1.0,eval-denovo,pilot,124,0
+8oys_A,Claude Fable 5.2,all,0.21621621621621623,1.0,eval-denovo,pilot,190,0
+8oys_A,Claude Fable 5.2,long,0.23595505617977527,1.0,eval-denovo,pilot,190,0
+8oys_A,GPT-6.2 Astra,all,0.21621621621621623,1.0,eval-denovo,pilot,190,0
+8oys_A,GPT-6.2 Astra,long,0.20224719101123595,1.0,eval-denovo,pilot,190,0

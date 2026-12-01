@@ -1,0 +1,41 @@
+"""Package public API records and publish to the shared HF bucket."""
+
+import argparse
+import hashlib
+import subprocess
+import tarfile
+
+from protocol import ROOT, write_json
+
+
+def main() -> None:
+    """Build an allowlisted archive; upload only when --upload is supplied."""
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--upload", action="store_true")
+    args = parser.parse_args()
+    archive = ROOT / "_scratch/frontier-foldbench-exp385-v1.tar.gz"
+    archive.parent.mkdir(exist_ok=True)
+    files = sorted([*ROOT.glob("data/*.csv"), *ROOT.glob("data/*.json"), ROOT / "system_prompt.txt",
+                    *ROOT.glob("artifacts/*/*/*/*.json"), *ROOT.glob("artifacts/*/*/*/scores.npz"),
+                    *ROOT.glob("artifacts/*/*/*/response.txt"),
+                    *ROOT.glob("artifacts/gateway_rejections/*/*/*/*.json"),
+                    *ROOT.glob("artifacts/gateway_rejections/*/*/*/response.txt")])
+    files = [p for p in files if p.name != "publication_manifest.json"]
+    # Credentials are outside this tree and never serialized into requests.
+    with tarfile.open(archive, "w:gz") as tar:
+        for path in files:
+            tar.add(path, arcname=str(path.relative_to(ROOT)), recursive=False)
+    remote = "hf://buckets/open-athena/MarinFold/data/frontier-foldbench-exp385/v1/" + archive.name
+    manifest = {"archive": archive.name, "bytes": archive.stat().st_size,
+                "sha256": hashlib.sha256(archive.read_bytes()).hexdigest(),
+                "files": [str(p.relative_to(ROOT)) for p in files], "public_uri": remote,
+                "uploaded": False}
+    if args.upload:
+        subprocess.run(["hf", "buckets", "cp", str(archive), remote], check=True)
+        manifest["uploaded"] = True
+    write_json(ROOT / "data/publication_manifest.json", manifest)
+    print(f"{archive} ({manifest['bytes']} bytes); uploaded={manifest['uploaded']}")
+
+
+if __name__ == "__main__":
+    main()

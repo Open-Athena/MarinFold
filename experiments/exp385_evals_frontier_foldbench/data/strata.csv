@@ -1,0 +1,73 @@
+eval_set,model,cut,r_precision,n
+eval-denovo,#199 cooldown (contaminated),viral,,0
+eval-denovo,#199 cooldown (contaminated),nonviral,0.5606166511338925,2
+eval-denovo,#199 cooldown (contaminated),low_msa_frozen,0.425287356321839,1
+eval-denovo,#232 m1-p02 (decontaminated),viral,,0
+eval-denovo,#232 m1-p02 (decontaminated),nonviral,0.5017862690276483,2
+eval-denovo,#232 m1-p02 (decontaminated),low_msa_frozen,0.2873563218390804,1
+eval-denovo,#232 m2-p06 (decontaminated),viral,,0
+eval-denovo,#232 m2-p06 (decontaminated),nonviral,0.537977632805219,2
+eval-denovo,#232 m2-p06 (decontaminated),low_msa_frozen,0.4137931034482758,1
+eval-denovo,Claude Fable 5.2,viral,,0
+eval-denovo,Claude Fable 5.2,nonviral,0.13109661385523455,2
+eval-denovo,Claude Fable 5.2,low_msa_frozen,0.04597701149425287,1
+eval-denovo,ESMFold,viral,,0
+eval-denovo,ESMFold,nonviral,0.8334109972041006,2
+eval-denovo,ESMFold,low_msa_frozen,0.896551724137931,1
+eval-denovo,ESMFold2,viral,,0
+eval-denovo,ESMFold2,nonviral,0.8252951227089158,2
+eval-denovo,ESMFold2,low_msa_frozen,0.8735632183908046,1
+eval-denovo,GPT-6.2 Astra,viral,,0
+eval-denovo,GPT-6.2 Astra,nonviral,0.18282075178626905,2
+eval-denovo,GPT-6.2 Astra,low_msa_frozen,0.14942528735632185,1
+eval-denovo,MarinFold exp277 step266344 (Helico contact source),viral,,0
+eval-denovo,MarinFold exp277 step266344 (Helico contact source),nonviral,0.6082634358496427,2
+eval-denovo,MarinFold exp277 step266344 (Helico contact source),low_msa_frozen,0.4597701149425287,1
+eval-denovo,Protenix-v2 + MSA,viral,,0
+eval-denovo,Protenix-v2 + MSA,nonviral,0.7059645852749301,2
+eval-denovo,Protenix-v2 + MSA,low_msa_frozen,0.6551724137931034,1
+eval-denovo,Protenix-v2 single-seq,viral,,0
+eval-denovo,Protenix-v2 single-seq,nonviral,0.7357098477788133,2
+eval-denovo,Protenix-v2 single-seq,low_msa_frozen,0.7011494252873564,1
+eval-denovo,seq-KNN (decontaminated corpus),viral,,0
+eval-denovo,seq-KNN (decontaminated corpus),nonviral,0.0057471264367816,2
+eval-denovo,seq-KNN (decontaminated corpus),low_msa_frozen,0.0114942528735632,1
+eval-denovo,seq-KNN (unfiltered corpus),viral,,0
+eval-denovo,seq-KNN (unfiltered corpus),nonviral,0.0057471264367816,2
+eval-denovo,seq-KNN (unfiltered corpus),low_msa_frozen,0.0114942528735632,1
+eval-val,#199 cooldown (contaminated),viral,,0
+eval-val,#199 cooldown (contaminated),nonviral,0.6429938386789423,6
+eval-val,#199 cooldown (contaminated),low_msa_frozen,,0
+eval-val,#232 m1-p02 (decontaminated),viral,,0
+eval-val,#232 m1-p02 (decontaminated),nonviral,0.421356180722404,6
+eval-val,#232 m1-p02 (decontaminated),low_msa_frozen,,0
+eval-val,#232 m2-p06 (decontaminated),viral,,0
+eval-val,#232 m2-p06 (decontaminated),nonviral,0.4568969074382742,6
+eval-val,#232 m2-p06 (decontaminated),low_msa_frozen,,0
+eval-val,Claude Fable 5.2,viral,,0
+eval-val,Claude Fable 5.2,nonviral,0.07537553648068669,6
+eval-val,Claude Fable 5.2,low_msa_frozen,,0
+eval-val,ESMFold,viral,,0
+eval-val,ESMFold,nonviral,0.8542192134362608,6
+eval-val,ESMFold,low_msa_frozen,,0
+eval-val,ESMFold2,viral,,0
+eval-val,ESMFold2,nonviral,0.851058332506237,6
+eval-val,ESMFold2,low_msa_frozen,,0
+eval-val,GPT-6.2 Astra,viral,,0
+eval-val,GPT-6.2 Astra,nonviral,0.08971970114398375,6
+eval-val,GPT-6.2 Astra,low_msa_frozen,,0
+eval-val,MarinFold exp277 step266344 (Helico contact source),viral,,0
+eval-val,MarinFold exp277 step266344 (Helico contact source),nonviral,0.4543036015234155,6
+eval-val,MarinFold exp277 step266344 (Helico contact source),low_msa_frozen,,0
+eval-val,Protenix-v2 + MSA,viral,,0
+eval-val,Protenix-v2 + MSA,nonviral,0.8595595126544816,6
+eval-val,Protenix-v2 + MSA,low_msa_frozen,,0
+eval-val,Protenix-v2 single-seq,viral,,0
+eval-val,Protenix-v2 single-seq,nonviral,0.12125424438094028,6
+eval-val,Protenix-v2 single-seq,low_msa_frozen,,0
+eval-val,seq-KNN (decontaminated corpus),viral,,0
+eval-val,seq-KNN (decontaminated corpus),nonviral,0.43944481563918214,6
+eval-val,seq-KNN (decontaminated corpus),low_msa_frozen,,0
+eval-val,seq-KNN (unfiltered corpus),viral,,0
+eval-val,seq-KNN (unfiltered corpus),nonviral,0.6644337486743036,6
+eval-val,seq-KNN (unfiltered corpus),low_msa_frozen,,0

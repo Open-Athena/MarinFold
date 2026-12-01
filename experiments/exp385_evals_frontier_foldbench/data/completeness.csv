@@ -1,0 +1,6 @@
+stage,eval_set,model,status,n
+pilot,eval-denovo,anthropic/claude-fable-5.2,valid,2
+pilot,eval-denovo,openai/gpt-6.2-astra,valid,2
+pilot,eval-val,anthropic/claude-fable-5.2,invalid_output,2
+pilot,eval-val,anthropic/claude-fable-5.2,valid,4
+pilot,eval-val,openai/gpt-6.2-astra,valid,6
