@@ -8,7 +8,7 @@ from pathlib import Path
 import httpx
 import pytest
 
-from collect import BudgetStop, Ledger, classify, collect_one, export, request_body, reservation, run
+from collect import BudgetStop, Ledger, classify, collect_one, export, key_budget, request_body, reservation, run
 from prepare import PROFILE, canonical, checked, select_items, sha, write_once
 
 
@@ -62,6 +62,24 @@ def payload(model: dict, content: str = '{"choice":"D"}', finish: str = "stop") 
 
 def protocol() -> dict:
     return {"temperature": 0, "top_p": 1}
+
+
+@pytest.mark.parametrize("remaining", [None, 100])
+def test_budget_never_requires_management_credit_access(remaining: int | None) -> None:
+    requested = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        requested.append(request.url.path)
+        assert request.url.path == "/api/v1/key"
+        return httpx.Response(200, json={"data": {"usage": 10, "limit_remaining": remaining}})
+
+    with httpx.Client(transport=httpx.MockTransport(handler)) as client:
+        if remaining is None:
+            with pytest.raises(ValueError):
+                key_budget(client)
+        else:
+            assert key_budget(client) == (Decimal(10), Decimal(100))
+    assert requested == ["/api/v1/key"]
 
 
 def test_request_has_no_reference_or_fallback() -> None:
@@ -267,8 +285,6 @@ def test_full_campaign_resume_does_not_replay_and_uncertain_intent_is_skipped(tm
             return httpx.Response(200, json=payload(model))
         if request.url.path.endswith("/key"):
             return httpx.Response(200, json={"data": {"usage": 1, "limit_remaining": 100}})
-        if request.url.path.endswith("/credits"):
-            return httpx.Response(200, json={"data": {"total_credits": 100, "total_usage": 0}})
         model = next(m for m in panel if "/models/" + m["model"] + "/endpoints" in request.url.path)
         return httpx.Response(
             200,

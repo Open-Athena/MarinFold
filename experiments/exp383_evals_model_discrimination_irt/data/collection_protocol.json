@@ -2,7 +2,7 @@
   "absolute_authorized_usd": "100",
   "attempts_per_pair": 1,
   "code_sha256": {
-    "collect.py": "3897d9e006314e00632945736ce625aee9418d8b1e5e0364016a15d374f394e6",
+    "collect.py": "f67ac376f4fd550dbc24b54247c932c06a8d4acec492937332261ea2933be9e7",
     "prepare.py": "7e7fc22b38a01b245a124bf859396be751bcae5d6f32ffe9a7b093cc3c7e7c4d"
   },
   "cohort_sha256": "b441c3f4048b83a097b62f304cad023e836d40b05bc0348c0cbaa18c33f8ce9c",

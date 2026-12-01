@@ -17,11 +17,20 @@ than 16 probes, using anchored 1PL or model-discrimination (transposed) 2PL?
 
 ## Status
 
-**Prepared; collection blocked on an OpenRouter credential.** No new solver
-request has been made and no new API spend has occurred. All reported source
-and route checks are offline/public-metadata checks, not live inference
-qualification. The implementation passes 49 offline tests, Ruff and Pyrefly.
-See `data/readiness.json` and `data/collection_protocol.json`.
+**Partial collection stopped after repeated upstream HTTP 429.** There are
+366/4,800 confirmed HTTP responses: 232 strict decoded outcomes, 132 strict format
+failures and two provider errors. No pair was repeated. Known charges are
+$0.096913038; unresolved charge reservations are $0.03145728, for a conservative
+$0.128370318 total bound. The remaining 4,434 cells are unattempted. One reviewed
+continuation skipped all earlier intents; its second upstream failure stopped
+further execution. No next continuation is automatic.
+
+The approved key was found privately in a 600-permission dotfile. It permits finite per-key billing metadata, not management-
+only account-wide credits; the collector uses the former plus its own $80 ledger.
+The prelaunch budget-reader correction occurred before any physical intent;
+the original unused campaign remains archived. No request was replayed. The
+implementation passes 60 offline tests, Ruff and Pyrefly. See
+`data/readiness.json`, `data/collection_protocol.json` and the private operator state.
 
 ## Hypothesis
 
@@ -84,6 +93,16 @@ choices score zero; infrastructure, unknown, nonterminal and length-truncated
 outcomes remain missing. Primary analysis also leaves format failures missing;
 a separately labeled format-as-zero sensitivity measures that scoring choice.
 There are no response-repair calls or automatic model/provider substitutions.
+
+**Post-hoc parsing sensitivity:** initial responses revealed systematic Markdown
+fences on several models. `normalize.py` therefore creates a separate explicit-
+choice export, accepting only an entire fenced JSON object or entire bare A/B/C/D
+letter, optionally with a trailing period. This was motivated by wrapper categories,
+not keyed accuracy; it is **not the preregistered primary scorer**. It never searches
+free-form reasoning, changes route/termination checks, invokes a model or modifies
+original receipts/strict exports. A complete strict analysis may be unavailable
+when a respondent has no strictly decoded calibration outcomes; report that rather
+than silently treating wrapper-normalized results as primary.
 
 ### Spend and exactly-once intent
 
@@ -186,11 +205,23 @@ or GPU allocation is needed.
 
 ## Results
 
-No new response matrix or IRT result yet. Prepared cohort and public-metadata
-checks are recorded in `data/`. Tests use synthetic data and mock HTTP only.
+The partial collection is preserved under `data/partial_20261201/`, with captured
+request timings in `data/timings.csv`. There are 366 distinct item/model pairs,
+not a complete 300-item reference matrix, and no real-data IRT fit has been
+reported. Native receipts and the exact SQLite/cohort state were archived privately
+and the archive hash verified; its location remains in private operator state.
+
+Post-hoc explicit-choice decoding recovers 123 fenced-JSON responses without any
+new model call: 355 decoded outcomes, nine remaining format failures and two
+provider errors. This is distinct from the frozen strict scoring and not a
+scientific certification. No truncated response was reinterpreted. Tests use
+synthetic data/mock HTTP only and do not count as inference qualification.
 
 ## Conclusion
 
-Pending collection and offline comparison. The immediate execution blocker is
-an OpenRouter API credential; scientific validation and rights clearance remain
-blockers to later training/release, regardless of this diagnostic's results.
+The key and inference interface work; recurrent upstream provider capacity/rate
+limits, not token truncation or a credential problem, stopped this partial run.
+Continuation of unattempted cells at a lower dispatch rate requires a decision;
+existing failed pairs and uncertain charges must remain intact. The planned
+full-matrix IRT comparison is not complete. Scientific validation and rights
+clearance remain separate blockers to later training/release.

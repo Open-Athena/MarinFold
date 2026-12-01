@@ -169,18 +169,18 @@ class Ledger:
 
 
 def key_budget(client: httpx.Client) -> tuple[Decimal, Decimal]:
-    """Read billing metadata, never infer remaining credit from an old run."""
+    """Read the inference key's finite allowance, not management-only account credits.
+
+    The key allowance is not a claim about account-wide funding. An upstream
+    insufficient-credit rejection stops collection like any provider error.
+    """
     response = client.get(API + "/key")
     response.raise_for_status()
     data = response.json()["data"]
     usage = money(data["usage"])
-    credit_response = client.get(API + "/credits")
-    credit_response.raise_for_status()
-    credits = credit_response.json()["data"]
-    remaining = money(credits["total_credits"]) - money(credits["total_usage"])
-    if data.get("limit_remaining") is not None:
-        remaining = min(remaining, money(data["limit_remaining"]))
-    return usage, max(Decimal(0), remaining)
+    if data.get("limit_remaining") is None:
+        raise ValueError("A finite inference-key allowance is required before dispatch")
+    return usage, money(data["limit_remaining"])
 
 
 def validate_routes(client: httpx.Client, panel: list[dict]) -> None:

@@ -26,11 +26,18 @@ Common-panel 1PL ranks equal raw-count ranks by construction.
 Resampling does not measure fresh-response randomness.
 
 ## Current state
-Source hashes verified; 300 items selected from 630 provisional candidates.
-77 source components; longest selected prompt 752 UTF-8 bytes.
-All 16 routes passed public metadata checks, not live inference qualification.
-49 offline tests pass; Ruff and Pyrefly pass.
-No new solver calls or API spend. Collection blocked on an OpenRouter credential.
+Key found privately; 366/4,800 responses collected before repeated upstream 429 stopped dispatch.
+232 strict decoded outcomes; 132 format failures; 2 provider errors. No repeated pairs.
+Known charges $0.0969; conservative bound including unresolved reservations $0.1284.
+4,434 cells unattempted; no automatic continuation or real-data IRT fit.
+60 offline tests, Ruff and Pyrefly pass; raw receipts archived privately and hash verified.
+
+## Parsing sensitivity, not new calls
+Several models wrap JSON in Markdown fences. Frozen strict scoring remains intact.
+Separately labeled post-hoc wrapper-only parsing recovers 123 explicit answers.
+355 decoded outcomes, 9 remaining format failures, 2 provider errors.
+No repair calls, free-form answer searching, receipt changes or truncated-answer recovery.
+The complete reference-matrix comparison is still pending.
 
 ## Scope limit
 Questions and reference keys are model-screened, not independently scientifically validated or rights-cleared.

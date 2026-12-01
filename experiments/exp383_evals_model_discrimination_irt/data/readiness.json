@@ -1,20 +1,40 @@
 {
+  "account_credit_access_required": false,
   "advertised_provider_metadata_verified": 16,
   "authorized_maximum_usd": "100",
+  "automatic_next_action": false,
+  "collection_snapshot": {
+    "dispatch_stop": "cost_missing_stop",
+    "known_cost_usd": "0.096913038",
+    "physical_intents": 366,
+    "remaining_unattempted": 4434,
+    "status_counts": {
+      "format_failure": 132,
+      "graded": 232,
+      "provider_error": 2
+    },
+    "unresolved_reserve_usd": "0.03145728",
+    "upper_accounted_usd": "0.128370318"
+  },
   "completion_allowance": 16384,
+  "credential_validated": true,
   "dispatch_ceiling_usd": "80",
   "items": 300,
+  "key_allowance_verified": true,
   "live_inference_qualified": false,
   "max_prompt_bytes": 752,
   "models": 16,
-  "new_paid_calls": 0,
-  "new_paid_spend_usd": "0",
+  "new_paid_calls": 366,
+  "new_paid_spend_usd": "0.096913038",
+  "offline_tests": 60,
+  "physical_retries": 0,
   "planned_physical_pairs": 4800,
-  "protocol_sha256": "45cb0993a674bb222fb4c581a8f14e3144b2a8b9f776d0349612df3fc188c19a",
+  "protocol_sha256": "e1f35d7a27f83f12a4a2dcacbae4d8a3d75a93342914b0a7da5b495d632d2335",
+  "remaining_unattempted": 4434,
   "rights_cleared": false,
   "scientific_validation": false,
   "selected_source_components": 77,
   "source_hashes_verified": true,
-  "stage": "prepared_blocked_on_credential",
-  "timestamp_utc": "2026-12-01T20:28:09.224702+00:00"
+  "stage": "stopped_after_repeated_upstream_429",
+  "timestamp_utc": "2026-12-01T21:26:26.532142+00:00"
 }

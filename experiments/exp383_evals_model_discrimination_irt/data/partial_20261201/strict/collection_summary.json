@@ -1,0 +1,12 @@
+{
+  "expected_pairs": 4800,
+  "paid_retries": 0,
+  "recorded_pairs": 366,
+  "remote_worker_metadata": "unavailable; not fabricated",
+  "status_counts": {
+    "format_failure": 132,
+    "graded": 232,
+    "provider_error": 2
+  },
+  "timing_semantics": "client request wall-time, including network/queue; not pure GPU inference"
+}

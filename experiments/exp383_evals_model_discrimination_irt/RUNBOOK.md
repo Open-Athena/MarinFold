@@ -39,9 +39,11 @@ fingerprint. The preserved experiment code must match the frozen protocol.
 
 ## Collect one pass
 
-An authorized key must permit inference and read-only `/key` and `/credits`
-billing queries. There is no credential embedded in this project and no fallback
-to unrelated agent/provider credentials.
+An authorized key must permit inference and read-only `/key` billing queries,
+with a finite `limit_remaining`. Account-wide `/credits` access is management-only
+and is neither requested nor required. The key allowance does not establish
+account-wide funding; an upstream insufficient-credit rejection stops dispatch.
+There is no credential embedded in this project or fallback to unrelated keys.
 
 ```bash
 uv run collect.py --campaign "$PRIVATE_ROOT/campaign" \
@@ -113,6 +115,23 @@ and split variability; jackknife rows are source-deletion sensitivity. Neither
 resampling scheme produces independent respondent repeats or certifies coverage
 of a confidence interval. Full-panel references are fitted estimates, not truth.
 
+### Explicit post-hoc wrapper parsing
+
+If inspecting the separately labeled parsing sensitivity (not silently replacing
+primary scores), normalize the completed strict export offline:
+
+```bash
+uv run normalize.py --campaign "$PRIVATE_ROOT/campaign" \
+  --original "$PRIVATE_ROOT/export" --output "$PRIVATE_ROOT/explicit_choice"
+uv run analyze.py --responses "$PRIVATE_ROOT/explicit_choice" \
+  --output data/posthoc_explicit_choice/repeated --scheme repeated --replicates 30
+```
+
+The normalizer accepts only whole fenced JSON or whole bare letters. It preserves
+the strict status in an extra column and records its own code/input hashes and
+post-hoc status. Raw receipts and the original strict export are not modified.
+No ambiguous free-form answer extraction or model-call repair is performed.
+
 ## Slides
 
 Update `summary_narrative.md`, then render the living summary without rerunning
@@ -126,5 +145,9 @@ uv run build_summary.py
 
 The prepared private campaign path and exact launch command are in the matching
 beta workspace's gitignored `scratch/exp383/operator_state.json`. Public
-`data/readiness.json` records the zero-spend state. A credential is required to
-start; no background collector has been launched.
+`data/readiness.json` records the latest public status snapshot. The credential
+was found privately; the collector stopped after a second upstream 429 with
+366 existing intents/results and 4,434 unattempted cells. No collector is running.
+A private, hash-verified receipt archive and continuation history are recorded
+in operator state. Obtain a decision before another lower-rate continuation;
+never retry either failed pair, delete reservations, or create a new campaign root.
