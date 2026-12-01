@@ -37,9 +37,10 @@ allowlist suitable for review/publication. Once any physical intent exists,
 do not create a new campaign directory to bypass its ledger or change its code
 fingerprint. The preserved experiment code must match the frozen protocol.
 
-## Authorized 429-retry continuation (current entry point)
+## Authorized bounded-retry continuation (current entry point)
 
-The user authorized explicit HTTP429 retries after the initial partial run.
+The user authorized retries after the initial partial run. Policy history records
+the 429-only policy followed by explicit transient 5xx handling.
 Use the SAME original campaign root; do not reset its ledger, metadata or receipts.
 
 ```bash
@@ -51,10 +52,12 @@ importing all original attempts, actual costs, unknown-charge reserves and the
 original billing baseline. Original receipts and the original SQLite ledger
 stay byte-for-byte unchanged. Every new POST has its own reserved/fsynced intent
 and receipt directory. Maximum eight attempts per cell; only explicit HTTP429
-responses qualify. Backoff uses jittered 1/2/4/8-second ceilings (never more than
+responses qualify under the initial policy. The recorded amendment also permits
+explicit 5xx error replies with no completion choices, after a 521 gateway failure.
+Backoff uses jittered 1/2/4/8-second ceilings (never more than
 8 seconds), with a shared dispatch cooldown to avoid hammering the same account.
 A due retry takes priority over fresh cells. Exhausted cells remain missing;
-non-429 evidence/transport/cost failures still stop dispatch. Successful, wrong,
+non-retryable evidence/transport/cost failures still stop dispatch. Successful, wrong,
 malformed and truncated answers are not resampled.
 
 Resume this entry point, NOT `collect.py`, once the retry ledger exists. A result
@@ -145,6 +148,16 @@ resampling scheme produces independent respondent repeats or certifies coverage
 of a confidence interval. Full-panel references are fitted estimates, not truth.
 
 ### Explicit post-hoc wrapper parsing
+
+Finalize only after the collector is terminal (the finalizer requires its lock):
+
+```bash
+uv run finalize_retry.py --campaign "$PRIVATE_ROOT/campaign" --output data/final
+```
+
+This exports strict and separately labeled normalized logical outcomes, all
+physical-attempt timings, and retry-inclusive accounting. Raw receipts/keys stay
+private. A stale final marker from an earlier stopped process is rejected.
 
 If inspecting the separately labeled parsing sensitivity (not silently replacing
 primary scores), normalize the completed strict export offline:

@@ -6,20 +6,21 @@
   "collection_snapshot": {
     "dispatch_stop": null,
     "in_flight": 7,
-    "known_cost_usd": "0.160411491",
-    "logical_pairs_attempted": 598,
+    "known_cost_usd": "0.534889523",
+    "logical_pairs_attempted": 1644,
     "max_backoff_seconds": 8.0,
-    "physical_intents": 611,
-    "physical_retries": 13,
-    "queued_attempts": 4202,
+    "physical_intents": 1665,
+    "physical_retries": 21,
+    "queued_attempts": 3156,
     "queued_retries": 0,
     "selected_status_counts": {
-      "format_failure": 214,
-      "graded": 377,
-      "intent": 7
+      "format_failure": 598,
+      "graded": 1035,
+      "intent": 7,
+      "truncation": 4
     },
-    "unresolved_reserve_usd": "1.18514624",
-    "upper_accounted_usd": "1.345557731"
+    "unresolved_reserve_usd": "1.070202880",
+    "upper_accounted_usd": "1.605092403"
   },
   "completion_allowance": 16384,
   "credential_validated": true,
@@ -29,10 +30,9 @@
   "live_inference_qualified": false,
   "max_prompt_bytes": 752,
   "models": 16,
-  "new_paid_calls": 366,
-  "new_paid_spend_usd": "0.160411491",
-  "offline_tests": 74,
-  "physical_retries": 13,
+  "new_paid_spend_usd": "0.534889523",
+  "offline_tests": 79,
+  "physical_retries": 21,
   "planned_physical_pairs": 4800,
   "protocol_sha256": "e1f35d7a27f83f12a4a2dcacbae4d8a3d75a93342914b0a7da5b495d632d2335",
   "remaining_unattempted": 4434,
@@ -40,6 +40,6 @@
   "scientific_validation": false,
   "selected_source_components": 77,
   "source_hashes_verified": true,
-  "stage": "collecting_user_authorized_429_retries",
-  "timestamp_utc": "2026-12-01T21:49:07.530909+00:00"
+  "stage": "collecting_authorized_transient_retries",
+  "timestamp_utc": "2026-12-01T22:05:31.367976+00:00"
 }

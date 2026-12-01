@@ -17,16 +17,20 @@ than 16 probes, using anchored 1PL or model-discrimination (transposed) 2PL?
 
 ## Status
 
-**Collection resumed with user-authorized bounded HTTP429 retries.** The
+**Collection resumed with user-authorized bounded transient-error retries.** The
 retry-only amendment preserves the cohort, prompts, routes, decoding and all
 original evidence. It permits up to eight attempts per cell, jittered exponential
 backoff capped at eight seconds, and a short shared-dispatch cooldown on 429.
-Only explicit 429 responses may be retried: successful outputs, wrong answers,
+Only explicit 429 or 5xx error responses without completion choices may be
+retried: successful outputs, wrong answers,
 format failures, truncation and ambiguous POST outcomes are not resampled.
 A separate attempt-indexed ledger imports the entire original spend, unresolved
 reservations and billing baseline; it does not reset the $80 guard. Due retries
 are prioritized over fresh backlog. See `retry_collect.py` and
-`data/retry_policy.json`; 74 offline tests pass.
+`data/retry_policy.json`; 79 offline tests pass. The initial 429-only policy is
+retained separately. After an explicit 521 gateway failure, a recorded amendment
+extended the same bounds to 5xx error replies. Policy history and each attempt's
+policy hash are retained, with no reset of attempts, charges or baseline.
 
 **Preserved initial partial run:** there were
 366/4,800 confirmed HTTP responses: 232 strict decoded outcomes, 132 strict format
@@ -232,7 +236,7 @@ synthetic data/mock HTTP only and do not count as inference qualification.
 
 The key and inference interface work; recurrent upstream provider capacity/rate
 limits, not token truncation or a credential problem, stopped this partial run.
-The user subsequently authorized the bounded 429-only continuation described
+The user subsequently authorized the bounded-retry continuation described
 above. Original failed attempts and uncertain charges remain intact even when
 a later authorized attempt obtains an answer. The planned
 full-matrix IRT comparison is pending the authorized retry continuation. Scientific validation and rights

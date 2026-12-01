@@ -7,6 +7,7 @@ import httpx
 import pytest
 
 from collect import BudgetStop, Ledger, collect_one, result_path
+from finalize_retry import finalize
 from prepare import PROFILE, canonical, sha, write_once
 from retry_collect import (
     MAX_ATTEMPTS,
@@ -14,6 +15,7 @@ from retry_collect import (
     backoff,
     export_selected,
     next_work,
+    read_with_backoff,
     retryable,
     run,
     scheduled_attempt,
@@ -65,6 +67,46 @@ def legacy(root: Path, status_code: int = 429) -> tuple[dict, dict]:
     return protocol, policy
 
 
+def test_read_only_metadata_backoff_does_not_retry_auth_failures() -> None:
+    waits = []
+    calls = []
+
+    def read() -> int:
+        calls.append(1)
+        if len(calls) < 3:
+            response = httpx.Response(429, request=httpx.Request("GET", "https://fixture.invalid/key"))
+            response.raise_for_status()
+        return 4
+
+    assert read_with_backoff(read, waits.append) == 4
+    assert len(calls) == 3 and len(waits) == 2 and max(waits) <= 8
+
+    def denied() -> None:
+        httpx.Response(403, request=httpx.Request("GET", "https://fixture.invalid/key")).raise_for_status()
+
+    with pytest.raises(httpx.HTTPStatusError):
+        read_with_backoff(denied, waits.append)
+    assert len(waits) == 2
+
+
+def test_explicit_error_with_completion_choices_is_not_resampled() -> None:
+    assert not retryable(
+        {"status": "provider_error", "http_status": 503, "payload": {"choices": [{"message": {"content": "answer"}}]}}
+    )
+
+
+def test_policy_amendment_preserves_prior_attempts_and_baseline(tmp_path: Path) -> None:
+    _, policy = legacy(tmp_path)
+    original = AttemptLedger(tmp_path, policy)
+    amended = {**policy, "amendment": "explicit 5xx added"}
+    with pytest.raises(ValueError):
+        AttemptLedger(tmp_path, amended)
+    updated = AttemptLedger(tmp_path, amended, authorize_amendment=True)
+    assert updated.rows() == original.rows()
+    assert updated.baseline("fixture-key") == 100
+    assert updated.summary()["unresolved_reserve_usd"] == "0.1"
+
+
 def test_due_retry_is_not_starved_by_fresh_backlog() -> None:
     fresh = deque([(100, 0, 0), (101, 0, 0)])
     retries = [(2.0, 0, 0, 1)]
@@ -85,7 +127,8 @@ def test_backoff_is_exponential_bounded_and_jittered() -> None:
     [
         ("provider_error", 429, True),
         ("transport_uncertain", None, False),
-        ("provider_error", 503, False),
+        ("provider_error", 503, True),
+        ("provider_error", 521, True),
         ("graded", 200, False),
         ("format_failure", 200, False),
         ("truncation", 200, False),
@@ -215,3 +258,6 @@ def test_full_scheduler_retries_429_and_preserves_all_costs(tmp_path: Path) -> N
         # A process resume is not a new sample after success.
         run(tmp_path, client, "fixture-key", 2)
     assert len(posts) == 2
+    exported = finalize(tmp_path, tmp_path / "terminal_public")
+    assert exported["physical_timing_rows"] == 3
+    assert exported["physical_retries"] == 2

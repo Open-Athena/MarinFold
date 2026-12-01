@@ -1,8 +1,8 @@
-"""User-authorized 429-only continuation with attempt-indexed, bounded retries.
+"""User-authorized transient-error continuation with attempt-indexed bounded retries.
 
 The original ledger/receipts remain immutable. A separate ledger imports every
 original intent, cost, unresolved reservation and the ORIGINAL billing baseline.
-Only explicit HTTP429 provider errors are retried; ambiguous POST outcomes,
+Only explicit HTTP429/5xx errors without completions are retried; ambiguous POST outcomes,
 format failures, truncation and successful responses are never resampled.
 """
 
@@ -17,11 +17,12 @@ import shutil
 import sqlite3
 import time
 from collections import deque
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 from contextlib import contextmanager
 from datetime import datetime
 from decimal import Decimal
 from pathlib import Path
+from typing import Any
 
 import httpx
 
@@ -40,8 +41,30 @@ def backoff(attempt: int, item: int, model: int) -> float:
     return min(MAX_BACKOFF, 2.0 ** (attempt - 1)) * (0.75 + 0.25 * jitter)
 
 
+def retryable_status(status: int | None) -> bool:
+    return status == 429 or isinstance(status, int) and 500 <= status <= 599
+
+
+def read_with_backoff(operation: Callable[[], Any], sleeper: Callable[[float], None] = time.sleep) -> Any:
+    """Retry read-only metadata safely, with the same finite eight-second ceiling."""
+    for attempt in range(MAX_ATTEMPTS):
+        try:
+            return operation()
+        except httpx.HTTPStatusError as error:
+            if not retryable_status(error.response.status_code) or attempt + 1 == MAX_ATTEMPTS:
+                raise
+        except httpx.TransportError:
+            if attempt + 1 == MAX_ATTEMPTS:
+                raise
+        sleeper(backoff(attempt + 1, 0, 0))
+    raise AssertionError("Unreachable metadata retry state")
+
+
 def retryable(record: dict) -> bool:
-    return record["status"] == "provider_error" and record["http_status"] == 429
+    payload = record.get("payload") or {}
+    return (
+        record["status"] == "provider_error" and retryable_status(record["http_status"]) and not payload.get("choices")
+    )
 
 
 @contextmanager
@@ -58,7 +81,7 @@ def database(path: Path) -> Iterator[sqlite3.Connection]:
 class AttemptLedger:
     """Append-only physical-attempt accounting, including the immutable first pass."""
 
-    def __init__(self, root: Path, policy: dict):
+    def __init__(self, root: Path, policy: dict, authorize_amendment: bool = False):
         self.root = root
         self.protocol_sha = policy["collection_protocol_sha256"]
         self.path = root / "retry_ledger.sqlite3"
@@ -75,10 +98,35 @@ class AttemptLedger:
                 "reserve TEXT NOT NULL, actual TEXT, status TEXT NOT NULL, result_sha TEXT, "
                 "directory TEXT NOT NULL, PRIMARY KEY(item,model,attempt))"
             )
+            db.execute("CREATE TABLE IF NOT EXISTS policy_history (digest TEXT PRIMARY KEY, policy TEXT NOT NULL)")
+            db.execute(
+                "CREATE TABLE IF NOT EXISTS attempt_policies (item INTEGER, model INTEGER, attempt INTEGER, "
+                "policy_sha TEXT NOT NULL, PRIMARY KEY(item,model,attempt))"
+            )
             metadata = dict(db.execute("SELECT key,value FROM metadata"))
             if metadata:
-                if metadata["retry_policy"] != sha(canonical(policy)):
-                    raise ValueError("Retry policy changed; do not reset attempt/cost accounting")
+                previous = metadata["retry_policy"]
+                initial_policy = (
+                    (root / "retry_policy.json").read_bytes() if (root / "retry_policy.json").exists() else None
+                )
+                if initial_policy is not None and sha(initial_policy) == previous:
+                    db.execute("INSERT OR IGNORE INTO policy_history VALUES (?,?)", (previous, initial_policy.decode()))
+                db.execute(
+                    "INSERT OR IGNORE INTO attempt_policies SELECT item,model,attempt,"
+                    "CASE WHEN directory='.' THEN ? ELSE ? END FROM attempts",
+                    (self.protocol_sha, previous),
+                )
+                if previous != sha(canonical(policy)):
+                    if not authorize_amendment:
+                        raise ValueError("Changed retry policy requires explicit amendment authorization")
+                    if db.execute("SELECT 1 FROM policy_history WHERE digest=?", (previous,)).fetchone() is None:
+                        raise ValueError("Prior policy evidence missing; cannot amend")
+                    db.execute("UPDATE metadata SET value=? WHERE key='retry_policy'", (sha(canonical(policy)),))
+                db.execute(
+                    "INSERT OR IGNORE INTO policy_history VALUES (?,?)",
+                    (sha(canonical(policy)), canonical(policy).decode()),
+                )
+                self.policy_sha = sha(canonical(policy))
                 return
             with sqlite3.connect(f"file:{original}?mode=ro", uri=True) as old:
                 old_metadata = dict(old.execute("SELECT key,value FROM metadata"))
@@ -93,6 +141,9 @@ class AttemptLedger:
             for key in ("usage_baseline", "key_fingerprint"):
                 db.execute("INSERT INTO metadata VALUES (?,?)", (key, old_metadata[key]))
             db.execute("INSERT INTO metadata VALUES ('retry_policy',?)", (sha(canonical(policy)),))
+            db.execute("INSERT INTO policy_history VALUES (?,?)", (sha(canonical(policy)), canonical(policy).decode()))
+            db.execute("INSERT INTO attempt_policies SELECT item,model,attempt,? FROM attempts", (self.protocol_sha,))
+            self.policy_sha = sha(canonical(policy))
 
     def rows(self) -> list[tuple]:
         with database(self.path) as db:
@@ -143,7 +194,7 @@ class AttemptLedger:
                     raise ValueError("Invalid physical retry sequence")
                 record = self.read_record(previous)
                 if record is None or not retryable(record):
-                    raise ValueError("Only an explicit 429 may be retried")
+                    raise ValueError("Only explicit transient errors without completion choices may be retried")
             rows = list(db.execute("SELECT reserve,actual FROM attempts"))
             known = sum((money(a) for _, a in rows if a is not None), Decimal(0))
             unresolved = sum((money(r) for r, a in rows if a is None), Decimal(0))
@@ -152,6 +203,7 @@ class AttemptLedger:
             db.execute(
                 "INSERT INTO attempts VALUES (?,?,?,?,NULL,'intent',NULL,?)", (i, m, attempt, str(amount), directory)
             )
+            db.execute("INSERT INTO attempt_policies VALUES (?,?,?,?)", (i, m, attempt, self.policy_sha))
         return self.root / directory
 
     def complete(self, i: int, m: int, attempt: int) -> dict:
@@ -231,6 +283,11 @@ def export_selected(root: Path, ledger: AttemptLedger, items: list[dict], protoc
     write_once(view / "protocol.json", canonical(protocol))
     write_once(view / "cohort.json", (root / "cohort.json").read_bytes())
     audit = []
+    with database(ledger.path) as db:
+        policies = {
+            (i, m, a): p for i, m, a, p in db.execute("SELECT item,model,attempt,policy_sha FROM attempt_policies")
+        }
+        history = dict(db.execute("SELECT digest,policy FROM policy_history"))
     for row in ledger.rows():
         record = ledger.read_record(row)
         audit.append(
@@ -242,6 +299,7 @@ def export_selected(root: Path, ledger: AttemptLedger, items: list[dict], protoc
                 "http_status": None if record is None else record["http_status"],
                 "actual_cost_usd": row[4],
                 "reserved_cost_usd": row[3],
+                "attempt_policy_sha256": policies[(row[0], row[1], row[2])],
             }
         )
     for (i, m), row in ledger.latest().items():
@@ -262,6 +320,9 @@ def export_selected(root: Path, ledger: AttemptLedger, items: list[dict], protoc
     )
     (output / "collection_summary.json").write_bytes(canonical(summary))
     (output / "accounting.json").write_bytes(canonical({**ledger.summary(), "dispatch_stop": stop}))
+    (output / "retry_policy_history.json").write_bytes(
+        canonical({digest: json.loads(text) for digest, text in history.items()})
+    )
     with (output / "physical_attempts.csv").open("w") as f:
         writer = csv.DictWriter(f, fieldnames=list(audit[0]))
         writer.writeheader()
@@ -270,7 +331,9 @@ def export_selected(root: Path, ledger: AttemptLedger, items: list[dict], protoc
     return output
 
 
-def run(root: Path, client: httpx.Client, fingerprint: str, concurrency: int = 8) -> dict:
+def run(
+    root: Path, client: httpx.Client, fingerprint: str, concurrency: int = 8, authorize_amendment: bool = False
+) -> dict:
     if not 1 <= concurrency <= 16:
         raise ValueError("Concurrency outside [1,16]")
     protocol_raw = (root / "protocol.json").read_bytes()
@@ -282,7 +345,8 @@ def run(root: Path, client: httpx.Client, fingerprint: str, concurrency: int = 8
         if sha(Path(__file__).with_name(name).read_bytes()) != digest:
             raise ValueError("Frozen base collector changed")
     policy = {
-        "authorization": "user-authorized explicit-429 retries; maximum backoff 8 seconds",
+        "authorization": "user-authorized bounded retries; explicit 429 and 5xx errors without completions; maximum backoff 8 seconds",
+        "retryable_http_status": "429 or 500..599; no completion choices",
         "collection_protocol_sha256": sha(protocol_raw),
         "original_ledger_sha256": sha((root / "ledger.sqlite3").read_bytes()),
         "max_attempts_per_pair": MAX_ATTEMPTS,
@@ -295,15 +359,17 @@ def run(root: Path, client: httpx.Client, fingerprint: str, concurrency: int = 8
     }
     with (root / "owner.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        write_once(root / "retry_policy.json", canonical(policy))
-        ledger = AttemptLedger(root, policy)
+        if not (root / "retry_policy.json").exists():
+            write_once(root / "retry_policy.json", canonical(policy))
+        ledger = AttemptLedger(root, policy, authorize_amendment)
+        write_once(root / "retry_policies" / (sha(canonical(policy)) + ".json"), canonical(policy))
         # A saved response may precede an interrupted SQLite completion. Recover
         # its cost/outcome without another POST; an absent response stays unknown.
         for row in ledger.rows():
             if row[6] is None and result_path(root / row[7], row[0], row[1]).exists():
                 ledger.complete(row[0], row[1], row[2])
-        validate_routes(client, protocol["panel"])
-        usage, remaining = key_budget(client)
+        read_with_backoff(lambda: validate_routes(client, protocol["panel"]))
+        usage, remaining = read_with_backoff(lambda: key_budget(client))
         baseline = ledger.baseline(fingerprint)
         items = json.loads(cohort)
         latest = ledger.latest()
@@ -331,7 +397,7 @@ def run(root: Path, client: httpx.Client, fingerprint: str, concurrency: int = 8
             while pending or ((fresh or retries) and stop is None):
                 known = money(ledger.summary()["known_cost_usd"])
                 if time.monotonic() - last_budget_check >= 10:
-                    usage, allowance_at_check = key_budget(client)
+                    usage, allowance_at_check = read_with_backoff(lambda: key_budget(client))
                     known_at_check = known
                     last_budget_check = time.monotonic()
                 if usage < baseline:
@@ -378,7 +444,7 @@ def run(root: Path, client: httpx.Client, fingerprint: str, concurrency: int = 8
                         cooldown = max(cooldown, time.time() + delay)
                         if attempt + 1 < MAX_ATTEMPTS:
                             heapq.heappush(retries, (time.time() + delay, i, m, attempt + 1))
-                        # Exhausted 429s remain missing, reserved and audited. They
+                        # Exhausted transient errors remain missing, reserved and audited. They
                         # do not cause an infinite job/process retry loop.
                         continue
                     if (
@@ -416,6 +482,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--campaign", type=Path, required=True)
     parser.add_argument("--concurrency", type=int, default=8)
+    parser.add_argument("--authorize-policy-amendment", action="store_true")
     args = parser.parse_args()
     os.umask(0o077)
     key = os.environ.get("OPENROUTER_API_KEY")
@@ -427,7 +494,7 @@ def main() -> None:
         transport=httpx.HTTPTransport(retries=0),
         follow_redirects=False,
     ) as client:
-        final = run(args.campaign, client, sha(key.encode()), args.concurrency)
+        final = run(args.campaign, client, sha(key.encode()), args.concurrency, args.authorize_policy_amendment)
         print(json.dumps(final), flush=True)
 
 
