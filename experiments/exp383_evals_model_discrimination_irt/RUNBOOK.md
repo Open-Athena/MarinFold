@@ -57,7 +57,9 @@ explicit 5xx error replies with no completion choices, after a 521 gateway failu
 Backoff uses jittered 1/2/4/8-second ceilings (never more than
 8 seconds), with a shared dispatch cooldown to avoid hammering the same account.
 A due retry takes priority over fresh cells. Exhausted cells remain missing;
-non-retryable evidence/transport/cost failures still stop dispatch. Successful, wrong,
+Isolated ambiguous/invalid outcomes stay missing with reservations held while
+other cells continue. Identity, request/config, auth, funding and budget failures
+still stop dispatch. Successful, wrong,
 malformed and truncated answers are not resampled.
 
 Resume this entry point, NOT `collect.py`, once the retry ledger exists. A result
@@ -188,9 +190,12 @@ uv run build_summary.py
 The prepared private campaign path and exact launch command are in the matching
 beta workspace's gitignored `scratch/exp383/operator_state.json`. Public
 `data/readiness.json` records the latest public status snapshot. The credential
-was found privately; the collector stopped after a second upstream 429 with
-366 existing intents/results and 4,434 unattempted cells. That initial collector is no longer running.
-A private, hash-verified initial receipt archive and continuation history are
-recorded in operator state. The user then authorized the 429-only continuation
-above, which is now running under beta monitoring ownership. Do not launch the
-historical collector, delete reservations, or create a new campaign root.
+was found privately. The completed run has 4,800 logical cells, 5,032 physical
+attempts and 232 authorized retries. No collector remains active. Known charges
+are $1.606229741; the conservative total bound is $5.781364461. Final strict and
+post-hoc exports, all physical timings and policy history are in
+`data/final_20261201/`; grouped analyses are in `data/analysis_*`.
+Private native receipts/SQLite state are archived and hash verified, with their
+location in private operator state. No more model calls are scheduled or
+implicitly authorized. Do not launch either collector, delete reservations, or
+create another campaign root to fill missing cells.

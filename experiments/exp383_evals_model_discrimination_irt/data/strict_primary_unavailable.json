@@ -1,0 +1,12 @@
+{
+  "other_results": "posthoc explicit-choice parsing and strict format-as-zero sensitivities only",
+  "primary_fit_performed": false,
+  "reason": "Five respondents have zero decoded outcomes under frozen strict JSON scoring; fitting them would be prior-only, not calibration",
+  "respondent_ordinals_without_observations": [
+    0,
+    1,
+    2,
+    10,
+    11
+  ]
+}

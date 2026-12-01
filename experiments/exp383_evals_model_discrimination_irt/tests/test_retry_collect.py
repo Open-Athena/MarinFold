@@ -13,6 +13,7 @@ from retry_collect import (
     MAX_ATTEMPTS,
     AttemptLedger,
     backoff,
+    critical_failure,
     export_selected,
     next_work,
     read_with_backoff,
@@ -23,9 +24,9 @@ from retry_collect import (
 from tests.test_collection import instrument, item, payload
 
 
-def legacy(root: Path, status_code: int = 429) -> tuple[dict, dict]:
+def legacy(root: Path, status_code: int = 429, n_items: int = 1) -> tuple[dict, dict]:
     model = instrument()
-    cohort = canonical([item()])
+    cohort = canonical([item(i) for i in range(n_items)])
     protocol = {
         "profile": PROFILE,
         "cohort_sha256": sha(cohort),
@@ -89,6 +90,14 @@ def test_read_only_metadata_backoff_does_not_retry_auth_failures() -> None:
     assert len(waits) == 2
 
 
+def test_isolated_missing_frames_are_not_retried_or_made_global_failures() -> None:
+    record = {"status": "response_invalid", "http_status": 200, "payload": None}
+    assert not retryable(record) and not critical_failure(record)
+    assert retryable({**record, "http_status": 502})
+    assert critical_failure({"status": "provider_error", "http_status": 401})
+    assert critical_failure({"status": "model_mismatch", "http_status": 200})
+
+
 def test_explicit_error_with_completion_choices_is_not_resampled() -> None:
     assert not retryable(
         {"status": "provider_error", "http_status": 503, "payload": {"choices": [{"message": {"content": "answer"}}]}}
@@ -112,6 +121,52 @@ def test_due_retry_is_not_starved_by_fresh_backlog() -> None:
     retries = [(2.0, 0, 0, 1)]
     assert next_work(fresh, retries, 1.0) == ("fresh", (100, 0, 0))
     assert next_work(fresh, retries, 2.0) == ("retry", (0, 0, 1))
+
+
+def test_unparseable_200_is_kept_missing_while_remaining_cells_finish(tmp_path: Path) -> None:
+    legacy(tmp_path, 200, n_items=3)
+    posts = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        if request.method == "POST":
+            posts.append(request)
+            return (
+                httpx.Response(200, content=b"") if len(posts) == 1 else httpx.Response(200, json=payload(instrument()))
+            )
+        if request.url.path.endswith("/key"):
+            return httpx.Response(200, json={"data": {"usage": 100, "limit_remaining": 250}})
+        return httpx.Response(
+            200,
+            json={
+                "data": {
+                    "endpoints": [
+                        {
+                            "tag": "fixture/provider",
+                            "provider_name": "Fixture",
+                            "name": "Fixture | frozen-generation",
+                            "model_id": "frozen-generation",
+                            "quantization": "bf16",
+                            "context_length": 32768,
+                            "max_completion_tokens": 16384,
+                            "supported_parameters": ["max_tokens", "temperature", "top_p"],
+                            "pricing": {
+                                "prompt": "0.000001",
+                                "completion": "0.000002",
+                                "input_cache_write": "0.00000125",
+                                "request": "0.0001",
+                            },
+                        }
+                    ]
+                }
+            },
+        )
+
+    with httpx.Client(transport=httpx.MockTransport(handler)) as client:
+        final = run(tmp_path, client, "fixture-key", 1)
+    assert len(posts) == 2 and final["logical_pairs_attempted"] == 3
+    assert final["physical_retries"] == 0 and final["dispatch_stop"] is None
+    assert final["selected_status_counts"] == {"graded": 2, "response_invalid": 1}
+    assert Decimal(final["unresolved_reserve_usd"]) > 0
 
 
 def test_backoff_is_exponential_bounded_and_jittered() -> None:

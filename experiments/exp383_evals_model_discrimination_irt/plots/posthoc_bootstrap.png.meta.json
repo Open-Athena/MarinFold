@@ -1,0 +1,12 @@
+{
+  "script": "report.py",
+  "args": [
+    "--metrics",
+    "data/analysis_posthoc_bootstrap/metrics.csv",
+    "--output",
+    "data/analysis_posthoc_bootstrap/report",
+    "--plot",
+    "plots/posthoc_bootstrap.png"
+  ],
+  "caption": "Matched source-group resampling; shaded 2.5\u201397.5 percentiles are descriptive replicate ranges, not independent-response confidence intervals."
+}

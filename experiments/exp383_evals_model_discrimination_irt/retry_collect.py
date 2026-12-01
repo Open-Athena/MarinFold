@@ -63,8 +63,17 @@ def read_with_backoff(operation: Callable[[], Any], sleeper: Callable[[float], N
 def retryable(record: dict) -> bool:
     payload = record.get("payload") or {}
     return (
-        record["status"] == "provider_error" and retryable_status(record["http_status"]) and not payload.get("choices")
+        record["status"] in {"provider_error", "response_invalid"}
+        and retryable_status(record["http_status"])
+        and not payload.get("choices")
     )
+
+
+def critical_failure(record: dict) -> bool:
+    """Stop on identity/config/auth/funding failures, not an isolated missing frame."""
+    if record["status"] in {"route_mismatch", "model_mismatch"}:
+        return True
+    return record["http_status"] in {400, 401, 402, 403, 404, 405, 406, 407, 413, 415, 422}
 
 
 @contextmanager
@@ -356,6 +365,8 @@ def run(
         "dispatch_ceiling_usd": protocol["dispatch_ceiling_usd"],
         "runner_code_sha256": sha(Path(__file__).read_bytes()),
         "global_cooldown_on_429": True,
+        "isolated_ambiguous_outcomes": "never retry; retain missingness/reservation and continue other cells",
+        "critical_stops": "identity mismatch, invalid request/config, authorization, funding, budget",
     }
     with (root / "owner.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
@@ -447,19 +458,8 @@ def run(
                         # Exhausted transient errors remain missing, reserved and audited. They
                         # do not cause an infinite job/process retry loop.
                         continue
-                    if (
-                        record["status"]
-                        in {
-                            "route_mismatch",
-                            "model_mismatch",
-                            "provider_error",
-                            "transport_uncertain",
-                            "response_invalid",
-                            "usage_missing",
-                        }
-                        or record["actual_cost_usd"] is None
-                    ):
-                        stop = "nonretryable_evidence_or_cost_stop"
+                    if critical_failure(record):
+                        stop = "critical_identity_configuration_or_funding_stop"
                 state = {
                     **ledger.summary(),
                     "queued_attempts": len(fresh) + len(retries),

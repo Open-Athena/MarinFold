@@ -1,46 +1,44 @@
 # Model-discrimination IRT pilot
 
-## Question
-Can frozen respondent thresholds and positive slopes rank new tasks with fewer model probes than a full panel?
-Compare anchored 1PL against model-discrimination/transposed 2PL.
-Full-panel references are estimates, not ground truth.
+## Question and frozen collection
+Can frozen respondent thresholds and positive slopes rank new tasks with fewer model probes?
+Compare anchored 1PL with model-discrimination/transposed 2PL.
+300 provisional MCQs, 16 model/provider routes, 77 source components.
+Full-panel fitted references are estimates, not ground truth.
+16,384-token requested completion allowance; no prompt shortening or answer resampling.
 
-## Frozen collection
-300 provisional biology MCQs; 16 model/provider routes; 4,800 planned requests.
-One full pass, not two. No physical retries, prompt repairs or route fallback.
-Temperature zero, top-p one, generous 16,384-token completion allowance.
-$80 dispatch ceiling inside a $100 authorized maximum, including outstanding worst-case reservations.
-Respecting the spend bound takes precedence over finishing the matrix.
+## Collection completed below budget
+All 4,800 logical cells attempted in 5,032 physical requests, including 232 authorized retries.
+Explicit transient failures only; up to eight attempts per cell, backoff capped at eight seconds.
+Known charges $1.6062; unresolved reservations $4.1751; conservative total bound $5.7814.
+No collector active and no further model calls scheduled.
+Raw receipts and all ledgers archived privately and hash verified.
 
-## Reuse observations, not paid calls
-Fit respondent parameters on approximately 90% of source components and freeze them.
-Replay random, ability-spanning and information-per-dollar probing on the remaining 10%.
-Repeat source-grouped splits; bootstrap whole source components; test leave-source-out sensitivity.
-All these analyses reuse the same responses without another model call.
+## Missingness remains visible
+17 cells exhausted retries; 9 outputs truncated; 1 content-filtered; 1 unparseable HTTP200.
+These remain missing, never invented zero correctness or retried completed answers.
+All 5,032 captured physical-attempt timings and a separate attempt/policy audit are exported.
+The strict JSON contract leaves five entire respondents without decoded outcomes: primary IRT unavailable.
 
-## Guard against optimistic evidence
-Evaluate unprobed-response Brier/log loss as well as tie-aware rank agreement.
-Compare both methods against common full-bank references.
-Missing/infrastructure/truncated outcomes stay missing; format-zero scoring is a separate sensitivity.
-Common-panel 1PL ranks equal raw-count ranks by construction.
-Resampling does not measure fresh-response randomness.
+## Explicit post-hoc parsing, not new calls
+Whole-fence JSON decoding recovers 1,624 explicit answers without modifying native receipts.
+4,666 decoded outcomes; 106 remaining format failures; 28 other missing outcomes.
+Provisional-key agreement is 4,601/4,666 (98.61%), not independent biological correctness.
+266/300 items have every observed answer agreeing with the key: severe ceiling effects.
+Only 198 complete panels; partial-panel references also reflect missingness/uncertainty.
 
-## Current state
-Key found privately; 366/4,800 responses collected before repeated upstream 429 stopped dispatch.
-232 strict decoded outcomes; 132 format failures; 2 provider errors. No repeated pairs.
-Known charges $0.0969; conservative bound including unresolved reservations $0.1284.
-4,434 cells unattempted; no automatic continuation or real-data IRT fit.
-60 offline tests, Ruff and Pyrefly pass; raw receipts archived privately and hash verified.
+## Offline comparisons completed
+30 repeated grouped 90/10 splits; 100 source-cluster bootstrap replicates; 77 source-deletion runs.
+Random, ability-spanning and information-per-dollar probes at budgets 2, 4, 8 and 16.
+Compare common full-bank references and unprobed-response Brier/log loss.
+Preserve a separate strict format-as-zero sensitivity.
+No universal model-2PL advantage: repeated 4-probe adaptive rank rho is 0.760 for 1PL versus 0.679 for model-2PL.
+Complete-case correlations near one mostly separate a small error tail from a large tied ceiling.
 
-## Parsing sensitivity, not new calls
-Several models wrap JSON in Markdown fences. Frozen strict scoring remains intact.
-Separately labeled post-hoc wrapper-only parsing recovers 123 explicit answers.
-355 decoded outcomes, 9 remaining format failures, 2 provider errors.
-No repair calls, free-form answer searching, receipt changes or truncated-answer recovery.
-The complete reference-matrix comparison is still pending.
-
-## Scope limit
-Questions and reference keys are model-screened, not independently scientifically validated or rights-cleared.
-This is a private key-agreement diagnostic, not a validated biology exam or a training dataset.
-No frozen BioTasks held-out inputs/outcomes are used.
-No claim of transfer to tool-using tasks or the qualified GRPO policy.
+## Interpretation and limits
+Sparse calibration/replay machinery works, but this is too easy a bank for decisive rank discrimination.
+Post-hoc parsing results are not a preregistered primary analysis; resamples are not independent fresh responses.
+Gaussian-regularized MAP and conditional item intervals, not MCMC or full parameter uncertainty.
+All items remain model-screened, not independently scientifically validated or rights-cleared.
+No frozen BioTasks held-out inputs/outcomes used; no transfer claim to the qualified GRPO policy.
+No further paid collection authorized automatically.

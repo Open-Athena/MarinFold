@@ -17,7 +17,15 @@ than 16 probes, using anchored 1PL or model-discrimination (transposed) 2PL?
 
 ## Status
 
-**Collection resumed with user-authorized bounded transient-error retries.** The
+**Collection and offline comparisons complete.** All **4,800 logical cells** were
+attempted in **5,032 physical requests**, including **232 authorized retries**.
+Known charges are **$1.606229741**; unresolved charge reservations total
+**$4.175134720**, yielding a conservative **$5.781364461** bound. No collector
+remains active and no more model calls are scheduled. There are 17 retry-exhausted
+provider errors, nine truncated outputs, one content-filtered output and one
+unparseable HTTP200 reply; these remain missing, not fabricated zeros.
+
+The
 retry-only amendment preserves the cohort, prompts, routes, decoding and all
 original evidence. It permits up to eight attempts per cell, jittered exponential
 backoff capped at eight seconds, and a short shared-dispatch cooldown on 429.
@@ -27,7 +35,7 @@ format failures, truncation and ambiguous POST outcomes are not resampled.
 A separate attempt-indexed ledger imports the entire original spend, unresolved
 reservations and billing baseline; it does not reset the $80 guard. Due retries
 are prioritized over fresh backlog. See `retry_collect.py` and
-`data/retry_policy.json`; 79 offline tests pass. The initial 429-only policy is
+`data/retry_policy.json`; 81 offline tests pass. The initial 429-only policy is
 retained separately. After an explicit 521 gateway failure, a recorded amendment
 extended the same bounds to 5xx error replies. Policy history and each attempt's
 policy hash are retained, with no reset of attempts, charges or baseline.
@@ -220,24 +228,65 @@ or GPU allocation is needed.
 
 ## Results
 
-The partial collection is preserved under `data/partial_20261201/`, with captured
-request timings in `data/timings.csv`. There are 366 distinct item/model pairs,
-not a complete 300-item reference matrix, and no real-data IRT fit has been
-reported. Native receipts and the exact SQLite/cohort state were archived privately
-and the archive hash verified; its location remains in private operator state.
+The initial partial run remains under `data/partial_20261201/`; final exports are
+under `data/final_20261201/`. `data/timings.csv` contains all **5,032 physical
+attempt timings**, not just selected successful replies. Native receipts and the
+SQLite/cohort state were archived privately and hash-verified; their location
+remains in private operator state. The archive is 7,905,729 bytes, SHA-256
+`b6c0683529da8937f6b284504735a97ef85e4625a4370f749c1004bff38b4051`.
 
-Post-hoc explicit-choice decoding recovers 123 fenced-JSON responses without any
-new model call: 355 decoded outcomes, nine remaining format failures and two
-provider errors. This is distinct from the frozen strict scoring and not a
-scientific certification. No truncated response was reinterpreted. Tests use
-synthetic data/mock HTTP only and do not count as inference qualification.
+Strict scoring produces **3,042 decoded outcomes and 1,730 format failures**.
+Five respondents have no strict decoded outcomes, so the strict primary IRT fit
+is unavailable rather than a pretend prior-only calibration; see
+`data/strict_primary_unavailable.json`.
+
+Post-hoc whole-fence decoding recovers **1,624** explicit answers with no new
+model calls. Its matrix has **4,666 decoded outcomes**, 106 remaining format
+failures and the 28 other missing outcomes above. Agreement with provisional
+keys is **4,601/4,666 (98.61%)**, not independent biological correctness.
+There are **198 complete panels**; **266/300 items have all observed answers
+agreeing with the key**, indicating a severe ceiling. This is a weak bank for
+measuring broad task-difficulty ordering or model-specific slopes.
+
+Offline analyses completed: 30 repeated source-grouped splits, 100 source-cluster
+bootstrap replicates, 77 source-deletion jackknife runs, and a 30-split strict
+format-as-zero sensitivity. No additional model calls were made. CSVs retain
+replicate metrics/instruments, paired contrasts and descriptive percentile
+ranges. These are resample ranges, not new-response confidence intervals.
+
+### Illustrative repeated-split results (post-hoc parsing)
+
+Means over the 30 paired splits using information-per-dollar probing. Rank is
+against a **shared full-bank model-2PL fitted reference**, not ground truth.
+Brier uses only unprobed responses; smaller is better.
+
+| Probes | 1PL rank rho, available panels | Model-2PL rank rho, available panels | 1PL Brier | Model-2PL Brier |
+| --- | ---: | ---: | ---: | ---: |
+| 2 | 0.697 | 0.655 | 0.0461 | 0.0363 |
+| 4 | 0.760 | 0.679 | 0.0228 | 0.0325 |
+| 8 | 0.937 | 0.916 | 0.0125 | 0.0371 |
+
+Complete-panel rank correlations are much higher (about 0.98 with two probes and
+about 1.00 with four), but mostly distinguish a small error tail from a large tied
+ceiling. Partial-panel rank differences also reflect reference uncertainty and
+missingness. Do not promote near-perfect complete-case agreement as a general
+IRT/probe-savings result. The bootstrap/sensitivity outputs are separate; no
+universal model-2PL improvement is established.
+
+![Repeated grouped splits](plots/posthoc_repeated.png)
+
+![Source bootstrap](plots/posthoc_bootstrap.png)
 
 ## Conclusion
 
-The key and inference interface work; recurrent upstream provider capacity/rate
-limits, not token truncation or a credential problem, stopped this partial run.
-The user subsequently authorized the bounded-retry continuation described
-above. Original failed attempts and uncertain charges remain intact even when
-a later authorized attempt obtains an answer. The planned
-full-matrix IRT comparison is pending the authorized retry continuation. Scientific validation and rights
-clearance remain separate blockers to later training/release.
+The single-panel study is complete well below $100, with an auditable retry-
+inclusive cost bound below $6. Bounded retries overcame most upstream refusals
+without resampling completed answers. The pipeline can replay anchored sparse
+calibration and grouped uncertainty analyses without new paid calls.
+
+**This bank does not establish a general model-discrimination-2PL advantage.**
+It is extremely easy for this panel, the original format contract is unusable for
+five respondents, and the informative parsing results are explicitly post-hoc.
+A harder/reviewed bank or weaker respondents would be needed for a more decisive
+rank-calibration study, but no additional paid run is automatically authorized.
+Scientific validation and rights clearance remain separate training/release gates.

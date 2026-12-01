@@ -1,0 +1,10 @@
+{
+  "bands": "descriptive replicate percentiles",
+  "limitations": [
+    "reference reuses observations",
+    "resamples are dependent",
+    "provisional-key agreement only",
+    "prospective costs use direct selected-response costs; retry accounting is separate"
+  ],
+  "paired_contrast": "model_2pl minus 1pl on identical splits/policy/budget"
+}
