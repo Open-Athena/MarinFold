@@ -170,11 +170,11 @@ def main() -> None:
     low_stems = set(low.stem)
     cuts = []
     primary = all_rows[(all_rows.cut == "R") & (all_rows["range"] == "all")]
-    for (subset, model), group in primary.groupby(["eval_set", "model"]):
+    for (scope, subset, model), group in primary.groupby(["stage", "eval_set", "model"]):
         for label, subset_rows in (("viral", group[group.is_viral == 1]),
                                    ("nonviral", group[group.is_viral == 0]),
                                    ("low_msa_frozen", group[group.stem.isin(low_stems)])):
-            cuts.append({"eval_set": subset, "model": model, "cut": label,
+            cuts.append({"scope": scope, "eval_set": subset, "model": model, "cut": label,
                          "r_precision": subset_rows.precision.mean(), "n": len(subset_rows)})
     pd.DataFrame(cuts).to_csv(ROOT / "data/strata.csv", index=False)
     audit.merge(metadata, on="stem", suffixes=("", "_target")).groupby(

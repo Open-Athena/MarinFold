@@ -1,0 +1,5 @@
+{
+  "script": "analyze.py",
+  "args": [],
+  "caption": "Canonical exp89 R-precision on identical attempted targets. Single frontier response versus published 100-rollout MarinFold. Unknown frontier training exposure; contact accuracy, not 3D folding accuracy."
+}

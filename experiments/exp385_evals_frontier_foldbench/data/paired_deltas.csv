@@ -31,3 +31,35 @@ pilot,eval-val,long,Claude Fable 5.2,MarinFold exp277 step266344 (Helico contact
 pilot,eval-val,long,Claude Fable 5.2,seq-KNN (decontaminated corpus),-0.3771244888057115,-0.562600679281902,-0.14246031746031748,6
 pilot,eval-val,long,Claude Fable 5.2,Protenix-v2 single-seq,-0.028224682886254904,-0.11508976225133426,0.05238008594995494,6
 pilot,eval-val,long,Claude Fable 5.2,ESMFold2,-0.7993164148240567,-0.8673233058385897,-0.7005291005291004,6
+round2,eval-denovo,all,GPT-6.2 Astra,MarinFold exp277 step266344 (Helico contact source),-0.445350348576155,-0.4731182795698925,-0.41758241758241754,2
+round2,eval-denovo,all,GPT-6.2 Astra,seq-KNN (decontaminated corpus),0.053999763677183066,0.021978021978022066,0.08602150537634407,2
+round2,eval-denovo,all,GPT-6.2 Astra,Protenix-v2 single-seq,-0.6157981803143093,-0.7692307692307693,-0.4623655913978495,2
+round2,eval-denovo,all,GPT-6.2 Astra,ESMFold2,-0.6535507503249438,-0.7802197802197802,-0.5268817204301075,2
+round2,eval-denovo,all,Claude Fable 5.2,MarinFold exp277 step266344 (Helico contact source),-0.4506085312536925,-0.4946236559139785,-0.40659340659340654,2
+round2,eval-denovo,all,Claude Fable 5.2,seq-KNN (decontaminated corpus),0.04874158099964556,0.03296703296703306,0.06451612903225806,2
+round2,eval-denovo,all,Claude Fable 5.2,Protenix-v2 single-seq,-0.6210563629918469,-0.7582417582417583,-0.4838709677419355,2
+round2,eval-denovo,all,Claude Fable 5.2,ESMFold2,-0.6588089330024813,-0.7692307692307693,-0.5483870967741935,2
+round2,eval-denovo,long,GPT-6.2 Astra,MarinFold exp277 step266344 (Helico contact source),-0.4294444444444444,-0.4722222222222222,-0.3866666666666666,2
+round2,eval-denovo,long,GPT-6.2 Astra,seq-KNN (decontaminated corpus),0.09666666666666665,0.02666666666666667,0.16666666666666663,2
+round2,eval-denovo,long,GPT-6.2 Astra,Protenix-v2 single-seq,-0.6083333333333334,-0.8,-0.41666666666666674,2
+round2,eval-denovo,long,GPT-6.2 Astra,ESMFold2,-0.6363888888888889,-0.7866666666666667,-0.48611111111111116,2
+round2,eval-denovo,long,Claude Fable 5.2,MarinFold exp277 step266344 (Helico contact source),-0.44305555555555554,-0.48611111111111105,-0.39999999999999997,2
+round2,eval-denovo,long,Claude Fable 5.2,seq-KNN (decontaminated corpus),0.08305555555555556,0.013333333333333334,0.1527777777777778,2
+round2,eval-denovo,long,Claude Fable 5.2,Protenix-v2 single-seq,-0.6219444444444444,-0.8133333333333334,-0.4305555555555556,2
+round2,eval-denovo,long,Claude Fable 5.2,ESMFold2,-0.65,-0.8,-0.5,2
+round2,eval-val,all,GPT-6.2 Astra,MarinFold exp277 step266344 (Helico contact source),-0.4200359660291666,-0.5913793103448276,-0.1619718309859155,3
+round2,eval-val,all,GPT-6.2 Astra,seq-KNN (decontaminated corpus),-0.19624850688473802,-0.46379310344827585,0.0845070422535212,3
+round2,eval-val,all,GPT-6.2 Astra,Protenix-v2 single-seq,0.002489181750959364,-0.013513513513513473,0.014084507042253586,3
+round2,eval-val,all,GPT-6.2 Astra,ESMFold2,-0.5647421340719058,-0.7931034482758621,-0.3943661971830987,3
+round2,eval-val,all,Claude Fable 5.2,MarinFold exp277 step266344 (Helico contact source),-0.4003988203842502,-0.5172413793103449,-0.2042253521126761,3
+round2,eval-val,all,Claude Fable 5.2,seq-KNN (decontaminated corpus),-0.1766113612398216,-0.3896551724137931,0.04225352112676062,3
+round2,eval-val,all,Claude Fable 5.2,Protenix-v2 single-seq,0.022126327395875767,-0.028169014084506987,0.08103448275862074,3
+round2,eval-val,all,Claude Fable 5.2,ESMFold2,-0.5451049884269894,-0.7189655172413794,-0.4366197183098592,3
+round2,eval-val,long,GPT-6.2 Astra,MarinFold exp277 step266344 (Helico contact source),-0.44308914536313443,-0.5886363636363636,-0.20792079207920788,3
+round2,eval-val,long,GPT-6.2 Astra,seq-KNN (decontaminated corpus),-0.20449196788837756,-0.45681818181818185,0.03960396039603961,3
+round2,eval-val,long,GPT-6.2 Astra,Protenix-v2 single-seq,-0.0021401672877567703,-0.019801980198019792,0.022727272727272763,3
+round2,eval-val,long,GPT-6.2 Astra,ESMFold2,-0.5675616393415042,-0.7931818181818181,-0.3861386138613861,3
+round2,eval-val,long,Claude Fable 5.2,MarinFold exp277 step266344 (Helico contact source),-0.3938396409734431,-0.525,-0.20792079207920788,3
+round2,eval-val,long,Claude Fable 5.2,seq-KNN (decontaminated corpus),-0.15524246349868628,-0.39318181818181824,0.03960396039603961,3
+round2,eval-val,long,Claude Fable 5.2,Protenix-v2 single-seq,0.047109337101934524,-0.019801980198019792,0.08636363636363638,3
+round2,eval-val,long,Claude Fable 5.2,ESMFold2,-0.5183121349518128,-0.7295454545454545,-0.3861386138613861,3

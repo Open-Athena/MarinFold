@@ -31,3 +31,23 @@ stem,model,range,tie_expected_r,positive_r_coverage,eval_set,stage,L,is_viral
 8oys_A,Claude Fable 5.2,long,0.23595505617977527,1.0,eval-denovo,pilot,190,0
 8oys_A,GPT-6.2 Astra,all,0.21621621621621623,1.0,eval-denovo,pilot,190,0
 8oys_A,GPT-6.2 Astra,long,0.20224719101123595,1.0,eval-denovo,pilot,190,0
+7x8l_A,Claude Fable 5.2,all,0.13620689655172413,1.0,eval-val,round2,514,0
+7x8l_A,Claude Fable 5.2,long,0.125,1.0,eval-val,round2,514,0
+7x8l_A,GPT-6.2 Astra,all,0.06206896551724138,1.0,eval-val,round2,514,0
+7x8l_A,GPT-6.2 Astra,long,0.06136363636363636,1.0,eval-val,round2,514,0
+7y5m_A,Claude Fable 5.2,all,0.10135135135135136,1.0,eval-val,round2,170,1
+7y5m_A,Claude Fable 5.2,long,0.11474134280862729,0.7663551401869159,eval-val,round2,170,1
+7y5m_A,GPT-6.2 Astra,all,0.07432432432432433,1.0,eval-val,round2,170,1
+7y5m_A,GPT-6.2 Astra,long,0.03515591896689968,0.411214953271028,eval-val,round2,170,1
+7yd4_A,Claude Fable 5.2,all,0.04929577464788732,1.0,eval-val,round2,185,0
+7yd4_A,Claude Fable 5.2,long,0.05060752160227208,0.8613861386138614,eval-val,round2,185,0
+7yd4_A,GPT-6.2 Astra,all,0.09154929577464789,1.0,eval-val,round2,185,0
+7yd4_A,GPT-6.2 Astra,long,0.04950495049504951,1.0,eval-val,round2,185,0
+8k7z_A,Claude Fable 5.2,all,0.04395604395604396,1.0,eval-denovo,round2,180,0
+8k7z_A,Claude Fable 5.2,long,0.013333333333333334,1.0,eval-denovo,round2,180,0
+8k7z_A,GPT-6.2 Astra,all,0.03296703296703297,1.0,eval-denovo,round2,180,0
+8k7z_A,GPT-6.2 Astra,long,0.02666666666666667,1.0,eval-denovo,round2,180,0
+8qup_A,Claude Fable 5.2,all,0.25806451612903225,1.0,eval-denovo,round2,124,0
+8qup_A,Claude Fable 5.2,long,0.3055555555555556,1.0,eval-denovo,round2,124,0
+8qup_A,GPT-6.2 Astra,all,0.27956989247311825,1.0,eval-denovo,round2,124,0
+8qup_A,GPT-6.2 Astra,long,0.3194444444444444,1.0,eval-denovo,round2,124,0

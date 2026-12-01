@@ -25,9 +25,11 @@ def main() -> None:
     with tarfile.open(archive, "w:gz") as tar:
         for path in files:
             tar.add(path, arcname=str(path.relative_to(ROOT)), recursive=False)
-    remote = "hf://buckets/open-athena/MarinFold/data/frontier-foldbench-exp385/v1/" + archive.name
-    manifest = {"archive": archive.name, "bytes": archive.stat().st_size,
-                "sha256": hashlib.sha256(archive.read_bytes()).hexdigest(),
+    checksum = hashlib.sha256(archive.read_bytes()).hexdigest()
+    published_name = f"frontier-foldbench-exp385-{checksum[:16]}.tar.gz"
+    remote = "hf://buckets/open-athena/MarinFold/data/frontier-foldbench-exp385/v1/" + published_name
+    manifest = {"archive": published_name, "bytes": archive.stat().st_size,
+                "sha256": checksum,
                 "files": [str(p.relative_to(ROOT)) for p in files], "public_uri": remote,
                 "uploaded": False}
     if args.upload:

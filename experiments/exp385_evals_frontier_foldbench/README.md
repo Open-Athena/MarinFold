@@ -196,6 +196,9 @@ Values are canonical all-range contact R-precision. Natural-protein 95% bootstra
 intervals are [0.0449, 0.1575] for GPT, [0.0240, 0.1337] for Claude, and
 [0.2858, 0.6117] for MarinFold. These intervals describe a tiny, length-stratified
 pilot, not a representative full-benchmark estimate.
+On the same six natural proteins, **long-range R-precision** is 0.0373 for GPT,
+0.0481 for Claude, and 0.4342 for MarinFold. The complete per-protein and paired
+bootstrap tables are committed under `data/`.
 
 GPT produced usable outputs on 8/8 targets; Claude on 6/8. Claude exhausted the
 32,768-token allowance on `8ak2_A` and `8akh_A`, using it entirely for reasoning
@@ -203,17 +206,52 @@ and returning no final prediction. Those failures count as zero. Pair audits
 record short-separation contacts and, for GPT, duplicated and excess contacts;
 all removals and original responses are retained. Conditional-on-success scores
 alone would hide these failures and change the target population.
+Only 1/8 GPT outputs satisfies the pair contract without removal, versus 4/8
+Claude outputs (another two Claude outputs are usable after pair filtering, and
+two truncate). The largest individual difference from uniform zero-tail tie
+breaking is 0.0050 R-precision, recorded separately from the canonical scores.
 
 ![Pilot contact accuracy](plots/pilot_contact_comparison.png)
 
 Round 2 uses the frozen 65,536-token ceiling on the remaining 108 targets, with
-a separate $100 cap and a funding check before each new paired batch. It is in
-progress. Its measurements will be reported separately from this pilot.
+a separate $100 cap and a funding check before each new paired batch. It paused
+for insufficient account funding after **five targets / ten paid generations**,
+costing **$4.255328**. There are **103 unmeasured round-2 targets**. This is a
+funding pause, not exhaustion of the authorized $100 experimental cap. One
+additional gateway rejection was recovered before inference; all five targets
+have usable predictions from both models, with no truncations in this round.
+
+| Round-2 subset completed so far | n | GPT-6.2 Astra | Claude Fable 5.2 | MarinFold exp277 |
+|---|---:|---:|---:|---:|
+| Natural eval-val | 3 | 0.0760 | 0.0956 | 0.4960 |
+| Eval-denovo designs | 2 | 0.1563 | 0.1510 | 0.6016 |
+
+These are all-range R-precision values. Natural long-range R-precision is 0.0525,
+0.1018 and 0.4956 respectively. The five targets are the first entries of the
+frozen hash order; they were not selected using observed scores. This incomplete
+round is too small for a population claim and is not pooled with the pilot.
+Its successful 514-residue Claude generation took 543.6 seconds and cost $2.2072.
+
+![Partial second-round contact accuracy](plots/round2_contact_comparison.png)
+
+Across both rounds, **26 paid generations on 13 distinct proteins cost $12.054206**.
+Eight gateway rejections in total incurred no generation charge. The runner has
+no outstanding requests. Once funded, rerun `run.py --stage round2`; completed
+attempts are skipped and the existing $100 cap includes the $4.255328 already
+spent. The account-credit check reserves outstanding requests as well as the
+next group; gateway limits and other account activity can still cause a
+pre-inference rejection, which is separately auditable and recoverable.
+
+Raw requests, responses, parsed predictions, scores and numeric tables are
+published in the [public artifact archive](https://huggingface.co/buckets/open-athena/MarinFold/tree/data/frontier-foldbench-exp385/v1).
+`data/publication_manifest.json` records its exact file list and SHA-256.
 
 ## Conclusion
 
 The pilot demonstrates usable, tool-free contact predictions but does not approach
 the matched MarinFold contact source for Helico on this small cohort. It also
-exposes a material reasoning-budget failure mode. The broader round is needed
+exposes a material reasoning-budget failure mode. The partial second round has
+no truncations but remains far below the matched MarinFold scores on its small
+cohort. The broader round remains unfinished pending account funding and is needed
 before making a benchmark-level claim; no full-3D folding or contamination-free
 generalization claim follows from these contact scores.

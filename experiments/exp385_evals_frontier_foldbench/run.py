@@ -72,6 +72,21 @@ def infrastructure_blockers(stage: str) -> list[str]:
     return blockers
 
 
+def outstanding_reservations(stage: str) -> float:
+    """Reserve account credit for accepted or ambiguous requests without a result."""
+    return sum(read_json(p)["reservation_usd"]
+               for p in (ROOT / "artifacts" / stage).glob("*/*/intent.json")
+               if not p.with_name("result.json").exists())
+
+
+async def account_available(client: httpx.AsyncClient, stage: str) -> float:
+    """Read account funds net of this runner's still-outstanding reservations."""
+    response = await client.get("https://openrouter.ai/api/v1/credits")
+    response.raise_for_status()
+    data = response.json()["data"]
+    return float(data["total_credits"]) - float(data["total_usage"]) - outstanding_reservations(stage)
+
+
 def write_tables() -> None:
     """Materialize per-input timing and audit CSVs from durable request records."""
     rows = []
@@ -253,6 +268,13 @@ async def run_stage(stage: str, key: str, concurrency: int, limit_targets: int |
                     raise ValueError("Frozen request changed")
                 reservation = reserve_cost(request, models[model]["pricing"])
                 group.append((model, request, directory, reservation))
+            if pending and len(pending) + len(group) > concurrency:
+                await asyncio.gather(*pending)
+                pending = []
+                write_tables()
+                if infrastructure_blockers(stage):
+                    stopped, stop_reason = True, "infrastructure"
+                    break
             total, _ = ledger(stage)
             if total + sum(item[3] for item in group) > cap:
                 if pending:
@@ -265,12 +287,18 @@ async def run_stage(stage: str, key: str, concurrency: int, limit_targets: int |
                     stopped = True
                     stop_reason = "budget"
                     break
-            if group and not pending:
-                balance_response = await client.get("https://openrouter.ai/api/v1/credits")
-                balance_response.raise_for_status()
-                balance_data = balance_response.json()["data"]
-                available = float(balance_data["total_credits"]) - float(balance_data["total_usage"])
-                if available < sum(item[3] for item in group):
+            if group:
+                available = await account_available(client, stage)
+                needed = sum(item[3] for item in group)
+                if available < needed and pending:
+                    await asyncio.gather(*pending)
+                    pending = []
+                    write_tables()
+                    if infrastructure_blockers(stage):
+                        stopped, stop_reason = True, "infrastructure"
+                        break
+                    available = await account_available(client, stage)
+                if available < needed:
                     stopped, stop_reason = True, "account_funding"
                     print("Dispatch paused: account credit cannot cover the next paired reservation", flush=True)
                     break

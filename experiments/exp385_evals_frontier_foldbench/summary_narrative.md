@@ -25,11 +25,19 @@ These failures count as zero. Invalid/duplicate pairs are audited and removed.
 Seven gateway credit rejections were recovered before paid inference.
 Service failures are separated from model errors and cannot create an accuracy gap.
 
-## Second round and limits on interpretation
+## Second round: partial results and funding pause
 
-The next round has 108 disjoint targets and an independently authorized $100 cap.
-Both models receive a larger 65,536-token ceiling; rounds are reported separately.
-The runner pauses if account credit cannot cover its next paired reservation.
+Five of 108 disjoint targets completed for both models; no truncations.
+Three natural targets: R-precision GPT 0.076, Claude 0.096, MarinFold 0.496.
+Two designs: R-precision GPT 0.156, Claude 0.151, MarinFold 0.602.
+The shared output ceiling is 65,536 tokens; do not pool this round with the pilot.
+Round-2 spend is $4.26 of its authorized $100 cap. Total API spend is $12.05.
+The account cannot cover the next paired reservation. 103 targets remain unmeasured.
+All requests are settled; resume skips completed attempts after funding is added.
+
+## Limits on interpretation
+
+These small, incomplete cohorts do not establish a full-benchmark result.
 Unknown frontier training data prevents a contamination-free generalization claim.
 One frontier response and 100-rollout MarinFold are different compute recipes.
 Contact scores do not establish full 3D folding ability; Helico decoding is a separate arm.
