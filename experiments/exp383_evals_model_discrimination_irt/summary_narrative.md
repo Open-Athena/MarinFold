@@ -62,6 +62,14 @@ All 31 positive/negative controls and native/text sandbox tool-loop checks pass 
 Async deadlines/cancellation retain uncertain receipts; prior $0.998 exposure and original key baseline carry forward.
 First paid wave is part of the final matrix; setup qualification never gates on answer correctness.
 
+## Qualified workspace and final submission (v3)
+V2 paid canary stopped after 16 cells: actual input placement and final JSON handoff still needed correction.
+Worker input bytes now hash-verified and aliased into the real shell cwd BEFORE any model request.
+Native submit_answer function and explicit text JSON submission channel deliver the answer value to unchanged graders.
+All 31 live positive/negative controls and both tool/submission transports pass; no answer-key-aware repair.
+496-cell v3 matrix stays separate; combined prior $1.423 exposure and original billing baseline remain charged.
+Gate tests usable delivery, not correctness: valid wrong answers count as usable grades.
+
 ## Interpretation and limits
 Sparse calibration/replay machinery works, but this is too easy a bank for decisive rank discrimination.
 Post-hoc parsing results are not a preregistered primary analysis; resamples are not independent fresh responses.

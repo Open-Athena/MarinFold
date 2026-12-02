@@ -265,6 +265,18 @@ dispatch. Async cancellation preserves unknown receipts; the original billing
 baseline and the full shakedown exposure are carried into the $45 dispatch guard.
 No old scores are overwritten or combined with the revised protocol.
 
+## Qualified workspace/submission run (v3)
+
+The v2 paid canary exposed root-mounted inputs versus shell-cwd placement and
+strict final-message delivery problems. It was stopped after 16 cells; its
+$0.425 conservative incremental exposure remains charged. The final amendment,
+[SCIENCE_TOOLS_V3.md](SCIENCE_TOOLS_V3.md), adds byte-verified cwd aliases for
+solver inputs and explicit answer-submission channels, without changing tasks,
+input bytes, grader values or tolerances. Every task/control and both tool plus
+submission transports pass live qualification. The 496-cell v3 matrix is separate
+from both superseded qualification phases; **all prior $1.423 conservative
+exposure is carried into the original study budget**.
+
 ## Reproduction
 
 See [RUNBOOK.md](RUNBOOK.md). Collection, analysis and plotting are separate

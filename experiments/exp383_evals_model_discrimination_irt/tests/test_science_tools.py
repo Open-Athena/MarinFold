@@ -25,12 +25,30 @@ def test_failed_block_returns_before_later_commands(tmp_path: Path) -> None:
     assert result.returncode == 7 and not (tmp_path / "should-not-exist").exists()
 
 
-@pytest.mark.parametrize(
-    "text", ['{"answer":42}', '```json\n{"answer":42}\n```', json.dumps({"value": "\n```python\nprint(1)\n```"})]
-)
+@pytest.mark.parametrize("text", ['{"answer":42}', json.dumps({"value": "\n```python\nprint(1)\n```"})])
 def test_final_answers_remain_byte_for_byte_unmodified(text: str) -> None:
     message, reason = translated_message(text, tools(), "test")
     assert reason == "stop" and message["content"] == text
+
+
+def test_explicit_json_submission_channel_preserves_values() -> None:
+    text = 'Computed result:\n```json\n{"answer":42,"value":0.125}\n```'
+    message, reason = translated_message(text, tools(), "submit")
+    assert reason == "stop" and json.loads(message["content"]) == {"answer": 42, "value": 0.125}
+    native = {
+        "tool_calls": [
+            {
+                "id": "s1",
+                "type": "function",
+                "function": {
+                    "name": "submit_answer",
+                    "arguments": json.dumps({"answer": {"answer": 42, "value": 0.125}}),
+                },
+            }
+        ]
+    }
+    message, reason = native_message(native, "tool_calls")
+    assert reason == "stop" and json.loads(message["content"]) == {"answer": 42, "value": 0.125}
 
 
 def test_mixed_final_and_executable_blocks_are_ambiguous() -> None:

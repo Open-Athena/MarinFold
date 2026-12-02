@@ -1,4 +1,4 @@
-"""Explicit science-pilot tool transports; no final-answer normalization or repair."""
+"""Explicit shell and structured submission channels; no answer-key-aware repair."""
 
 import json
 import re
@@ -13,9 +13,10 @@ scipy, R, jq or bc are installed. Internet access and package installation are
 unavailable. Use Python's csv/json/math/statistics/itertools modules as needed.
 Commands run in the task's working directory; use pwd and find to locate inputs
 rather than guessing absolute paths. Files persist between tool calls.
-Use the shell to inspect data and compute, then return the task's required final
-answer. Final JSON must be a bare JSON value unless the task explicitly says
-otherwise. Do not claim a command has run before receiving its tool result.
+Use the shell to inspect data and compute, then SUBMIT the task's required JSON
+answer using the submission channel described below. The submitted JSON value,
+not agent commentary, is delivered unchanged to the native task grader.
+Do not claim a command has run before receiving its tool result.
 You have up to 16 responses, 8192 completion tokens per response and 16384 total
 completion tokens including reasoning. Preserve the input files.
 """
@@ -23,9 +24,57 @@ TEXT_INSTRUCTION = """To invoke the shell, include a fenced bash/sh block contai
 fenced python/python3 block containing Python code. Short explanatory prose is
 allowed. Multiple executable blocks are executed in order as one shell call;
 if one fails, the remaining blocks are not run. Code goes to a real tool, NOT
-the grader. A response without executable blocks is your final answer. Never mix
-executable blocks and a final JSON answer in one response.
+the grader. To submit, send either a bare JSON object or ONE fenced json block
+containing the answer object; prose outside that final json block is commentary,
+not part of the answer. Never mix executable blocks and a final JSON submission.
 """
+SUBMIT_NAME = "submit_answer"
+SUBMIT_TOOL = {
+    "type": "function",
+    "function": {
+        "name": SUBMIT_NAME,
+        "description": "Submit the FINAL answer object required by the task. Do not submit code or commentary.",
+        "parameters": {
+            "type": "object",
+            "properties": {"answer": {"type": "object", "additionalProperties": True}},
+            "required": ["answer"],
+            "additionalProperties": False,
+        },
+    },
+}
+
+
+def unique_object(pairs: list[tuple[str, Any]]) -> dict:
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ToolProtocolError("Duplicate JSON key in submission")
+        result[key] = value
+    return result
+
+
+def json_value(text: str) -> Any:
+    return json.loads(text, object_pairs_hook=unique_object)
+
+
+def answer_content(answer: Any) -> str:
+    if not isinstance(answer, dict):
+        raise ToolProtocolError("Final answer must be a JSON object")
+    try:
+        return json.dumps(answer, ensure_ascii=False, allow_nan=False, separators=(",", ":"))
+    except ValueError as error:
+        raise ToolProtocolError("Non-finite JSON submission") from error
+
+
+def text_submission(content: str) -> str:
+    blocks = list(FENCES.finditer(content))
+    if len(blocks) == 1 and blocks[0][1].lower() == "json":
+        try:
+            return answer_content(json_value(blocks[0][2]))
+        except json.JSONDecodeError as error:
+            raise ToolProtocolError("Malformed explicit JSON submission") from error
+    # No free-form search for an embedded answer, and no rewrite of a bare final.
+    return content
 
 
 class ToolProtocolError(ValueError):
@@ -63,10 +112,10 @@ def shell_name(options: dict) -> str:
 
 
 def translated_message(content: str, options: dict, call_id: str) -> tuple[dict, str]:
-    """Return a native shell action or an UNMODIFIED final response."""
+    """Return a shell action or deliver the explicit final JSON submission channel."""
     command = commands_from_text(content)
     if command is None:
-        return {"role": "assistant", "content": content}, "stop"
+        return {"role": "assistant", "content": text_submission(content)}, "stop"
     return {
         "role": "assistant",
         "content": "",
@@ -82,7 +131,11 @@ def translated_message(content: str, options: dict, call_id: str) -> tuple[dict,
 
 def wire_messages(messages: tuple[dict, ...], transport: str) -> list[dict]:
     """Keep native tool messages intact, or translate their explicit text equivalent."""
-    header = RUNTIME + (TEXT_INSTRUCTION if transport == "text" else "Use the provided shell function for commands.\n")
+    header = RUNTIME + (
+        TEXT_INSTRUCTION
+        if transport == "text"
+        else "Use the shell function for commands. When done, call submit_answer with the required result object in answer. Do NOT send final prose.\n"
+    )
     result: list[dict[str, Any]] = [{"role": "user", "content": header}]
     for original in messages:
         m = dict(original)
@@ -123,6 +176,14 @@ def native_message(message: dict, finish: str) -> tuple[dict, str]:
                 json.loads(call["function"]["arguments"])
             except json.JSONDecodeError as error:
                 raise ToolProtocolError("Malformed native function arguments") from error
+        submissions = [c for c in calls if c["function"]["name"] == SUBMIT_NAME]
+        if submissions:
+            if len(calls) != 1:
+                raise ToolProtocolError("Cannot mix shell execution with final submission")
+            value = json_value(submissions[0]["function"]["arguments"])
+            if not isinstance(value, dict) or set(value) != {"answer"}:
+                raise ToolProtocolError("Invalid submission envelope")
+            return {"role": "assistant", "content": answer_content(value["answer"])}, "stop"
         return {"role": "assistant", "content": message.get("content") or "", "tool_calls": calls}, "tool_calls"
     if finish != "stop" or not isinstance(message.get("content"), str):
         raise ToolProtocolError("No usable final response")

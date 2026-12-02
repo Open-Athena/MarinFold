@@ -26,7 +26,6 @@ import taskforge
 from rolloutengine.models import ModelRequest, ModelTurn, TokenUsage
 from shellbox.backends.iris.machine import IrisMachineFactory
 from taskcompendium.runtime.shell import ShellToolConfig, resolve_shell_tool
-from taskforge.lowering import rollout_engine
 from taskforge.model.content_hash import pretty_json
 from taskforge.model.workpiece import WORKPIECE
 from taskforge.resources.grading import GradeCandidate, GradingResource
@@ -37,19 +36,28 @@ from prepare import canonical, sha, write_once
 from science_pilot import NATIVE_COMMIT, PilotFactory, native_spec, prepare_campaign
 from science_tools import (
     RUNTIME,
+    SUBMIT_TOOL,
     TEXT_INSTRUCTION,
     ToolProtocolError,
     native_message,
     translated_message,
     wire_messages,
 )
+from science_workspace import engine_for
 
 MAX_TURNS = 16
 TOTAL_OUTPUT = 16384
 TOTAL_INPUT = 131072
 PER_TURN_OUTPUT = 8192
 CEILING = Decimal(45)
-HASH_FILES = ("science_run.py", "science_tools.py", "science_pilot.py", "collect.py", "prepare.py")
+HASH_FILES = (
+    "science_run.py",
+    "science_tools.py",
+    "science_workspace.py",
+    "science_pilot.py",
+    "collect.py",
+    "prepare.py",
+)
 
 
 def code_hashes() -> dict:
@@ -106,8 +114,12 @@ def seed_ledger(root: Path, protocol: dict) -> Ledger:
                 raise ValueError("Wrong carry import")
             return ledger
         with sqlite3.connect(f"file:{root / 'parent_ledger.sqlite3'}?mode=ro", uri=True) as source:
-            for flat, m, reserve, actual, status, digest in source.execute("SELECT * FROM attempts"):
-                db.execute("INSERT INTO attempts VALUES (?,?,?,?,?,?)", (-1 - flat, m, reserve, actual, status, digest))
+            for index, (flat, m, reserve, actual, status, digest) in enumerate(
+                source.execute("SELECT * FROM attempts ORDER BY item,model")
+            ):
+                db.execute(
+                    "INSERT INTO attempts VALUES (?,?,?,?,?,?)", (-1 - index, m, reserve, actual, status, digest)
+                )
             metadata = dict(source.execute("SELECT key,value FROM metadata"))
         for key in ("usage_baseline", "key_fingerprint", "maximum_key_delta"):
             if key in metadata:
@@ -136,7 +148,7 @@ def prepare(args: argparse.Namespace) -> None:
     write_once(args.root / "panel.json", canonical(panel))
     parent_hash = snapshot_parent(args.parent, args.root)
     protocol = {
-        "profile": "science_tools_v2",
+        "profile": "science_tools_v3",
         "code_sha256": sha(Path(__file__).read_bytes()),
         "code_hashes": code_hashes(),
         "native_commit": NATIVE_COMMIT,
@@ -148,6 +160,7 @@ def prepare(args: argparse.Namespace) -> None:
             "item": 0,
             "unexpected_infrastructure_failures_stop": 1,
             "tool_protocol_failures_stop": 4,
+            "minimum_usable_native_grades": 12,
             "answer_correctness_used": False,
         },
         "items": len(cohort),
@@ -212,7 +225,7 @@ async def check(args: argparse.Namespace) -> None:
     _, cohort, _ = validate_frozen(args.root)
     factory = ToolFactory(args.root, args.controller)
     # Each worker owns a verifier lease; no grader state is shared with an actor.
-    engine = rollout_engine({factory.backend.value: factory}, command_timeout=60.0)
+    engine = engine_for(factory)
     queue = asyncio.Queue()
     for row in cohort:
         queue.put_nowait(row)
@@ -273,7 +286,28 @@ async def check(args: argparse.Namespace) -> None:
                 else:
                     if count > 2 or "isolation-and-tools-ok" not in str(request.messages[-1]):
                         raise ValueError("Tool execution / actor-isolation check failed")
-                    message, reason = native_message({"content": positive.candidate.reply}, "stop")
+                    if transport == "native":
+                        message, reason = native_message(
+                            {
+                                "tool_calls": [
+                                    {
+                                        "id": "submit-check",
+                                        "type": "function",
+                                        "function": {
+                                            "name": "submit_answer",
+                                            "arguments": json.dumps({"answer": json.loads(positive.candidate.reply)}),
+                                        },
+                                    }
+                                ]
+                            },
+                            "tool_calls",
+                        )
+                    else:
+                        message, reason = translated_message(
+                            "Final submission:\n```json\n" + positive.candidate.reply + "\n```",
+                            request.options,
+                            "submit-check",
+                        )
                 return ModelTurn(message, (), (), None, reason, usage=TokenUsage(1, 1))
 
             result = await v.rollouts.run_task(spec_for(wp.submission.task, factory, replay=True), scripted)
@@ -320,6 +354,7 @@ class Cell:
         ledger: Ledger,
         baseline: Decimal,
         stop: threading.Event,
+        runtime: str = "",
     ):
         self.root, self.item, self.model, self.client, self.ledger, self.baseline, self.stop = (
             root,
@@ -338,6 +373,7 @@ class Cell:
         self.fault: str | None = None
         self.last_content: str | None = None
         self.reasoning: dict[tuple[str, ...], dict] = {}
+        self.runtime = runtime
 
     async def __call__(self, request: ModelRequest) -> ModelTurn:
         if self.fault:
@@ -346,6 +382,7 @@ class Cell:
             self.fault = "campaign_stopped"
             raise BudgetStop("Campaign stopped")
         messages = wire_messages(request.messages, self.model["tool_transport"])
+        messages[0]["content"] += "\n" + self.runtime
         if self.model["tool_transport"] == "native":
             for message in messages:
                 ids = tuple(c["id"] for c in message.get("tool_calls", []))
@@ -402,7 +439,8 @@ class Cell:
             },
         }
         if model["tool_transport"] == "native":
-            body["tools"] = request.options["tools"]
+            body["tools"] = [*request.options["tools"], SUBMIT_TOOL]
+            body["tool_choice"] = "required"
         name = f"i{self.item:03d}_m{m:02d}_t{t:02d}.json"
         write_once(self.root / "requests" / name, canonical(body))
         start = time.monotonic()
@@ -507,6 +545,8 @@ class Cell:
         except ToolProtocolError:
             self.fault = "tool_protocol_failure"
             raise
+        if reason == "stop":
+            self.last_content = message["content"]
         self.tool_calls += len(message.get("tool_calls", []))
         return ModelTurn(
             message,
@@ -544,7 +584,7 @@ async def run(args: argparse.Namespace) -> None:
     for sig in (signal.SIGTERM, signal.SIGINT):
         loop.add_signal_handler(sig, stop.set)
     factory = ToolFactory(args.root, args.controller)
-    engine = rollout_engine({factory.backend.value: factory}, command_timeout=60.0)
+    engine = engine_for(factory)
     verifiers = [RoundVerifier(engine, 60.0) for _ in range(args.concurrency)]
     # First one predetermined task per route; these cells are part of, not a
     # repeat of, the new matrix. Never gate on answer correctness.
@@ -573,7 +613,14 @@ async def run(args: argparse.Namespace) -> None:
                     ),
                 )
                 task = source_task(cohort[i]).submission.task
-                call = Cell(args.root, i, panel[m], client, ledger, baseline, stop)
+                runtime = (
+                    "Actual shell working directory: "
+                    + (task.environment_requirements.working_directory or "/workspace")
+                    + ". Solver inputs (verified relative paths): "
+                    + json.dumps([r.path for r in task.resources.worker])
+                    + ". Use these runtime paths if narrative paths differ."
+                )
+                call = Cell(args.root, i, panel[m], client, ledger, baseline, stop, runtime=runtime)
                 started = time.monotonic()
                 status = "infrastructure_failure"
                 reward = None
@@ -661,7 +708,8 @@ async def run(args: argparse.Namespace) -> None:
         rows = [json.loads(p.read_bytes()) for p in (args.root / "episodes").glob("*.json")]
         bad = sum(r["status"] == "infrastructure_failure" for r in rows)
         protocol_bad = sum(r["status"] == "tool_protocol_failure" for r in rows)
-        if bad or protocol_bad >= 4:
+        delivered = sum(r["status"] == "graded" for r in rows)
+        if bad or protocol_bad >= 4 or delivered < 12:
             stop.set()
         write_once(
             args.root / "canary_gate.json",
@@ -670,6 +718,7 @@ async def run(args: argparse.Namespace) -> None:
                     "completed": len(rows),
                     "setup_failures": bad,
                     "tool_protocol_failures": protocol_bad,
+                    "usable_native_grades": delivered,
                     "answer_correctness_used": False,
                     "continue": not stop.is_set(),
                 }

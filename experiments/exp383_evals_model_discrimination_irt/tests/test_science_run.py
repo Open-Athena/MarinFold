@@ -116,9 +116,38 @@ def test_native_tools_and_reasoning_linkage_survive_next_request(science, tmp_pa
                 )
             )
             assert second.message["content"] == '{"answer":42}' and cell.tool_calls == 1
-            assert bodies[0]["tools"] == options()["tools"]
+            assert bodies[0]["tools"][:-1] == options()["tools"]
+            assert bodies[0]["tools"][-1]["function"]["name"] == "submit_answer"
+            assert bodies[0]["tool_choice"] == "required"
             assert bodies[1]["messages"][-2]["reasoning_details"][0]["text"] == "private reasoning"
             assert ledger.summary()["physical_intents"] == 2
+
+    asyncio.run(scenario())
+
+
+def test_text_submission_tracks_delivered_json_even_for_wrong_values(science, tmp_path: Path) -> None:
+    async def scenario():
+        async def handler(request):
+            if request.method == "GET":
+                return httpx.Response(200, json={"data": {"usage": 0, "limit_remaining": 100}})
+            return httpx.Response(
+                200,
+                json={
+                    "provider": "fake",
+                    "model": "fake/model",
+                    "choices": [
+                        {"finish_reason": "stop", "message": {"content": 'Result:\n```json\n{"answer":0}\n```'}}
+                    ],
+                    "usage": {"prompt_tokens": 20, "completion_tokens": 10, "cost": 0.001},
+                },
+            )
+
+        async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as client:
+            ledger = science.Ledger(tmp_path / "ledger.sqlite3", "test", Decimal(45))
+            cell = science.Cell(tmp_path, 0, model("text"), client, ledger, Decimal(0), threading.Event())
+            turn = await cell(science.ModelRequest(({"role": "user", "content": "task"},), options()))
+            assert json.loads(turn.message["content"]) == {"answer": 0}
+            assert cell.last_content == turn.message["content"] and cell.fault is None
 
     asyncio.run(scenario())
 
@@ -143,3 +172,12 @@ def test_carry_import_preserves_original_baseline_and_unknown_cost(science, tmp_
     assert all(i < 0 for i, _ in ledger.pairs())
     again = science.seed_ledger(new, {"parent_ledger_sha256": digest})
     assert again.summary() == ledger.summary()
+    # A further amendment must not turn existing negative carry rows back into
+    # current positive IDs or double-count them.
+    (new / "operator_pause.json").write_text(json.dumps({"driver_active": False, "owned_active_sandboxes": 0}))
+    third = tmp_path / "third"
+    third.mkdir()
+    nested = science.snapshot_parent(new, third)
+    carried = science.seed_ledger(third, {"parent_ledger_sha256": nested})
+    assert carried.summary() == ledger.summary() and all(i < 0 for i, _ in carried.pairs())
+    assert carried.baseline(Decimal(9), "fingerprint") == Decimal("1.23")
