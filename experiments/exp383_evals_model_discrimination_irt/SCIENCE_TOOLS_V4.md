@@ -82,5 +82,40 @@ cell stays missing; after verifying owned cleanup and frozen route metadata,
 cells. The response and original guard label remain in the audit; no core model,
 harness, limits, budget or past score changes.
 
+A repeated controller refusal/reset stopped at 282 records. Two orphaned owned
+sandboxes were cancelled (385 recorded owned IDs then verified terminal), and
+`resume-3 --reason controller_recovered` scheduled only 214 untouched cells.
+It completed at 496 with `stopped=false`. No model/command outcome was replayed.
+
+## Final results and remaining limitations
+
+- **496 terminal cells**, **291 graded**, **141 full passes**, **150 graded
+  non-passes**, **205 unscored/missing**. No complete 16-model item panels.
+- **$11.491830535 known total**, **$5.507742540 unknown reservations** across
+  all phases. The latest original-baseline shared-key floor raises conservative
+  accounting to **$17.152084322**, below both the $45 dispatch guard and $50 cap.
+- **625 recorded owned sandbox IDs** verified terminal in three checks; no active
+  collector. All original owner/final/intent and continuation audits remain.
+- Ordinals **2 and 5 have zero usable grades**. Thus no primary full-16-model IRT
+  fit or precise-rank/probe-savings claim. Missing outcomes are not zeros.
+- All 31 items have both verified pass and non-pass observations across the
+  observed panel, unlike the original MCQ ceiling. But GLM still has 29/30 and
+  Sonnet 26/30 on usable subsets; old GLM bands are not certified difficulty.
+- Native/text tools actually executed, but not uniformly: Gemma-27B made no
+  shell calls; Llama-8B used tools in only three episodes. Provider/format/limit
+  censoring and tool compliance remain important, model-dependent confounders.
+
+Public `data/science_tools_v4/` includes all logical cells and 2,590 new physical
+intents/receipts: 2,577 matrix request intents and 13 capability probes. Another 272 prior
+physical intents remain carried in the same ledger, not pooled into new scores.
+`science_report.py` produces numeric model/item tables and a missingness-separated
+plot. Its conditional grade rates are not a fair direct model ranking.
+
+Private archive: 16,842,200 bytes, credential-scanned and uploaded/readback
+SHA-256 verified (`f8ac35170b8b9647cff6f37f080a7002d54a0fbf867dbb6c16809011dc455a9c`).
+It includes all science qualification phases, native receipts, ledger/owner audits,
+cleanup checks and exact hash-matched scheduler/core snapshots. No raw private
+questions/references, original IDs or endpoint addresses are in public exports.
+
 No scientific/reference/rights/training clearance, production qualification,
 future paid study, automatic rerun or merge is granted by this amendment.

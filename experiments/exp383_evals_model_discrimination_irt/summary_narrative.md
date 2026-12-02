@@ -77,8 +77,18 @@ No task observations are inferred from these capability probes.
 Retain byte-verified working-directory aliases, explicit submission channels and 31-task/16-route matrix.
 Every prior qualification remains separate; combined prior $1.462 exposure stays within the single study cap.
 
+## Completed science collection (v4)
+496/496 terminal cells: 291 usable grades, 141 full passes, 150 graded non-passes, 205 explicitly missing.
+48.45% full passes CONDITIONAL on usable grades; mean reward 0.5954. Not a bank-wide pass rate.
+All 31 items show both observed verified outcomes, but GLM 29/30 and Sonnet 26/30 remain high on observed subsets.
+Gemini Flash Lite and Qwen3.5-9B have zero usable grades; no complete panels or primary full-16-model IRT fit.
+Gemma-27B never called the shell; missingness/compliance are model-dependent, not pure scientific difficulty.
+Known science charges $11.492 including qualifications; shared-key-aware conservative bound <$17.16 of $50.
+Three reviewed scheduler continuations retained all old intents and admitted only untouched cells; zero episode replays.
+625 owned sandbox IDs verified terminal three times. Private archive uploaded/readback SHA verified; no active collector.
+
 ## Interpretation and limits
-Sparse calibration/replay machinery works, but this is too easy a bank for decisive rank discrimination.
+Sparse calibration/replay machinery works, but the original MCQ bank is too easy for decisive rank discrimination.
 Post-hoc parsing results are not a preregistered primary analysis; resamples are not independent fresh responses.
 Gaussian-regularized MAP and conditional item intervals, not MCMC or full parameter uncertainty.
 All items remain model-screened, not independently scientifically validated or rights-cleared.

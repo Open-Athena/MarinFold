@@ -288,6 +288,34 @@ verified workspace and submission-channel fixes are retained. The 496-episode
 matrix is separate from all earlier qualifications, whose full exposure remains
 charged to the same study ceiling.
 
+**V4 collection is complete:** all **496 cells** have terminal dispositions,
+with **291 usable grades (141 full passes, 150 graded non-passes)** and
+**205 explicitly unscored/missing** outcomes. The conditional full-pass fraction
+is 48.45%; it is not an unbiased bank-wide pass rate or a cross-MCQ comparison.
+All 31 items have both verified full-pass and verified non-pass observations.
+Prior GLM outcome bands do not establish comparable difficulty under this harness;
+GLM scored 29/30 and Sonnet 26/30 on their usable subsets.
+
+Two models (ordinals 2 and 5: Gemini Flash Lite and Qwen3.5-9B) have **no usable
+grades**, and no item has a complete 16-model panel. Provider errors dominate
+these two respondents; conditional rates otherwise use different observed subsets.
+Gemma-27B never invoked the shell and had 0/27 graded full passes. These outcomes
+mix agent/tool compliance, operational availability and scientific computation;
+**a clean full-16-respondent IRT calibration remains unavailable**. No missing
+value is converted to a verifier zero or silently dropped respondent.
+
+Total known charges including all qualifications: **$11.491830535**. Current
+shared-key-aware accounting plus all unknown reservations is **<$17.16**, below
+$50. Three reviewed continuations scheduled only untouched cells after controller
+interruptions/an upstream error envelope; no started episode was replayed and
+no core transport/task/budget was changed. All **625 recorded owned sandboxes**
+were verified terminal three times; no collector remains active.
+
+See `data/science_tools_v4/{report.json,model_outcomes.csv,item_outcomes.csv,
+full_panel_irt_unavailable.json}` and the per-episode/per-POST timing exports.
+
+![Science outcomes and missingness](plots/science_tools_v4_outcomes.png)
+
 ## Reproduction
 
 See [RUNBOOK.md](RUNBOOK.md). Collection, analysis and plotting are separate

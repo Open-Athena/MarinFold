@@ -1,0 +1,21 @@
+{
+  "base_tests_passed": 99,
+  "base_native_skips": 15,
+  "targeted_native_tests_passed": 15,
+  "ruff": "passed",
+  "pyrefly_errors": 0,
+  "frozen_core_integrity": "passed",
+  "history_index_preexisting_bytes": "unchanged",
+  "owned_sandbox_count": 625,
+  "three_final_active_counts": [
+    0,
+    0,
+    0
+  ],
+  "collector_active": false,
+  "episode_replays": 0,
+  "primary_full_16_model_irt_available": false,
+  "private_archive_bytes": 16842200,
+  "private_archive_sha256": "f8ac35170b8b9647cff6f37f080a7002d54a0fbf867dbb6c16809011dc455a9c",
+  "private_archive_readback_verified": true
+}

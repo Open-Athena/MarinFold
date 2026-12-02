@@ -1,0 +1,10 @@
+{
+  "script": "science_report.py",
+  "args": [
+    "--results",
+    "data/science_tools_v4",
+    "--plots",
+    "plots"
+  ],
+  "caption": "Per-model assigned-cell outcomes. Missing is separate from graded non-pass. One response episode per task/model; seven source-record groups and nonignorable missingness, so no iid confidence bars or direct conditional-rate ranking. Raw questions and provider IDs stay private."
+}

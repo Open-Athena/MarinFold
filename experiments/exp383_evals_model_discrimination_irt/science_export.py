@@ -82,6 +82,7 @@ def export(root: Path, output: Path) -> dict:
                     "score": r["full_pass"],
                     "reward": r["reward"],
                     "turns": r.get("turns", 0),
+                    "tool_calls": r.get("tool_calls"),
                     "input_tokens": r.get("input_tokens", 0),
                     "output_tokens": r.get("output_tokens", 0),
                 }
@@ -94,7 +95,7 @@ def export(root: Path, output: Path) -> dict:
                         "model": m,
                         "n_residues": None,
                         "n_pairs": None,
-                        "mode": "science_text_shell_v1",
+                        "mode": "science_sandbox_episode",
                         "elapsed_seconds": r.get("api_seconds"),
                         "model_load_seconds": None,
                         "total_seconds": r.get("elapsed_seconds"),
