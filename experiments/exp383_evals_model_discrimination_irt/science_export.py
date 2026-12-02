@@ -32,6 +32,7 @@ STATUSES = {
     "billing_metadata_failure",
     "invalid_billing_metadata",
     "ledger_failure",
+    "tool_protocol_failure",
 }
 
 
@@ -135,12 +136,22 @@ def export(root: Path, output: Path) -> dict:
     held = Decimal(0)
     floor = Decimal(0)
     intents = 0
+    carry_intents = 0
+    carry_known = Decimal(0)
+    carry_held = Decimal(0)
     ledger = root / "ledger.sqlite3"
     if ledger.exists():
         with sqlite3.connect(f"file:{ledger}?mode=ro", uri=True) as db:
             row = db.execute("SELECT value FROM metadata WHERE key='maximum_key_delta'").fetchone()
             floor = Decimal(row[0]) if row else Decimal(0)
             for flat, model, reserve, actual in db.execute("SELECT item,model,reserve,actual FROM attempts"):
+                if flat < 0:
+                    carry_intents += 1
+                    if actual is None:
+                        carry_held += Decimal(reserve)
+                    else:
+                        carry_known += Decimal(actual)
+                    continue
                 item, turn = divmod(flat, max_turns)
                 if (item, model, turn) not in physical_keys:
                     physical.append(
@@ -176,10 +187,14 @@ def export(root: Path, output: Path) -> dict:
         "physical_intents": intents,
         "physical_receipts": receipt_count,
         "known_cost_usd": str(known),
+        "carry_in_intents": carry_intents,
+        "carry_in_known_cost_usd": str(carry_known),
+        "carry_in_unknown_reservations_usd": str(carry_held),
         "unknown_reservations_usd": str(held),
         "conservative_local_cost_usd": str(known + held),
+        "conservative_total_study_cost_usd": str(known + held + carry_known + carry_held),
         "observed_shared_key_usage_floor_usd": str(floor),
-        "conservative_dispatch_accounting_usd": str(max(known, floor) + held),
+        "conservative_dispatch_accounting_usd": str(max(known + carry_known, floor) + held + carry_held),
         "status_counts": dict(Counter(r["status"] for r in observations)),
         "protocol_sha256": sha((root / "protocol.json").read_bytes()),
         "training_approved": False,

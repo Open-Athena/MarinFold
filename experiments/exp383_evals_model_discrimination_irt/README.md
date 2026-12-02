@@ -254,6 +254,17 @@ dispatch ceiling, explicit missing/limit labels, no paid retries, and private ra
 evidence are mandatory. See the protocol for the pinned native runtime and
 no-inference security/control checks. This is not training/scientific clearance.
 
+## Tool-capable science amendment (v2)
+
+The user authorized fixing the harness and finishing under the same total budget.
+[SCIENCE_TOOLS_V2.md](SCIENCE_TOOLS_V2.md) freezes **31 tasks × 16 routes = 496
+new episodes**, separate from the shakedown. Thirteen routes use native function
+calling; three use a tested prose/multi-block/Python text adapter. Every task's
+positive/negative controls and both live tool-loop transports pass before paid
+dispatch. Async cancellation preserves unknown receipts; the original billing
+baseline and the full shakedown exposure are carried into the $45 dispatch guard.
+No old scores are overwritten or combined with the revised protocol.
+
 ## Reproduction
 
 See [RUNBOOK.md](RUNBOOK.md). Collection, analysis and plotting are separate

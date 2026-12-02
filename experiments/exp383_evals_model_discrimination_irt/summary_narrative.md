@@ -54,6 +54,14 @@ Known charges $0.415; conservative local bound $0.998. Owned sandboxes cleaned; 
 Two missed shell-capability defects and heavy formatting/limit censoring block a calibration claim.
 Keep the initial protocol/receipts immutable; no retries or broader parser/limits without an explicit amendment.
 
+## Tool-capable science amendment
+User authorized harness fixes and finishing within the original $50 total study ceiling.
+31 validated task interfaces x 16 pinned routes = 496 fresh episodes; old shakedown scores stay separate.
+13 native function-calling routes; three explicit text adapters support prose, multiple blocks and Python.
+All 31 positive/negative controls and native/text sandbox tool-loop checks pass without paid inference.
+Async deadlines/cancellation retain uncertain receipts; prior $0.998 exposure and original key baseline carry forward.
+First paid wave is part of the final matrix; setup qualification never gates on answer correctness.
+
 ## Interpretation and limits
 Sparse calibration/replay machinery works, but this is too easy a bank for decisive rank discrimination.
 Post-hoc parsing results are not a preregistered primary analysis; resamples are not independent fresh responses.
