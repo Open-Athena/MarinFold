@@ -41,12 +41,18 @@ Reservations cover maximum completion tokens plus a conservative input bound;
 unknown billing and interrupted attempts retain their full reservation. There
 are no automatic retries, fallback models, repair calls, or best-of-N selection.
 Resume never repeats a request that already has a durable intent record.
-The sole explicit recovery option is `--retry-gateway-rejections`: it archives
+The initial explicit recovery option is `--retry-gateway-rejections`: it archives
 and repeats only HTTP 402 responses marked `in_flight_budget_exhausted` with
 `provider_name: null`, which definitively rejected the request before inference.
 Those physical attempts remain in `data/gateway_rejections.csv` and the archive.
 Unknown-cost failures, content failures and truncated generations are never
-retried by that option.
+retried by that option. The December 2 expansion adds one separate, explicit
+service-recovery amendment: `--retry-empty-responses` may replay a whitespace-only
+HTTP 200 once. No model output was delivered, and the original request's **full
+unknown-cost reservation is retained**, rather than treated as free. Both physical
+requests are preserved in the public archive; `service_failures.csv` records the
+original failure. Nonempty malformed responses, truncations and other model
+errors are not eligible for this recovery.
 
 The allowed universe is exp245's **97 natural eval-val proteins and 19 eval-denovo
 designs**. Eval-test is not submitted or scored. The existing `8uxt_A` exclusion
@@ -181,9 +187,7 @@ Configuration follows the [OpenRouter parameters](https://openrouter.ai/docs/api
 [reasoning-token documentation](https://openrouter.ai/docs/guides/best-practices/reasoning-tokens)
 and [OpenAI reasoning documentation](https://developers.openai.com/api/docs/guides/reasoning).
 
-## Results
-
-### December 2 extension: conventional contacts and direct structures
+## December 2 extension: conventional contacts and direct structures
 
 Following the user's request and account top-up, two additional pilots use the
 **same original eight proteins**, including earlier failures. Both models retain
@@ -233,8 +237,9 @@ amended status are both retained; exact-length compliance is reported separately
 the fraction within 1/2/4/8 Å after one global Kabsch fit, not an iterative
 maximum-subset implementation. TM-score uses TM-align structural alignment,
 normalized to the reference length. Reference atoms follow the exact Helico
-parser, including its alternate-conformation and occupancy policy. All eight
-protein chains contain only standard residues; no included ligand contributes
+parser and atom-matching code, including its alternate-conformation and occupancy
+policy. Tokenization maps modified residues to their canonical parents, and the
+full matched-atom count is checked against exp311 for every target. No included ligand contributes
 an atom named CA or C3' to the legacy metric selector. `8oys_A` has 190 parsed
 residues but only 188 Cα atoms; both predictors use those same 188 Cα atoms.
 
@@ -242,7 +247,11 @@ References are **MarinFold+Helico top-L**, selected among three diffusion sample
 by confidence, and **MarinFold+Helico confidence sweep**, selected across contact
 counts and samples using Helico confidence. Neither selection uses ground truth.
 These retain their original inference recipes rather than matching frontier
-compute. Cα-only lDDT is diagnostic: it is not compared to the stored all-atom
+compute. The frozen Helico run also takes its protein sequence from the parsed
+reference chain, whereas frontier models receive the full published sequence,
+including unresolved positions. Scoring matches the same observed Cα atoms,
+but this input-construction difference means the structure comparison is not
+a fully controlled same-input ablation. Cα-only lDDT is diagnostic: it is not compared to the stored all-atom
 Helico lDDT. The legacy coordinate-component RMSD is multiplied by √3 for both
 sides to report conventional Cα RMSD. Invalid model outputs count as zero on
 bounded accuracy metrics; service errors are excluded for both models.
@@ -261,6 +270,69 @@ uv run python analyze_variants.py
 worst-case reservation plus all previous follow-up spending fits under $100.
 Otherwise, each arm can run sequentially through `run.py --stage cb8` or
 `--stage structure`, with the same shared accounting and process lock.
+
+## Results
+
+### Conventional-contact pilot
+
+All **16/16 Cβ8 requests are usable**, for **$10.204078**. On the same six natural
+proteins, conventional contact precision at L is 0.2162 for GPT and 0.3418 for
+Claude, versus 0.5124 for MarinFold's native-contact scores. This setting is
+more favorable to the frontier models than the original native-packing task.
+
+| Cβ8 pilot cohort | Metric | GPT-6.2 Astra | Claude Fable 5.2 | MarinFold exp277 |
+|---|---|---:|---:|---:|
+| Natural eval-val, n=6 | Precision at L | 0.2162 | 0.3418 | 0.5124 |
+| Natural eval-val, n=6 | R-precision | 0.1611 | 0.2150 | 0.3488 |
+| Designs, n=2 | Precision at L | 0.4169 | 0.3922 | 0.5781 |
+| Designs, n=2 | R-precision | 0.3024 | 0.2607 | 0.4396 |
+
+When the original 32k native-prompt outputs are scored against the **same Cβ8
+truth**, natural precision at L is 0.1793 for GPT and 0.1931 for Claude. New-prompt
+improvements are therefore +0.0368 and +0.1487 respectively, with the ceiling
+change and two earlier Claude failures included. Full paired intervals, long-range
+results, output audits and tie sensitivity are in the accompanying CSVs.
+
+![Conventional-contact precision](plots/cb8_precision_at_l.png)
+
+### Direct-coordinate pilot
+
+The direct-structure arm costs **$14.181532**. GPT returns eight usable traces,
+including fixed prefixes of 296/297 and 741/761 residues. Claude returns six
+complete traces; `8ak2_A` and `7znz_A` consume all 65,536 tokens in reasoning and
+return no coordinates. Those failures count as zero. The shorter GPT `8ak2_A`
+trace still covers every reference Cα; the `7znz_A` trace covers 741/761.
+
+| Direct-structure cohort | Metric | GPT-6.2 Astra | Claude Fable 5.2 | MarinFold+Helico top-L | MarinFold+Helico confidence sweep |
+|---|---|---:|---:|---:|---:|
+| Natural eval-val, n=6 | TM-score | 0.3269 | 0.2227 | 0.6579 | 0.6973 |
+| Natural eval-val, n=6 | GDT-TS | 0.0587 | 0.0471 | 0.4343 | 0.4232 |
+| Designs, n=2 | TM-score | 0.4743 | 0.5702 | 0.7864 | 0.9525 |
+| Designs, n=2 | GDT-TS | 0.2271 | 0.2604 | 0.6531 | 0.9138 |
+
+The strongest individual frontier result is the designed protein `8oys_A`:
+Claude TM-score 0.7388 and GPT 0.6528, versus 0.9410 for the confidence-selected
+MarinFold+Helico structure. This is a post-hoc example, not an aggregate claim.
+Most traces have plausible local Cα spacing, but global topology is substantially
+less accurate than the Helico reference. Geometry audits retain nonlocal clashes.
+
+![Direct structure TM-score](plots/structure_tm_score.png)
+![Every pilot structure overlaid on its reference](plots/structure_traces.png)
+
+### Larger Cβ8 round
+
+The Cβ8 setting was selected for the remaining shared follow-up budget after the
+pilots. This round is disjoint from the original eight proteins and uses their
+exact Cβ8 prompt, models, reasoning effort and token ceiling. The previously
+frozen hash order is preserved. Its universe contains 107 targets: `7pv5_A` has
+no verified exp311 reference bundle and is explicitly excluded before inference.
+All remaining reference sequences and coordinate indices passed validation.
+The pilot and expansion are reported separately to avoid treating the
+length-stratified pilot as a representative benchmark sample.
+
+The expansion is running; `data/cb8_round2_headline.csv` and the final dispatch
+ledger record completed coverage and spending. It shares the original $100
+follow-up cap with all preceding post-pilot arms.
 
 ### Original native-contact pilot
 
@@ -295,32 +367,30 @@ breaking is 0.0050 R-precision, recorded separately from the canonical scores.
 
 ![Pilot contact accuracy](plots/pilot_contact_comparison.png)
 
-Round 2 uses the frozen 65,536-token ceiling on the remaining 108 targets, with
-a separate $100 cap and a funding check before each new paired batch. It paused
-for insufficient account funding after **five targets / ten paid generations**,
-costing **$4.255328**. There are **103 unmeasured round-2 targets**. This is a
-funding pause, not exhaustion of the authorized $100 experimental cap. One
-additional gateway rejection was recovered before inference; all five targets
-have usable predictions from both models, with no truncations in this round.
+The native-contact second round uses the frozen 65,536-token ceiling. It first
+paused after five targets for account funding, then resumed after the top-up to
+**eight targets / sixteen paid generations**, costing **$8.091550**. All sixteen
+predictions are usable. The remaining budget was directed to the new user-requested
+protocols, leaving 100 native-round targets unmeasured. One pre-inference gateway
+rejection from December 1 was recovered and remains separately recorded.
 
 | Round-2 subset completed so far | n | GPT-6.2 Astra | Claude Fable 5.2 | MarinFold exp277 |
 |---|---:|---:|---:|---:|
-| Natural eval-val | 3 | 0.0760 | 0.0956 | 0.4960 |
+| Natural eval-val | 6 | 0.1011 | 0.1217 | 0.3851 |
 | Eval-denovo designs | 2 | 0.1563 | 0.1510 | 0.6016 |
 
-These are all-range R-precision values. Natural long-range R-precision is 0.0525,
-0.1018 and 0.4956 respectively. The five targets are the first entries of the
+These are all-range R-precision values. Natural long-range R-precision is 0.0797,
+0.1159 and 0.3721 respectively. The eight targets are the first entries of the
 frozen hash order; they were not selected using observed scores. This incomplete
 round is too small for a population claim and is not pooled with the pilot.
 Its successful 514-residue Claude generation took 543.6 seconds and cost $2.2072.
 
 ![Partial second-round contact accuracy](plots/round2_contact_comparison.png)
 
-Across both rounds, **26 paid generations on 13 distinct proteins cost $12.054206**.
-Eight gateway rejections in total incurred no generation charge. The runner has
-no outstanding requests. Once funded, rerun `run.py --stage round2`; completed
-attempts are skipped and the existing $100 cap includes the $4.255328 already
-spent. The account-credit check reserves outstanding requests as well as the
+The two native-contact rounds cost **$15.890428** across 32 paid generations on
+16 distinct proteins. The Cβ8 and direct-structure pilots add **$24.385610** for
+32 more generations, before the larger Cβ8 expansion. Eight December 1 gateway
+rejections incurred no generation charge. The account-credit check reserves outstanding requests as well as the
 next group; gateway limits and other account activity can still cause a
 pre-inference rejection, which is separately auditable and recoverable.
 
@@ -330,10 +400,11 @@ published in the [public artifact archive](https://huggingface.co/buckets/open-a
 
 ## Conclusion
 
-The pilot demonstrates usable, tool-free contact predictions but does not approach
-the matched MarinFold contact source for Helico on this small cohort. It also
-exposes a material reasoning-budget failure mode. The partial second round has
-no truncations but remains far below the matched MarinFold scores on its small
-cohort. The broader round remains unfinished pending account funding and is needed
-before making a benchmark-level claim; no full-3D folding or contamination-free
-generalization claim follows from these contact scores.
+The conventional Cβ8 task is a more favorable setting for these frontier models,
+especially Claude, while MarinFold still leads the matched pilot comparison.
+Direct coordinate prediction produces usable coarse structures and one stronger
+designed-protein example, but natural-protein accuracy remains well below
+MarinFold+Helico. Output completeness and reasoning-token exhaustion remain
+material failure modes. The expanded Cβ8 round tests the selected protocol on
+disjoint targets within the same budget. No result establishes contamination-free
+generalization or equal-compute superiority.

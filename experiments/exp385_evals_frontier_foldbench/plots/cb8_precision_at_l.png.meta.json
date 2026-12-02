@@ -1,0 +1,5 @@
+{
+  "script": "analyze_variants.py",
+  "args": [],
+  "caption": "Conventional top-L C\u03b28 contact precision on identical target-specific resolved pairs. Models return up to 2L ranked pairs; no reranking using ground truth."
+}

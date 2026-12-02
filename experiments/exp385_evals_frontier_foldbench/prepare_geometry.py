@@ -1,5 +1,6 @@
 """Prepare pinned geometric truth and MarinFold scores for the eight pilot proteins."""
 
+import argparse
 import gzip
 import hashlib
 from concurrent.futures import ThreadPoolExecutor
@@ -65,8 +66,13 @@ def geometric_truth(path: Path, sequence: str) -> tuple[np.ndarray, np.ndarray]:
 
 
 def main() -> None:
-    """Fetch only the eight permitted targets, checking exp311's published SHA-256 pins."""
-    targets = [t for t in read_json(ROOT / "data/targets.json") if t["stage"] == "pilot"]
+    """Fetch permitted targets only, checking exp311's published SHA-256 pins."""
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--stage", choices=["cb8", "cb8_round2"], default="cb8")
+    args = parser.parse_args()
+    protocol = read_json(ROOT / f"data/{args.stage}_protocol.json")
+    targets = [t for t in read_json(ROOT / "data/targets.json") if t["stem"] in protocol["target_stems"]]
+    suffix = "" if args.stage == "cb8" else "_cb8_round2"
     upstream = REPO / "experiments/exp311_evals_helico_exp277_contact_count_sweep/data"
     manifest = read_json(upstream / "input_manifest.json")
     fs = HfFileSystem(token=False)
@@ -93,8 +99,8 @@ def main() -> None:
         np.savez_compressed(DEST / f"{stem}_geometry.npz", ca=ca, cb=cb)
         coverage.append({"stem": stem, "L": target["L"], "n_ca": int(np.isfinite(ca).all(axis=1).sum()),
                          "n_cb_or_gly_ca": int(np.isfinite(cb).all(axis=1).sum()), "eval_set": target["eval_set"]})
-    pd.DataFrame(coverage).to_csv(ROOT / "data/geometry_coverage.csv", index=False)
-    write_json(ROOT / "data/geometry_manifest.json", {"files": files, "coverage": coverage,
+    pd.DataFrame(coverage).to_csv(ROOT / f"data/geometry_coverage{suffix}.csv", index=False)
+    write_json(ROOT / f"data/geometry_manifest{suffix}.json", {"files": files, "coverage": coverage,
                "input_manifest_sha256": hashlib.sha256((upstream / "input_manifest.json").read_bytes()).hexdigest(),
                "definition": "CB distance <=8 A; CA for glycine; only observed atoms; separation >=6",
                "mapping": "exact entity sequence match followed by label_seq_id - 1", "held_out_scored": 0})

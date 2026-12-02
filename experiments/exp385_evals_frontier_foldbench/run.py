@@ -52,10 +52,12 @@ def attempt_dir(stage: str, stem: str, model: str) -> Path:
     return ROOT / "artifacts" / stage / stem / model.replace("/", "--")
 
 
-def ledger(stage: str) -> tuple[float, int]:
+def ledger(stage: str, root: Path = ROOT) -> tuple[float, int]:
     """Count completed costs and outstanding/unknown reservations across restarts."""
     total, count = 0.0, 0
-    for path in (ROOT / "artifacts" / stage).glob("*/*/intent.json"):
+    paths = [*(root / "artifacts" / stage).glob("*/*/intent.json"),
+             *(root / "artifacts/service_failures" / stage).glob("*/*/intent.json")]
+    for path in paths:
         intent = read_json(path)
         result_path = path.with_name("result.json")
         result = read_json(result_path) if result_path.exists() else None
@@ -66,7 +68,7 @@ def ledger(stage: str) -> tuple[float, int]:
 
 def budget_usage(stage: str) -> float:
     """Share the authorized $100 follow-up budget across all post-pilot arms."""
-    stages = ["pilot"] if stage == "pilot" else ["round2", "cb8", "structure"]
+    stages = ["pilot"] if stage == "pilot" else ["round2", "cb8", "structure", "cb8_round2"]
     return sum(ledger(name)[0] for name in stages)
 
 
@@ -82,9 +84,11 @@ def infrastructure_blockers(stage: str) -> list[str]:
 
 def outstanding_reservations(stage: str) -> float:
     """Reserve account credit for accepted or ambiguous requests without a result."""
-    return sum(read_json(p)["reservation_usd"]
-               for p in (ROOT / "artifacts" / stage).glob("*/*/intent.json")
-               if not p.with_name("result.json").exists())
+    paths = [*(ROOT / "artifacts" / stage).glob("*/*/intent.json"),
+             *(ROOT / "artifacts/service_failures" / stage).glob("*/*/intent.json")]
+    return sum(read_json(p)["reservation_usd"] for p in paths
+               if not p.with_name("result.json").exists()
+               or read_json(p.with_name("result.json")).get("cost_usd") is None)
 
 
 async def account_available(client: httpx.AsyncClient, stage: str) -> float:
@@ -125,6 +129,11 @@ def write_tables() -> None:
         rejected.append({**intent, **read_json(path)})
     if rejected:
         pd.DataFrame(rejected).to_csv(ROOT / "data/gateway_rejections.csv", index=False)
+    service = []
+    for path in sorted((ROOT / "artifacts/service_failures").glob("*/*/*/result.json")):
+        service.append({**read_json(path.with_name("intent.json")), **read_json(path)})
+    if service:
+        pd.DataFrame(service).to_csv(ROOT / "data/service_failures.csv", index=False)
 
 
 def recover_gateway_rejections(stage: str) -> None:
@@ -147,6 +156,31 @@ def recover_gateway_rejections(stage: str) -> None:
         parent = ROOT / "artifacts/gateway_rejections" / stage / source.parent.name
         parent.mkdir(parents=True, exist_ok=True)
         destination = parent / f"{source.name}-{len(list(parent.glob(source.name + '-*')))}"
+        source.rename(destination)
+    write_tables()
+
+
+def recover_empty_responses(stage: str) -> None:
+    """Allow one explicit replay of an empty HTTP 200, retaining unknown-cost liability.
+
+    A whitespace-only gateway response contains no model output to select on.
+    This does not establish that provider inference was free or never started;
+    its full original reservation stays in the budget and public service audit.
+    """
+    for path in sorted((ROOT / "artifacts" / stage).glob("*/*/result.json")):
+        result = read_json(path)
+        if result["status"] != "non_json_api_response" or result.get("http_status") != 200:
+            continue
+        if path.with_name("response.txt").read_text().strip():
+            continue
+        source = path.parent
+        parent = ROOT / "artifacts/service_failures" / stage / source.parent.name
+        destination = parent / f"{source.name}-0"
+        if destination.exists():
+            raise ValueError(f"Empty-response retry already used for {stage}/{source.parent.name}/{source.name}")
+        parent.mkdir(parents=True, exist_ok=True)
+        result["recovery_reason"] = "Whitespace-only HTTP 200; no model output received; full original cost reservation retained"
+        write_json(path, result)
         source.rename(destination)
     write_tables()
 
@@ -242,12 +276,15 @@ async def run_stage(stage: str, key: str, concurrency: int, limit_targets: int |
     targets = read_json(ROOT / "data/targets.json")
     if digest(targets) != protocol["targets_sha256"]:
         raise ValueError("Frozen targets changed")
-    prompt_file = f"{stage}_prompt.txt" if stage in {"cb8", "structure"} else "system_prompt.txt"
+    task = "cb8" if stage == "cb8_round2" else stage
+    prompt_file = f"{task}_prompt.txt" if task in {"cb8", "structure"} else "system_prompt.txt"
     prompt_hash = hashlib.sha256((ROOT / prompt_file).read_bytes()).hexdigest()
     if prompt_hash != protocol["system_prompt_sha256"]:
         raise ValueError("Frozen system prompt changed")
-    target_stage = "pilot" if stage in {"cb8", "structure"} else stage
+    target_stage = "round2" if stage == "cb8_round2" else ("pilot" if stage in {"cb8", "structure"} else stage)
     selected = [r for r in targets if r["stage"] == target_stage]
+    if stage == "cb8_round2":
+        selected = [r for r in selected if r["stem"] in protocol["target_stems"]]
     if stage == "round2":
         pilot_results = list((ROOT / "artifacts/pilot").glob("*/*/result.json"))
         expected = sum(r["stage"] == "pilot" for r in targets) * len(MODEL_SPECS)
@@ -292,8 +329,8 @@ async def run_stage(stage: str, key: str, concurrency: int, limit_targets: int |
                 directory = attempt_dir(stage, target["stem"], model)
                 if (directory / "intent.json").exists():
                     continue  # Includes interrupted or failed calls: never repeat silently.
-                request = (make_variant_request(target["input_seq"], model, stage, protocol["max_tokens"])
-                           if stage in {"cb8", "structure"}
+                request = (make_variant_request(target["input_seq"], model, task, protocol["max_tokens"])
+                           if task in {"cb8", "structure"}
                            else make_request(target["input_seq"], model, protocol["max_tokens"]))
                 if digest(request) != protocol["request_sha256"][target["stem"]][model]:
                     raise ValueError("Frozen request changed")
@@ -368,17 +405,20 @@ async def run_stage(stage: str, key: str, concurrency: int, limit_targets: int |
 def main() -> None:
     """Run one authorized stage with a process-wide lock and durable accounting."""
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--stage", choices=["pilot", "round2", "cb8", "structure"], required=True)
+    parser.add_argument("--stage", choices=["pilot", "round2", "cb8", "structure", "cb8_round2"], required=True)
     parser.add_argument("--key-file", type=Path)
     parser.add_argument("--concurrency", type=int, default=4)
     parser.add_argument("--limit-targets", type=int)
     parser.add_argument("--retry-gateway-rejections", action="store_true")
+    parser.add_argument("--retry-empty-responses", action="store_true")
     args = parser.parse_args()
     (ROOT / "artifacts").mkdir(exist_ok=True)
     with (ROOT / "artifacts/runner.lock").open("w") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         if args.retry_gateway_rejections:
             recover_gateway_rejections(args.stage)
+        if args.retry_empty_responses:
+            recover_empty_responses(args.stage)
         asyncio.run(run_stage(args.stage, load_key(args.key_file), args.concurrency, args.limit_targets))
 
 

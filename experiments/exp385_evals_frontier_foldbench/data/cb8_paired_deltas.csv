@@ -1,0 +1,33 @@
+eval_set,range,model,reference,delta,ci_low,ci_high,n
+eval-denovo,all,GPT-6.2 Astra Cβ8 prompt,MarinFold exp277 native-contact scores,-0.13720425277029052,-0.1706349206349206,-0.10377358490566041,2
+eval-denovo,all,GPT-6.2 Astra Cβ8 prompt,GPT-6.2 Astra native prompt (32k),0.063997454327643,-0.015873015873015872,0.14386792452830188,2
+eval-denovo,all,Claude Fable 5.2 Cβ8 prompt,MarinFold exp277 native-contact scores,-0.17896451033243488,-0.19047619047619047,-0.1674528301886793,2
+eval-denovo,all,Claude Fable 5.2 Cβ8 prompt,Claude Fable 5.2 native prompt (32k),-0.0006925726265348819,-0.02122641509433959,0.019841269841269826,2
+eval-denovo,long,GPT-6.2 Astra Cβ8 prompt,MarinFold exp277 native-contact scores,-0.2035339939286328,-0.2171945701357466,-0.189873417721519,2
+eval-denovo,long,GPT-6.2 Astra Cβ8 prompt,GPT-6.2 Astra native prompt (32k),0.03755942493842719,-0.006329113924050611,0.081447963800905,2
+eval-denovo,long,Claude Fable 5.2 Cβ8 prompt,MarinFold exp277 native-contact scores,-0.22253565496305633,-0.248868778280543,-0.19620253164556964,2
+eval-denovo,long,Claude Fable 5.2 Cβ8 prompt,Claude Fable 5.2 native prompt (32k),-0.004553525402371278,-0.07239819004524889,0.06329113924050633,2
+eval-denovo,medium,GPT-6.2 Astra Cβ8 prompt,MarinFold exp277 native-contact scores,-0.10565432818420284,-0.17021276595744678,-0.0410958904109589,2
+eval-denovo,medium,GPT-6.2 Astra Cβ8 prompt,GPT-6.2 Astra native prompt (32k),0.08598076362576508,0.021276595744680854,0.1506849315068493,2
+eval-denovo,medium,Claude Fable 5.2 Cβ8 prompt,MarinFold exp277 native-contact scores,-0.14638589332556107,-0.14893617021276595,-0.14383561643835618,2
+eval-denovo,medium,Claude Fable 5.2 Cβ8 prompt,Claude Fable 5.2 native prompt (32k),0.014062955406586974,0.0068493150684931225,0.021276595744680826,2
+eval-denovo,short,GPT-6.2 Astra Cβ8 prompt,MarinFold exp277 native-contact scores,-0.25046659201194477,-0.2553191489361702,-0.24561403508771934,2
+eval-denovo,short,GPT-6.2 Astra Cβ8 prompt,GPT-6.2 Astra native prompt (32k),0.07017543859649122,0.0,0.14035087719298245,2
+eval-denovo,short,Claude Fable 5.2 Cβ8 prompt,MarinFold exp277 native-contact scores,-0.16405375139977604,-0.17021276595744678,-0.1578947368421053,2
+eval-denovo,short,Claude Fable 5.2 Cβ8 prompt,Claude Fable 5.2 native prompt (32k),-0.03322135125046663,-0.08771929824561409,0.021276595744680826,2
+eval-val,all,GPT-6.2 Astra Cβ8 prompt,MarinFold exp277 native-contact scores,-0.1876621732000924,-0.3146801637340202,-0.025281710779080455,6
+eval-val,all,GPT-6.2 Astra Cβ8 prompt,GPT-6.2 Astra native prompt (32k),0.03292443931586181,-0.0071961007294080925,0.08302388978072253,6
+eval-val,all,Claude Fable 5.2 Cβ8 prompt,MarinFold exp277 native-contact scores,-0.13373511692643555,-0.23881809795539802,9.564561594549437e-05,6
+eval-val,all,Claude Fable 5.2 Cβ8 prompt,Claude Fable 5.2 native prompt (32k),0.09259891644393181,0.0057339459145021214,0.19707182985993466,6
+eval-val,long,GPT-6.2 Astra Cβ8 prompt,MarinFold exp277 native-contact scores,-0.2673651868737008,-0.41605929818208237,-0.10288571188838928,6
+eval-val,long,GPT-6.2 Astra Cβ8 prompt,GPT-6.2 Astra native prompt (32k),0.015759703098292218,-0.008907191314251462,0.04237547292022,6
+eval-val,long,Claude Fable 5.2 Cβ8 prompt,MarinFold exp277 native-contact scores,-0.19098127609657514,-0.3144539340821226,-0.04587161561726488,6
+eval-val,long,Claude Fable 5.2 Cβ8 prompt,Claude Fable 5.2 native prompt (32k),0.08417524741224208,0.017867399594307224,0.1612068169136911,6
+eval-val,medium,GPT-6.2 Astra Cβ8 prompt,MarinFold exp277 native-contact scores,-0.1613419274941608,-0.26331654798751947,-0.04008736559139786,6
+eval-val,medium,GPT-6.2 Astra Cβ8 prompt,GPT-6.2 Astra native prompt (32k),0.046360277945339944,-0.03239907456875641,0.15121569590408496,6
+eval-val,medium,Claude Fable 5.2 Cβ8 prompt,MarinFold exp277 native-contact scores,-0.06325522427191292,-0.1342688117457374,0.016044038583175196,6
+eval-val,medium,Claude Fable 5.2 Cβ8 prompt,Claude Fable 5.2 native prompt (32k),0.13746667635430507,-0.0008328574148105857,0.28396146016526536,6
+eval-val,short,GPT-6.2 Astra Cβ8 prompt,MarinFold exp277 native-contact scores,-0.11899962106858658,-0.2363085063085063,0.03386973180076628,6
+eval-val,short,GPT-6.2 Astra Cβ8 prompt,GPT-6.2 Astra native prompt (32k),0.05586841957531613,-0.025961538461538477,0.16390257252326215,6
+eval-val,short,Claude Fable 5.2 Cβ8 prompt,MarinFold exp277 native-contact scores,-0.05352753568270807,-0.17434662400179637,0.11525132275132277,6
+eval-val,short,Claude Fable 5.2 Cβ8 prompt,Claude Fable 5.2 native prompt (32k),0.14422950612605787,0.04518518518518522,0.25054769623735146,6

@@ -1,11 +1,11 @@
 {
-  "attempts": 10,
+  "attempts": 16,
   "budget_stopped": false,
   "cap_usd": 100,
-  "charged_or_reserved_usd": 4.255328,
-  "dispatch_stopped": true,
+  "charged_or_reserved_usd": 8.091549999999998,
+  "dispatch_stopped": false,
   "infrastructure_blockers": [],
   "stage": "round2",
-  "stop_reason": "account_funding",
-  "updated_utc": "2026-12-01T22:55:12.379604+00:00"
+  "stop_reason": null,
+  "updated_utc": "2026-12-02T13:17:21.243160+00:00"
 }

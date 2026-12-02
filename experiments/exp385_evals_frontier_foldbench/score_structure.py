@@ -40,6 +40,25 @@ def write_ca_pdb(path: Path, sequence: str, coords: np.ndarray) -> None:
     path.write_text("\n".join([*lines, "TER", "END", ""]))
 
 
+def trace_metrics(coords: np.ndarray, reference: np.ndarray) -> dict:
+    """Score a fixed-index coordinate prefix, retaining the full reference denominator."""
+    full = np.full_like(reference, np.nan, dtype=np.float32)
+    full[:len(coords)] = coords
+    mask = np.isfinite(reference).all(axis=1)
+    covered = mask & np.isfinite(full).all(axis=1)
+    gt, pred, gt_common = reference[mask], full[covered], reference[covered]
+    coverage = len(pred) / len(gt)
+    tm_score = (float(tmtools.tm_align(pred.astype(np.float64), gt.astype(np.float64),
+                                      "A" * len(pred), "A" * len(gt)).tm_norm_chain2)
+                if len(pred) >= 3 else 0.0)
+    # Helico's legacy RMSD averages over xyz components. Convert by sqrt(3)
+    # to conventional per-atom RMSD, identically for the saved baseline.
+    return {"gdt_ts": bench.compute_gdt_ts(pred, gt_common) * coverage,
+            "tm_score": tm_score, "ca_lddt": bench.compute_lddt(full[mask], gt),
+            "ca_rmsd_angstrom": (bench.compute_rmsd(pred, gt) * np.sqrt(3) if coverage == 1 else float("nan")),
+            "n_predicted_reference_ca": len(pred), "reference_ca_coverage": coverage}
+
+
 def main() -> None:
     """Score paired served targets and add matched deployable Helico reference policies."""
     source = Path(bench.__file__).resolve()
@@ -49,6 +68,7 @@ def main() -> None:
         raise ValueError("Helico metric source differs from exp311's pinned revision")
     selection = pd.read_csv(BASELINE_DIR / "per_target_selection.csv")
     baseline_samples = pd.read_csv(BASELINE_DIR / "per_sample_metrics.csv")
+    ccd = bench.parse_ccd()
     rows = []
     for target in read_json(ROOT / "data/targets.json"):
         if target["stage"] != "pilot":
@@ -78,19 +98,22 @@ def main() -> None:
                for r in c.residues for a in r.atoms):
             raise ValueError(f"{stem}: baseline CA selector includes nonprotein atoms")
         ca = np.full((length, 3), np.nan, dtype=np.float32)
-        zero_occupancy = []
-        for residue in chain.residues:
-            if residue.name not in AA3.values():
-                raise ValueError(f"{stem}: nonstandard residue requires token-level CA matching")
-            for atom in residue.atoms:
-                if atom.name != "CA":
-                    continue
-                i = residue.seq_id - 1
-                if not 0 <= i < length:
-                    raise ValueError(f"{stem}: structural reference outside verified sequence")
-                ca[i] = atom.coords
-                if atom.occupancy <= 0:
-                    zero_occupancy.append(i)
+        tokenized = bench.tokenize_sequences(bench.structure_to_chains(structure), ccd)
+        dummy = np.zeros((sum(len(token.atom_names) for token in tokenized.tokens), 3), dtype=np.float32)
+        matched = bench.match_atoms(tokenized, dummy, structure)
+        expected_atom_counts = set(baseline_samples.loc[baseline_samples.stem == stem, "n_matched_atoms"])
+        if expected_atom_counts != {len(matched.gt_coords)}:
+            raise ValueError(f"{stem}: token-level atom coverage differs from exp311: {len(matched.gt_coords)}, {expected_atom_counts}")
+        zero_occupancy = [r.seq_id - 1 for r in chain.residues for a in r.atoms if a.name == "CA" and a.occupancy <= 0]
+        for atom, chain_id, pos, coord in zip(matched.atom_names, matched.chain_ids, matched.res_seq_ids, matched.gt_coords, strict=True):
+            if atom != "CA":
+                continue
+            if chain_id != chain.chain_id:
+                raise ValueError(f"{stem}: nonprotein atom in CA selector")
+            i = chain.residues[pos].seq_id - 1
+            if not 0 <= i < length:
+                raise ValueError(f"{stem}: structural reference outside verified sequence")
+            ca[i] = coord
         mask = np.isfinite(ca).all(axis=1)
         gt = ca[mask].astype(np.float32)
         baseline_lengths = set(baseline_samples.loc[baseline_samples.stem == stem, "n_residues"])
@@ -100,6 +123,7 @@ def main() -> None:
             "positions_zero_based": np.flatnonzero(mask).tolist(),
             "zero_occupancy_positions_zero_based": zero_occupancy,
             "ca_coordinates": gt.tolist(),
+            "verified_matched_atom_count": len(matched.gt_coords),
         })
         for model, result in results.items():
             common = {"stem": stem, "model": model, "eval_set": target["eval_set"], "L": length,
@@ -109,23 +133,8 @@ def main() -> None:
                              "ca_rmsd_angstrom": float("nan")})
                 continue
             coords = np.asarray(read_json(dirs[model] / "prediction.json")["ca_coordinates"], dtype=np.float32)
-            full = np.full((length, 3), np.nan, dtype=np.float32)
-            full[:len(coords)] = coords
-            covered = mask & np.isfinite(full).all(axis=1)
-            pred, gt_common = full[covered], ca[covered]
-            coverage = len(pred) / len(gt)
             write_ca_pdb(dirs[model] / "prediction_ca.pdb", target["input_seq"][:len(coords)], coords)
-            tm_score = (float(tmtools.tm_align(pred.astype(np.float64), gt.astype(np.float64),
-                                              "A" * len(pred), "A" * len(gt)).tm_norm_chain2)
-                        if len(pred) >= 3 else 0.0)
-            # Helico's legacy RMSD averages over xyz components. Convert by sqrt(3)
-            # to conventional per-atom RMSD, identically for the saved baseline.
-            rows.append({**common, "gdt_ts": bench.compute_gdt_ts(pred, gt_common) * coverage,
-                         "tm_score": tm_score,
-                         "ca_lddt": bench.compute_lddt(full[mask], gt),
-                         "ca_rmsd_angstrom": (bench.compute_rmsd(pred, gt) * np.sqrt(3) if coverage == 1 else float("nan")),
-                         "n_predicted_reference_ca": len(pred), "reference_ca_coverage": coverage,
-                         **geometry_audit(coords)})
+            rows.append({**common, **trace_metrics(coords, ca), **geometry_audit(coords)})
         for policy, label in (("top_l_confidence", "MarinFold+Helico top-L"),
                               ("confidence_top", "MarinFold+Helico confidence sweep")):
             part = selection[selection.stem == stem].set_index("metric")

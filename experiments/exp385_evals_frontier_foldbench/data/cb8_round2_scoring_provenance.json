@@ -1,0 +1,8 @@
+{
+  "definition": "CB distance <=8 A, CA for glycine, separation >=6, observed atoms only",
+  "failure_policy": "zero precision on paired served targets",
+  "geometry_manifest_sha256": "f1da890edd1c88a244853673719f901dca44c827ce1c1fe6a4b04e76d0999f82",
+  "marinfold_note": "Frozen native-contact score matrix re-scored against CB8; no CB-trained MarinFold run",
+  "metric_source_sha256": "6cbaa1c555763df07cb94ee81accebef25a5565590d47a32470ade78e36d824a",
+  "n_targets": 18
+}

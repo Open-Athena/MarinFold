@@ -6,5 +6,5 @@ pilot,eval-val,anthropic/claude-fable-5.2,valid,4
 pilot,eval-val,openai/gpt-6.2-astra,valid,6
 round2,eval-denovo,anthropic/claude-fable-5.2,valid,2
 round2,eval-denovo,openai/gpt-6.2-astra,valid,2
-round2,eval-val,anthropic/claude-fable-5.2,valid,3
-round2,eval-val,openai/gpt-6.2-astra,valid,3
+round2,eval-val,anthropic/claude-fable-5.2,valid,6
+round2,eval-val,openai/gpt-6.2-astra,valid,6

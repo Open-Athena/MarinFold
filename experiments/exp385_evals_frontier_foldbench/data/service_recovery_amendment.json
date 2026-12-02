@@ -1,0 +1,8 @@
+{
+  "billing": "Original full reservation retained in shared $100 cap; never assume this was free or pre-inference",
+  "eligible": "non_json_api_response + HTTP 200 + body.strip() empty; at most one archived replay per target/model/stage",
+  "quality_selection": false,
+  "recorded_utc": "2026-12-02T13:52:33.378033+00:00",
+  "recovery": "One explicit identical-request replay of whitespace-only HTTP 200; no model output received",
+  "trigger": "cb8_round2/8bgb_A/openai--gpt-6.2-astra returned HTTP 200 with 33 whitespace characters and no generation identifier"
+}

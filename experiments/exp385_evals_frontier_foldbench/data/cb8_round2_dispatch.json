@@ -1,0 +1,14 @@
+{
+  "attempts": 38,
+  "budget_pool_charged_or_reserved_usd": 58.04776,
+  "budget_stopped": false,
+  "cap_usd": 100,
+  "charged_or_reserved_usd": 25.5706,
+  "dispatch_stopped": true,
+  "infrastructure_blockers": [
+    "artifacts/cb8_round2/8bgb_A/openai--gpt-6.2-astra/result.json"
+  ],
+  "stage": "cb8_round2",
+  "stop_reason": "infrastructure",
+  "updated_utc": "2026-12-02T13:52:22.473526+00:00"
+}

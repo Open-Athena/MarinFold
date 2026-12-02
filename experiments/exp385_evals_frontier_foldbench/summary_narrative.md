@@ -2,42 +2,54 @@
 
 ## Question and controlled input
 
-Can frontier language models infer protein contacts from sequence alone?
-GPT-6.2 Astra and Claude Fable 5.2 receive identical anonymous sequences.
-No tools, browsing, retrieval, Python execution, MSA, target identifiers or structures.
-The prompt and API both forbid tools; requests and responses are preserved.
+Can frontier language models predict contacts or a 3D fold from sequence alone?
+GPT-6.2 Astra and Claude Fable 5.2 receive the same anonymous full sequences.
+No tools, browsing, retrieval, Python execution, MSA, identifiers or structures.
+The prompt and API both forbid tools; raw requests and responses are preserved.
+Natural eval-val and designed eval-denovo targets are always reported separately.
 
-## Pilot result: contact accuracy, not 3D folding
+## More favorable setting: conventional Cβ8 contacts
 
-Eight proteins: six natural eval-val and two eval-denovo designs.
-Natural all-range R-precision: GPT 0.090, Claude 0.075, MarinFold exp277 0.454.
-Design all-range R-precision: GPT 0.183, Claude 0.131, MarinFold exp277 0.608.
-Same published candidate pairs and exp89 metric implementation for every model.
-MarinFold exp277 is the contact source used by Helico in exp311.
-This is a small length-stratified pilot; it is not a full-benchmark estimate.
+Same eight pilot proteins: six natural and two designs; 16/16 usable outputs.
+Definition: Cβ within 8 Å, Cα for glycine, sequence separation at least six.
+Natural precision at L: GPT 0.216, Claude 0.342, MarinFold exp277 0.512.
+Natural R-precision: GPT 0.161, Claude 0.215, MarinFold exp277 0.349.
+The original native-prompt outputs score 0.179 / 0.193 precision at L on CB8 truth.
+Both the contact definition and token ceiling changed, so this is not a single-factor ablation.
 
-## Completeness and spending
+## Direct Cα structures: natural-protein results
 
-Sixteen paid generations cost $7.80 of the $25 pilot limit.
-GPT supplied usable predictions on 8/8 proteins; Claude on 6/8.
-Two Claude requests spent all 32,768 tokens reasoning and returned no prediction.
-These failures count as zero. Invalid/duplicate pairs are audited and removed.
-Seven gateway credit rejections were recovered before paid inference.
-Service failures are separated from model errors and cannot create an accuracy gap.
+Natural TM-score: GPT 0.327, Claude 0.223, MarinFold+Helico confidence sweep 0.697.
+Natural GDT-TS: GPT 0.059, Claude 0.047, MarinFold+Helico confidence sweep 0.423.
+All metrics use exp311's pinned scorer and verified matching reference atoms.
+GDT uses one global Kabsch fit; TM-score uses structural alignment.
+Cα-only lDDT is diagnostic and is not compared with stored all-atom lDDT.
+Helico's frozen input uses parsed reference-chain residues; frontier input includes unresolved positions.
 
-## Second round: partial results and funding pause
+## Direct structures: completeness and designs
 
-Five of 108 disjoint targets completed for both models; no truncations.
-Three natural targets: R-precision GPT 0.076, Claude 0.096, MarinFold 0.496.
-Two designs: R-precision GPT 0.156, Claude 0.151, MarinFold 0.602.
-The shared output ceiling is 65,536 tokens; do not pool this round with the pilot.
-Round-2 spend is $4.26 of its authorized $100 cap. Total API spend is $12.05.
-The account cannot cover the next paired reservation. 103 targets remain unmeasured.
-All requests are settled; resume skips completed attempts after funding is added.
+GPT: eight usable traces; two are prefixes of 296/297 and 741/761 residues.
+Prefix row i remains residue i; missing reference residues receive no accuracy credit.
+Claude: six complete traces; two requests consume all 65,536 tokens reasoning.
+Those failures count as zero. No coordinate repair or model follow-up is used.
+Design TM-score: GPT 0.474, Claude 0.570, confidence-selected MarinFold+Helico 0.953.
+Best individual frontier example: Claude 0.739 on design 8oys_A; reference 0.941.
+All 16 target/model overlays are included, not only favorable examples.
 
-## Limits on interpretation
+## Original native-contact results and costs
 
-These small, incomplete cohorts do not establish a full-benchmark result.
-Unknown frontier training data prevents a contamination-free generalization claim.
-One frontier response and 100-rollout MarinFold are different compute recipes.
-Contact scores do not establish full 3D folding ability; Helico decoding is a separate arm.
+Original 32k pilot: natural R-precision GPT 0.090, Claude 0.075, MarinFold 0.454.
+Native 65k follow-up, eight targets: natural R-precision 0.101 / 0.122 / 0.385.
+Original pilot cost $7.80; resumed native follow-up cost $8.09.
+Cβ8 pilot cost $10.20; direct-structure pilot cost $14.18.
+The authorized follow-up budget is shared across all post-pilot arms: $100 total.
+Timing records are API wall times; pure model inference time is unavailable.
+
+## Larger Cβ8 round and interpretation
+
+The more promising Cβ8 setting is being expanded on disjoint hash-ordered targets.
+It retains the pilot's exact prompt, model routes, reasoning effort and 65k ceiling.
+107 eligible targets; 7pv5_A lacks the pinned reference bundle and is excluded before inference.
+The expanded cohort is reported separately from the length-stratified eight-protein pilot.
+Unknown model training exposure prevents a contamination-free generalization claim.
+One frontier response and the existing MarinFold/Helico sampling recipes are not compute matched.

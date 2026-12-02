@@ -6,8 +6,19 @@ from pathlib import Path
 
 import httpx
 
-from protocol import read_json
-from run import finish_some, request_one
+from protocol import read_json, write_json
+from run import finish_some, ledger, request_one
+
+
+def test_archived_empty_response_keeps_full_unknown_cost(tmp_path: Path) -> None:
+    failed = tmp_path / "artifacts/service_failures/cb8_round2/example/model-0"
+    replay = tmp_path / "artifacts/cb8_round2/example/model"
+    write_json(failed / "intent.json", {"reservation_usd": 2.7})
+    write_json(failed / "result.json", {"cost_usd": None})
+    write_json(replay / "intent.json", {"reservation_usd": 2.7})
+    write_json(replay / "result.json", {"cost_usd": .3})
+    total, count = ledger("cb8_round2", tmp_path)
+    assert total == 3 and count == 2
 
 
 def test_slow_prediction_does_not_hold_completed_slots() -> None:

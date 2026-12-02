@@ -1,5 +1,5 @@
 {
-  "analysis_source_sha256": "f5aceb3bed0787ce4734e4b89daf48df6cced3ae5b2a7e66d436fc271b4904cc",
+  "analysis_source_sha256": "e6acaa1836899cf24ea58139225fbbc363a5e04636318120b51a4f4bb50bacd8",
   "baseline_sha256": "f8dba35fc697e37e5a383567946efee613948e736607ce7d01486243d0c079c5",
   "exp245_baseline_sha256": "b9670c3547212bf1b23de3247c1b2cba881e5e5abdc37cd905c70a96145449f2",
   "failure_policy": "zero precision; separate success-only rows available by status",
@@ -8,7 +8,7 @@
   "metric_source_sha256": "6cbaa1c555763df07cb94ee81accebef25a5565590d47a32470ade78e36d824a",
   "n_allowed_targets": 116,
   "n_infrastructure_excluded_targets": 0,
-  "n_paired_served_targets": 13,
-  "parser_source_sha256": "c838453e4a7acd81834a07715577a2fbfab6c6ccaacb1e048a8baad866021497",
+  "n_paired_served_targets": 16,
+  "parser_source_sha256": "fbe3a492bd1b1fea88e5934bc88d904c57b52d7f4a9c0119457ec81646c70406",
   "tie_policy": "canonical exp89 stable mergesort; uniform zero-tail R diagnostic separate"
 }

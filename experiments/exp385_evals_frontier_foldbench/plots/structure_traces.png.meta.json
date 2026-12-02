@@ -1,0 +1,5 @@
+{
+  "script": "plot_structure_traces.py",
+  "args": [],
+  "caption": "All eight pilot targets and both models, with experimental reference coordinates. No favorable-example selection or geometry repair. Display uses a single Kabsch fit; TM-score can use a different structural alignment. Only scored reference positions are shown; missing positions break the lines."
+}

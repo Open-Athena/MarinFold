@@ -21,7 +21,9 @@ def main() -> None:
                     *ROOT.glob("artifacts/references/geometry/*"),
                     *ROOT.glob("artifacts/*/*/*/response.txt"),
                     *ROOT.glob("artifacts/gateway_rejections/*/*/*/*.json"),
-                    *ROOT.glob("artifacts/gateway_rejections/*/*/*/response.txt")])
+                    *ROOT.glob("artifacts/gateway_rejections/*/*/*/response.txt"),
+                    *ROOT.glob("artifacts/service_failures/*/*/*/*.json"),
+                    *ROOT.glob("artifacts/service_failures/*/*/*/response.txt")])
     files = [p for p in files if p.name != "publication_manifest.json"]
     # Credentials are outside this tree and never serialized into requests.
     with tarfile.open(archive, "w:gz") as tar:
