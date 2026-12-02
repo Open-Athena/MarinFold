@@ -1,0 +1,34 @@
+{
+  "already_seen_bank": true,
+  "analysis": "initial_minimal_probe_v1",
+  "anchor_draws": 8,
+  "anchor_uncertainty": "laplace",
+  "code_sha256": "f211085905e6f72febfa24d7c9185b945c12dc00c97c4570aa1238eb63bf998e",
+  "cost": "direct selected-response costs; infrastructure retries/unknown charges remain separately audited",
+  "grid_points": 301,
+  "minimum": "smallest tested budget / first posterior-confidence stopping time, not globally optimal subset proof",
+  "new_paid_calls": 0,
+  "policies": [
+    "random",
+    "fixed_information",
+    "adaptive_rank",
+    "adaptive_rank_per_dollar"
+  ],
+  "posterior_confidence": 0.9,
+  "priors": [
+    "diffuse",
+    "bank_matched"
+  ],
+  "real_error": "discrepancy/containment against full-panel posterior, not latent truth coverage",
+  "seed": 38301,
+  "simulated_items_per_population": 500,
+  "simulation_coverage": "known-truth conditional on the stated instrument mixture/generating population",
+  "source_item_sha256": "d5bcce3525e7f88c78ef46de109c4169cbb354a51debbb80accb7ea98dbff009",
+  "source_response_sha256": "1e2e854bf535ad75211b6edbbb3aa466839d3040f6432e4322756c755aef586a",
+  "splits": 5,
+  "target_tolerances": {
+    "q": 0.05,
+    "rank": 0.1
+  },
+  "uncertainty_warning": "local Gaussian or bootstrap approximation, not MCMC"
+}

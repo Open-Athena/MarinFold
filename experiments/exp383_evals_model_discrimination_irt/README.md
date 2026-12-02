@@ -218,6 +218,25 @@ fresh-response randomness. Missingness, ceiling effects, provider failures,
 item ambiguity, guessing floors and respondent-family correlations can invalidate
 simple IRT interpretations and must remain visible.
 
+## Minimal-output / expected-error follow-up
+
+The initial efficiency experiment is specified and reported in
+[PROBE_EFFICIENCY.md](PROBE_EFFICIENCY.md). It exports explicit fitted model/item
+parameters, compares fixed and adaptive query sets at **every budget 0–16**, and
+uses posterior-confidence stopping for two distinct targets: rank within 0.10
+normalized-rank units (ten percentile points), or panel-average success probability within 0.05, each at 90%
+posterior probability. Local Laplace anchor uncertainty is compared with plug-in
+parameters; known-truth simulations separately measure error/coverage.
+
+Both initial offline runs completed without new provider calls. No tested budget
+up to 16 achieves the rank-confidence target for 90% of items. The much easier
+probability target can be attained with few or even zero queries under a
+bank-matched prior, but shifted-population simulations expose severe prior-driven
+overconfidence. These are exploratory, ceiling-limited results, not a universal
+minimal panel or real latent-truth coverage guarantee. Full per-fold fixed sets,
+error curves and stopping/coverage denominators are saved in
+`data/probe_efficiency_{laplace,plugin}_v1/`.
+
 ## Reproduction
 
 See [RUNBOOK.md](RUNBOOK.md). Collection, analysis and plotting are separate

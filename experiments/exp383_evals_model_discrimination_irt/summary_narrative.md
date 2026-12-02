@@ -35,6 +35,14 @@ Preserve a separate strict format-as-zero sensitivity.
 No universal model-2PL advantage: repeated 4-probe adaptive rank rho is 0.760 for 1PL versus 0.679 for model-2PL.
 Complete-case correlations near one mostly separate a small error tail from a large tied ceiling.
 
+## Minimal-output follow-up
+New offline experiment: fixed greedy panels, random order and adaptive expected rank-variance reduction.
+Every budget 0–16; 90% confidence targets: rank within ten percentile points, or q within 0.05.
+Compare plug-in and local Laplace uncertainty; generate known-truth matched and shifted simulations.
+No tested budget resolves rank to this target for 90% of real items, even at 16 outputs.
+Low-query q confidence is often prior-driven; model-2PL bank-prior simulation stops at zero calls with 91.2% tolerance hits under matched generation, but only 3.4% under population shift.
+No new model calls. Fitted parameter tables, per-fold fixed sets, curves and stopping summaries are saved.
+
 ## Interpretation and limits
 Sparse calibration/replay machinery works, but this is too easy a bank for decisive rank discrimination.
 Post-hoc parsing results are not a preregistered primary analysis; resamples are not independent fresh responses.

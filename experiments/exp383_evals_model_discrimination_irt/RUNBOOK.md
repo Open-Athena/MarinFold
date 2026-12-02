@@ -176,6 +176,26 @@ the strict status in an extra column and records its own code/input hashes and
 post-hoc status. Raw receipts and the original strict export are not modified.
 No ambiguous free-form answer extraction or model-call repair is performed.
 
+## Initial minimal-output / uncertainty experiment
+
+See [PROBE_EFFICIENCY.md](PROBE_EFFICIENCY.md) for estimands, tolerances and
+limitations. This phase reuses existing anonymous outputs; no provider credential
+or paid call is needed. Both initial plug-in/Laplace runs are already saved under
+`data/probe_efficiency_{plugin,laplace}_v1/`, including explicit full-bank model
+and item parameter fits, fixed panel membership and all prefix/error curves.
+
+Use a new output directory when rerunning; do not overwrite an analysis protocol.
+The documented commands compare every attempted-output budget 0–16, five grouped
+90/10 splits, 500 known-truth simulations per regime, and rank/probability stopping
+rules. Simulation coverage is conditional on its stated generating regime, not
+empirical validation of real task difficulty. Reference containment is not truth
+coverage. Reporting can be regenerated without rerunning fits:
+
+```bash
+uv run probe_efficiency_report.py --results data/probe_efficiency_laplace_v1 \
+  --plot plots/probe_efficiency_laplace_v1.png
+```
+
 ## Slides
 
 Update `summary_narrative.md`, then render the living summary without rerunning
