@@ -85,7 +85,7 @@ def export(root: Path, output: Path) -> dict:
                     "output_tokens": r.get("output_tokens", 0),
                 }
             )
-            if path.exists():
+            if path.exists() or (root / "episode_intents" / path.name).exists():
                 timings.append(
                     {
                         "stem": f"item-{i:03d}",
@@ -94,9 +94,9 @@ def export(root: Path, output: Path) -> dict:
                         "n_residues": None,
                         "n_pairs": None,
                         "mode": "science_text_shell_v1",
-                        "elapsed_seconds": r["api_seconds"],
+                        "elapsed_seconds": r.get("api_seconds"),
                         "model_load_seconds": None,
-                        "total_seconds": r["elapsed_seconds"],
+                        "total_seconds": r.get("elapsed_seconds"),
                         "model_nickname": f"panel-{m:02d}",
                         "runner_tag": "iris_sandbox_api_host",
                         "gpu_name": None,
@@ -105,7 +105,7 @@ def export(root: Path, output: Path) -> dict:
                         "hostname": "api-client-0",
                         "platform": "linux",
                         "torch_version": None,
-                        "timestamp_utc": r["timestamp_utc"],
+                        "timestamp_utc": r.get("timestamp_utc"),
                     }
                 )
     physical = []
@@ -128,6 +128,9 @@ def export(root: Path, output: Path) -> dict:
                 )
             }
         )
+    receipt_count = len(physical)
+    physical_keys = {(r["item"], r["model"], r["turn"]) for r in physical}
+    max_turns = json.loads((root / "protocol.json").read_bytes())["max_turns"]
     known = Decimal(0)
     held = Decimal(0)
     floor = Decimal(0)
@@ -137,18 +140,41 @@ def export(root: Path, output: Path) -> dict:
         with sqlite3.connect(f"file:{ledger}?mode=ro", uri=True) as db:
             row = db.execute("SELECT value FROM metadata WHERE key='maximum_key_delta'").fetchone()
             floor = Decimal(row[0]) if row else Decimal(0)
-            for reserve, actual in db.execute("SELECT reserve,actual FROM attempts"):
+            for flat, model, reserve, actual in db.execute("SELECT item,model,reserve,actual FROM attempts"):
+                item, turn = divmod(flat, max_turns)
+                if (item, model, turn) not in physical_keys:
+                    physical.append(
+                        {
+                            "item": item,
+                            "model": model,
+                            "turn": turn,
+                            "status": "intent_without_receipt",
+                            "http_status": None,
+                            "cost_usd": None,
+                            "elapsed_seconds": None,
+                            "timestamp_utc": None,
+                        }
+                    )
                 intents += 1
                 if actual is None:
                     held += Decimal(reserve)
                 else:
                     known += Decimal(actual)
+    for timing in timings:
+        requests = [r for r in physical if r["item"] == timing["item"] and r["model"] == timing["model"]]
+        observed = sum(r["elapsed_seconds"] for r in requests if r["elapsed_seconds"] is not None)
+        timing["api_wall_seconds_observed"] = observed
+        incomplete = any(r["elapsed_seconds"] is None for r in requests)
+        late = timing["total_seconds"] is not None and observed > timing["total_seconds"]
+        timing["elapsed_seconds"] = None if incomplete or late else observed
+        if late:
+            timing["total_seconds"] = None
     summary = {
         "items": len(cohort),
         "models": len(panel),
         "logical_cells": len(observations),
         "physical_intents": intents,
-        "physical_receipts": len(physical),
+        "physical_receipts": receipt_count,
         "known_cost_usd": str(known),
         "unknown_reservations_usd": str(held),
         "conservative_local_cost_usd": str(known + held),

@@ -169,3 +169,7 @@ item,model,turn,status,http_status,cost_usd,elapsed_seconds,timestamp_utc
 31,15,2,served,200,0.00012775,1.0046987114474177,2026-12-02T18:07:13.662055+00:00
 31,15,3,served,200,0.000130125,0.6263155248016119,2026-12-02T18:07:15.190459+00:00
 31,15,4,response_invalid,200,0.006589075,90.14980783965439,2026-12-02T18:08:46.238816+00:00
+15,8,0,intent_without_receipt,,,,
+2,13,5,intent_without_receipt,,,,
+15,13,5,intent_without_receipt,,,,
+5,4,2,intent_without_receipt,,,,

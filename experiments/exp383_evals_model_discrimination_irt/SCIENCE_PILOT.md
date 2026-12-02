@@ -100,13 +100,16 @@ uv run science_export.py --root "$RUN" --output data/science_mixed_20261202
 
 `timings.csv` uses API-request wall time as elapsed inference-facing time, and
 full episode wall time as total; remote GPU/weight-load timings are unknown.
-`physical_timings.csv` includes each POST. No costs are imputed for missing
-billing evidence: their reservations remain visible. Budget accounting also
+`physical_timings.csv` includes each durable POST intent, with null durations for
+intents without receipts. Episode timings also include interrupted attempts;
+late POST completions are retained in observed API wall-time counters rather
+than fabricating a consistent completed-episode duration. No costs are imputed
+for missing billing evidence: their reservations remain visible. Budget accounting also
 preserves intents whose receipt could not be written.
 
 ## Verification
 
-Base analysis suite: 89 passed, eight native-environment tests skipped. In the
+Current base suite: 90 passed, eight native-environment tests skipped. In the
 pinned native environment those eight tests pass, including ambiguous POST
 non-replay, retained unknown reservation, budget refusal before POST, exact
 text-shell roundtrip and final-answer non-repair. Ruff passes; type-check native
