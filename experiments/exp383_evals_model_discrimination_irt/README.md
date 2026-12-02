@@ -237,6 +237,18 @@ minimal panel or real latent-truth coverage guarantee. Full per-fold fixed sets,
 error curves and stopping/coverage denominators are saved in
 `data/probe_efficiency_{laplace,plugin}_v1/`.
 
+## Mixed-outcome computational science follow-up
+
+[SCIENCE_PILOT.md](SCIENCE_PILOT.md) records the newly authorized **$50-ceiling**
+follow-up: 33 hash-verified mixed-GLM-outcome tasks × the same 16 respondents
+(528 episodes), seven source-record groups, with task defects/submission failures
+excluded before collection. This uses one common text-shell interface in isolated
+credential-free containers; tasks, resources and native graders remain unchanged.
+It is a different format from MCQs. Per-POST intent/reservation accounting, a $45
+dispatch ceiling, explicit missing/limit labels, no paid retries, and private raw
+evidence are mandatory. See the protocol for the pinned native runtime and
+no-inference security/control checks. This is not training/scientific clearance.
+
 ## Reproduction
 
 See [RUNBOOK.md](RUNBOOK.md). Collection, analysis and plotting are separate

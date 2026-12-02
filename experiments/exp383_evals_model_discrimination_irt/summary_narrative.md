@@ -43,6 +43,14 @@ No tested budget resolves rank to this target for 90% of real items, even at 16 
 Low-query q confidence is often prior-driven; model-2PL bank-prior simulation stops at zero calls with 91.2% tolerance hits under matched generation, but only 3.4% under population shift.
 No new model calls. Fitted parameter tables, per-fold fixed sets, curves and stopping summaries are saved.
 
+## Mixed-outcome science follow-up
+User authorized a $50 ceiling; provider dispatch ceiling $45 with unknown POST reservations retained.
+33 provisionally eligible mixed-GLM-outcome tasks x 16 respondents = 528 episodes; seven source-record groups.
+Common text-shell adapter preserves all 16 routes, including three without native tool-calling support.
+Native tasks and graders unchanged; credential-free, denied-egress task/verifier containers.
+No paid retries, answer repair, hidden prompt compaction or missing-to-zero conversion.
+Preparation and no-inference positive/negative/security checks pass. Collection progress recorded separately.
+
 ## Interpretation and limits
 Sparse calibration/replay machinery works, but this is too easy a bank for decisive rank discrimination.
 Post-hoc parsing results are not a preregistered primary analysis; resamples are not independent fresh responses.
