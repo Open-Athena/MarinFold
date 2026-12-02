@@ -53,5 +53,26 @@ in public physical timing records. Their costs are included, not mistaken for
 matrix coverage. Raw question/reference content, original IDs, provider IDs,
 credentials, controller details and arbitrary exceptions remain private.
 
+## Controller-outage continuation
+
+The shared controller briefly refused an exec connection after 192 terminal
+records. The native tool result was unknown; that episode and other stopped
+in-flight cases remain missing and are NOT retried. All 286 owned sandbox IDs
+were verified terminal after the controller was reachable again. No shared
+controller, IAM, worker fleet or unrelated workload was modified.
+
+`science_continue.py` imports the hash-verified frozen transport, limits, workspace,
+submission logic and original ledger unchanged. It excludes **every existing
+episode intent**, including ambiguous/incomplete ones, and schedules only the
+304 never-started cells. It uses an independent exclusive owner/audit record
+under `continuations/`, retains the original final/owner records, and never
+resets charges or the key-usage baseline. This is scheduler recovery, not a new
+harness profile, model draw for an attempted cell, or a missing-cell refill.
+
+```bash
+uv run --frozen --no-sync --project "$MARIN_NATIVE" --package marin-taskforge \
+  python science_continue.py --root "$RUN" --name resume-1 --concurrency 4
+```
+
 No scientific/reference/rights/training clearance, production qualification,
 future paid study, automatic rerun or merge is granted by this amendment.
