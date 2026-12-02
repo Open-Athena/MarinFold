@@ -71,7 +71,7 @@ async def resume(args: argparse.Namespace) -> None:
     audit = {
         "protocol_sha256": sha(canonical(protocol)),
         "scheduler_sha256": sha(Path(__file__).read_bytes()),
-        "reason": "Diagnosed transient controller exec connection refusal; no cluster mutation; only unattempted cells.",
+        "reason": args.reason,
         "old_intents_retained": len(list((root / "episode_intents").glob("*.json"))),
         "new_cells": len(cells),
         "cell_list_sha256": sha(canonical(cells)),
@@ -230,6 +230,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, required=True)
     parser.add_argument("--name", required=True)
+    parser.add_argument("--reason", choices=("controller_recovered", "upstream_error_envelope_reviewed"), required=True)
     parser.add_argument("--controller", default=os.environ.get("IRIS_CONTROLLER_URL"))
     parser.add_argument("--concurrency", type=int, default=4)
     args = parser.parse_args()

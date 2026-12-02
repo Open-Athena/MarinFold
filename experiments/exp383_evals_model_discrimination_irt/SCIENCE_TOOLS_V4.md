@@ -71,8 +71,16 @@ harness profile, model draw for an attempted cell, or a missing-cell refill.
 
 ```bash
 uv run --frozen --no-sync --project "$MARIN_NATIVE" --package marin-taskforge \
-  python science_continue.py --root "$RUN" --name resume-1 --concurrency 4
+  python science_continue.py --root "$RUN" --name resume-1 --reason controller_recovered --concurrency 4
 ```
+
+A second conservative stop at 216 records was diagnosed as an HTTP-200 envelope
+containing an upstream 504 timeout error with no choices/model/provider. It is
+missing identity evidence, not demonstrated provider/model drift. The original
+cell stays missing; after verifying owned cleanup and frozen route metadata,
+`resume-2 --reason upstream_error_envelope_reviewed` schedules only 280 untouched
+cells. The response and original guard label remain in the audit; no core model,
+harness, limits, budget or past score changes.
 
 No scientific/reference/rights/training clearance, production qualification,
 future paid study, automatic rerun or merge is granted by this amendment.
