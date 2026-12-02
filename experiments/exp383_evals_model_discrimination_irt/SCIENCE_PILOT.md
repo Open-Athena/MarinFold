@@ -117,9 +117,37 @@ uv run pyrefly check --python-interpreter-path "$MARIN_NATIVE/.venv/bin/python" 
   science_pilot.py science_export.py
 ```
 
-## Current state
+## Current state: paused after the initial shakedown
 
-Preparation and no-inference sandbox checks completed. Collection results,
-missingness and billing will be recorded under `data/science_mixed_20261202/`.
-This document is not a claim that all 528 episodes have completed or that the
-resulting bank has been scientifically validated.
+The first frozen run (code `71ceed72`, protocol hash
+`5495d237f4f277b910b677da678a73b79f00827e94c93d472d76b364f1e1f03d`)
+was operator-paused rather than spending further on a low-yield measurement
+protocol. It has **66 episode intents, 62 terminal episode records, 174 POST
+intents and 170 receipts**. Only **14 episodes have usable strict grades**;
+the remaining attempted cases include token/turn limits, final-format failures,
+provider errors, interrupted requests and task-interface failures. No aggregate
+science-difficulty or IRT conclusion is supported by this subset.
+
+Known API charges are **$0.415236085**, unknown reservations **$0.582466380**,
+conservative local bound **$0.997702465**. The remaining 462 logical cells were
+never attempted; four interrupted episode intents stay explicitly incomplete.
+No paid request or completed answer was replayed. Only owned sandbox IDs were
+cancelled, with zero active owned sandboxes confirmed. No collector is active.
+
+Two accepted source tasks lacked the shell capability required by this harness;
+that was missed by the original cohort-level interface screen despite the live
+canary passing. Those tasks incurred no paid requests. The prospective preparation
+gate now rejects them, yielding 31 rather than 33 candidates. Original source
+artifacts and the original 33-task frozen protocol are unchanged. Private offline
+diagnostic replay is never counted as fresh response evidence or training data.
+
+The common text-shell protocol also produces too much formatting/limit censoring
+to call this a qualified difficulty-calibration pass. Do not silently broaden the
+command/final parser, raise episode limits, retry failed cells, or merge different
+protocols. A continuation requires an explicit frozen amendment, original billing
+baseline/reservations and physical identities retained, and a decision about
+comparable tool support / episode budget before more paid calls.
+
+Prospective fixes also add graceful stop-signal handling and private exception
+cause chains. They do not retroactively change the initial run's policy or labels.
+Public allowlisted partial results are in `data/science_mixed_20261202/`.

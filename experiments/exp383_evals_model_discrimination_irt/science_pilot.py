@@ -16,6 +16,7 @@ import os
 import platform
 import random
 import re
+import signal
 import subprocess
 import threading
 import time
@@ -181,6 +182,8 @@ def prepare_campaign(args: argparse.Namespace) -> None:
         if not evidence.controls or any(not c.met for c in evidence.controls):
             reason = "control_failure"
         task = wp.submission.task
+        if "shell" not in task.environment_requirements.capabilities:
+            reason = "missing_shell_capability"
         if (
             task.final_tools
             or len(task.interaction_tools) > 1
@@ -504,6 +507,9 @@ async def run_campaign(args: argparse.Namespace) -> None:
     usage, _ = key_budget(client)
     baseline = ledger.baseline(usage, sha(key.encode()))
     stop = threading.Event()
+    loop = asyncio.get_running_loop()
+    loop.add_signal_handler(signal.SIGTERM, stop.set)
+    loop.add_signal_handler(signal.SIGINT, stop.set)
     factory = PilotFactory(root, args.controller)
     engine = rollout_engine({factory.backend.value: factory}, command_timeout=60.0)
     verifiers = [RoundVerifier(engine, 60.0) for _ in range(args.concurrency)]
@@ -567,7 +573,16 @@ async def run_campaign(args: argparse.Namespace) -> None:
                 # continue. Native details never become public arbitrary strings.
                 status = call.fault or "infrastructure_failure"
                 failure = type(error).__name__
-                write_once(root / "failures" / path.name, canonical({"class": failure, "detail": str(error)}))
+                chain = []
+                cause = error
+                while cause is not None:
+                    chain.append({"class": type(cause).__name__, "detail": str(cause)})
+                    cause = cause.__cause__
+                write_once(
+                    root / "failures" / path.name, canonical({"class": failure, "detail": str(error), "chain": chain})
+                )
+                if call.turn == 0 and call.fault is None:
+                    stop.set()
             write_once(
                 path,
                 canonical(

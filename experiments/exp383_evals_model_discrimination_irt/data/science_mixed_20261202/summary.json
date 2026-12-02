@@ -1,0 +1,26 @@
+{
+  "conservative_dispatch_accounting_usd": "0.997702465",
+  "conservative_local_cost_usd": "0.997702465",
+  "items": 33,
+  "known_cost_usd": "0.415236085",
+  "logical_cells": 528,
+  "models": 16,
+  "observed_shared_key_usage_floor_usd": "0.408089905",
+  "physical_intents": 174,
+  "physical_receipts": 170,
+  "protocol_sha256": "5495d237f4f277b910b677da678a73b79f00827e94c93d472d76b364f1e1f03d",
+  "status_counts": {
+    "episode_incomplete": 4,
+    "episode_token_or_turn_limit": 14,
+    "format_failure": 9,
+    "graded": 14,
+    "infrastructure_failure": 5,
+    "provider_error": 6,
+    "response_invalid": 1,
+    "truncation": 1,
+    "unattempted": 462,
+    "unscored_native_limit_or_failure": 12
+  },
+  "training_approved": false,
+  "unknown_reservations_usd": "0.582466380"
+}

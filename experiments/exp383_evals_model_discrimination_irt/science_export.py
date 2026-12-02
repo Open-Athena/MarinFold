@@ -14,6 +14,7 @@ from prepare import canonical, sha
 STATUSES = {
     "graded",
     "unattempted",
+    "episode_incomplete",
     "infrastructure_failure",
     "format_failure",
     "unscored_native_limit_or_failure",
@@ -56,7 +57,13 @@ def export(root: Path, output: Path) -> dict:
             r = (
                 json.loads(path.read_bytes())
                 if path.exists()
-                else {"status": "unattempted", "reward": None, "full_pass": None}
+                else {
+                    "status": "episode_incomplete"
+                    if (root / "episode_intents" / path.name).exists()
+                    else "unattempted",
+                    "reward": None,
+                    "full_pass": None,
+                }
             )
             if r["status"] not in STATUSES:
                 raise ValueError("Unknown public status")

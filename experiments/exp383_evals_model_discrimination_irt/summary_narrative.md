@@ -49,7 +49,10 @@ User authorized a $50 ceiling; provider dispatch ceiling $45 with unknown POST r
 Common text-shell adapter preserves all 16 routes, including three without native tool-calling support.
 Native tasks and graders unchanged; credential-free, denied-egress task/verifier containers.
 No paid retries, answer repair, hidden prompt compaction or missing-to-zero conversion.
-Preparation and no-inference positive/negative/security checks pass. Collection progress recorded separately.
+Paused after 66 episode intents / 62 terminal records; only 14 usable strict grades.
+Known charges $0.415; conservative local bound $0.998. Owned sandboxes cleaned; no collector active.
+Two missed shell-capability defects and heavy formatting/limit censoring block a calibration claim.
+Keep the initial protocol/receipts immutable; no retries or broader parser/limits without an explicit amendment.
 
 ## Interpretation and limits
 Sparse calibration/replay machinery works, but this is too easy a bank for decisive rank discrimination.

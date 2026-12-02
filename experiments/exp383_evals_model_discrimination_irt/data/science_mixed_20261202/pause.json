@@ -1,0 +1,17 @@
+{
+  "known_charges_usd": "0.415236085",
+  "unknown_reservations_usd": "0.582466380",
+  "conservative_local_cost_usd": "0.997702465",
+  "driver_active": false,
+  "owned_active_sandboxes": 0,
+  "automatic_resubmit": false,
+  "original_code_commit": "71ceed72",
+  "original_protocol_sha256": "5495d237f4f277b910b677da678a73b79f00827e94c93d472d76b364f1e1f03d",
+  "episode_intents": 66,
+  "completed_episode_records": 62,
+  "unsupported_items": [
+    14,
+    16
+  ],
+  "unsupported_items_paid_calls": 0
+}

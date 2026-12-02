@@ -244,6 +244,11 @@ follow-up: 33 hash-verified mixed-GLM-outcome tasks × the same 16 respondents
 (528 episodes), seven source-record groups, with task defects/submission failures
 excluded before collection. This uses one common text-shell interface in isolated
 credential-free containers; tasks, resources and native graders remain unchanged.
+The initial shakedown is now **paused**: 66 episode intents, 62 terminal records,
+only 14 usable strict grades, **$0.415 known charges / $0.998 conservative bound**.
+Formatting/limit censoring and two missed task-interface defects prevent a valid
+aggregate difficulty conclusion. No collector remains active and no cells were
+replayed. See the protocol's current-state section before any continuation.
 It is a different format from MCQs. Per-POST intent/reservation accounting, a $45
 dispatch ceiling, explicit missing/limit labels, no paid retries, and private raw
 evidence are mandatory. See the protocol for the pinned native runtime and
