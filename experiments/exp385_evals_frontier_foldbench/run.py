@@ -23,7 +23,9 @@ from protocol import (
     digest,
     is_gateway_budget_rejection,
     make_request,
+    make_variant_request,
     parse_response,
+    parse_structure_response,
     read_json,
     reserve_cost,
     write_json,
@@ -60,6 +62,12 @@ def ledger(stage: str) -> tuple[float, int]:
         total += charged_or_reserved(intent, result)
         count += 1
     return total, count
+
+
+def budget_usage(stage: str) -> float:
+    """Share the authorized $100 follow-up budget across all post-pilot arms."""
+    stages = ["pilot"] if stage == "pilot" else ["round2", "cb8", "structure"]
+    return sum(ledger(name)[0] for name in stages)
 
 
 def infrastructure_blockers(stage: str) -> list[str]:
@@ -104,7 +112,7 @@ def write_tables() -> None:
     audit.to_csv(ROOT / "data/attempts.csv", index=False)
     timing = audit.rename(columns={"L": "n_residues", "model": "model_nickname"}).copy()
     timing["n_pairs"] = timing.n_residues * (timing.n_residues - 1) // 2
-    timing["mode"] = "single_seq_no_tools"
+    timing["mode"] = "single_seq_no_tools/" + timing.stage
     timing["runner_tag"] = "openrouter"
     # Hosted API inference and model-load time are not observable. Missing is honest;
     # zero would incorrectly imply a measured instantaneous model load.
@@ -143,7 +151,8 @@ def recover_gateway_rejections(stage: str) -> None:
     write_tables()
 
 
-async def request_one(client: httpx.AsyncClient, target: dict, model: str, request: dict, directory: Path) -> None:
+async def request_one(client: httpx.AsyncClient, target: dict, model: str, request: dict, directory: Path,
+                      stage: str = "pilot") -> None:
     """Perform exactly one POST, preserve the raw response, and record all failures."""
     start = time.perf_counter()
     result = {
@@ -187,15 +196,23 @@ async def request_one(client: httpx.AsyncClient, target: dict, model: str, reque
                 if raw.get("choices"):
                     result["finish_reason"] = raw["choices"][0].get("finish_reason")
                 try:
-                    pairs, recognition, pair_audit = parse_response(raw, model, target["L"])
+                    if stage == "structure":
+                        coords, recognition, coordinate_audit = parse_structure_response(raw, model, target["L"])
+                        prediction = {"ca_coordinates": coords, "recognition": recognition}
+                        parsed = {"n_coordinates": len(coords), "recognition": recognition,
+                                  "parser_version": "ca-v2", **coordinate_audit}
+                    else:
+                        pairs, recognition, pair_audit = parse_response(raw, model, target["L"])
+                        prediction = {"pairs_zero_based": pairs, "recognition": recognition}
+                        parsed = {"n_contacts": len(pairs), "recognition": recognition,
+                                  "strict_pair_compliance": len(pairs) == pair_audit["raw_pair_count"],
+                                  "parser_version": 3, **pair_audit}
                 except ValueError as exc:
                     result["status"] = "invalid_output"
                     result["error"] = str(exc)
                 else:
-                    write_json(directory / "prediction.json", {"pairs_zero_based": pairs, "recognition": recognition})
-                    result.update({"status": "valid", "n_contacts": len(pairs), "recognition": recognition,
-                                   "strict_pair_compliance": len(pairs) == pair_audit["raw_pair_count"],
-                                   "parser_version": 3, **pair_audit})
+                    write_json(directory / "prediction.json", prediction)
+                    result.update({"status": "valid", **parsed})
     except httpx.TransportError as exc:
         # Intentionally recover control to finish other independent requests and
         # persist the failed attempt. The reservation remains; there is no retry.
@@ -205,20 +222,32 @@ async def request_one(client: httpx.AsyncClient, target: dict, model: str, reque
         result.setdefault("api_roundtrip_seconds", result["total_seconds"])
         result["completed_utc"] = utc_now()
         write_json(directory / "result.json", result)
-    print(f"{target['stem']} {model}: {result['status']}, {result['n_contacts']} pairs, "
+    output_count = f"{result.get('n_coordinates', 0)} coordinates" if stage == "structure" else f"{result['n_contacts']} pairs"
+    print(f"{stage} {target['stem']} {model}: {result['status']}, {output_count}, "
           f"cost={result['cost_usd']}, {result['total_seconds']:.1f}s", flush=True)
+
+
+async def finish_some(pending: list[asyncio.Task]) -> list[asyncio.Task]:
+    """Release completed slots without making short predictions wait for a long one."""
+    done, remaining = await asyncio.wait(pending, return_when=asyncio.FIRST_COMPLETED)
+    for task in done:
+        task.result()
+    return list(remaining)
 
 
 async def run_stage(stage: str, key: str, concurrency: int, limit_targets: int | None) -> None:
     """Dispatch complete model pairs while retaining outstanding cost reservations."""
-    protocol = read_json(ROOT / "data" / ("round2_protocol.json" if stage == "round2" else "protocol.json"))
+    protocol_file = "protocol.json" if stage == "pilot" else f"{stage}_protocol.json"
+    protocol = read_json(ROOT / "data" / protocol_file)
     targets = read_json(ROOT / "data/targets.json")
     if digest(targets) != protocol["targets_sha256"]:
         raise ValueError("Frozen targets changed")
-    prompt_hash = hashlib.sha256((ROOT / "system_prompt.txt").read_bytes()).hexdigest()
+    prompt_file = f"{stage}_prompt.txt" if stage in {"cb8", "structure"} else "system_prompt.txt"
+    prompt_hash = hashlib.sha256((ROOT / prompt_file).read_bytes()).hexdigest()
     if prompt_hash != protocol["system_prompt_sha256"]:
         raise ValueError("Frozen system prompt changed")
-    selected = [r for r in targets if r["stage"] == stage]
+    target_stage = "pilot" if stage in {"cb8", "structure"} else stage
+    selected = [r for r in targets if r["stage"] == target_stage]
     if stage == "round2":
         pilot_results = list((ROOT / "artifacts/pilot").glob("*/*/result.json"))
         expected = sum(r["stage"] == "pilot" for r in targets) * len(MODEL_SPECS)
@@ -263,25 +292,30 @@ async def run_stage(stage: str, key: str, concurrency: int, limit_targets: int |
                 directory = attempt_dir(stage, target["stem"], model)
                 if (directory / "intent.json").exists():
                     continue  # Includes interrupted or failed calls: never repeat silently.
-                request = make_request(target["input_seq"], model, protocol["max_tokens"])
+                request = (make_variant_request(target["input_seq"], model, stage, protocol["max_tokens"])
+                           if stage in {"cb8", "structure"}
+                           else make_request(target["input_seq"], model, protocol["max_tokens"]))
                 if digest(request) != protocol["request_sha256"][target["stem"]][model]:
                     raise ValueError("Frozen request changed")
                 reservation = reserve_cost(request, models[model]["pricing"])
                 group.append((model, request, directory, reservation))
-            if pending and len(pending) + len(group) > concurrency:
-                await asyncio.gather(*pending)
-                pending = []
+            while pending and len(pending) + len(group) > concurrency:
+                pending = await finish_some(pending)
                 write_tables()
                 if infrastructure_blockers(stage):
                     stopped, stop_reason = True, "infrastructure"
                     break
-            total, _ = ledger(stage)
+            if stopped:
+                break
+            total = budget_usage(stage)
             if total + sum(item[3] for item in group) > cap:
-                if pending:
-                    await asyncio.gather(*pending)
-                    pending = []
+                while pending and total + sum(item[3] for item in group) > cap:
+                    pending = await finish_some(pending)
                     write_tables()
-                    total, _ = ledger(stage)
+                    total = budget_usage(stage)
+                if infrastructure_blockers(stage):
+                    stopped, stop_reason = True, "infrastructure"
+                    break
                 if total + sum(item[3] for item in group) > cap:
                     print(f"Budget stop: {total:.4f} charged/reserved, cap {cap}", flush=True)
                     stopped = True
@@ -290,14 +324,15 @@ async def run_stage(stage: str, key: str, concurrency: int, limit_targets: int |
             if group:
                 available = await account_available(client, stage)
                 needed = sum(item[3] for item in group)
-                if available < needed and pending:
-                    await asyncio.gather(*pending)
-                    pending = []
+                while available < needed and pending:
+                    pending = await finish_some(pending)
                     write_tables()
                     if infrastructure_blockers(stage):
                         stopped, stop_reason = True, "infrastructure"
                         break
                     available = await account_available(client, stage)
+                if stopped:
+                    break
                 if available < needed:
                     stopped, stop_reason = True, "account_funding"
                     print("Dispatch paused: account credit cannot cover the next paired reservation", flush=True)
@@ -311,11 +346,7 @@ async def run_stage(stage: str, key: str, concurrency: int, limit_targets: int |
                 # The process lock makes intent creation and reservation atomic with
                 # respect to other runner processes; write before the network call.
                 write_json(directory / "intent.json", intent)
-                pending.append(asyncio.create_task(request_one(client, target, model, request, directory)))
-            if len(pending) >= concurrency:
-                await asyncio.gather(*pending)
-                pending = []
-                write_tables()
+                pending.append(asyncio.create_task(request_one(client, target, model, request, directory, stage)))
         if pending:
             await asyncio.gather(*pending)
         write_tables()
@@ -325,18 +356,19 @@ async def run_stage(stage: str, key: str, concurrency: int, limit_targets: int |
         write_json(ROOT / "data" / f"{stage}_dispatch.json", {
             "stage": stage, "cap_usd": cap, "charged_or_reserved_usd": total,
             "attempts": count, "budget_stopped": stop_reason == "budget",
+            "budget_pool_charged_or_reserved_usd": budget_usage(stage),
             "dispatch_stopped": stopped, "stop_reason": stop_reason,
             "infrastructure_blockers": infrastructure_blockers(stage), "updated_utc": utc_now(),
         })
-        if total > cap:
-            raise RuntimeError(f"Provider billing exceeded conservative cap: {total} > {cap}")
+        if budget_usage(stage) > cap:
+            raise RuntimeError(f"Provider billing exceeded conservative cap: {budget_usage(stage)} > {cap}")
         print(f"{stage}: {count} attempts, ${total:.4f} charged/reserved of ${cap}", flush=True)
 
 
 def main() -> None:
     """Run one authorized stage with a process-wide lock and durable accounting."""
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--stage", choices=["pilot", "round2"], required=True)
+    parser.add_argument("--stage", choices=["pilot", "round2", "cb8", "structure"], required=True)
     parser.add_argument("--key-file", type=Path)
     parser.add_argument("--concurrency", type=int, default=4)
     parser.add_argument("--limit-targets", type=int)

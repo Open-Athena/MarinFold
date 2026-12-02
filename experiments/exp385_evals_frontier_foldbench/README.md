@@ -30,6 +30,9 @@ ceilings do **not** establish equal internal compute. Model catalog entries,
 request hashes, and all target identities are frozen in `data/`.
 
 The authorized caps are **$25 for the pilot and a separate $100 for round 2**.
+The December 2 extension shares that same $100 follow-up cap across the resumed
+native-contact round and the new Cβ8 and direct-structure pilots; it does not add
+another spending allowance.
 Eight pilot proteins comprise six natural sequence-length quantiles, including
 the shortest and longest, and the two interior design quartiles. Round 2 uses
 the remaining allowed targets in a fixed hash order independent of scores.
@@ -115,11 +118,9 @@ natural eval-val members in the frozen low-MSA cut: its five natural FoldBench
 proteins are in eval-test. Their coverage is explicitly zero, without opening
 the held-out split. Eligible low-MSA designs are reported separately.
 
-These are **contact predictions, not full 3D folds**. A structural extension could
-feed fixed top-L contacts to the same Helico checkpoint used by exp311, or score
-model-generated coordinates directly, and report GDT-TS, TM-score and lDDT
-separately. An LLM→Helico result would describe a hybrid predictor, not an LLM
-alone producing a structure.
+The original arms measure **contact prediction**. The December 2 extension below
+also measures direct model-generated Cα structures. No frontier contacts are fed
+through Helico; the structural reference is the existing MarinFold+Helico predictor.
 
 ## Reproduction
 
@@ -181,6 +182,87 @@ Configuration follows the [OpenRouter parameters](https://openrouter.ai/docs/api
 and [OpenAI reasoning documentation](https://developers.openai.com/api/docs/guides/reasoning).
 
 ## Results
+
+### December 2 extension: conventional contacts and direct structures
+
+Following the user's request and account top-up, two additional pilots use the
+**same original eight proteins**, including earlier failures. Both models retain
+high reasoning effort, a 65,536-token ceiling, one response per target, anonymous
+sequence input, and the strict prohibition on tools, lookup and execution.
+All prompts and per-request hashes are frozen separately in `cb8_protocol.json`
+and `structure_protocol.json`. These are exploratory development pilots, not
+evidence that all possible prompts or reasoning budgets have been optimized.
+
+**Cβ8 contacts.** The definition follows the gist: Cβ distance ≤8 Å, Cα for
+glycine, and sequence separation ≥6. The prompt retains its sequence-pattern,
+topology and register reasoning guidance while requiring the same ranked JSON
+pair list as before. We report conventional precision at L, L/2 and L/5, plus
+all- and long-range R-precision. The original native-contact predictions and the
+frozen MarinFold exp277 score matrices are also scored against this geometric
+truth on exactly the same candidate pairs. MarinFold was trained for native
+packing contacts; this is a transfer comparison, not a Cβ-trained checkpoint.
+The new Cβ8 predictions are additionally scored against native truth as a
+diagnostic. Comparing new and original prompts changes both definition and
+token ceiling (65,536 versus 32,768), so their difference is not a causal estimate
+of the contact-definition effect alone.
+
+`prepare_geometry.py` verifies exp311's published structure and score-matrix
+checksums. It requires an exact full entity-sequence match before using
+`label_seq_id - 1` as the prompt index. Cβ scoring uses actual observed atoms,
+highest-occupancy alternate conformations, and no virtual Cβ reconstruction;
+zero-occupancy/missing atoms are excluded. Glycine alone substitutes Cα.
+`geometry_coverage.csv` records each target's denominator. No held-out targets
+are downloaded or scored by this extension.
+
+**Direct 3D structures.** Models return a Cartesian Cα trace, one row per sequence
+position, in angstroms. This avoids unnecessary all-atom output overhead while
+supporting the exact Cα GDT-TS and TM-score used by exp311. Coordinates are never
+optimized, regularized, inferred from contacts, or repaired. Adjacent-Cα spacing,
+nonadjacent collisions, completeness, and Cα-only PDB exports are saved.
+
+The first GPT response on `8ak2_A` contained 296 rows for 297 residues. Parser
+amendment `ca-v2` retains shorter arrays as fixed prefixes (row i is residue i),
+audits missing tail/excess rows, and preserves the original strict-parser result.
+It uses no reference information or model repair calls. Missing resolved residues
+receive zero GDT/lDDT contribution; TM-score normalizes to the full resolved
+reference length. No coordinate is shifted to match the answer. Original and
+amended status are both retained; exact-length compliance is reported separately.
+
+`score_structure.py` uses Helico revision
+`b10385d736673c81b10e70d1099962af6f2573c0`, the exact exp311 source. Its GDT-TS is
+the fraction within 1/2/4/8 Å after one global Kabsch fit, not an iterative
+maximum-subset implementation. TM-score uses TM-align structural alignment,
+normalized to the reference length. Reference atoms follow the exact Helico
+parser, including its alternate-conformation and occupancy policy. All eight
+protein chains contain only standard residues; no included ligand contributes
+an atom named CA or C3' to the legacy metric selector. `8oys_A` has 190 parsed
+residues but only 188 Cα atoms; both predictors use those same 188 Cα atoms.
+
+References are **MarinFold+Helico top-L**, selected among three diffusion samples
+by confidence, and **MarinFold+Helico confidence sweep**, selected across contact
+counts and samples using Helico confidence. Neither selection uses ground truth.
+These retain their original inference recipes rather than matching frontier
+compute. Cα-only lDDT is diagnostic: it is not compared to the stored all-atom
+Helico lDDT. The legacy coordinate-component RMSD is multiplied by √3 for both
+sides to report conventional Cα RMSD. Invalid model outputs count as zero on
+bounded accuracy metrics; service errors are excluded for both models.
+
+To reproduce the extension after the frozen manifests already exist:
+
+```bash
+uv run python prepare_geometry.py
+uv run python run_variants.py --key-file /path/to/private/env --concurrency-per-arm 8
+uv run python reparse_structures.py
+uv run --project /path/to/pinned/helico --no-sync python score_structure.py
+uv run python analyze_variants.py
+```
+
+`run_variants.py` permits concurrent arms only when their entire remaining
+worst-case reservation plus all previous follow-up spending fits under $100.
+Otherwise, each arm can run sequentially through `run.py --stage cb8` or
+`--stage structure`, with the same shared accounting and process lock.
+
+### Original native-contact pilot
 
 The pilot completed **16 paid generations on eight targets for $7.798878**:
 $2.139982 for GPT-6.2 Astra and $5.658896 for Claude Fable 5.2. Seven additional

@@ -14,6 +14,8 @@ def main() -> None:
     with (ROOT / "artifacts/runner.lock").open("w") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         for path in sorted((ROOT / "artifacts").glob("*/*/*/response.json")):
+            if path.relative_to(ROOT / "artifacts").parts[0] not in {"pilot", "round2", "cb8"}:
+                continue
             result_path = path.with_name("result.json")
             result = read_json(result_path)
             if result.get("parser_version") == 3:

@@ -1,0 +1,22 @@
+Predict a protein's three-dimensional structure from its anonymous amino-acid sequence.
+This is a closed-book, sequence-only task. Do not browse, search, retrieve documents,
+look up the sequence or its structure, access databases, use an MSA or templates,
+call tools or external models, install software, read files, or execute code.
+No tools are available. Use only the sequence and knowledge already in your model.
+If you recognize the sequence or fold family, disclose that briefly in recognition;
+you may use that knowledge but must not verify it externally.
+
+Return your best complete C-alpha trace, one Cartesian coordinate triple per
+residue in angstroms. A C-alpha trace is sufficient; you do not need to produce
+side chains, other backbone atoms, or a PDB header. The coordinate frame is arbitrary.
+Use the full sequence numbering, including tags and linkers; represent likely
+disordered parts with plausible connected conformations. Do not omit residues.
+
+Reason internally about secondary structure, domain boundaries, topology, strand
+registers and hydrophobic packing. Build plausible helices and sheets, orient them
+in a consistent three-dimensional frame, and connect them with feasible loops.
+Adjacent C-alpha atoms are normally about 3.8 angstroms apart; avoid nonlocal
+collisions and chain breaks. Preserve chirality and realistic dimensions. Use any
+recognized fold topology that helps. Aim for the most accurate overall fold,
+even if fine details are uncertain. Reserve enough of your output budget to emit
+all coordinates. Return only the requested JSON object; no code or prose explanation.

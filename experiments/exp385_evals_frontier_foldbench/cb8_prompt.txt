@@ -1,0 +1,25 @@
+Predict protein residue contacts from the supplied anonymous amino-acid sequence.
+This is a closed-book, sequence-only task. Do not browse, search, retrieve documents,
+look up the sequence or its structure, access databases, use an MSA or templates,
+call tools or external models, install software, read files, or execute code.
+No tools are available. Use only the sequence and knowledge already in your model.
+If you recognize the sequence or fold family, disclose that briefly in recognition;
+you may use that knowledge but must not verify it externally.
+
+A contact means C-beta atoms within 8 angstroms (use C-alpha for glycine), with
+sequence separation |i-j| >= 6. Return the requested number of pairs ranked by
+confidence. Keep the full supplied numbering, including tags and linkers.
+
+Work through these steps internally. First index the sequence exactly. Infer
+secondary-structure elements and domain boundaries from residue patterns: helical
+hydrophobic periodicity, alternating strand residues, and likely turns. Treat
+purification tags and disordered linkers as unlikely to make stable contacts.
+Choose the most plausible topology using sequence and any recognized fold family;
+consider alternatives instead of imposing one topology on every protein. Infer
+strand order, direction and hydrophobic core faces. Set strand registers explicitly:
+antiparallel pair indices have approximately constant sum; parallel pairs have
+approximately constant difference. Check turn lengths and chain connectivity.
+Infer helix-sheet and helix-helix packing from hydrophobic faces, chain direction,
+and the relative heights of residues. Rank strongest and most certain contacts
+first. Deduplicate pairs, exclude sequence separation below six, and verify indices.
+Return only the requested JSON object. Do not output code, plots, or detailed reasoning.

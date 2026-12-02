@@ -74,14 +74,8 @@ def make_request(sequence: str, model: str, max_tokens: int = 32768) -> dict:
     }
 
 
-def parse_response(response: dict, model: str, length: int) -> tuple[list[tuple[int, int]], str, dict[str, int]]:
-    """Validate provider identity, tool absence, finish status and every output pair.
-
-    Reject malformed JSON, wrong routes, tools and truncation. Audit and remove
-    individual invalid/duplicate pairs without any model repair call. Indices convert
-    once from one-based sequence coordinates to the evaluator's zero base. The
-    strict compliance result is retained separately from usable contact accuracy.
-    """
+def response_object(response: dict, model: str) -> dict:
+    """Validate serving identity, tool absence and completion before reading JSON."""
     if response.get("error"):
         raise ValueError("in_band_api_error")
     if response.get("model") != model or response.get("provider") != MODEL_SPECS[model]["provider"]:
@@ -101,6 +95,58 @@ def parse_response(response: dict, model: str, length: int) -> tuple[list[tuple[
         output = json.loads(msg.get("content") or "")
     except (json.JSONDecodeError, TypeError) as exc:
         raise ValueError("invalid_json") from exc
+    if not isinstance(output, dict):
+        raise ValueError("output_schema")  # noqa: TRY004 -- malformed provider data
+    return output
+
+
+def make_variant_request(sequence: str, model: str, stage: str, max_tokens: int) -> dict:
+    """Build a separately frozen Cβ8 or direct Cα-coordinate request."""
+    if stage not in {"cb8", "structure"}:
+        raise ValueError(stage)
+    request = make_request(sequence, model, max_tokens)
+    request["messages"][0]["content"] = (ROOT / f"{stage}_prompt.txt").read_text()
+    if stage == "structure":
+        indexed = "\n".join(f"{i + 1}-{min(i + 10, len(sequence))}: {sequence[i:i + 10]}"
+                            for i in range(0, len(sequence), 10))
+        request["messages"][1]["content"] = (
+            f"Sequence length: {len(sequence)}. Number residues from 1.\n"
+            f"Sequence in numbered blocks:\n{indexed}\n\n"
+            f"Predict one complete three-dimensional C-alpha trace with exactly {len(sequence)} "
+            "coordinate rows, one per residue in sequence order. Coordinates are Cartesian "
+            "angstroms in any consistent frame. Each row is [x,y,z], with finite numeric "
+            "values rounded to two decimal places. Preserve all positions including tags "
+            "and linkers. Return your best prediction even when uncertain. "
+            'Return exactly {"ca_coordinates": [[x,y,z], ...], "recognition": "brief disclosure or none"}. '
+            "No lookup, tools, code execution, citations, or external prediction services."
+        )
+    return request
+
+
+def parse_structure_response(response: dict, model: str, length: int) -> tuple[list[list[float]], str, dict]:
+    """Read row i as residue i; audit omitted tail/excess rows without geometry repair.
+
+    A shorter array is an explicit prefix prediction, never a reason to realign
+    coordinates to truth. Scoring must penalize any unpredicted reference residues.
+    """
+    output = response_object(response, model)
+    if set(output) != {"ca_coordinates", "recognition"} or not isinstance(output["recognition"], str):
+        raise ValueError("output_schema")
+    coords = output["ca_coordinates"]
+    if not isinstance(coords, list) or not coords:
+        raise ValueError("coordinate_count")
+    for row in coords:
+        if (not isinstance(row, list) or len(row) != 3
+                or any(type(v) not in {int, float} or not math.isfinite(v) for v in row)):
+            raise ValueError("invalid_coordinate")
+    audit = {"raw_coordinate_count": len(coords), "missing_tail_coordinates": max(0, length - len(coords)),
+             "excess_coordinates": max(0, len(coords) - length), "strict_coordinate_compliance": len(coords) == length}
+    return coords[:length], output["recognition"], audit
+
+
+def parse_response(response: dict, model: str, length: int) -> tuple[list[tuple[int, int]], str, dict[str, int]]:
+    """Audit ranked pairs, preserving valid first-2L entries and sequence indexing."""
+    output = response_object(response, model)
     if not isinstance(output, dict) or set(output) != {"contacts", "recognition"}:
         raise ValueError("output_schema")
     if not isinstance(output["recognition"], str) or not isinstance(output["contacts"], list):

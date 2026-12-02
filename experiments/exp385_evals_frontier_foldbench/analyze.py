@@ -85,6 +85,7 @@ def main() -> None:
     cm = canonical_metrics()
     targets = pd.DataFrame(read_json(ROOT / "data/targets.json"))
     audit = pd.read_csv(ROOT / "data/attempts.csv")
+    audit = audit[audit.stage.isin(["pilot", "round2"])].copy()
     audit, excluded = paired_inference_attempts(audit)
     excluded.to_csv(ROOT / "data/infrastructure_excluded.csv", index=False)
     if audit.empty:

@@ -10,6 +10,9 @@ dependencies = [
   "scikit-learn>=1.6,<2",
   "matplotlib>=3.9,<4",
   "huggingface-hub>=1.5,<3",
+  "biopython>=1.84,<2",
+  "tmtools>=0.2,<1",
+  "scipy>=1.14,<2",
 ]
 
 [dependency-groups]

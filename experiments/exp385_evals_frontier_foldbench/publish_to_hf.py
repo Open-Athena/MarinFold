@@ -15,8 +15,10 @@ def main() -> None:
     args = parser.parse_args()
     archive = ROOT / "_scratch/frontier-foldbench-exp385-v1.tar.gz"
     archive.parent.mkdir(exist_ok=True)
-    files = sorted([*ROOT.glob("data/*.csv"), *ROOT.glob("data/*.json"), ROOT / "system_prompt.txt",
+    files = sorted([*ROOT.glob("data/*.csv"), *ROOT.glob("data/*.json"), *ROOT.glob("*prompt.txt"),
                     *ROOT.glob("artifacts/*/*/*/*.json"), *ROOT.glob("artifacts/*/*/*/scores.npz"),
+                    *ROOT.glob("artifacts/structure/*/*/prediction_ca.pdb"),
+                    *ROOT.glob("artifacts/references/geometry/*"),
                     *ROOT.glob("artifacts/*/*/*/response.txt"),
                     *ROOT.glob("artifacts/gateway_rejections/*/*/*/*.json"),
                     *ROOT.glob("artifacts/gateway_rejections/*/*/*/response.txt")])

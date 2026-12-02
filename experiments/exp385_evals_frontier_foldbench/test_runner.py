@@ -7,7 +7,20 @@ from pathlib import Path
 import httpx
 
 from protocol import read_json
-from run import request_one
+from run import finish_some, request_one
+
+
+def test_slow_prediction_does_not_hold_completed_slots() -> None:
+    async def run_test() -> None:
+        release = asyncio.Event()
+        short = asyncio.create_task(asyncio.sleep(0))
+        long = asyncio.create_task(release.wait())
+        remaining = await finish_some([short, long])
+        assert remaining == [long] and short.done() and not long.done()
+        release.set()
+        await long
+
+    asyncio.run(run_test())
 
 
 def test_preinference_rejection_is_durable_and_not_retried(tmp_path: Path) -> None:
