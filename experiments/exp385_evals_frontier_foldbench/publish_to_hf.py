@@ -5,6 +5,8 @@ import hashlib
 import subprocess
 import tarfile
 
+from huggingface_hub import HfFileSystem
+
 from protocol import ROOT, write_json
 
 
@@ -39,6 +41,13 @@ def main() -> None:
     if args.upload:
         subprocess.run(["hf", "buckets", "cp", str(archive), remote], check=True)
         manifest["uploaded"] = True
+        public_hash = hashlib.sha256()
+        with HfFileSystem(token=False).open(remote.removeprefix("hf://"), "rb") as source:
+            while chunk := source.read(1024 * 1024):
+                public_hash.update(chunk)
+        if public_hash.hexdigest() != checksum:
+            raise ValueError("Anonymous public archive download differs from the uploaded artifact")
+        manifest["anonymous_download_verified"] = True
     write_json(ROOT / "data/publication_manifest.json", manifest)
     print(f"{archive} ({manifest['bytes']} bytes); uploaded={manifest['uploaded']}")
 

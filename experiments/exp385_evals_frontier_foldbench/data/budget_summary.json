@@ -1,0 +1,65 @@
+{
+  "followup": {
+    "cap_usd": 100,
+    "committed_upper_bound_usd": 95.36594,
+    "known_charged_usd": 90.058764,
+    "n_outstanding_requests": 0,
+    "n_physical_requests": 145,
+    "uncommitted_budget_usd": 4.634060000000005,
+    "unknown_or_outstanding_reserved_usd": 5.307176
+  },
+  "known_total_charged_usd": 97.857642,
+  "pilot_cap_usd": 25,
+  "policy": "Pilot cap $25; all four follow-up stages share $100; unknown cost retains full original reservation",
+  "stages": {
+    "cb8": {
+      "committed_upper_bound_usd": 10.204078000000003,
+      "known_charged_usd": 10.204078000000003,
+      "n_outstanding_requests": 0,
+      "n_physical_requests": 16,
+      "n_zero_charge_gateway_rejections": 0,
+      "unknown_cost_records": [],
+      "unknown_or_outstanding_reserved_usd": 0.0
+    },
+    "cb8_round2": {
+      "committed_upper_bound_usd": 62.88878,
+      "known_charged_usd": 57.581604,
+      "n_outstanding_requests": 0,
+      "n_physical_requests": 96,
+      "n_zero_charge_gateway_rejections": 0,
+      "unknown_cost_records": [
+        "artifacts/service_failures/cb8_round2/8ci9_A/openai--gpt-6.2-astra-0/intent.json",
+        "artifacts/service_failures/cb8_round2/8bgb_A/openai--gpt-6.2-astra-0/intent.json"
+      ],
+      "unknown_or_outstanding_reserved_usd": 5.307176
+    },
+    "pilot": {
+      "committed_upper_bound_usd": 7.798878,
+      "known_charged_usd": 7.798878,
+      "n_outstanding_requests": 0,
+      "n_physical_requests": 23,
+      "n_zero_charge_gateway_rejections": 7,
+      "unknown_cost_records": [],
+      "unknown_or_outstanding_reserved_usd": 0.0
+    },
+    "round2": {
+      "committed_upper_bound_usd": 8.091549999999998,
+      "known_charged_usd": 8.091549999999998,
+      "n_outstanding_requests": 0,
+      "n_physical_requests": 17,
+      "n_zero_charge_gateway_rejections": 1,
+      "unknown_cost_records": [],
+      "unknown_or_outstanding_reserved_usd": 0.0
+    },
+    "structure": {
+      "committed_upper_bound_usd": 14.181531999999999,
+      "known_charged_usd": 14.181531999999999,
+      "n_outstanding_requests": 0,
+      "n_physical_requests": 16,
+      "n_zero_charge_gateway_rejections": 0,
+      "unknown_cost_records": [],
+      "unknown_or_outstanding_reserved_usd": 0.0
+    }
+  },
+  "zero_charge_gateway_rejections": 8
+}

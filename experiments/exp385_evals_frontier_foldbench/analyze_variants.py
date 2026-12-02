@@ -1,4 +1,4 @@
-"""Compare Cβ8 predictions and direct structures on matched original pilot targets."""
+"""Compare Cβ8 pilots and follow-up predictions, plus matched direct structures."""
 
 import hashlib
 import json
@@ -96,8 +96,8 @@ def score_contacts(stage: str = "cb8") -> None:
                           "n": int(group.precision.notna().sum()), "n_attempted": len(group)})
     headline = pd.DataFrame(summaries)
     headline.to_csv(ROOT / f"data/{stage}_headline.csv", index=False)
-    primary = table[(table.truth == "cb8") & (table.cut == "R")]
-    for (subset, ran), group in primary.groupby(["eval_set", "range"]):
+    primary = table[(table.truth == "cb8") & table.cut.isin(["R", "L"])]
+    for (subset, ran, cut), group in primary.groupby(["eval_set", "range", "cut"]):
         pivot = group.pivot(index="stem", columns="model", values="precision")
         for model in LABELS.values():
             name = model + " Cβ8 prompt"
@@ -106,7 +106,7 @@ def score_contacts(stage: str = "cb8") -> None:
                     continue
                 paired = pivot[[name, reference]].dropna()
                 mean, low, high = bootstrap((paired[name] - paired[reference]).to_numpy())
-                deltas.append({"eval_set": subset, "range": ran, "model": name, "reference": reference,
+                deltas.append({"eval_set": subset, "range": ran, "cut": cut, "model": name, "reference": reference,
                                "delta": mean, "ci_low": low, "ci_high": high, "n": len(paired)})
     pd.DataFrame(deltas).to_csv(ROOT / f"data/{stage}_paired_deltas.csv", index=False)
     cohort = "Original eight-protein pilot" if stage == "cb8" else "Disjoint Cβ8 follow-up"

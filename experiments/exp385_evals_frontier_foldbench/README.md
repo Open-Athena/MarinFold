@@ -1,21 +1,21 @@
 ---
 marinfold_experiment:
   issue: 385
-  title: 'exp: tool-free frontier reasoning on FoldBench contacts'
+  title: 'exp: tool-free frontier models on FoldBench'
   kind: evals
   branch: codex/exp385-frontier-foldbench
 ---
 
-# exp: tool-free frontier reasoning on FoldBench contacts
+# exp: tool-free frontier models on FoldBench
 
 [Issue #385](https://github.com/Open-Athena/MarinFold/issues/385).
 
 ## Question
 
 How accurately can OpenAI and Anthropic reasoning models predict protein contacts
-from sequence, with no tools or lookup? Compare on the same FoldBench proteins
-and contact definition as MarinFold, including the exp277 checkpoint whose
-contacts feed Helico.
+and three-dimensional Cα structures from sequence, with no tools or lookup?
+Compare native-packing contacts, conventional Cβ8 contacts and direct structures
+on the same FoldBench proteins against MarinFold and MarinFold+Helico references.
 
 ## Protocol
 
@@ -264,6 +264,14 @@ uv run python run_variants.py --key-file /path/to/private/env --concurrency-per-
 uv run python reparse_structures.py
 uv run --project /path/to/pinned/helico --no-sync python score_structure.py
 uv run python analyze_variants.py
+uv run python plot_structure_traces.py
+# The expansion protocol is already frozen; do not recreate it on resume.
+uv run python prepare_geometry.py --stage cb8_round2
+uv run python run.py --stage cb8_round2 --key-file /path/to/private/env --concurrency 8
+uv run python summarize_budget.py
+uv run python analyze_variants.py
+uv run python build_summary.py
+uv run python publish_to_hf.py --upload
 ```
 
 `run_variants.py` permits concurrent arms only when their entire remaining
@@ -330,9 +338,31 @@ All remaining reference sequences and coordinate indices passed validation.
 The pilot and expansion are reported separately to avoid treating the
 length-stratified pilot as a representative benchmark sample.
 
-The expansion is running; `data/cb8_round2_headline.csv` and the final dispatch
-ledger record completed coverage and spending. It shares the original $100
-follow-up cap with all preceding post-pilot arms.
+The expansion stopped at the shared budget limit after **47 paired targets:
+40 natural proteins and seven designs**. It produced 94 billed responses for
+**$57.581604**. GPT returns usable contacts on 47/47 targets; Claude on 44/47.
+Claude exhausts the 65,536-token ceiling on `7x8l_A`, `8eo5_A` and `7wzm_A`;
+these failures count as zero. Two whitespace-only service responses were each
+replayed once, retaining **$5.307176** in unknown-cost reservations. Both recoveries
+succeeded, so no served target is excluded from the final paired comparison.
+The remaining 60 eligible expansion targets are unmeasured.
+
+| Expanded Cβ8 cohort | Metric | GPT-6.2 Astra | Claude Fable 5.2 | MarinFold exp277 |
+|---|---|---:|---:|---:|
+| Natural eval-val, n=40 | Precision at L | 0.1531 | 0.2650 | 0.5577 |
+| Natural eval-val, n=40 | R-precision | 0.1181 | 0.1769 | 0.3977 |
+| Designs, n=7 | Precision at L | 0.3722 | 0.3587 | 0.7150 |
+| Designs, n=7 | R-precision | 0.3040 | 0.2671 | 0.5597 |
+
+Natural-protein precision-at-L differences relative to MarinFold are −0.4046
+for GPT (95% paired bootstrap interval [−0.4619, −0.3411]) and −0.2927 for Claude
+([−0.3499, −0.2348]). Natural long-range R-precision is 0.0697, 0.1464 and 0.3857,
+respectively. Uniform zero-tail tie breaking changes individual all/long-range
+R-precision scores by at most 0.0344; the full sensitivity table is retained.
+The larger sample preserves the pilot's natural-protein ordering, while the
+design cohort remains small and is reported separately.
+
+![Expanded conventional-contact precision](plots/cb8_round2_precision_at_l.png)
 
 ### Original native-contact pilot
 
@@ -374,7 +404,7 @@ predictions are usable. The remaining budget was directed to the new user-reques
 protocols, leaving 100 native-round targets unmeasured. One pre-inference gateway
 rejection from December 1 was recovered and remains separately recorded.
 
-| Round-2 subset completed so far | n | GPT-6.2 Astra | Claude Fable 5.2 | MarinFold exp277 |
+| Native round-2 completed subset | n | GPT-6.2 Astra | Claude Fable 5.2 | MarinFold exp277 |
 |---|---:|---:|---:|---:|
 | Natural eval-val | 6 | 0.1011 | 0.1217 | 0.3851 |
 | Eval-denovo designs | 2 | 0.1563 | 0.1510 | 0.6016 |
@@ -390,21 +420,50 @@ Its successful 514-residue Claude generation took 543.6 seconds and cost $2.2072
 The two native-contact rounds cost **$15.890428** across 32 paid generations on
 16 distinct proteins. The Cβ8 and direct-structure pilots add **$24.385610** for
 32 more generations, before the larger Cβ8 expansion. Eight December 1 gateway
-rejections incurred no generation charge. The account-credit check reserves outstanding requests as well as the
-next group; gateway limits and other account activity can still cause a
-pre-inference rejection, which is separately auditable and recoverable.
+rejections incurred no generation charge.
+
+### Final accounting and validation
+
+| Stage | Known charges | Unknown-cost reservation | Budget pool |
+|---|---:|---:|---|
+| Original native pilot | $7.798878 | $0 | Separate $25 pilot cap |
+| Native follow-up | $8.091550 | $0 | Shared $100 follow-up cap |
+| Cβ8 pilot | $10.204078 | $0 | Shared $100 follow-up cap |
+| Direct-structure pilot | $14.181532 | $0 | Shared $100 follow-up cap |
+| Cβ8 expansion | $57.581604 | $5.307176 | Shared $100 follow-up cap |
+| **All follow-up work** | **$90.058764** | **$5.307176** | **$95.365940 upper bound** |
+
+Known charges across both budget pools total **$97.857642**. Unknown billing is
+not treated as free or included in that known-charge total. No requests remain
+outstanding. The next frozen model pair would require a $5.304560 reservation,
+exceeding the $4.634060 uncommitted follow-up allowance, so dispatch stopped
+without changing the token ceiling or skipping ahead to cheaper proteins.
+`data/budget_summary.json` preserves the per-stage accounting.
+
+The final audit verifies all 158 canonical requests against frozen hashes and
+regenerated sequence-only payloads, confirms the returned model/provider identities,
+checks tool/plugin/fallback restrictions and timing coverage, and verifies that
+the 47 expansion targets are exactly the permitted hash-order prefix. There are
+168 physical requests including the two unknown-cost service failures and eight
+free gateway rejections. No eval-test target is submitted or scored. All 40 local
+tests pass; Ruff and the targeted Pyrefly checks pass. The structural scorer also
+passes rigid-transform, partial-prefix and unresolved-tail checks.
+`data/integrity_audit.json` records the final request and accounting checks.
 
 Raw requests, responses, parsed predictions, scores and numeric tables are
 published in the [public artifact archive](https://huggingface.co/buckets/open-athena/MarinFold/tree/data/frontier-foldbench-exp385/v1).
 `data/publication_manifest.json` records its exact file list and SHA-256.
+The publisher verifies an anonymous download against that checksum.
 
 ## Conclusion
 
 The conventional Cβ8 task is a more favorable setting for these frontier models,
-especially Claude, while MarinFold still leads the matched pilot comparison.
+especially Claude, while MarinFold leads both the matched pilot and the larger
+40-natural-protein / seven-design contact comparison.
 Direct coordinate prediction produces usable coarse structures and one stronger
 designed-protein example, but natural-protein accuracy remains well below
 MarinFold+Helico. Output completeness and reasoning-token exhaustion remain
-material failure modes. The expanded Cβ8 round tests the selected protocol on
-disjoint targets within the same budget. No result establishes contamination-free
+material failure modes. Both requested pilots and the budget-limited Cβ8 expansion
+are complete, with all post-pilot work below the shared $100 cap even after
+retaining unknown-cost reservations. No result establishes contamination-free
 generalization or equal-compute superiority.

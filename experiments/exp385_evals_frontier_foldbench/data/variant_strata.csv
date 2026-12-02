@@ -30,22 +30,22 @@ cb8,eval-val,MarinFold exp277 native-contact scores,viral,precision,,0
 cb8,eval-val,MarinFold exp277 native-contact scores,nonviral,precision,0.348771420215308,6
 cb8,eval-val,MarinFold exp277 native-contact scores,low_msa_frozen,precision,,0
 cb8_round2,eval-denovo,Claude Fable 5.2 Cβ8 prompt,viral,precision,,0
-cb8_round2,eval-denovo,Claude Fable 5.2 Cβ8 prompt,nonviral,precision,0.24227482653220583,2
-cb8_round2,eval-denovo,Claude Fable 5.2 Cβ8 prompt,low_msa_frozen,precision,0.086053412462908,1
+cb8_round2,eval-denovo,Claude Fable 5.2 Cβ8 prompt,nonviral,precision,0.267111753342559,7
+cb8_round2,eval-denovo,Claude Fable 5.2 Cβ8 prompt,low_msa_frozen,precision,0.2524390247411,5
 cb8_round2,eval-denovo,GPT-6.2 Astra Cβ8 prompt,viral,precision,,0
-cb8_round2,eval-denovo,GPT-6.2 Astra Cβ8 prompt,nonviral,precision,0.24375850605742838,2
-cb8_round2,eval-denovo,GPT-6.2 Astra Cβ8 prompt,low_msa_frozen,precision,0.0890207715133531,1
+cb8_round2,eval-denovo,GPT-6.2 Astra Cβ8 prompt,nonviral,precision,0.3039852621124986,7
+cb8_round2,eval-denovo,GPT-6.2 Astra Cβ8 prompt,low_msa_frozen,precision,0.29060739156446996,5
 cb8_round2,eval-denovo,MarinFold exp277 native-contact scores,viral,precision,,0
-cb8_round2,eval-denovo,MarinFold exp277 native-contact scores,nonviral,precision,0.5119363691126927,2
-cb8_round2,eval-denovo,MarinFold exp277 native-contact scores,low_msa_frozen,precision,0.3471810089020771,1
-cb8_round2,eval-val,Claude Fable 5.2 Cβ8 prompt,viral,precision,0.2523364485981308,1
-cb8_round2,eval-val,Claude Fable 5.2 Cβ8 prompt,nonviral,precision,0.19134334667648636,15
+cb8_round2,eval-denovo,MarinFold exp277 native-contact scores,nonviral,precision,0.5597020186204305,7
+cb8_round2,eval-denovo,MarinFold exp277 native-contact scores,low_msa_frozen,precision,0.5456990256584865,5
+cb8_round2,eval-val,Claude Fable 5.2 Cβ8 prompt,viral,precision,0.24492714013358752,2
+cb8_round2,eval-val,Claude Fable 5.2 Cβ8 prompt,nonviral,precision,0.1732698601865436,38
 cb8_round2,eval-val,Claude Fable 5.2 Cβ8 prompt,low_msa_frozen,precision,,0
-cb8_round2,eval-val,GPT-6.2 Astra Cβ8 prompt,viral,precision,0.102803738317757,1
-cb8_round2,eval-val,GPT-6.2 Astra Cβ8 prompt,nonviral,precision,0.11960895259000391,15
+cb8_round2,eval-val,GPT-6.2 Astra Cβ8 prompt,viral,precision,0.08064580639140345,2
+cb8_round2,eval-val,GPT-6.2 Astra Cβ8 prompt,nonviral,precision,0.12007725270088071,38
 cb8_round2,eval-val,GPT-6.2 Astra Cβ8 prompt,low_msa_frozen,precision,,0
-cb8_round2,eval-val,MarinFold exp277 native-contact scores,viral,precision,0.4299065420560747,1
-cb8_round2,eval-val,MarinFold exp277 native-contact scores,nonviral,precision,0.3777110278792078,15
+cb8_round2,eval-val,MarinFold exp277 native-contact scores,viral,precision,0.41252816403802306,2
+cb8_round2,eval-val,MarinFold exp277 native-contact scores,nonviral,precision,0.39696407238397374,38
 cb8_round2,eval-val,MarinFold exp277 native-contact scores,low_msa_frozen,precision,,0
 structure,eval-denovo,MarinFold+Helico confidence sweep,viral,gdt_ts,,0
 structure,eval-denovo,MarinFold+Helico confidence sweep,viral,tm_score,,0

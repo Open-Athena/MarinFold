@@ -45,11 +45,22 @@ Cβ8 pilot cost $10.20; direct-structure pilot cost $14.18.
 The authorized follow-up budget is shared across all post-pilot arms: $100 total.
 Timing records are API wall times; pure model inference time is unavailable.
 
-## Larger Cβ8 round and interpretation
+## Larger Cβ8 round: 47 paired proteins
 
-The more promising Cβ8 setting is being expanded on disjoint hash-ordered targets.
-It retains the pilot's exact prompt, model routes, reasoning effort and 65k ceiling.
-107 eligible targets; 7pv5_A lacks the pinned reference bundle and is excluded before inference.
-The expanded cohort is reported separately from the length-stratified eight-protein pilot.
-Unknown model training exposure prevents a contamination-free generalization claim.
-One frontier response and the existing MarinFold/Helico sampling recipes are not compute matched.
+Completed 40 natural proteins and seven designs in the frozen hash order.
+Same Cβ8 prompt, routes, high reasoning and 65k ceiling as the pilot.
+Natural precision at L: GPT 0.153, Claude 0.265, MarinFold exp277 0.558.
+Natural R-precision: GPT 0.118, Claude 0.177, MarinFold exp277 0.398.
+Design precision at L: GPT 0.372, Claude 0.359, MarinFold exp277 0.715.
+GPT 47/47 usable; Claude 44/47. Three Claude token-limit failures count as zero.
+60 eligible expansion targets remain unmeasured; 7pv5_A was excluded before inference.
+
+## Final accounting and interpretation
+
+All follow-up stages: $90.058764 known charges plus $5.307176 reserved for unknown billing.
+Conservative total $95.365940 is below the shared $100 cap; no requests remain outstanding.
+The next frozen pair requires $5.304560, exceeding the $4.634060 remaining allowance.
+Initial pilot cost $7.798878 is in its separate $25 budget pool.
+All 158 canonical requests pass the frozen-payload, no-tools and target-split audit.
+Cβ8 is more favorable to frontier models, while MarinFold leads the matched comparisons.
+Unknown training exposure and different inference recipes prevent contamination-free or equal-compute claims.
