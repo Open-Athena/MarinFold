@@ -187,4 +187,4 @@ def native_message(message: dict, finish: str) -> tuple[dict, str]:
         return {"role": "assistant", "content": message.get("content") or "", "tool_calls": calls}, "tool_calls"
     if finish != "stop" or not isinstance(message.get("content"), str):
         raise ToolProtocolError("No usable final response")
-    return {"role": "assistant", "content": message["content"]}, "stop"
+    return {"role": "assistant", "content": text_submission(message["content"])}, "stop"

@@ -1,0 +1,8 @@
+stem,item,model,n_residues,n_pairs,mode,elapsed_seconds,model_load_seconds,total_seconds,model_nickname,runner_tag,gpu_name,gpu_total_memory_gb,gpu_compute_capability,hostname,platform,torch_version,timestamp_utc,api_wall_seconds_observed
+item-000,0,0,,,science_text_shell_v1,7.08286951854825,,28.165074214339256,panel-00,iris_sandbox_api_host,,,,api-client-0,linux,,2026-12-02T19:39:49.138188+00:00,7.08286951854825
+item-000,0,1,,,science_text_shell_v1,240.00530363619328,,246.70824275817722,panel-01,iris_sandbox_api_host,,,,api-client-0,linux,,2026-12-02T19:43:27.690260+00:00,240.00530363619328
+item-000,0,2,,,science_text_shell_v1,34.74400693178177,,48.1323156375438,panel-02,iris_sandbox_api_host,,,,api-client-0,linux,,2026-12-02T19:40:09.122338+00:00,34.74400693178177
+item-000,0,3,,,science_text_shell_v1,15.209523820318282,,39.51477104797959,panel-03,iris_sandbox_api_host,,,,api-client-0,linux,,2026-12-02T19:40:00.512327+00:00,15.209523820318282
+item-000,0,4,,,science_text_shell_v1,0.06054560001939535,,20.32595673110336,panel-04,iris_sandbox_api_host,,,,api-client-0,linux,,2026-12-02T19:40:09.475060+00:00,0.06054560001939535
+item-000,0,5,,,science_text_shell_v1,0,,18.53363208193332,panel-05,iris_sandbox_api_host,,,,api-client-0,linux,,2026-12-02T19:40:19.057627+00:00,0
+item-000,0,6,,,science_text_shell_v1,0,,10.263553609140217,panel-06,iris_sandbox_api_host,,,,api-client-0,linux,,2026-12-02T19:40:19.396952+00:00,0

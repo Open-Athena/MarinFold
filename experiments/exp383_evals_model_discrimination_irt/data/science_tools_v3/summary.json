@@ -1,0 +1,28 @@
+{
+  "capability_probe_intents": 0,
+  "carry_in_intents": 258,
+  "carry_in_known_cost_usd": "0.704668288",
+  "carry_in_unknown_reservations_usd": "0.718043980",
+  "conservative_dispatch_accounting_usd": "1.468439037",
+  "conservative_local_cost_usd": "0.03897526",
+  "conservative_total_study_cost_usd": "1.461687528",
+  "items": 31,
+  "known_cost_usd": "0.01145014",
+  "logical_cells": 496,
+  "matrix_physical_intents": 14,
+  "models": 16,
+  "observed_shared_key_usage_floor_usd": "0.722869937",
+  "physical_intents": 14,
+  "physical_receipts": 14,
+  "protocol_sha256": "31c61435f3bd390c64c3c5c637d449b032ba9c0bb2063e480ee37a0933d214b2",
+  "status_counts": {
+    "campaign_stopped": 2,
+    "episode_token_or_turn_limit": 1,
+    "graded": 2,
+    "provider_error": 1,
+    "transport_uncertain": 1,
+    "unattempted": 489
+  },
+  "training_approved": false,
+  "unknown_reservations_usd": "0.02752512"
+}

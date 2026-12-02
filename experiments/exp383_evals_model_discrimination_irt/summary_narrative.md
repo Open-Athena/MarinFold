@@ -70,6 +70,13 @@ All 31 live positive/negative controls and both tool/submission transports pass;
 496-cell v3 matrix stays separate; combined prior $1.423 exposure and original billing baseline remain charged.
 Gate tests usable delivery, not correctness: valid wrong answers count as usable grades.
 
+## API routing qualification (v4)
+One provider advertised tool_choice but rejected the required enum; use standard auto with unchanged model/provider routes.
+Public-data tool-schema probes: 12 HTTP 200 and one explicit upstream shared-pool 429; all costs/unknowns retained.
+No task observations are inferred from these capability probes.
+Retain byte-verified working-directory aliases, explicit submission channels and 31-task/16-route matrix.
+Every prior qualification remains separate; combined prior $1.462 exposure stays within the single study cap.
+
 ## Interpretation and limits
 Sparse calibration/replay machinery works, but this is too easy a bank for decisive rank discrimination.
 Post-hoc parsing results are not a preregistered primary analysis; resamples are not independent fresh responses.

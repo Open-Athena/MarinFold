@@ -277,6 +277,17 @@ submission transports pass live qualification. The 496-cell v3 matrix is separat
 from both superseded qualification phases; **all prior $1.423 conservative
 exposure is carried into the original study budget**.
 
+## API-routing-qualified run (v4)
+
+[SCIENCE_TOOLS_V4.md](SCIENCE_TOOLS_V4.md) records the final routing correction:
+use standard native `tool_choice=auto` because one pinned route rejects the
+`required` enum despite advertising the parameter. All 13 native routes pass a
+real public-data routing probe (12 HTTP 200; one explicit upstream shared-pool
+429), with costs reserved and counted separately from task observations. The
+verified workspace and submission-channel fixes are retained. The 496-episode
+matrix is separate from all earlier qualifications, whose full exposure remains
+charged to the same study ceiling.
+
 ## Reproduction
 
 See [RUNBOOK.md](RUNBOOK.md). Collection, analysis and plotting are separate

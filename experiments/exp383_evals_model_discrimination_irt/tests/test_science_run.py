@@ -118,7 +118,7 @@ def test_native_tools_and_reasoning_linkage_survive_next_request(science, tmp_pa
             assert second.message["content"] == '{"answer":42}' and cell.tool_calls == 1
             assert bodies[0]["tools"][:-1] == options()["tools"]
             assert bodies[0]["tools"][-1]["function"]["name"] == "submit_answer"
-            assert bodies[0]["tool_choice"] == "required"
+            assert bodies[0]["tool_choice"] == "auto"
             assert bodies[1]["messages"][-2]["reasoning_details"][0]["text"] == "private reasoning"
             assert ledger.summary()["physical_intents"] == 2
 

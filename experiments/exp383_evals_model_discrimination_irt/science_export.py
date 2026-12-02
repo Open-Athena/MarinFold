@@ -171,6 +171,9 @@ def export(root: Path, output: Path) -> dict:
                     held += Decimal(reserve)
                 else:
                     known += Decimal(actual)
+    for attempt in physical:
+        attempt["attempt_kind"] = "capability_probe" if attempt["item"] >= len(cohort) else "task_episode"
+    probe_intents = sum(r["attempt_kind"] == "capability_probe" for r in physical)
     for timing in timings:
         requests = [r for r in physical if r["item"] == timing["item"] and r["model"] == timing["model"]]
         observed = sum(r["elapsed_seconds"] for r in requests if r["elapsed_seconds"] is not None)
@@ -186,6 +189,8 @@ def export(root: Path, output: Path) -> dict:
         "logical_cells": len(observations),
         "physical_intents": intents,
         "physical_receipts": receipt_count,
+        "capability_probe_intents": probe_intents,
+        "matrix_physical_intents": intents - probe_intents,
         "known_cost_usd": str(known),
         "carry_in_intents": carry_intents,
         "carry_in_known_cost_usd": str(carry_known),

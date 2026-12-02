@@ -148,7 +148,9 @@ def prepare(args: argparse.Namespace) -> None:
     write_once(args.root / "panel.json", canonical(panel))
     parent_hash = snapshot_parent(args.parent, args.root)
     protocol = {
-        "profile": "science_tools_v3",
+        "profile": "science_tools_v4",
+        "native_tool_choice": "auto",
+        "api_capability_probes": "one public synthetic submission per native route; charges included, not task observations",
         "code_sha256": sha(Path(__file__).read_bytes()),
         "code_hashes": code_hashes(),
         "native_commit": NATIVE_COMMIT,
@@ -440,7 +442,7 @@ class Cell:
         }
         if model["tool_transport"] == "native":
             body["tools"] = [*request.options["tools"], SUBMIT_TOOL]
-            body["tool_choice"] = "required"
+            body["tool_choice"] = "auto"
         name = f"i{self.item:03d}_m{m:02d}_t{t:02d}.json"
         write_once(self.root / "requests" / name, canonical(body))
         start = time.monotonic()
@@ -560,12 +562,93 @@ class Cell:
         )
 
 
+async def probe(args: argparse.Namespace) -> None:
+    """Qualify actual API tool routing on public dummy data, not private task outcomes."""
+    protocol, cohort, panel = validate_frozen(args.root)
+    keys = set(re.findall(r"\bsk-or-v1-[A-Za-z0-9_-]+", (Path.home() / ".openrouter").read_text()))
+    if len(keys) != 1:
+        raise ValueError("Expected one credential")
+    key = keys.pop()
+    ledger = seed_ledger(args.root, protocol)
+    stop = threading.Event()
+    rows = []
+    async with httpx.AsyncClient(
+        headers={"Authorization": "Bearer " + key}, timeout=httpx.Timeout(180.0, connect=15.0)
+    ) as client:
+        usage, _ = await key_state(client)
+        baseline = ledger.baseline(usage, sha(key.encode()))
+        for model in panel:
+            if model["tool_transport"] != "native":
+                continue
+            i = len(cohort) + model["ordinal"]
+            cell = Cell(args.root, i, model, client, ledger, baseline, stop)
+            request = ModelRequest(
+                (
+                    {
+                        "role": "user",
+                        "content": 'This is a public API capability check. Call submit_answer with answer equal to {"probe":true}. No shell execution is needed.',
+                    },
+                ),
+                {
+                    "tools": [
+                        {
+                            "type": "function",
+                            "function": {
+                                "name": "shell",
+                                "description": "Shell tool",
+                                "parameters": {
+                                    "type": "object",
+                                    "properties": {"command": {"type": "string"}},
+                                    "required": ["command"],
+                                },
+                            },
+                        }
+                    ]
+                },
+            )
+            failure = None
+            try:
+                await cell(request)
+            except (RuntimeError, ValueError, httpx.HTTPError) as error:
+                failure = type(error).__name__
+            receipt = json.loads((args.root / "receipts" / f"i{i:03d}_m{model['ordinal']:02d}_t00.json").read_bytes())
+            payload = receipt.get("payload") or {}
+            error = payload.get("error") or {}
+            metadata = error.get("metadata") or {}
+            accepted = receipt["http_status"] == 200 or (
+                receipt["http_status"] == 429 and metadata.get("limit_source") == "upstream_provider_shared_pool"
+            )
+            rows.append(
+                {
+                    "model": model["ordinal"],
+                    "http_status": receipt["http_status"],
+                    "routing_accepted": accepted,
+                    "status": receipt["status"],
+                    "failure_class": failure,
+                }
+            )
+            if not accepted or stop.is_set():
+                break
+    passed = len(rows) == sum(m["tool_transport"] == "native" for m in panel) and all(
+        r["routing_accepted"] for r in rows
+    )
+    write_once(
+        args.root / "api_probe.json",
+        canonical({"passed": passed, "routes": rows, "task_observations": 0, "charges_included": True}),
+    )
+    if not passed:
+        raise RuntimeError("API capability gate failed; do not dispatch tasks")
+    print("Native API route probes accepted; no task observations collected", flush=True)
+
+
 async def run(args: argparse.Namespace) -> None:
     """Run a staged, fresh amended matrix; stop rather than exceeding shared total cap."""
     protocol, cohort, panel = validate_frozen(args.root)
     checks = json.loads((args.root / "sandbox_check.json").read_bytes())
     if checks["all_tasks"] != len(cohort) or not checks["positive_negative_controls"]:
         raise ValueError("Preflight incomplete")
+    if not json.loads((args.root / "api_probe.json").read_bytes())["passed"]:
+        raise ValueError("API routing preflight incomplete")
     key_text = (Path.home() / ".openrouter").read_text()
     keys = set(re.findall(r"\bsk-or-v1-[A-Za-z0-9_-]+", key_text))
     if len(keys) != 1:
@@ -744,7 +827,7 @@ async def run(args: argparse.Namespace) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("mode", choices=("prepare", "check", "run"))
+    parser.add_argument("mode", choices=("prepare", "check", "probe", "run"))
     parser.add_argument("--root", type=Path, required=True)
     parser.add_argument("--source", type=Path)
     parser.add_argument("--quotes", type=Path)
@@ -764,6 +847,12 @@ def main() -> None:
             raise ValueError("Private controller and concurrency 1..4 required")
         if args.mode == "check":
             asyncio.run(check(args))
+        elif args.mode == "probe":
+            with (args.root / "probe_owner.lock").open("x") as f:
+                f.write(str(os.getpid()))
+                f.flush()
+                os.fsync(f.fileno())
+                asyncio.run(probe(args))
         else:
             with (args.root / "owner.lock").open("x") as f:
                 f.write(str(os.getpid()))
