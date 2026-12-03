@@ -147,7 +147,25 @@ complete. A graceful operator stop adjusted the already allowed worker fanout
 from3 to4; stop-affected episodes remain explicitly missing. All796 recorded
 owned IDs were terminal; run3 admitted only1,121 untouched allocations. There is
 no model/route/task/decoding/grade/allocation/budget change or started-cell replay.
-Collection continues at concurrency4. Original owner/final, control-diagnostic,
-review and scheduler-launcher hashes remain auditable.
+Original owner/final, control-diagnostic, review and scheduler-launcher hashes
+remain auditable.
+
+A later actor closure stopped run3 at320 records; after928 owned IDs were terminal,
+run4 admitted only1,000 untouched cells. Another exact closed-actor case stopped
+run4 at343. A reviewed scheduler admission refinement preserves the original
+`episode`/`Cell`/task/grade/token/financial code, but gives each episode its own
+stop event: an exact two-link closed actor during advance stays an infrastructure-
+missing trial without cancelling healthy parallel episodes. It never replays it.
+
+Run5 conservatively stopped at368 on a different OCI command-output transport
+failure. After987 owned IDs were terminal, a second explicitly reviewed signature
+was added: typed `GuestHelperFailed`, OCI exec126, sandbox control-server connection
+refused during advance. Both known backend-loss cases stay unscored/missing.
+All other fatal events, including billing/identity/unknown errors, stop globally;
+more than3 isolated backend losses in a recent20-episode window also stop globally.
+This is an admission/error-isolation refinement for the remaining952 allocations,
+not a task/MDP/reward/budget change or paid retry. Original scores are not relabeled.
+`science_expansion_scheduler.py` records immutable coordinator/review/protocol/
+pending hashes and per-failure missingness audits. Collection continues at4 workers.
 Public progress lives in `data/science_expansion100_v1/`; see `analysis_plan.json`
 and `calibration_anchors.json` for the pre-expansion statistical freeze.
