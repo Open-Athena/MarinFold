@@ -1,0 +1,36 @@
+import importlib
+from collections import deque
+
+import pytest
+
+
+def test_only_exact_unscored_advance_closure_is_isolated() -> None:
+    pytest.importorskip("rolloutengine", reason="Requires pinned native environment")
+    module = importlib.import_module("science_expansion_scheduler")
+    record = {
+        "status": "infrastructure_failure",
+        "failure_class": "GradedRolloutInterrupted",
+        "reward": None,
+        "full_pass": None,
+    }
+    chain = [
+        {"class": "GradedRolloutInterrupted", "detail": "Rollout interrupted during advance"},
+        {"class": "MachineTerminated", "detail": "Machine is closed"},
+    ]
+    assert module.isolated_actor_closed(record, chain)
+    assert not module.isolated_actor_closed({**record, "status": "ledger_failure"}, chain)
+    assert not module.isolated_actor_closed({**record, "reward": 0.0}, chain)
+    assert not module.isolated_actor_closed(record, chain + [{"class": "ConnectError", "detail": "unknown"}])
+    assert not module.isolated_actor_closed(
+        record, [{**chain[0], "detail": "Rollout interrupted during grade"}, chain[1]]
+    )
+
+
+def test_four_clustered_closures_stop_even_in_first_four_trials() -> None:
+    pytest.importorskip("rolloutengine", reason="Requires pinned native environment")
+    module = importlib.import_module("science_expansion_scheduler")
+    assert not module.closure_rate_stop(deque([True, False, True, False, True], maxlen=20))
+    assert module.closure_rate_stop(deque([True] * 4, maxlen=20))
+    window = deque([True] * 4, maxlen=20)
+    window.extend([False] * 20)
+    assert not module.closure_rate_stop(window)
