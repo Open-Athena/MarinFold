@@ -512,6 +512,45 @@ Before admitting production forks, the remaining gates are:
 
 ## Results
 
+### Both GPU runs training; new raw 37B evaluation — December 3
+
+Checked at **14:51 UTC (09:51 EST)**. Raw reached **37,526,963,713 tokens /
+step 236195** and prompted **13,965,175,437 / step 300742**, advancing
+**1.219B / 0.383B tokens** since yesterday. Both tasks are actively running on
+eight H100s each, toward unchanged 100B additional-token targets. Preemptions
+rose to **172 / 183** (35 / 47 since yesterday), with zero application failures;
+both current allocations have lasted about 2 hours 45 minutes. Preserve the
+existing progressing dispatches. Today's fleet snapshot succeeds and reports
+19 free of 512 H100s; no placement or training-code change was made.
+
+Complete local recovery checkpoints were independently verified at raw
+**step 236177 / 37.522201093B** and prompted **step 300732 / 13.964580418B**:
+20 nonempty objects each, including tokenizer, indexed model weights and all
+eight optimizer shards. Both evaluators are running and caught up.
+
+| Format | Evaluated phase tokens | Step | All R-precision | Long R-precision |
+| --- | ---: | ---: | ---: | ---: |
+| contacts-v1, new | 37,000,184,826 | 233802 | 0.41568 | 0.38775 |
+| Prompted, unchanged | 13,000,034,526 | 281211 | 0.37417 | 0.34410 |
+| Current default: exp277 1.5B | — | 266344 | 0.55375 | 0.53802 |
+
+Raw changes by **+0.00223 all / −0.00067 long** from 36B: effectively tied at
+the evaluator's approximate 0.005 resolution. Prompted has not reached its 14B
+evaluation milestone. Next evaluations are **raw 38B / prompted 14B**. The
+default-model dotted reference was rechecked against today's registry.
+
+All **50 periodic checkpoints** validate against the same 97 eval-val proteins
+and 100 terminated rollouts per protein: **4,850 timing rows, 97,000 metric rows,
+496 worker provenance files**. The updated curve contains 54 total
+pilot/interim/periodic points. Raw viral/nonviral all-range means are now
+**0.37217 / 0.41855** (6 / 91 proteins); prompted remains **0.29692 / 0.37927**.
+Eval-test remains untouched. An exact expanded-corpus sequence-KNN null is still
+unavailable, and equal native-token counts do not imply equal protein exposure.
+
+TPU production remains absent from W&B, with no new attempt after the recorded
+a10 memory failure. The memory repair and regional periodic evaluator remain
+unfinished.
+
 ### Both GPU runs advancing; raw 36B and prompted 13B evaluated — December 2
 
 At **13:12 UTC (08:12 EST)**, raw reached **36,307,928,721 tokens / step 229688**
