@@ -118,7 +118,10 @@ Original31 observations, historical shakedowns and new100 results remain separab
 
 `science_expansion.py` runs freeze/check/run in the pinned native environment.
 `science_expansion_export.py` emits anonymous cell/status/timing counters, fixed
-allocation roles and planned missingness. Raw task/reference text, source/provider
+allocation roles and planned missingness. `science_expansion_analysis.py` implements
+the frozen candidate-only sparse replay and reserved-reference scoring; it refuses
+to declare completed prospective validation while allocated cells remain
+unattempted/incomplete. A secondary full131 fit is never a primary selector input. Raw task/reference text, source/provider
 IDs, worker endpoints, credentials and arbitrary exceptions remain private.
 
 All tasks remain provisional: controls/adversarial/native acceptance are not
@@ -127,7 +130,11 @@ held-out inputs/outcomes are used. No automatic merge or further paid expansion.
 
 ## Current state
 
-Final100-item intake frozen, no new inference yet. Complete live qualification,
-then the paid delivery gate, must pass before the remaining allocation runs.
+All100 final items passed live positive/negative controls and actual shell/input/
+submission/isolation checks with zero inference. Original31 anchors/analysis plan
+were frozen before paid admission. The first paid wave passed the delivery-only
+gate with8 usable grades across14 respondents and2 usable reserved-reference
+models; correctness was not used. Collection is now running at concurrency3.
+Missing/truncated/limited/uncertain first-wave outcomes are retained, not replayed.
 Public progress lives in `data/science_expansion100_v1/`; see `analysis_plan.json`
 and `calibration_anchors.json` for the pre-expansion statistical freeze.
