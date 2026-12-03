@@ -17,12 +17,23 @@ def test_only_exact_unscored_advance_closure_is_isolated() -> None:
         {"class": "GradedRolloutInterrupted", "detail": "Rollout interrupted during advance"},
         {"class": "MachineTerminated", "detail": "Machine is closed"},
     ]
-    assert module.isolated_actor_closed(record, chain)
-    assert not module.isolated_actor_closed({**record, "status": "ledger_failure"}, chain)
-    assert not module.isolated_actor_closed({**record, "reward": 0.0}, chain)
-    assert not module.isolated_actor_closed(record, chain + [{"class": "ConnectError", "detail": "unknown"}])
-    assert not module.isolated_actor_closed(
+    assert module.isolated_backend_failure(record, chain)
+    assert not module.isolated_backend_failure({**record, "status": "ledger_failure"}, chain)
+    assert not module.isolated_backend_failure({**record, "reward": 0.0}, chain)
+    assert not module.isolated_backend_failure(record, chain + [{"class": "ConnectError", "detail": "unknown"}])
+    assert not module.isolated_backend_failure(
         record, [{**chain[0], "detail": "Rollout interrupted during grade"}, chain[1]]
+    )
+    oci = [
+        chain[0],
+        {
+            "class": "GuestHelperFailed",
+            "detail": "Iris command failed (126): OCI runtime exec failed: connecting to control server at PID 123: connection refused",
+        },
+    ]
+    assert module.isolated_backend_failure(record, oci)
+    assert not module.isolated_backend_failure(
+        record, [chain[0], {"class": "GuestHelperFailed", "detail": "arbitrary grader failure"}]
     )
 
 

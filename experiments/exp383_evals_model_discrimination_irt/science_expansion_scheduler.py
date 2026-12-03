@@ -1,8 +1,8 @@
-"""Narrow scheduler admission amendment: isolate known closed-actor trials.
+"""Narrow scheduler admission amendment: isolate reviewed backend-loss trials.
 
 The frozen v4 Cell, native episode/spec/grading code, limits and financial ledger
-are unchanged. Every old/new intent is nonreplayable. An EXACT two-link closed
-actor during advance remains an infrastructure-missing episode, never a zero.
+are unchanged. Every old/new intent is nonreplayable. Exact closed-actor and
+OCI-exec126 control-server-refused cases stay infrastructure-missing, never zero.
 Only that independently leased trial ends; healthy concurrent trials continue.
 All other fatal signals and a high local closure rate still stop globally.
 """
@@ -30,18 +30,28 @@ from science_expansion import ACTIVE, episode, validate
 from science_run import NATIVE_COMMIT, ToolFactory, engine_for, key_state, seed_ledger
 
 
-def isolated_actor_closed(record: dict, chain: list[dict]) -> bool:
-    """Allow only the observed exact worker-closure shape, never generic errors."""
+def isolated_backend_failure(record: dict, chain: list[dict]) -> bool:
+    """Allow only reviewed typed/signature-matched loss, never generic errors."""
+    if (
+        record["status"] != "infrastructure_failure"
+        or record["failure_class"] != "GradedRolloutInterrupted"
+        or record["reward"] is not None
+        or record["full_pass"] is not None
+        or len(chain) != 2
+        or chain[0]["class"] != "GradedRolloutInterrupted"
+        or chain[0]["detail"] != "Rollout interrupted during advance"
+    ):
+        return False
+    backend = chain[1]
+    if backend["class"] == "MachineTerminated":
+        return backend["detail"] == "Machine is closed"
+    if backend["class"] != "GuestHelperFailed":
+        return False
+    detail = backend["detail"]
     return (
-        record["status"] == "infrastructure_failure"
-        and record["failure_class"] == "GradedRolloutInterrupted"
-        and record["reward"] is None
-        and record["full_pass"] is None
-        and len(chain) == 2
-        and chain[0]["class"] == "GradedRolloutInterrupted"
-        and chain[0]["detail"] == "Rollout interrupted during advance"
-        and chain[1]["class"] == "MachineTerminated"
-        and chain[1]["detail"] == "Machine is closed"
+        detail.startswith("Iris command failed (126): OCI runtime exec failed:")
+        and "connecting to control server at PID " in detail
+        and "connection refused" in detail
     )
 
 
@@ -77,7 +87,7 @@ async def run_remaining(args: argparse.Namespace) -> None:
         "episode_replays": 0,
         "grade_relabeling": False,
         "core_task_mdp_decoding_token_financial_policy_changes": False,
-        "admission_refinement": "Exact closed actor during advance ends only its own trial. No reward/label. Global stop for all other fatal events or >3 closures in recent20 episodes (including partial initial window).",
+        "admission_refinement": "Only exact closed-actor or OCI-exec126 control-server-refused failures during advance end that trial. No reward/label/replay. All other fatal events or >3 backend losses in recent20 episodes stop globally.",
         "concurrency": args.concurrency,
         "timestamp": time.time(),
     }
@@ -130,11 +140,11 @@ async def run_remaining(args: argparse.Namespace) -> None:
                 if local_stop.is_set() and not global_stop.is_set():
                     path = root / "failures" / f"i{i:03d}_m{m:02d}.json"
                     chain = json.loads(path.read_bytes())["chain"] if path.exists() else []
-                    closed = isolated_actor_closed(r, chain)
+                    closed = isolated_backend_failure(r, chain)
                     if closed:
                         isolated += 1
                         write_once(
-                            root / "isolated_closed_audits" / f"i{i:03d}_m{m:02d}.json",
+                            root / "isolated_backend_audits" / f"i{i:03d}_m{m:02d}.json",
                             canonical(
                                 {
                                     "item": i,
@@ -160,7 +170,7 @@ async def run_remaining(args: argparse.Namespace) -> None:
                             "completed": len(list((root / "episodes").glob("*.json"))),
                             "target": p["logical_cells"],
                             "status": r["status"],
-                            "isolated_closed_trials": isolated,
+                            "isolated_backend_trials": isolated,
                             "global_stop": global_stop.is_set(),
                             **ledger.summary(),
                         }
@@ -188,7 +198,7 @@ async def run_remaining(args: argparse.Namespace) -> None:
                     "stopped": global_stop.is_set(),
                     "completed": len(list((root / "episodes").glob("*.json"))),
                     "target": p["logical_cells"],
-                    "isolated_closed_trials": isolated,
+                    "isolated_backend_trials": isolated,
                     **ledger.summary(),
                 }
             ),
