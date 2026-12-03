@@ -1,12 +1,12 @@
 ---
 marinfold_experiment:
   issue: 385
-  title: 'exp: tool-free frontier models on FoldBench'
+  title: 'exp: tool-free frontier and Coatl-1 models on FoldBench'
   kind: evals
   branch: codex/exp385-frontier-foldbench
 ---
 
-# exp: tool-free frontier models on FoldBench
+# exp: tool-free frontier and Coatl-1 models on FoldBench
 
 [Issue #385](https://github.com/Open-Athena/MarinFold/issues/385).
 
@@ -16,6 +16,9 @@ How accurately can OpenAI and Anthropic reasoning models predict protein contact
 and three-dimensional Cα structures from sequence, with no tools or lookup?
 Compare native-packing contacts, conventional Cβ8 contacts and direct structures
 on the same FoldBench proteins against MarinFold and MarinFold+Helico references.
+The December 3 extension adds the biological language model Coatl-1 to the same
+frozen comparison, using its native structure-generation interface and a separate
+direct top-L/2 contact-list arm.
 
 ## Protocol
 
@@ -445,7 +448,7 @@ regenerated sequence-only payloads, confirms the returned model/provider identit
 checks tool/plugin/fallback restrictions and timing coverage, and verifies that
 the 47 expansion targets are exactly the permitted hash-order prefix. There are
 168 physical requests including the two unknown-cost service failures and eight
-free gateway rejections. No eval-test target is submitted or scored. All 40 local
+free gateway rejections. No eval-test target is submitted or scored. All 53 local
 tests pass; Ruff and the targeted Pyrefly checks pass. The structural scorer also
 passes rigid-transform, partial-prefix and unresolved-tail checks.
 `data/integrity_audit.json` records the final request and accounting checks.
@@ -455,15 +458,269 @@ published in the [public artifact archive](https://huggingface.co/buckets/open-a
 `data/publication_manifest.json` records its exact file list and SHA-256.
 The publisher verifies an anonymous download against that checksum.
 
+## Coatl-1 extension (December 3)
+
+[Coatl-1](https://huggingface.co/Recension/Coatl-1) is a 2.89B-parameter
+biological language model, rather than a general-purpose frontier model.
+This comparison pins weights, tokenizer and Recension's inference engine to
+revision `f479fd5eee0bde941bcf6ba5b76d3cc308556dd4`. All file hashes,
+55 target identities and request hashes were frozen before inference in
+`data/coatl_protocol.json`. The targets are exactly the existing eight-protein
+pilot plus the 47-protein contact expansion; no eval-test proteins are added.
+Inference runs locally in bfloat16 on one RTX A5000 and adds no OpenRouter charge.
+
+The [released engine](https://huggingface.co/Recension/Coatl-1/blob/f479fd5eee0bde941bcf6ba5b76d3cc308556dd4/engine/README.md)
+supports native internal-coordinate generation with a sequence-dependent grammar.
+We use that interface: final-channel chat with reasoning disabled, temperature
+0.6, top-k 50, top-p 1, seed 42, one sample per target, and a ceiling of 40L+32
+tokens. These are the engine's default sampling settings, with a length-based
+ceiling sufficient for its structure grammar. The prompt supplies the anonymous
+full sequence and explicitly forbids tools, lookup and code execution. The local
+engine has no tool executor and reads no reference structures. Its grammar
+enforces residue identities, field counts, 10-degree angle bins and terminal
+missing values; it does not choose the angle predictions. No quality retries,
+reference-based selection, relaxation or learned external folding model are used.
+
+One input, design `5sbj_A`, contains `X` at both ends. The released constraint
+rejects this sequence. A documented input-support amendment, frozen before
+generation on that target, uses unconstrained final-channel chat with the same
+sequence, prompt and sampling. No amino acid is substituted or removed.
+`data/coatl_protocol_amendment.json` records this exception. Its output is scored
+under the same complete-sequence contract, and a malformed or truncated answer
+receives zero bounded accuracy. It is not silently removed from any comparison.
+
+The native output is decoded as phi, psi, omega, Cprev-N-CA, N-CA-C and
+CA-C-Nnext angles, followed by residue-specific chi angles. Backbone bond lengths
+are fixed at N-CA 1.458 Å, CA-C 1.525 Å and C-N 1.329 Å. Independent Biopython
+measurements verify torsion signs, bond angles, residue indexing and chirality.
+Raw chi predictions are retained, but this experiment scores the reconstructed
+backbone rather than claiming an all-atom reconstruction. These results evaluate
+this documented decoder of the native format; they are not a reproduction of
+Recension's separate folding benchmark pipeline. Structure metrics use
+the **same pinned Helico scorer and exact reference atom mapping** as the
+frontier pilot. The original GPT/Claude score CSV is byte-for-byte unchanged
+after factoring out the shared reference mapping.
+
+A scorer-only round-trip check demonstrates an important representation limit.
+For the fully resolved 38- and 761-residue pilot backbones, reconstruction from
+**unrounded reference angles** with these fixed bond lengths gives TM-scores
+0.9996 and 0.9995. Rounding those same angles to the native grammar's 10-degree
+bins lowers TM-score to 0.6497 and 0.3380, respectively; the long target's Cα RMSD
+is then 24.0 Å. These are reference-derived diagnostics, **not predictions or
+mathematical upper bounds**. They show that accumulation of discretization error
+is material, especially for longer chains. No reference angles enter inference,
+and no model output is corrected using them. The CSV and generating script are
+`data/coatl_reference_roundtrip.csv` and `check_coatl_roundtrip.py`. Direct contact
+prediction avoids this particular coordinate-decoding problem.
+
+For contacts, a predicted pseudo-Cβ is reconstructed from N/CA/C using the
+[ProteinMPNN expression](https://github.com/dauparas/ProteinMPNN/blob/main/protein_mpnn_utils.py#L881-L884),
+with Cα for glycine. Pairs are ranked by inverse predicted distance. Ground truth
+remains **actual observed Cβ within 8 Å**, with Cα for glycine and separation ≥6;
+no virtual atoms are introduced into the reference. Thus the same contact metric
+is applied to a different output pipeline: structure-derived distances for Coatl,
+explicit ranked pairs for GPT/Claude, and frozen native-contact scores for MarinFold.
+The requested **top-floor(L/2) precision** comparison is reported for this native
+output pipeline on both Cβ8 and native-packing truth. The latter retains the same
+predicted distance ranking; it does not reconstruct pyconfind packing degrees.
+This provides a contact comparison that does not depend on Coatl following a
+contact-list JSON instruction. Long-range results (separation ≥24), precision at
+L and L/5, and R-precision are retained in the per-protein and summary CSVs.
+The structure-constrained output format and inference compute are not matched
+to the frontier models' Cartesian JSON format and reasoning budgets.
+
+Recension's published [**FoldingBench**](https://recension.ai/posts/foldingbench/)
+is a different, 30-protein benchmark using
+50–100-residue targets and a composite score. Its reported score and training-set
+homology exclusion do not establish performance or decontamination on our
+**FoldBench** cohort. Coatl's exposure to these particular FoldBench structures
+is unverified. The `coatl_contact_by_length.csv` and `coatl_structure_by_length.csv`
+tables add a descriptive length breakdown, including 50–100 residues. These are
+post-hoc strata of the fixed cohort, not a reproduction of Recension's benchmark
+or a newly selected headline cohort. The previously documented full-sequence versus parsed
+reference-chain input difference for Helico also remains.
+
+The full reference audit identifies nine expansion proteins whose frozen Helico
+Cα selector also includes nonprotein atoms named `CA` (for example, an atom of
+the FLC ligand in `8bgb_A`). `data/coatl_structure_reference_exclusions.csv`
+lists them. Those targets are excluded for **both** predictors from the auxiliary
+expanded 3D comparison, leaving 31 natural proteins and seven designs; the
+original eight-protein structure pilot is unchanged. All 55 proteins remain in
+the contact comparisons. This is a reference-compatibility exclusion, independent
+of Coatl's predictions or accuracy, rather than a model-output failure.
+
+Reproduction uses `prepare_coatl.py` to download and verify the pinned files;
+`run_coatl.py` runs with the `coatl` dependency extra and the downloaded
+`engine/src` on `PYTHONPATH`, with `HF_HUB_OFFLINE=1`. `score_coatl_structure.py`
+runs in the pinned Helico environment, and `analyze_coatl.py` joins the frozen
+comparisons and builds the plots. Per-protein inference wall time, shared model
+and engine setup time, concurrency, token counts and worker metadata are in
+`data/coatl_timings.csv`. `total_seconds` includes shared model setup plus the
+input's inference and output handling; `request_total_seconds` excludes shared
+setup. Shared load time is not paid again for every input and should not be
+summed across rows. Inference wall time includes contention with concurrent inputs.
+The first two direct-contact smoke requests (`7t9r_A`, both definitions) also ran
+concurrently with part of the native-structure run on the same GPU; the remaining
+direct requests started after the structure worker exited. These are observed
+wall times, not isolated GPU throughput measurements.
+Raw requests, token IDs, native angle text and decoded coordinates are included
+in the public archive built by `publish_to_hf.py`.
+
+### Native-output contact and structure results
+
+All **55 native structure requests are complete**: 54 satisfy the full-sequence
+contract. The unconstrained `5sbj_A` output truncates and counts as zero; there
+are no unresolved infrastructure failures. These are protein means, with the
+original pilot and disjoint expansion kept separate.
+
+| Cohort | n | Cβ8 P@L/2: Coatl | Cβ8 P@L/2: MarinFold | Native P@L/2: Coatl | Native P@L/2: MarinFold |
+|---|---:|---:|---:|---:|---:|
+| Natural pilot | 6 | 0.1892 | 0.6493 | 0.0902 | 0.5916 |
+| Design pilot | 2 | 0.1463 | 0.7163 | 0.0368 | 0.6949 |
+| Natural expansion | 40 | 0.1150 | 0.6911 | 0.0506 | 0.6910 |
+| Design expansion | 7 | 0.1987 | 0.8528 | 0.1113 | 0.8513 |
+
+These top-L/2 scores use separation ≥6 and identical resolved candidate pairs.
+On the natural expansion, the paired Coatl-minus-MarinFold Cβ8 difference is
+−0.5761 (95% protein bootstrap interval [−0.6357, −0.5104]). Restricting to
+**long-range pairs, separation ≥24**, gives Cβ8 P@L/2 of 0.0497 versus 0.6102.
+The four natural expansion proteins of length 50–100 give 0.1376 versus 0.5518;
+that small post-hoc stratum does not reverse the observed ordering. The single
+70-residue design in that length band gives 0.7143 versus 0.9429.
+
+![Top-L/2 conventional contacts from native Coatl structures](plots/coatl_top_contacts_cb8.png)
+![Top-L/2 contacts scored against native packing truth](plots/coatl_top_contacts_native.png)
+![Coatl added to the original precision-at-L comparison](plots/coatl_contacts.png)
+
+| Structure cohort | n | Coatl TM-score | MarinFold+Helico confidence sweep TM-score |
+|---|---:|---:|---:|
+| Natural pilot | 6 | 0.2401 | 0.6973 |
+| Design pilot | 2 | 0.2590 | 0.9525 |
+| Natural expansion, compatible references | 31 | 0.2412 | 0.7421 |
+| Design expansion | 7 | 0.2695 | 0.9074 |
+
+As an input-support sensitivity check, excluding the single `X`-containing design
+from **both** models leaves six expansion designs: Cβ8 P@L/2 is 0.2319 versus
+0.8283, and TM-score is 0.3144 versus 0.9434. Natural-protein results are unchanged.
+The `coatl_contact_supported_inputs.csv` and `coatl_structure_supported_inputs.csv`
+tables preserve this separately from the primary all-input comparison.
+
+The original eight-protein pilot remains the directly matched comparison with
+GPT/Claude structures; no frontier 3D expansion was run. All nine incompatible
+expansion references are excluded symmetrically as described above. Full metrics,
+paired intervals and per-protein observations are retained in the Coatl CSVs.
+
+![Coatl and the frozen structure baselines](plots/coatl_structures.png)
+![Every original-pilot Coatl structure overlaid on its reference](plots/coatl_structure_traces.png)
+
+### Auxiliary direct top-L/2 contact-list prompting
+
+The additional user-requested arm asks Coatl for a ranked list of **floor(L/2)
+contact pairs directly from sequence**. No coordinates, generated structures or
+other model outputs are supplied. Both contact definitions are tested with
+separate prompts: conventional Cβ8 and the canonical native-packing definition.
+The 110 requests cover the same 55 proteins and are frozen in
+`data/coatl_direct_protocol.json` before direct-contact generation. `X` residues
+are preserved; no structure grammar is used in this arm.
+
+This tests transfer of the frontier contact-list instruction, including its
+numbered sequence blocks, to Coatl. It is an auxiliary instruction-following
+experiment, not the model's native structure interface. Its reasoning budget and
+prompt have not been optimized for Coatl. For a comparison using Coatl's released
+folding interface, use the native-output contact table above; do not interpret
+contact-list formatting failures alone as a measure of folding ability.
+
+Coatl uses its native analysis channel with Recension's reasoning-cap mechanism:
+up to 4,096 reasoning tokens, followed by a separately budgeted final answer of
+at most 16L+1,024 tokens. Sampling remains temperature 0.6, top-k 50, top-p 1,
+seed 42, one sample per target/definition. The released cap forces a transition
+to the final channel if reasoning reaches its limit. All reasoning and final
+token IDs are retained. There is no tool executor, contact grammar, format-repair
+call or retry based on output quality. Optional Markdown fences around the JSON
+are accepted; within the first L/2 entries, invalid or duplicate pairs are audited
+and removed without refilling from excess output.
+
+A separately labeled **post-hoc permissive-extraction sensitivity** was defined
+after 74 direct requests had finished. It scans only final-channel text for
+complete square-bracket integer pairs, even in malformed or truncated JSON. It
+keeps the first floor(L/2) matches before validation, applies the same index and
+separation rules, removes duplicates without refilling, and gives no credit for
+empty or unresolved slots. It does not inspect reasoning, repair unfinished
+pairs, invoke the model again or use reference information in extraction.
+Because it does not interpret surrounding prose, an illustrative pair can be
+included; this is deliberately a permissive sensitivity, not the strict answer
+contract. `data/coatl_permissive_extraction_protocol.json` records its definition,
+timing and extractor hash. The primary frozen scoring remains unchanged.
+
+Primary comparisons are **precision at L/2 on sequence separation ≥6**, using
+the same resolved residue pairs and exp89 metric implementation for Coatl and
+the frozen MarinFold exp277 step266344 score matrices. Contact definitions are
+never mixed. MarinFold retains its original 100-rollout/resample inference recipe;
+Coatl uses one reasoning completion, so this is not a matched-compute comparison.
+Malformed/truncated outputs count as zero. Because the canonical stable tie
+break can give incidental credit when Coatl returns too few resolved pairs,
+the report also gives a second precision value where every unfilled slot counts
+as wrong, along with requested, valid, resolved and correct-pair counts.
+`run_coatl_contacts.py` produces the predictions and per-input timings;
+`analyze_coatl_contacts.py` writes the paired observations, bootstrap intervals
+and plot. `audit_coatl.py` checks all structure and direct-contact requests,
+tokens, predictions and timings against their frozen manifests. It also reparses
+all 137 usable frontier contact responses and verifies that the shared-parser
+refactor leaves their ranked lists, disclosures and pair audits unchanged.
+
+### Direct-contact results
+
+All **110 direct-contact requests are complete**. **15/110** yield usable
+lists; **0/110** contain the full requested number of valid distinct pairs.
+There are 15 token-limit failures, and 80 other malformed or
+invalid outputs. The 4,096-token reasoning cap is reached on 107/110 requests.
+No failed output is retried based on quality or omitted from the denominators.
+
+The table reports **P@L/2 with all unfilled or unresolved slots counted as wrong**.
+The permissive column is the documented post-hoc final-text extraction sensitivity.
+Canonical stable-tie scores, all observations, coverage and paired intervals remain
+in `data/coatl_direct_*.csv`; the figure shows both strict scoring variants.
+
+| Cohort | Truth | Usable / attempted | Coatl strict | Coatl permissive | MarinFold |
+|---|---|---:|---:|---:|---:|
+| Natural pilot | Cβ8 | 1/6 | 0.0009 | 0.0205 | 0.6493 |
+| Natural pilot | Native packing | 1/6 | 0.0000 | 0.0000 | 0.5916 |
+| Design pilot | Cβ8 | 0/2 | 0.0000 | 0.0081 | 0.7163 |
+| Design pilot | Native packing | 1/2 | 0.0000 | 0.0000 | 0.6949 |
+| Natural expansion | Cβ8 | 4/40 | 0.0013 | 0.0025 | 0.6911 |
+| Natural expansion | Native packing | 6/40 | 0.0000 | 0.0008 | 0.6910 |
+| Design expansion | Cβ8 | 1/7 | 0.0000 | 0.0033 | 0.8528 |
+| Design expansion | Native packing | 1/7 | 0.0041 | 0.0057 | 0.8513 |
+
+![Direct contact lists, strict and permissive scoring](plots/coatl_direct_contacts.png)
+
+The contact-list prompt transfers poorly under this bounded reasoning protocol.
+Permissive extraction recovers some pair mentions but does not close the observed
+gap. This does not establish the best possible Coatl contact prompt or reasoning
+budget. The native-output contact comparison above is the main folding-interface
+comparison, and its decoder limitations remain relevant.
+
+The final `data/coatl_integrity_audit.json` verifies all 165 Coatl requests,
+their frozen hashes and allowed targets, model/tokenizer/engine hashes, raw
+token/text agreement, predictions, failure classifications and per-input timing
+coverage. It also confirms that all 137 usable frontier contact predictions
+are unchanged after the shared-parser refactor. All 53 tests, Ruff and targeted
+Pyrefly checks pass. Raw records for all three Coatl arms are in the public archive.
+
 ## Conclusion
 
-The conventional Cβ8 task is a more favorable setting for these frontier models,
-especially Claude, while MarinFold leads both the matched pilot and the larger
-40-natural-protein / seven-design contact comparison.
-Direct coordinate prediction produces usable coarse structures and one stronger
-designed-protein example, but natural-protein accuracy remains well below
-MarinFold+Helico. Output completeness and reasoning-token exhaustion remain
-material failure modes. Both requested pilots and the budget-limited Cβ8 expansion
-are complete, with all post-pilot work below the shared $100 cap even after
-retaining unknown-cost reservations. No result establishes contamination-free
-generalization or equal-compute superiority.
+The conventional Cβ8 task is a more favorable setting for the frontier models,
+especially Claude, while MarinFold leads the matched pilot and larger contact
+comparison. Coatl's native structure interface also trails MarinFold on top-L/2
+contacts and MarinFold+Helico on 3D accuracy in these cohorts. The auxiliary
+contact-list prompt performs substantially worse than Coatl's native-output
+contact pipeline, including under permissive extraction; it is not an optimized
+Coatl prompting result.
+
+The Coatl extension and budget-limited frontier rounds are complete. Coatl adds no OpenRouter charges;
+post-pilot API work remains below the shared $100 cap with unknown-cost reservations
+retained. Results are conditional on the documented prompts, sampling and decoder.
+The angle-quantization diagnostic, unsupported input, reference-compatibility
+exclusions and different inference recipes are explicit. No result establishes
+contamination-free generalization, a faithful reproduction of Recension's separate
+FoldingBench pipeline, or equal-compute superiority.

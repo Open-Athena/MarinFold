@@ -1,0 +1,9 @@
+{
+  "coatl_decoder_sha256": "e2ab99fa796a876a9ad9bd2109539ed5043398aa13ea74a858b4aa3bea6f9d06",
+  "coatl_prediction_cb": "ProteinMPNN backbone expression; predicted chi angles not used; no actual-CB prediction claim",
+  "coatl_revision": "f479fd5eee0bde941bcf6ba5b76d3cc308556dd4",
+  "metric_source_sha256": "6cbaa1c555763df07cb94ee81accebef25a5565590d47a32470ade78e36d824a",
+  "n_completed": 55,
+  "ranking": "1/(1+predicted pseudo-CB distance), glycine CA",
+  "truth": "Separate unchanged CB8 and canonical native packing truth; separation >=6"
+}

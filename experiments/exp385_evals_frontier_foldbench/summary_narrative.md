@@ -64,3 +64,44 @@ Initial pilot cost $7.798878 is in its separate $25 budget pool.
 All 158 canonical requests pass the frozen-payload, no-tools and target-split audit.
 Cβ8 is more favorable to frontier models, while MarinFold leads the matched comparisons.
 Unknown training exposure and different inference recipes prevent contamination-free or equal-compute claims.
+
+
+## Coatl-1: native structure generation
+
+Pinned Recension/Coatl-1 revision f479fd5e; 2.89B parameters, bf16 on one RTX A5000.
+Same 55 proteins; anonymous full sequences, no tools, lookup or external predictors.
+54 complete native outputs; the unsupported-X design fails and remains a zero.
+Natural pilot TM-score: Coatl 0.240 versus confidence-selected MarinFold+Helico 0.697 (n=6).
+Natural expansion TM-score: Coatl 0.241 versus MarinFold+Helico 0.742 (n=31).
+Nine incompatible legacy CA references are excluded for both expanded 3D models.
+All 55 proteins remain in contact scoring. No frontier 3D expansion was run.
+
+## Coatl-1: top-L/2 contacts from native output
+
+Rank Coatl's native output by shortest reconstructed pseudo-CB distance.
+Same actual observed CB8 truth and resolved candidate pairs; sequence separation at least six.
+Natural pilot precision at L/2: Coatl 0.189 versus MarinFold 0.649 (n=6).
+Natural expansion: Coatl 0.115 versus MarinFold 0.691 (n=40); long-range 0.050 versus 0.610.
+Design expansion: Coatl 0.199 versus MarinFold 0.853 (n=7).
+Canonical-amino-acid design sensitivity: Coatl 0.232 versus MarinFold 0.828 (n=6).
+Native packing truth, other cutoffs and descriptive length strata are reported separately.
+
+## Coatl-1: auxiliary contact-list prompting
+
+All 110 requests complete: 15 usable lists; 0 fill the requested valid-pair budget.
+Separate CB8/native prompts; no coordinates supplied; one completion per target/definition.
+4,096-token reasoning cap reached on 107/110 requests; 15 outputs reach the final-token limit.
+Natural expansion CB8 P@L/2: strict 0.0013, permissive 0.0025, MarinFold 0.6911.
+These values count missing slots as wrong. Permissive final-text extraction is post-hoc and adds no inference.
+This transfers the frontier prompt; it is not an optimized Coatl prompt or reasoning budget.
+All 165 Coatl requests pass integrity/timing checks; all 137 usable frontier contact lists remain unchanged.
+
+## Coatl-1: interpretation limits
+
+Recension's 30-target, 50–100-residue FoldingBench differs from our FoldBench.
+The documented decoder reconstructs fixed-bond backbones from native 10-degree angle bins.
+Scorer-only reference-angle reconstruction: unrounded TM about 1.000 on 38- and 761-residue controls.
+Rounding those reference angles gives TM 0.650 and 0.338: diagnostic, not an upper bound.
+No reference angles enter inference or repair. This is not a reproduction of Recension's full pipeline.
+One Coatl sample is not compute matched to MarinFold's frozen 100-rollout/resample recipe.
+Training exposure remains unverified; no additional OpenRouter charges are incurred.

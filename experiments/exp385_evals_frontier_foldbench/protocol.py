@@ -147,6 +147,11 @@ def parse_structure_response(response: dict, model: str, length: int) -> tuple[l
 def parse_response(response: dict, model: str, length: int) -> tuple[list[tuple[int, int]], str, dict[str, int]]:
     """Audit ranked pairs, preserving valid first-2L entries and sequence indexing."""
     output = response_object(response, model)
+    return parse_contact_object(output, length, pair_budget(length))
+
+
+def parse_contact_object(output: dict, length: int, limit: int) -> tuple[list[tuple[int, int]], str, dict[str, int]]:
+    """Audit a contact list without assuming a particular model serving interface."""
     if not isinstance(output, dict) or set(output) != {"contacts", "recognition"}:
         raise ValueError("output_schema")
     if not isinstance(output["recognition"], str) or not isinstance(output["contacts"], list):
@@ -158,8 +163,8 @@ def parse_response(response: dict, model: str, length: int) -> tuple[list[tuple[
     result = []
     audit = {"raw_pair_count": len(pairs), "noninteger_pairs": 0, "out_of_bounds_pairs": 0,
              "short_separation_pairs": 0, "duplicate_pairs": 0,
-             "over_budget_pairs": max(0, len(pairs) - pair_budget(length))}
-    for pair in pairs[:pair_budget(length)]:
+             "over_budget_pairs": max(0, len(pairs) - limit)}
+    for pair in pairs[:limit]:
         if not isinstance(pair, list) or len(pair) != 2 or any(type(x) is not int for x in pair):
             audit["noninteger_pairs"] += 1
             continue

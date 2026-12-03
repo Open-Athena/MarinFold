@@ -21,6 +21,10 @@ BASELINE_DIR = REPO / "experiments/exp311_evals_helico_exp277_contact_count_swee
 AA3 = dict(zip("ACDEFGHIKLMNPQRSTVWY", ["ALA", "CYS", "ASP", "GLU", "PHE", "GLY", "HIS", "ILE", "LYS", "LEU", "MET", "ASN", "PRO", "GLN", "ARG", "SER", "THR", "VAL", "TRP", "TYR"], strict=True))
 
 
+class NonproteinReferenceAtoms(ValueError):
+    """The frozen baseline includes nonprotein atoms in its CA-only metrics."""
+
+
 def geometry_audit(coords: np.ndarray) -> dict:
     """Report geometry flaws without altering or rejecting an otherwise complete trace."""
     adjacent = np.linalg.norm(np.diff(coords, axis=0), axis=1)
@@ -59,6 +63,57 @@ def trace_metrics(coords: np.ndarray, reference: np.ndarray) -> dict:
             "n_predicted_reference_ca": len(pred), "reference_ca_coverage": coverage}
 
 
+def reference_ca(target: dict, baseline_samples: pd.DataFrame, ccd: dict) -> np.ndarray:
+    """Recover the exact frozen Helico reference atom mapping for one full sequence."""
+    stem, length = target["stem"], target["L"]
+    # Use the exact exp311 parser for structural scoring. Unlike the CB8
+    # observed-atom mask it retains zero-occupancy coordinates and alt A;
+    # silently changing that policy would make the saved baseline incomparable.
+    reference_path = ROOT / f"artifacts/references/geometry/{stem}.cif.gz"
+    structure = bench.parse_mmcif(reference_path, max_resolution=float("inf"))
+    if structure is None:
+        raise ValueError(f"{stem}: could not parse structural reference")
+    proteins = [c for c in structure.chains if c.entity_type == "polymer" and c.polymer_type.startswith("polypeptide")]
+    if len(proteins) != 1:
+        raise ValueError(f"{stem}: ambiguous Helico reference chain")
+    chain = proteins[0]
+    # Helico's legacy CA selector uses atom names across all included chains.
+    # Fail rather than compare a protein-only trace to any accidental ligand CA.
+    included = {c["id"] for c in bench.structure_to_chains(structure)}
+    if any(a.name in {"CA", "C3'"} for c in structure.chains if c.chain_id in included and c is not chain
+           for r in c.residues for a in r.atoms):
+        raise NonproteinReferenceAtoms(f"{stem}: baseline CA selector includes nonprotein atoms")
+    ca = np.full((length, 3), np.nan, dtype=np.float32)
+    tokenized = bench.tokenize_sequences(bench.structure_to_chains(structure), ccd)
+    dummy = np.zeros((sum(len(token.atom_names) for token in tokenized.tokens), 3), dtype=np.float32)
+    matched = bench.match_atoms(tokenized, dummy, structure)
+    expected_atom_counts = set(baseline_samples.loc[baseline_samples.stem == stem, "n_matched_atoms"])
+    if expected_atom_counts != {len(matched.gt_coords)}:
+        raise ValueError(f"{stem}: token-level atom coverage differs from exp311: {len(matched.gt_coords)}, {expected_atom_counts}")
+    zero_occupancy = [r.seq_id - 1 for r in chain.residues for a in r.atoms if a.name == "CA" and a.occupancy <= 0]
+    for atom, chain_id, pos, coord in zip(matched.atom_names, matched.chain_ids, matched.res_seq_ids, matched.gt_coords, strict=True):
+        if atom != "CA":
+            continue
+        if chain_id != chain.chain_id:
+            raise ValueError(f"{stem}: nonprotein atom in CA selector")
+        i = chain.residues[pos].seq_id - 1
+        if not 0 <= i < length:
+            raise ValueError(f"{stem}: structural reference outside verified sequence")
+        ca[i] = coord
+    mask = np.isfinite(ca).all(axis=1)
+    gt = ca[mask].astype(np.float32)
+    baseline_lengths = set(baseline_samples.loc[baseline_samples.stem == stem, "n_residues"])
+    if baseline_lengths != {len(chain.residues)}:
+        raise ValueError(f"{stem}: parsed residue count differs from Helico reference: {baseline_lengths}")
+    write_json(ROOT / f"artifacts/references/geometry/{stem}_helico_ca_mapping.json", {
+        "positions_zero_based": np.flatnonzero(mask).tolist(),
+        "zero_occupancy_positions_zero_based": zero_occupancy,
+        "ca_coordinates": gt.tolist(),
+        "verified_matched_atom_count": len(matched.gt_coords),
+    })
+    return ca
+
+
 def main() -> None:
     """Score paired served targets and add matched deployable Helico reference policies."""
     source = Path(bench.__file__).resolve()
@@ -80,51 +135,8 @@ def main() -> None:
         results = {m: read_json(d / "result.json") for m, d in dirs.items()}
         if not all(r["status"] in {"valid", "invalid_output"} and r.get("error") != "in_band_api_error" for r in results.values()):
             continue
-        # Use the exact exp311 parser for structural scoring. Unlike the CB8
-        # observed-atom mask it retains zero-occupancy coordinates and alt A;
-        # silently changing that policy would make the saved baseline incomparable.
-        reference_path = ROOT / f"artifacts/references/geometry/{stem}.cif.gz"
-        structure = bench.parse_mmcif(reference_path, max_resolution=float("inf"))
-        if structure is None:
-            raise ValueError(f"{stem}: could not parse structural reference")
-        proteins = [c for c in structure.chains if c.entity_type == "polymer" and c.polymer_type.startswith("polypeptide")]
-        if len(proteins) != 1:
-            raise ValueError(f"{stem}: ambiguous Helico reference chain")
-        chain = proteins[0]
-        # Helico's legacy CA selector uses atom names across all included chains.
-        # Fail rather than compare a protein-only trace to any accidental ligand CA.
-        included = {c["id"] for c in bench.structure_to_chains(structure)}
-        if any(a.name in {"CA", "C3'"} for c in structure.chains if c.chain_id in included and c is not chain
-               for r in c.residues for a in r.atoms):
-            raise ValueError(f"{stem}: baseline CA selector includes nonprotein atoms")
-        ca = np.full((length, 3), np.nan, dtype=np.float32)
-        tokenized = bench.tokenize_sequences(bench.structure_to_chains(structure), ccd)
-        dummy = np.zeros((sum(len(token.atom_names) for token in tokenized.tokens), 3), dtype=np.float32)
-        matched = bench.match_atoms(tokenized, dummy, structure)
-        expected_atom_counts = set(baseline_samples.loc[baseline_samples.stem == stem, "n_matched_atoms"])
-        if expected_atom_counts != {len(matched.gt_coords)}:
-            raise ValueError(f"{stem}: token-level atom coverage differs from exp311: {len(matched.gt_coords)}, {expected_atom_counts}")
-        zero_occupancy = [r.seq_id - 1 for r in chain.residues for a in r.atoms if a.name == "CA" and a.occupancy <= 0]
-        for atom, chain_id, pos, coord in zip(matched.atom_names, matched.chain_ids, matched.res_seq_ids, matched.gt_coords, strict=True):
-            if atom != "CA":
-                continue
-            if chain_id != chain.chain_id:
-                raise ValueError(f"{stem}: nonprotein atom in CA selector")
-            i = chain.residues[pos].seq_id - 1
-            if not 0 <= i < length:
-                raise ValueError(f"{stem}: structural reference outside verified sequence")
-            ca[i] = coord
-        mask = np.isfinite(ca).all(axis=1)
-        gt = ca[mask].astype(np.float32)
-        baseline_lengths = set(baseline_samples.loc[baseline_samples.stem == stem, "n_residues"])
-        if baseline_lengths != {len(chain.residues)}:
-            raise ValueError(f"{stem}: parsed residue count differs from Helico reference: {baseline_lengths}")
-        write_json(ROOT / f"artifacts/references/geometry/{stem}_helico_ca_mapping.json", {
-            "positions_zero_based": np.flatnonzero(mask).tolist(),
-            "zero_occupancy_positions_zero_based": zero_occupancy,
-            "ca_coordinates": gt.tolist(),
-            "verified_matched_atom_count": len(matched.gt_coords),
-        })
+        ca = reference_ca(target, baseline_samples, ccd)
+        gt = ca[np.isfinite(ca).all(axis=1)]
         for model, result in results.items():
             common = {"stem": stem, "model": model, "eval_set": target["eval_set"], "L": length,
                       "n_scored_ca": len(gt), "status": result["status"]}

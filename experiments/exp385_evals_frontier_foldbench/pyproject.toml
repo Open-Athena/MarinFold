@@ -15,5 +15,12 @@ dependencies = [
   "scipy>=1.14,<2",
 ]
 
+[project.optional-dependencies]
+coatl = [
+    "safetensors>=0.4,<1",
+    "tokenizers>=0.20,<1",
+    "torch==2.10.0",
+]
+
 [dependency-groups]
 dev = ["pytest>=8", "ruff>=0.11", "pyrefly>=0.30"]
