@@ -1,0 +1,5 @@
+{
+  "script": "analyze_variants.py",
+  "args": [],
+  "caption": "Direct tool-free C\u03b1 coordinates against matching MarinFold+Helico references. Identical Helico scoring implementation and resolved CA coverage; failures count as zero. Confidence selection does not use ground truth."
+}

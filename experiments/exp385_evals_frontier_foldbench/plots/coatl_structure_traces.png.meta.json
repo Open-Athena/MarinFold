@@ -1,0 +1,5 @@
+{
+  "script": "plot_coatl_traces.py",
+  "args": [],
+  "caption": "Every pilot Coatl prediction, reconstructed from native angles without relaxation or truth-based correction. Equal xyz scales per panel; only scored reference positions shown. Display uses Kabsch; TM-align may select a different alignment."
+}

@@ -1,0 +1,25 @@
+cohort,eval_set,definition,model,reference,delta,ci_low,ci_high,n
+pilot,eval-denovo,cb8,Coatl-1 direct contacts,MarinFold exp277,-0.7162988115449915,-0.8842105263157894,-0.5483870967741935,2
+pilot,eval-denovo,cb8,Coatl-1 direct contacts (empty slots zero),MarinFold exp277,-0.7162988115449915,-0.8842105263157894,-0.5483870967741935,2
+pilot,eval-denovo,cb8,Coatl-1 permissive extraction (empty slots zero),MarinFold exp277,-0.7082342954159593,-0.8842105263157894,-0.532258064516129,2
+pilot,eval-denovo,native,Coatl-1 direct contacts,MarinFold exp277,-0.6949066213921902,-0.8736842105263158,-0.5161290322580645,2
+pilot,eval-denovo,native,Coatl-1 direct contacts (empty slots zero),MarinFold exp277,-0.6949066213921902,-0.8736842105263158,-0.5161290322580645,2
+pilot,eval-denovo,native,Coatl-1 permissive extraction (empty slots zero),MarinFold exp277,-0.6949066213921902,-0.8736842105263158,-0.5161290322580645,2
+pilot,eval-val,cb8,Coatl-1 direct contacts,MarinFold exp277,-0.6484026895864826,-0.8051295046607478,-0.4896079555785557,6
+pilot,eval-val,cb8,Coatl-1 direct contacts (empty slots zero),MarinFold exp277,-0.6484026895864826,-0.8051295046607478,-0.4896079555785557,6
+pilot,eval-val,cb8,Coatl-1 permissive extraction (empty slots zero),MarinFold exp277,-0.6287721991998766,-0.7734261073387191,-0.478802140882368,6
+pilot,eval-val,native,Coatl-1 direct contacts,MarinFold exp277,-0.5915671217840005,-0.8033801979437092,-0.37081660768983316,6
+pilot,eval-val,native,Coatl-1 direct contacts (empty slots zero),MarinFold exp277,-0.5915671217840005,-0.8033801979437092,-0.37081660768983316,6
+pilot,eval-val,native,Coatl-1 permissive extraction (empty slots zero),MarinFold exp277,-0.5915671217840005,-0.8033801979437092,-0.37081660768983316,6
+round2,eval-denovo,cb8,Coatl-1 direct contacts,MarinFold exp277,-0.8337691728690126,-0.9021953107772333,-0.7377790848712105,7
+round2,eval-denovo,cb8,Coatl-1 direct contacts (empty slots zero),MarinFold exp277,-0.8528167919166316,-0.936478679297055,-0.7473043078730495,7
+round2,eval-denovo,cb8,Coatl-1 permissive extraction (empty slots zero),MarinFold exp277,-0.8495039582103109,-0.9322455281649459,-0.7449430327845016,7
+round2,eval-denovo,native,Coatl-1 direct contacts,MarinFold exp277,-0.8471776776897627,-0.9412072667759082,-0.7066926289450034,7
+round2,eval-denovo,native,Coatl-1 direct contacts (empty slots zero),MarinFold exp277,-0.8471776776897627,-0.9412072667759082,-0.7066926289450034,7
+round2,eval-denovo,native,Coatl-1 permissive extraction (empty slots zero),MarinFold exp277,-0.8455903761024611,-0.9412072667759082,-0.7019307241830987,7
+round2,eval-val,cb8,Coatl-1 direct contacts,MarinFold exp277,-0.6893867764563356,-0.7539769687404768,-0.6166455050287704,40
+round2,eval-val,cb8,Coatl-1 direct contacts (empty slots zero),MarinFold exp277,-0.6897786259861162,-0.7545361761434283,-0.6170162738578212,40
+round2,eval-val,cb8,Coatl-1 permissive extraction (empty slots zero),MarinFold exp277,-0.6885752028785538,-0.7531188269055947,-0.6161034626230121,40
+round2,eval-val,native,Coatl-1 direct contacts,MarinFold exp277,-0.6898844765439449,-0.762913467752674,-0.6112109404602696,40
+round2,eval-val,native,Coatl-1 direct contacts (empty slots zero),MarinFold exp277,-0.6910331358575519,-0.7639331433750618,-0.6124878472645253,40
+round2,eval-val,native,Coatl-1 permissive extraction (empty slots zero),MarinFold exp277,-0.6902048605787041,-0.7631310396223451,-0.6120505843576185,40

@@ -1,0 +1,1121 @@
+stem,eval_set,L,model,status,arm,truth,range,cut,precision,n_candidate,n_true,n_top
+7t9r_A,eval-val,38,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,all,L,0.34210526315789475,528,68,38
+7t9r_A,eval-val,38,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,all,L/2,0.3684210526315789,528,68,19
+7t9r_A,eval-val,38,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,all,L/5,0.42857142857142855,528,68,7
+7t9r_A,eval-val,38,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,all,R,0.20588235294117646,528,68,68
+7t9r_A,eval-val,38,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,all,AUC,0.5917199488491048,528,68,528
+7t9r_A,eval-val,38,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,short,L,0.21052631578947367,177,18,38
+7t9r_A,eval-val,38,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,short,L/2,0.21052631578947367,177,18,19
+7t9r_A,eval-val,38,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,short,L/5,0.2857142857142857,177,18,7
+7t9r_A,eval-val,38,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,short,R,0.2222222222222222,177,18,18
+7t9r_A,eval-val,38,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,short,AUC,0.6932215234102027,177,18,177
+7t9r_A,eval-val,38,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,medium,L,0.21052631578947367,246,32,38
+7t9r_A,eval-val,38,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,medium,L/2,0.42105263157894735,246,32,19
+7t9r_A,eval-val,38,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,medium,L/5,0.5714285714285714,246,32,7
+7t9r_A,eval-val,38,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,medium,R,0.25,246,32,32
+7t9r_A,eval-val,38,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,medium,AUC,0.6428154205607477,246,32,246
+7t9r_A,eval-val,38,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,long,L,0.07894736842105263,105,18,38
+7t9r_A,eval-val,38,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,long,L/2,0.10526315789473684,105,18,19
+7t9r_A,eval-val,38,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,long,L/5,0.14285714285714285,105,18,7
+7t9r_A,eval-val,38,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,long,R,0.1111111111111111,105,18,18
+7t9r_A,eval-val,38,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,long,AUC,0.37005108556832694,105,18,105
+7t9r_A,eval-val,38,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,all,L,0.47368421052631576,528,68,38
+7t9r_A,eval-val,38,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,all,L/2,0.7368421052631579,528,68,19
+7t9r_A,eval-val,38,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,all,L/5,1.0,528,68,7
+7t9r_A,eval-val,38,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,all,R,0.36764705882352944,528,68,68
+7t9r_A,eval-val,38,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,all,AUC,0.6502237851662405,528,68,528
+7t9r_A,eval-val,38,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,short,L,0.2894736842105263,177,18,38
+7t9r_A,eval-val,38,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,short,L/2,0.5263157894736842,177,18,19
+7t9r_A,eval-val,38,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,short,L/5,0.8571428571428571,177,18,7
+7t9r_A,eval-val,38,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,short,R,0.5555555555555556,177,18,18
+7t9r_A,eval-val,38,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,short,AUC,0.7762054507337527,177,18,177
+7t9r_A,eval-val,38,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,medium,L,0.3157894736842105,246,32,38
+7t9r_A,eval-val,38,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,medium,L/2,0.5263157894736842,246,32,19
+7t9r_A,eval-val,38,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,medium,L/5,0.7142857142857143,246,32,7
+7t9r_A,eval-val,38,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,medium,R,0.34375,246,32,32
+7t9r_A,eval-val,38,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,medium,AUC,0.6435455607476636,246,32,246
+7t9r_A,eval-val,38,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,long,L,0.13157894736842105,105,18,38
+7t9r_A,eval-val,38,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,long,L/2,0.21052631578947367,105,18,19
+7t9r_A,eval-val,38,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,long,L/5,0.42857142857142855,105,18,7
+7t9r_A,eval-val,38,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,long,R,0.2222222222222222,105,18,18
+7t9r_A,eval-val,38,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,long,AUC,0.5363984674329503,105,18,105
+7t9r_A,eval-val,38,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,all,L,0.18421052631578946,528,24,38
+7t9r_A,eval-val,38,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,all,L/2,0.3157894736842105,528,24,19
+7t9r_A,eval-val,38,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,all,L/5,0.5714285714285714,528,24,7
+7t9r_A,eval-val,38,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,all,R,0.25,528,24,24
+7t9r_A,eval-val,38,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,all,AUC,0.6162367724867724,528,24,528
+7t9r_A,eval-val,38,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,short,L,0.07894736842105263,177,7,38
+7t9r_A,eval-val,38,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,short,L/2,0.15789473684210525,177,7,19
+7t9r_A,eval-val,38,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,short,L/5,0.2857142857142857,177,7,7
+7t9r_A,eval-val,38,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,short,R,0.2857142857142857,177,7,7
+7t9r_A,eval-val,38,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,short,AUC,0.657983193277311,177,7,177
+7t9r_A,eval-val,38,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,medium,L,0.10526315789473684,246,10,38
+7t9r_A,eval-val,38,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,medium,L/2,0.15789473684210525,246,10,19
+7t9r_A,eval-val,38,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,medium,L/5,0.42857142857142855,246,10,7
+7t9r_A,eval-val,38,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,medium,R,0.3,246,10,10
+7t9r_A,eval-val,38,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,medium,AUC,0.6516949152542373,246,10,246
+7t9r_A,eval-val,38,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,long,L,0.02631578947368421,105,7,38
+7t9r_A,eval-val,38,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,long,L/2,0.05263157894736842,105,7,19
+7t9r_A,eval-val,38,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,long,L/5,0.14285714285714285,105,7,7
+7t9r_A,eval-val,38,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,long,R,0.14285714285714285,105,7,7
+7t9r_A,eval-val,38,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,long,AUC,0.5233236151603498,105,7,105
+7t9r_A,eval-val,38,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,all,L,0.39473684210526316,528,68,38
+7t9r_A,eval-val,38,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,all,L/2,0.42105263157894735,528,68,19
+7t9r_A,eval-val,38,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,all,L/5,0.5714285714285714,528,68,7
+7t9r_A,eval-val,38,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,all,R,0.36764705882352944,528,68,68
+7t9r_A,eval-val,38,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,all,AUC,0.6388746803069054,528,68,528
+7t9r_A,eval-val,38,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,short,L,0.3157894736842105,177,18,38
+7t9r_A,eval-val,38,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,short,L/2,0.47368421052631576,177,18,19
+7t9r_A,eval-val,38,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,short,L/5,0.7142857142857143,177,18,7
+7t9r_A,eval-val,38,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,short,R,0.4444444444444444,177,18,18
+7t9r_A,eval-val,38,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,short,AUC,0.7997903563941299,177,18,177
+7t9r_A,eval-val,38,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,medium,L,0.2894736842105263,246,32,38
+7t9r_A,eval-val,38,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,medium,L/2,0.3157894736842105,246,32,19
+7t9r_A,eval-val,38,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,medium,L/5,0.2857142857142857,246,32,7
+7t9r_A,eval-val,38,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,medium,R,0.34375,246,32,32
+7t9r_A,eval-val,38,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,medium,AUC,0.6135367990654206,246,32,246
+7t9r_A,eval-val,38,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,long,L,0.13157894736842105,105,18,38
+7t9r_A,eval-val,38,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,long,L/2,0.15789473684210525,105,18,19
+7t9r_A,eval-val,38,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,long,L/5,0.2857142857142857,105,18,7
+7t9r_A,eval-val,38,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,long,R,0.16666666666666666,105,18,18
+7t9r_A,eval-val,38,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,long,AUC,0.5127713920817369,105,18,105
+7t9r_A,eval-val,38,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,all,L,0.13157894736842105,528,24,38
+7t9r_A,eval-val,38,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,all,L/2,0.21052631578947367,528,24,19
+7t9r_A,eval-val,38,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,all,L/5,0.5714285714285714,528,24,7
+7t9r_A,eval-val,38,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,all,R,0.16666666666666666,528,24,24
+7t9r_A,eval-val,38,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,all,AUC,0.6274388227513228,528,24,528
+7t9r_A,eval-val,38,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,short,L,0.10526315789473684,177,7,38
+7t9r_A,eval-val,38,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,short,L/2,0.15789473684210525,177,7,19
+7t9r_A,eval-val,38,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,short,L/5,0.14285714285714285,177,7,7
+7t9r_A,eval-val,38,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,short,R,0.14285714285714285,177,7,7
+7t9r_A,eval-val,38,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,short,AUC,0.7277310924369748,177,7,177
+7t9r_A,eval-val,38,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,medium,L,0.10526315789473684,246,10,38
+7t9r_A,eval-val,38,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,medium,L/2,0.10526315789473684,246,10,19
+7t9r_A,eval-val,38,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,medium,L/5,0.2857142857142857,246,10,7
+7t9r_A,eval-val,38,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,medium,R,0.2,246,10,10
+7t9r_A,eval-val,38,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,medium,AUC,0.638135593220339,246,10,246
+7t9r_A,eval-val,38,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,long,L,0.02631578947368421,105,7,38
+7t9r_A,eval-val,38,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,long,L/2,0.05263157894736842,105,7,19
+7t9r_A,eval-val,38,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,long,L/5,0.14285714285714285,105,7,7
+7t9r_A,eval-val,38,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,long,R,0.14285714285714285,105,7,7
+7t9r_A,eval-val,38,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,long,AUC,0.5058309037900874,105,7,105
+7t9r_A,eval-val,38,Claude Fable 5.2 native prompt (32k),valid,pilot,cb8,all,L,0.5263157894736842,528,68,38
+7t9r_A,eval-val,38,Claude Fable 5.2 native prompt (32k),valid,pilot,cb8,all,L/2,0.6842105263157895,528,68,19
+7t9r_A,eval-val,38,Claude Fable 5.2 native prompt (32k),valid,pilot,cb8,all,L/5,1.0,528,68,7
+7t9r_A,eval-val,38,Claude Fable 5.2 native prompt (32k),valid,pilot,cb8,all,R,0.36764705882352944,528,68,68
+7t9r_A,eval-val,38,Claude Fable 5.2 native prompt (32k),valid,pilot,cb8,all,AUC,0.6773976982097187,528,68,528
+7t9r_A,eval-val,38,Claude Fable 5.2 native prompt (32k),valid,pilot,cb8,short,L,0.3157894736842105,177,18,38
+7t9r_A,eval-val,38,Claude Fable 5.2 native prompt (32k),valid,pilot,cb8,short,L/2,0.42105263157894735,177,18,19
+7t9r_A,eval-val,38,Claude Fable 5.2 native prompt (32k),valid,pilot,cb8,short,L/5,0.7142857142857143,177,18,7
+7t9r_A,eval-val,38,Claude Fable 5.2 native prompt (32k),valid,pilot,cb8,short,R,0.4444444444444444,177,18,18
+7t9r_A,eval-val,38,Claude Fable 5.2 native prompt (32k),valid,pilot,cb8,short,AUC,0.798043326345213,177,18,177
+7t9r_A,eval-val,38,Claude Fable 5.2 native prompt (32k),valid,pilot,cb8,medium,L,0.42105263157894735,246,32,38
+7t9r_A,eval-val,38,Claude Fable 5.2 native prompt (32k),valid,pilot,cb8,medium,L/2,0.631578947368421,246,32,19
+7t9r_A,eval-val,38,Claude Fable 5.2 native prompt (32k),valid,pilot,cb8,medium,L/5,0.8571428571428571,246,32,7
+7t9r_A,eval-val,38,Claude Fable 5.2 native prompt (32k),valid,pilot,cb8,medium,R,0.4375,246,32,32
+7t9r_A,eval-val,38,Claude Fable 5.2 native prompt (32k),valid,pilot,cb8,medium,AUC,0.7099883177570094,246,32,246
+7t9r_A,eval-val,38,Claude Fable 5.2 native prompt (32k),valid,pilot,cb8,long,L,0.10526315789473684,105,18,38
+7t9r_A,eval-val,38,Claude Fable 5.2 native prompt (32k),valid,pilot,cb8,long,L/2,0.15789473684210525,105,18,19
+7t9r_A,eval-val,38,Claude Fable 5.2 native prompt (32k),valid,pilot,cb8,long,L/5,0.14285714285714285,105,18,7
+7t9r_A,eval-val,38,Claude Fable 5.2 native prompt (32k),valid,pilot,cb8,long,R,0.1111111111111111,105,18,18
+7t9r_A,eval-val,38,Claude Fable 5.2 native prompt (32k),valid,pilot,cb8,long,AUC,0.49297573435504477,105,18,105
+7t9r_A,eval-val,38,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,all,L,0.42105263157894735,528,68,38
+7t9r_A,eval-val,38,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,all,L/2,0.5263157894736842,528,68,19
+7t9r_A,eval-val,38,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,all,L/5,0.8571428571428571,528,68,7
+7t9r_A,eval-val,38,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,all,R,0.3088235294117647,528,68,68
+7t9r_A,eval-val,38,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,all,AUC,0.6119565217391304,528,68,528
+7t9r_A,eval-val,38,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,short,L,0.2631578947368421,177,18,38
+7t9r_A,eval-val,38,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,short,L/2,0.47368421052631576,177,18,19
+7t9r_A,eval-val,38,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,short,L/5,0.5714285714285714,177,18,7
+7t9r_A,eval-val,38,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,short,R,0.5,177,18,18
+7t9r_A,eval-val,38,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,short,AUC,0.7435359888190077,177,18,177
+7t9r_A,eval-val,38,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,medium,L,0.2631578947368421,246,32,38
+7t9r_A,eval-val,38,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,medium,L/2,0.3684210526315789,246,32,19
+7t9r_A,eval-val,38,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,medium,L/5,0.7142857142857143,246,32,7
+7t9r_A,eval-val,38,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,medium,R,0.28125,246,32,32
+7t9r_A,eval-val,38,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,medium,AUC,0.5984228971962617,246,32,246
+7t9r_A,eval-val,38,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,long,L,0.10526315789473684,105,18,38
+7t9r_A,eval-val,38,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,long,L/2,0.15789473684210525,105,18,19
+7t9r_A,eval-val,38,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,long,L/5,0.14285714285714285,105,18,7
+7t9r_A,eval-val,38,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,long,R,0.1111111111111111,105,18,18
+7t9r_A,eval-val,38,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,long,AUC,0.49553001277139214,105,18,105
+7znz_A,eval-val,761,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,all,L,0.580814717477004,285390,2092,761
+7znz_A,eval-val,761,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,all,L/2,0.7210526315789474,285390,2092,380
+7znz_A,eval-val,761,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,all,L/5,0.8289473684210527,285390,2092,152
+7znz_A,eval-val,761,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,all,R,0.36615678776290633,285390,2092,2092
+7znz_A,eval-val,761,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,all,AUC,0.8352240015705749,285390,2092,285390
+7znz_A,eval-val,761,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,short,L,0.22864651773981604,4515,315,761
+7znz_A,eval-val,761,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,short,L/2,0.3526315789473684,4515,315,380
+7znz_A,eval-val,761,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,short,L/5,0.6118421052631579,4515,315,152
+7znz_A,eval-val,761,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,short,R,0.40634920634920635,4515,315,315
+7znz_A,eval-val,761,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,short,AUC,0.7656099773242631,4515,315,4515
+7znz_A,eval-val,761,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,medium,L,0.266754270696452,8922,412,761
+7znz_A,eval-val,761,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,medium,L/2,0.3973684210526316,8922,412,380
+7znz_A,eval-val,761,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,medium,L/5,0.6118421052631579,8922,412,152
+7znz_A,eval-val,761,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,medium,R,0.3883495145631068,8922,412,412
+7znz_A,eval-val,761,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,medium,AUC,0.7642215611559217,8922,412,8922
+7znz_A,eval-val,761,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,long,L,0.469119579500657,271953,1365,761
+7znz_A,eval-val,761,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,long,L/2,0.6131578947368421,271953,1365,380
+7znz_A,eval-val,761,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,long,L/5,0.7039473684210527,271953,1365,152
+7znz_A,eval-val,761,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,long,R,0.3553113553113553,271953,1365,1365
+7znz_A,eval-val,761,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,long,AUC,0.8438472048743014,271953,1365,271953
+7znz_A,eval-val,761,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,all,L,0.3180026281208936,285390,2092,761
+7znz_A,eval-val,761,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,all,L/2,0.4052631578947368,285390,2092,380
+7znz_A,eval-val,761,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,all,L/5,0.5526315789473685,285390,2092,152
+7znz_A,eval-val,761,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,all,R,0.11902485659655831,285390,2092,2092
+7znz_A,eval-val,761,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,all,AUC,0.557166077320874,285390,2092,285390
+7znz_A,eval-val,761,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,short,L,0.19185282522996058,4515,315,761
+7znz_A,eval-val,761,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,short,L/2,0.29473684210526313,4515,315,380
+7znz_A,eval-val,761,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,short,L/5,0.5197368421052632,4515,315,152
+7znz_A,eval-val,761,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,short,R,0.34285714285714286,4515,315,315
+7znz_A,eval-val,761,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,short,AUC,0.65494708994709,4515,315,4515
+7znz_A,eval-val,761,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,medium,L,0.1392904073587385,8922,412,761
+7znz_A,eval-val,761,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,medium,L/2,0.22894736842105262,8922,412,380
+7znz_A,eval-val,761,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,medium,L/5,0.40131578947368424,8922,412,152
+7znz_A,eval-val,761,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,medium,R,0.2111650485436893,8922,412,412
+7znz_A,eval-val,761,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,medium,AUC,0.595229627052126,8922,412,8922
+7znz_A,eval-val,761,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,long,L,0.0657030223390276,271953,1365,761
+7znz_A,eval-val,761,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,long,L/2,0.12894736842105264,271953,1365,380
+7znz_A,eval-val,761,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,long,L/5,0.20394736842105263,271953,1365,152
+7znz_A,eval-val,761,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,long,R,0.03956043956043956,271953,1365,1365
+7znz_A,eval-val,761,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,long,AUC,0.5175655935512249,271953,1365,271953
+7znz_A,eval-val,761,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,all,L,0.12220762155059132,285390,932,761
+7znz_A,eval-val,761,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,all,L/2,0.16052631578947368,285390,932,380
+7znz_A,eval-val,761,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,all,L/5,0.18421052631578946,285390,932,152
+7znz_A,eval-val,761,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,all,R,0.09978540772532189,285390,932,932
+7znz_A,eval-val,761,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,all,AUC,0.5487215812606141,285390,932,285390
+7znz_A,eval-val,761,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,short,L,0.06044678055190539,4515,112,761
+7znz_A,eval-val,761,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,short,L/2,0.10789473684210527,4515,112,380
+7znz_A,eval-val,761,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,short,L/5,0.18421052631578946,4515,112,152
+7znz_A,eval-val,761,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,short,R,0.17857142857142858,4515,112,112
+7znz_A,eval-val,761,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,short,AUC,0.6527813828233996,4515,112,4515
+7znz_A,eval-val,761,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,medium,L,0.045992115637319315,8922,145,761
+7znz_A,eval-val,761,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,medium,L/2,0.06842105263157895,8922,145,380
+7znz_A,eval-val,761,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,medium,L/5,0.14473684210526316,8922,145,152
+7znz_A,eval-val,761,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,medium,R,0.15172413793103448,8922,145,145
+7znz_A,eval-val,761,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,medium,AUC,0.5764105243720853,8922,145,8922
+7znz_A,eval-val,761,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,long,L,0.03942181340341656,271953,675,761
+7znz_A,eval-val,761,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,long,L/2,0.07368421052631578,271953,675,380
+7znz_A,eval-val,761,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,long,L/5,0.14473684210526316,271953,675,152
+7znz_A,eval-val,761,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,long,R,0.044444444444444446,271953,675,675
+7znz_A,eval-val,761,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,long,AUC,0.5203232518343216,271953,675,271953
+7znz_A,eval-val,761,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,all,L,0.21681997371879105,285390,2092,761
+7znz_A,eval-val,761,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,all,L/2,0.22894736842105262,285390,2092,380
+7znz_A,eval-val,761,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,all,L/5,0.23684210526315788,285390,2092,152
+7znz_A,eval-val,761,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,all,R,0.11233269598470363,285390,2092,2092
+7znz_A,eval-val,761,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,all,AUC,0.5537725718003271,285390,2092,285390
+7znz_A,eval-val,761,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,short,L,0.16688567674113008,4515,315,761
+7znz_A,eval-val,761,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,short,L/2,0.24210526315789474,4515,315,380
+7znz_A,eval-val,761,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,short,L/5,0.3026315789473684,4515,315,152
+7znz_A,eval-val,761,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,short,R,0.24126984126984127,4515,315,315
+7znz_A,eval-val,761,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,short,AUC,0.6359202569916855,4515,315,4515
+7znz_A,eval-val,761,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,medium,L,0.12746386333771353,8922,412,761
+7znz_A,eval-val,761,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,medium,L/2,0.19473684210526315,8922,412,380
+7znz_A,eval-val,761,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,medium,L/5,0.2236842105263158,8922,412,152
+7znz_A,eval-val,761,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,medium,R,0.1820388349514563,8922,412,412
+7znz_A,eval-val,761,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,medium,AUC,0.589477684734122,8922,412,8922
+7znz_A,eval-val,761,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,long,L,0.01576872536136662,271953,1365,761
+7znz_A,eval-val,761,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,long,L/2,0.02894736842105263,271953,1365,380
+7znz_A,eval-val,761,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,long,L/5,0.06578947368421052,271953,1365,152
+7znz_A,eval-val,761,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,long,R,0.011721611721611722,271953,1365,1365
+7znz_A,eval-val,761,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,long,AUC,0.5037482826032208,271953,1365,271953
+7znz_A,eval-val,761,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,all,L,0.07621550591327202,285390,932,761
+7znz_A,eval-val,761,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,all,L/2,0.08421052631578947,285390,932,380
+7znz_A,eval-val,761,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,all,L/5,0.10526315789473684,285390,932,152
+7znz_A,eval-val,761,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,all,R,0.06759656652360516,285390,932,932
+7znz_A,eval-val,761,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,all,AUC,0.5453312525798253,285390,932,285390
+7znz_A,eval-val,761,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,short,L,0.05781865965834428,4515,112,761
+7znz_A,eval-val,761,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,short,L/2,0.07894736842105263,4515,112,380
+7znz_A,eval-val,761,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,short,L/5,0.09868421052631579,4515,112,152
+7znz_A,eval-val,761,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,short,R,0.10714285714285714,4515,112,112
+7znz_A,eval-val,761,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,short,AUC,0.6252494240939618,4515,112,4515
+7znz_A,eval-val,761,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,medium,L,0.04862023653088042,8922,145,761
+7znz_A,eval-val,761,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,medium,L/2,0.07105263157894737,8922,145,380
+7znz_A,eval-val,761,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,medium,L/5,0.08552631578947369,8922,145,152
+7znz_A,eval-val,761,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,medium,R,0.0896551724137931,8922,145,145
+7znz_A,eval-val,761,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,medium,AUC,0.5967320543898041,8922,145,8922
+7znz_A,eval-val,761,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,long,L,0.013140604467805518,271953,675,761
+7znz_A,eval-val,761,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,long,L/2,0.021052631578947368,271953,675,380
+7znz_A,eval-val,761,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,long,L/5,0.046052631578947366,271953,675,152
+7znz_A,eval-val,761,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,long,R,0.014814814814814815,271953,675,675
+7znz_A,eval-val,761,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,long,AUC,0.5056402083635401,271953,675,271953
+7znz_A,eval-val,761,Claude Fable 5.2 native prompt (32k),valid,pilot,cb8,all,L,0.2483574244415243,285390,2092,761
+7znz_A,eval-val,761,Claude Fable 5.2 native prompt (32k),valid,pilot,cb8,all,L/2,0.2657894736842105,285390,2092,380
+7znz_A,eval-val,761,Claude Fable 5.2 native prompt (32k),valid,pilot,cb8,all,L/5,0.39473684210526316,285390,2092,152
+7znz_A,eval-val,761,Claude Fable 5.2 native prompt (32k),valid,pilot,cb8,all,R,0.09751434034416825,285390,2092,2092
+7znz_A,eval-val,761,Claude Fable 5.2 native prompt (32k),valid,pilot,cb8,all,AUC,0.5461607312082257,285390,2092,285390
+7znz_A,eval-val,761,Claude Fable 5.2 native prompt (32k),valid,pilot,cb8,short,L,0.1616294349540079,4515,315,761
+7znz_A,eval-val,761,Claude Fable 5.2 native prompt (32k),valid,pilot,cb8,short,L/2,0.26842105263157895,4515,315,380
+7znz_A,eval-val,761,Claude Fable 5.2 native prompt (32k),valid,pilot,cb8,short,L/5,0.3815789473684211,4515,315,152
+7znz_A,eval-val,761,Claude Fable 5.2 native prompt (32k),valid,pilot,cb8,short,R,0.3111111111111111,4515,315,315
+7znz_A,eval-val,761,Claude Fable 5.2 native prompt (32k),valid,pilot,cb8,short,AUC,0.6334210128495843,4515,315,4515
+7znz_A,eval-val,761,Claude Fable 5.2 native prompt (32k),valid,pilot,cb8,medium,L,0.13534822601839686,8922,412,761
+7znz_A,eval-val,761,Claude Fable 5.2 native prompt (32k),valid,pilot,cb8,medium,L/2,0.2236842105263158,8922,412,380
+7znz_A,eval-val,761,Claude Fable 5.2 native prompt (32k),valid,pilot,cb8,medium,L/5,0.29605263157894735,8922,412,152
+7znz_A,eval-val,761,Claude Fable 5.2 native prompt (32k),valid,pilot,cb8,medium,R,0.20631067961165048,8922,412,412
+7znz_A,eval-val,761,Claude Fable 5.2 native prompt (32k),valid,pilot,cb8,medium,AUC,0.5912136492761229,8922,412,8922
+7znz_A,eval-val,761,Claude Fable 5.2 native prompt (32k),valid,pilot,cb8,long,L,0.017082785808147174,271953,1365,761
+7znz_A,eval-val,761,Claude Fable 5.2 native prompt (32k),valid,pilot,cb8,long,L/2,0.031578947368421054,271953,1365,380
+7znz_A,eval-val,761,Claude Fable 5.2 native prompt (32k),valid,pilot,cb8,long,L/5,0.05921052631578947,271953,1365,152
+7znz_A,eval-val,761,Claude Fable 5.2 native prompt (32k),valid,pilot,cb8,long,R,0.012454212454212455,271953,1365,1365
+7znz_A,eval-val,761,Claude Fable 5.2 native prompt (32k),valid,pilot,cb8,long,AUC,0.5040173060096338,271953,1365,271953
+7znz_A,eval-val,761,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,all,L,0.16031537450722733,285390,2092,761
+7znz_A,eval-val,761,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,all,L/2,0.21578947368421053,285390,2092,380
+7znz_A,eval-val,761,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,all,L/5,0.2565789473684211,285390,2092,152
+7znz_A,eval-val,761,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,all,R,0.09369024856596558,285390,2092,2092
+7znz_A,eval-val,761,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,all,AUC,0.5445690328827916,285390,2092,285390
+7znz_A,eval-val,761,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,short,L,0.14586070959264127,4515,315,761
+7znz_A,eval-val,761,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,short,L/2,0.17105263157894737,4515,315,380
+7znz_A,eval-val,761,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,short,L/5,0.2236842105263158,4515,315,152
+7znz_A,eval-val,761,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,short,R,0.1873015873015873,4515,315,315
+7znz_A,eval-val,761,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,short,AUC,0.6055298563869993,4515,315,4515
+7znz_A,eval-val,761,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,medium,L,0.11432325886990802,8922,412,761
+7znz_A,eval-val,761,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,medium,L/2,0.19473684210526315,8922,412,380
+7znz_A,eval-val,761,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,medium,L/5,0.19736842105263158,8922,412,152
+7znz_A,eval-val,761,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,medium,R,0.1796116504854369,8922,412,412
+7znz_A,eval-val,761,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,medium,AUC,0.571687791632916,8922,412,8922
+7znz_A,eval-val,761,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,long,L,0.01445466491458607,271953,1365,761
+7znz_A,eval-val,761,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,long,L/2,0.02631578947368421,271953,1365,380
+7znz_A,eval-val,761,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,long,L/5,0.06578947368421052,271953,1365,152
+7znz_A,eval-val,761,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,long,R,0.01098901098901099,271953,1365,1365
+7znz_A,eval-val,761,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,long,AUC,0.5034801716040352,271953,1365,271953
+8add_A,eval-val,213,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,all,L,0.27699530516431925,21321,492,213
+8add_A,eval-val,213,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,all,L/2,0.41509433962264153,21321,492,106
+8add_A,eval-val,213,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,all,L/5,0.5238095238095238,21321,492,42
+8add_A,eval-val,213,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,all,R,0.18495934959349594,21321,492,492
+8add_A,eval-val,213,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,all,AUC,0.6953645382629831,21321,492,21321
+8add_A,eval-val,213,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,short,L,0.2347417840375587,1221,80,213
+8add_A,eval-val,213,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,short,L/2,0.33962264150943394,1221,80,106
+8add_A,eval-val,213,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,short,L/5,0.42857142857142855,1221,80,42
+8add_A,eval-val,213,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,short,R,0.3625,1221,80,80
+8add_A,eval-val,213,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,short,AUC,0.7706671779141103,1221,80,1221
+8add_A,eval-val,213,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,medium,L,0.18779342723004694,2334,80,213
+8add_A,eval-val,213,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,medium,L/2,0.24528301886792453,2334,80,106
+8add_A,eval-val,213,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,medium,L/5,0.42857142857142855,2334,80,42
+8add_A,eval-val,213,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,medium,R,0.275,2334,80,80
+8add_A,eval-val,213,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,medium,AUC,0.7740239574090506,2334,80,2334
+8add_A,eval-val,213,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,long,L,0.12206572769953052,17766,332,213
+8add_A,eval-val,213,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,long,L/2,0.11320754716981132,17766,332,106
+8add_A,eval-val,213,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,long,L/5,0.14285714285714285,17766,332,42
+8add_A,eval-val,213,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,long,R,0.0963855421686747,17766,332,332
+8add_A,eval-val,213,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,long,AUC,0.6469364322035186,17766,332,17766
+8add_A,eval-val,213,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,all,L,0.26291079812206575,21321,492,213
+8add_A,eval-val,213,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,all,L/2,0.4716981132075472,21321,492,106
+8add_A,eval-val,213,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,all,L/5,0.7142857142857143,21321,492,42
+8add_A,eval-val,213,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,all,R,0.1443089430894309,21321,492,492
+8add_A,eval-val,213,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,all,AUC,0.5650811466345975,21321,492,21321
+8add_A,eval-val,213,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,short,L,0.17370892018779344,1221,80,213
+8add_A,eval-val,213,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,short,L/2,0.2641509433962264,1221,80,106
+8add_A,eval-val,213,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,short,L/5,0.5476190476190477,1221,80,42
+8add_A,eval-val,213,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,short,R,0.3375,1221,80,80
+8add_A,eval-val,213,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,short,AUC,0.6558829973707275,1221,80,1221
+8add_A,eval-val,213,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,medium,L,0.13145539906103287,2334,80,213
+8add_A,eval-val,213,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,medium,L/2,0.2641509433962264,2334,80,106
+8add_A,eval-val,213,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,medium,L/5,0.5,2334,80,42
+8add_A,eval-val,213,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,medium,R,0.3125,2334,80,80
+8add_A,eval-val,213,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,medium,AUC,0.6595552351375333,2334,80,2334
+8add_A,eval-val,213,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,long,L,0.06572769953051644,17766,332,213
+8add_A,eval-val,213,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,long,L/2,0.09433962264150944,17766,332,106
+8add_A,eval-val,213,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,long,L/5,0.19047619047619047,17766,332,42
+8add_A,eval-val,213,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,long,R,0.06626506024096386,17766,332,332
+8add_A,eval-val,213,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,long,AUC,0.5173190179554976,17766,332,17766
+8add_A,eval-val,213,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,all,L,0.07042253521126761,21120,210,213
+8add_A,eval-val,213,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,all,L/2,0.12264150943396226,21120,210,106
+8add_A,eval-val,213,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,all,L/5,0.11904761904761904,21120,210,42
+8add_A,eval-val,213,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,all,R,0.07142857142857142,21120,210,210
+8add_A,eval-val,213,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,all,AUC,0.5402154357678032,21120,210,21120
+8add_A,eval-val,213,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,short,L,0.06103286384976526,1209,32,213
+8add_A,eval-val,213,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,short,L/2,0.07547169811320754,1209,32,106
+8add_A,eval-val,213,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,short,L/5,0.11904761904761904,1209,32,42
+8add_A,eval-val,213,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,short,R,0.125,1209,32,32
+8add_A,eval-val,213,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,short,AUC,0.5948385726423109,1209,32,1209
+8add_A,eval-val,213,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,medium,L,0.03755868544600939,2310,34,213
+8add_A,eval-val,213,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,medium,L/2,0.07547169811320754,2310,34,106
+8add_A,eval-val,213,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,medium,L/5,0.14285714285714285,2310,34,42
+8add_A,eval-val,213,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,medium,R,0.17647058823529413,2310,34,34
+8add_A,eval-val,213,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,medium,AUC,0.5968804920913884,2310,34,2310
+8add_A,eval-val,213,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,long,L,0.018779342723004695,17601,144,213
+8add_A,eval-val,213,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,long,L/2,0.03773584905660377,17601,144,106
+8add_A,eval-val,213,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,long,L/5,0.07142857142857142,17601,144,42
+8add_A,eval-val,213,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,long,R,0.027777777777777776,17601,144,144
+8add_A,eval-val,213,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,long,AUC,0.5098969372362566,17601,144,17601
+8add_A,eval-val,213,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,all,L,0.18779342723004694,21321,492,213
+8add_A,eval-val,213,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,all,L/2,0.27358490566037735,21321,492,106
+8add_A,eval-val,213,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,all,L/5,0.4523809523809524,21321,492,42
+8add_A,eval-val,213,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,all,R,0.12195121951219512,21321,492,492
+8add_A,eval-val,213,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,all,AUC,0.552614943908333,21321,492,21321
+8add_A,eval-val,213,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,short,L,0.14553990610328638,1221,80,213
+8add_A,eval-val,213,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,short,L/2,0.2169811320754717,1221,80,106
+8add_A,eval-val,213,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,short,L/5,0.40476190476190477,1221,80,42
+8add_A,eval-val,213,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,short,R,0.2625,1221,80,80
+8add_A,eval-val,213,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,short,AUC,0.6092243645924628,1221,80,1221
+8add_A,eval-val,213,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,medium,L,0.11737089201877934,2334,80,213
+8add_A,eval-val,213,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,medium,L/2,0.19811320754716982,2334,80,106
+8add_A,eval-val,213,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,medium,L/5,0.2619047619047619,2334,80,42
+8add_A,eval-val,213,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,medium,R,0.1875,2334,80,80
+8add_A,eval-val,213,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,medium,AUC,0.6343500443655723,2334,80,2334
+8add_A,eval-val,213,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,long,L,0.051643192488262914,17766,332,213
+8add_A,eval-val,213,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,long,L/2,0.09433962264150944,17766,332,106
+8add_A,eval-val,213,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,long,L/5,0.14285714285714285,17766,332,42
+8add_A,eval-val,213,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,long,R,0.0572289156626506,17766,332,332
+8add_A,eval-val,213,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,long,AUC,0.5123322243891246,17766,332,17766
+8add_A,eval-val,213,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,all,L,0.08450704225352113,21120,210,213
+8add_A,eval-val,213,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,all,L/2,0.09433962264150944,21120,210,106
+8add_A,eval-val,213,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,all,L/5,0.11904761904761904,21120,210,42
+8add_A,eval-val,213,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,all,R,0.08095238095238096,21120,210,210
+8add_A,eval-val,213,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,all,AUC,0.5551695474937942,21120,210,21120
+8add_A,eval-val,213,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,short,L,0.06103286384976526,1209,32,213
+8add_A,eval-val,213,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,short,L/2,0.07547169811320754,1209,32,106
+8add_A,eval-val,213,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,short,L/5,0.11904761904761904,1209,32,42
+8add_A,eval-val,213,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,short,R,0.125,1209,32,32
+8add_A,eval-val,213,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,short,AUC,0.5908294392523364,1209,32,1209
+8add_A,eval-val,213,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,medium,L,0.056338028169014086,2310,34,213
+8add_A,eval-val,213,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,medium,L/2,0.09433962264150944,2310,34,106
+8add_A,eval-val,213,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,medium,L/5,0.14285714285714285,2310,34,42
+8add_A,eval-val,213,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,medium,R,0.11764705882352941,2310,34,34
+8add_A,eval-val,213,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,medium,AUC,0.6532616561563114,2310,34,2310
+8add_A,eval-val,213,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,long,L,0.028169014084507043,17601,144,213
+8add_A,eval-val,213,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,long,L/2,0.04716981132075472,17601,144,106
+8add_A,eval-val,213,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,long,L/5,0.07142857142857142,17601,144,42
+8add_A,eval-val,213,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,long,R,0.041666666666666664,17601,144,144
+8add_A,eval-val,213,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,long,AUC,0.5164849503223795,17601,144,17601
+8add_A,eval-val,213,Claude Fable 5.2 native prompt (32k),valid,pilot,cb8,all,L,0.20187793427230047,21321,492,213
+8add_A,eval-val,213,Claude Fable 5.2 native prompt (32k),valid,pilot,cb8,all,L/2,0.37735849056603776,21321,492,106
+8add_A,eval-val,213,Claude Fable 5.2 native prompt (32k),valid,pilot,cb8,all,L/5,0.5476190476190477,21321,492,42
+8add_A,eval-val,213,Claude Fable 5.2 native prompt (32k),valid,pilot,cb8,all,R,0.12804878048780488,21321,492,492
+8add_A,eval-val,213,Claude Fable 5.2 native prompt (32k),valid,pilot,cb8,all,AUC,0.5567252134785498,21321,492,21321
+8add_A,eval-val,213,Claude Fable 5.2 native prompt (32k),valid,pilot,cb8,short,L,0.1596244131455399,1221,80,213
+8add_A,eval-val,213,Claude Fable 5.2 native prompt (32k),valid,pilot,cb8,short,L/2,0.22641509433962265,1221,80,106
+8add_A,eval-val,213,Claude Fable 5.2 native prompt (32k),valid,pilot,cb8,short,L/5,0.47619047619047616,1221,80,42
+8add_A,eval-val,213,Claude Fable 5.2 native prompt (32k),valid,pilot,cb8,short,R,0.2875,1221,80,80
+8add_A,eval-val,213,Claude Fable 5.2 native prompt (32k),valid,pilot,cb8,short,AUC,0.6324276950043821,1221,80,1221
+8add_A,eval-val,213,Claude Fable 5.2 native prompt (32k),valid,pilot,cb8,medium,L,0.11267605633802817,2334,80,213
+8add_A,eval-val,213,Claude Fable 5.2 native prompt (32k),valid,pilot,cb8,medium,L/2,0.1792452830188679,2334,80,106
+8add_A,eval-val,213,Claude Fable 5.2 native prompt (32k),valid,pilot,cb8,medium,L/5,0.3333333333333333,2334,80,42
+8add_A,eval-val,213,Claude Fable 5.2 native prompt (32k),valid,pilot,cb8,medium,R,0.175,2334,80,80
+8add_A,eval-val,213,Claude Fable 5.2 native prompt (32k),valid,pilot,cb8,medium,AUC,0.6287544365572317,2334,80,2334
+8add_A,eval-val,213,Claude Fable 5.2 native prompt (32k),valid,pilot,cb8,long,L,0.06103286384976526,17766,332,213
+8add_A,eval-val,213,Claude Fable 5.2 native prompt (32k),valid,pilot,cb8,long,L/2,0.0660377358490566,17766,332,106
+8add_A,eval-val,213,Claude Fable 5.2 native prompt (32k),valid,pilot,cb8,long,L/5,0.14285714285714285,17766,332,42
+8add_A,eval-val,213,Claude Fable 5.2 native prompt (32k),valid,pilot,cb8,long,R,0.06325301204819277,17766,332,332
+8add_A,eval-val,213,Claude Fable 5.2 native prompt (32k),valid,pilot,cb8,long,AUC,0.51575114269168,17766,332,17766
+8add_A,eval-val,213,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,all,L,0.17370892018779344,21321,492,213
+8add_A,eval-val,213,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,all,L/2,0.24528301886792453,21321,492,106
+8add_A,eval-val,213,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,all,L/5,0.3333333333333333,21321,492,42
+8add_A,eval-val,213,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,all,R,0.11585365853658537,21321,492,492
+8add_A,eval-val,213,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,all,AUC,0.549470338610919,21321,492,21321
+8add_A,eval-val,213,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,short,L,0.14553990610328638,1221,80,213
+8add_A,eval-val,213,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,short,L/2,0.18867924528301888,1221,80,106
+8add_A,eval-val,213,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,short,L/5,0.2857142857142857,1221,80,42
+8add_A,eval-val,213,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,short,R,0.1875,1221,80,80
+8add_A,eval-val,213,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,short,AUC,0.6011229184925504,1221,80,1221
+8add_A,eval-val,213,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,medium,L,0.08450704225352113,2334,80,213
+8add_A,eval-val,213,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,medium,L/2,0.16037735849056603,2334,80,106
+8add_A,eval-val,213,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,medium,L/5,0.21428571428571427,2334,80,42
+8add_A,eval-val,213,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,medium,R,0.1625,2334,80,80
+8add_A,eval-val,213,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,medium,AUC,0.588847604259095,2334,80,2334
+8add_A,eval-val,213,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,long,L,0.07511737089201878,17766,332,213
+8add_A,eval-val,213,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,long,L/2,0.1320754716981132,17766,332,106
+8add_A,eval-val,213,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,long,L/5,0.21428571428571427,17766,332,42
+8add_A,eval-val,213,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,long,R,0.07228915662650602,17766,332,332
+8add_A,eval-val,213,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,long,AUC,0.5199115839289243,17766,332,17766
+8ak2_A,eval-val,297,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,all,L,0.7239057239057239,40186,594,297
+8ak2_A,eval-val,297,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,all,L/2,0.9324324324324325,40186,594,148
+8ak2_A,eval-val,297,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,all,L/5,1.0,40186,594,59
+8ak2_A,eval-val,297,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,all,R,0.5016835016835017,40186,594,594
+8ak2_A,eval-val,297,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,all,AUC,0.8115103814803248,40186,594,40186
+8ak2_A,eval-val,297,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,short,L,0.21212121212121213,1683,87,297
+8ak2_A,eval-val,297,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,short,L/2,0.33783783783783783,1683,87,148
+8ak2_A,eval-val,297,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,short,L/5,0.6440677966101694,1683,87,59
+8ak2_A,eval-val,297,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,short,R,0.4942528735632184,1683,87,87
+8ak2_A,eval-val,297,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,short,AUC,0.7983860513352347,1683,87,1683
+8ak2_A,eval-val,297,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,medium,L,0.2727272727272727,3258,117,297
+8ak2_A,eval-val,297,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,medium,L/2,0.4391891891891892,3258,117,148
+8ak2_A,eval-val,297,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,medium,L/5,0.711864406779661,3258,117,59
+8ak2_A,eval-val,297,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,medium,R,0.5213675213675214,3258,117,117
+8ak2_A,eval-val,297,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,medium,AUC,0.7935030762155881,3258,117,3258
+8ak2_A,eval-val,297,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,long,L,0.5824915824915825,35245,390,297
+8ak2_A,eval-val,297,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,long,L/2,0.8175675675675675,35245,390,148
+8ak2_A,eval-val,297,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,long,L/5,0.9491525423728814,35245,390,59
+8ak2_A,eval-val,297,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,long,R,0.49743589743589745,35245,390,390
+8ak2_A,eval-val,297,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,long,AUC,0.8156779551916546,35245,390,35245
+8ak2_A,eval-val,297,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,all,L,0.47474747474747475,40186,594,297
+8ak2_A,eval-val,297,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,all,L/2,0.6756756756756757,40186,594,148
+8ak2_A,eval-val,297,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,all,L/5,0.7966101694915254,40186,594,59
+8ak2_A,eval-val,297,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,all,R,0.31986531986531985,40186,594,594
+8ak2_A,eval-val,297,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,all,AUC,0.6556810868161645,40186,594,40186
+8ak2_A,eval-val,297,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,short,L,0.1447811447811448,1683,87,297
+8ak2_A,eval-val,297,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,short,L/2,0.2635135135135135,1683,87,148
+8ak2_A,eval-val,297,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,short,L/5,0.5084745762711864,1683,87,59
+8ak2_A,eval-val,297,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,short,R,0.3448275862068966,1683,87,87
+8ak2_A,eval-val,297,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,short,AUC,0.7058882839282113,1683,87,1683
+8ak2_A,eval-val,297,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,medium,L,0.21885521885521886,3258,117,297
+8ak2_A,eval-val,297,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,medium,L/2,0.3716216216216216,3258,117,148
+8ak2_A,eval-val,297,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,medium,L/5,0.6440677966101694,3258,117,59
+8ak2_A,eval-val,297,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,medium,R,0.41025641025641024,3258,117,117
+8ak2_A,eval-val,297,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,medium,AUC,0.7235923014337533,3258,117,3258
+8ak2_A,eval-val,297,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,long,L,0.3063973063973064,35245,390,297
+8ak2_A,eval-val,297,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,long,L/2,0.44594594594594594,35245,390,148
+8ak2_A,eval-val,297,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,long,L/5,0.6440677966101694,35245,390,59
+8ak2_A,eval-val,297,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,long,R,0.24615384615384617,35245,390,390
+8ak2_A,eval-val,297,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,long,AUC,0.6201560310296503,35245,390,35245
+8ak2_A,eval-val,297,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,all,L,0.18518518518518517,40186,314,297
+8ak2_A,eval-val,297,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,all,L/2,0.24324324324324326,40186,314,148
+8ak2_A,eval-val,297,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,all,L/5,0.288135593220339,40186,314,59
+8ak2_A,eval-val,297,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,all,R,0.18471337579617833,40186,314,314
+8ak2_A,eval-val,297,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,all,AUC,0.6231258897900032,40186,314,40186
+8ak2_A,eval-val,297,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,short,L,0.05387205387205387,1683,40,297
+8ak2_A,eval-val,297,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,short,L/2,0.08783783783783784,1683,40,148
+8ak2_A,eval-val,297,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,short,L/5,0.11864406779661017,1683,40,59
+8ak2_A,eval-val,297,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,short,R,0.15,1683,40,40
+8ak2_A,eval-val,297,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,short,AUC,0.6326536822884966,1683,40,1683
+8ak2_A,eval-val,297,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,medium,L,0.07744107744107744,3258,45,297
+8ak2_A,eval-val,297,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,medium,L/2,0.14189189189189189,3258,45,148
+8ak2_A,eval-val,297,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,medium,L/5,0.23728813559322035,3258,45,59
+8ak2_A,eval-val,297,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,medium,R,0.24444444444444444,3258,45,45
+8ak2_A,eval-val,297,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,medium,AUC,0.7170315039596087,3258,45,3258
+8ak2_A,eval-val,297,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,long,L,0.15488215488215487,35245,229,297
+8ak2_A,eval-val,297,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,long,L/2,0.21621621621621623,35245,229,148
+8ak2_A,eval-val,297,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,long,L/5,0.3389830508474576,35245,229,59
+8ak2_A,eval-val,297,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,long,R,0.17903930131004367,35245,229,229
+8ak2_A,eval-val,297,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,long,AUC,0.5989462833210121,35245,229,35245
+8ak2_A,eval-val,297,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,all,L,0.3063973063973064,40186,594,297
+8ak2_A,eval-val,297,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,all,L/2,0.42567567567567566,40186,594,148
+8ak2_A,eval-val,297,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,all,L/5,0.6271186440677966,40186,594,59
+8ak2_A,eval-val,297,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,all,R,0.21548821548821548,40186,594,594
+8ak2_A,eval-val,297,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,all,AUC,0.6024784026021649,40186,594,40186
+8ak2_A,eval-val,297,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,short,L,0.14814814814814814,1683,87,297
+8ak2_A,eval-val,297,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,short,L/2,0.23648648648648649,1683,87,148
+8ak2_A,eval-val,297,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,short,L/5,0.3898305084745763,1683,87,59
+8ak2_A,eval-val,297,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,short,R,0.39080459770114945,1683,87,87
+8ak2_A,eval-val,297,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,short,AUC,0.7040517961570594,1683,87,1683
+8ak2_A,eval-val,297,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,medium,L,0.21212121212121213,3258,117,297
+8ak2_A,eval-val,297,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,medium,L/2,0.34459459459459457,3258,117,148
+8ak2_A,eval-val,297,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,medium,L/5,0.5254237288135594,3258,117,59
+8ak2_A,eval-val,297,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,medium,R,0.358974358974359,3258,117,117
+8ak2_A,eval-val,297,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,medium,AUC,0.7164643520899491,3258,117,3258
+8ak2_A,eval-val,297,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,long,L,0.10101010101010101,35245,390,297
+8ak2_A,eval-val,297,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,long,L/2,0.19594594594594594,35245,390,148
+8ak2_A,eval-val,297,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,long,L/5,0.23728813559322035,35245,390,59
+8ak2_A,eval-val,297,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,long,R,0.07692307692307693,35245,390,390
+8ak2_A,eval-val,297,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,long,AUC,0.5364894857449727,35245,390,35245
+8ak2_A,eval-val,297,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,all,L,0.12794612794612795,40186,314,297
+8ak2_A,eval-val,297,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,all,L/2,0.16216216216216217,40186,314,148
+8ak2_A,eval-val,297,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,all,L/5,0.2542372881355932,40186,314,59
+8ak2_A,eval-val,297,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,all,R,0.12101910828025478,40186,314,314
+8ak2_A,eval-val,297,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,all,AUC,0.5765323238183845,40186,314,40186
+8ak2_A,eval-val,297,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,short,L,0.050505050505050504,1683,40,297
+8ak2_A,eval-val,297,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,short,L/2,0.08108108108108109,1683,40,148
+8ak2_A,eval-val,297,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,short,L/5,0.13559322033898305,1683,40,59
+8ak2_A,eval-val,297,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,short,R,0.2,1683,40,40
+8ak2_A,eval-val,297,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,short,AUC,0.6273584905660378,1683,40,1683
+8ak2_A,eval-val,297,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,medium,L,0.0707070707070707,3258,45,297
+8ak2_A,eval-val,297,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,medium,L/2,0.13513513513513514,3258,45,148
+8ak2_A,eval-val,297,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,medium,L/5,0.1864406779661017,3258,45,59
+8ak2_A,eval-val,297,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,medium,R,0.2,3258,45,45
+8ak2_A,eval-val,297,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,medium,AUC,0.70308469066639,3258,45,3258
+8ak2_A,eval-val,297,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,long,L,0.05723905723905724,35245,229,297
+8ak2_A,eval-val,297,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,long,L/2,0.11486486486486487,35245,229,148
+8ak2_A,eval-val,297,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,long,L/5,0.13559322033898305,35245,229,59
+8ak2_A,eval-val,297,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,long,R,0.07423580786026202,35245,229,229
+8ak2_A,eval-val,297,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,long,AUC,0.5349939840352458,35245,229,35245
+8ak2_A,eval-val,297,Claude Fable 5.2 native prompt (32k),invalid_output,pilot,cb8,all,L,0.0,40186,594,297
+8ak2_A,eval-val,297,Claude Fable 5.2 native prompt (32k),invalid_output,pilot,cb8,all,L/2,0.0,40186,594,148
+8ak2_A,eval-val,297,Claude Fable 5.2 native prompt (32k),invalid_output,pilot,cb8,all,L/5,0.0,40186,594,59
+8ak2_A,eval-val,297,Claude Fable 5.2 native prompt (32k),invalid_output,pilot,cb8,all,R,0.0,40186,594,594
+8ak2_A,eval-val,297,Claude Fable 5.2 native prompt (32k),invalid_output,pilot,cb8,all,AUC,,40186,594,40186
+8ak2_A,eval-val,297,Claude Fable 5.2 native prompt (32k),invalid_output,pilot,cb8,short,L,0.0,1683,87,297
+8ak2_A,eval-val,297,Claude Fable 5.2 native prompt (32k),invalid_output,pilot,cb8,short,L/2,0.0,1683,87,148
+8ak2_A,eval-val,297,Claude Fable 5.2 native prompt (32k),invalid_output,pilot,cb8,short,L/5,0.0,1683,87,59
+8ak2_A,eval-val,297,Claude Fable 5.2 native prompt (32k),invalid_output,pilot,cb8,short,R,0.0,1683,87,87
+8ak2_A,eval-val,297,Claude Fable 5.2 native prompt (32k),invalid_output,pilot,cb8,short,AUC,,1683,87,1683
+8ak2_A,eval-val,297,Claude Fable 5.2 native prompt (32k),invalid_output,pilot,cb8,medium,L,0.0,3258,117,297
+8ak2_A,eval-val,297,Claude Fable 5.2 native prompt (32k),invalid_output,pilot,cb8,medium,L/2,0.0,3258,117,148
+8ak2_A,eval-val,297,Claude Fable 5.2 native prompt (32k),invalid_output,pilot,cb8,medium,L/5,0.0,3258,117,59
+8ak2_A,eval-val,297,Claude Fable 5.2 native prompt (32k),invalid_output,pilot,cb8,medium,R,0.0,3258,117,117
+8ak2_A,eval-val,297,Claude Fable 5.2 native prompt (32k),invalid_output,pilot,cb8,medium,AUC,,3258,117,3258
+8ak2_A,eval-val,297,Claude Fable 5.2 native prompt (32k),invalid_output,pilot,cb8,long,L,0.0,35245,390,297
+8ak2_A,eval-val,297,Claude Fable 5.2 native prompt (32k),invalid_output,pilot,cb8,long,L/2,0.0,35245,390,148
+8ak2_A,eval-val,297,Claude Fable 5.2 native prompt (32k),invalid_output,pilot,cb8,long,L/5,0.0,35245,390,59
+8ak2_A,eval-val,297,Claude Fable 5.2 native prompt (32k),invalid_output,pilot,cb8,long,R,0.0,35245,390,390
+8ak2_A,eval-val,297,Claude Fable 5.2 native prompt (32k),invalid_output,pilot,cb8,long,AUC,,35245,390,35245
+8ak2_A,eval-val,297,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,all,L,0.06734006734006734,40186,594,297
+8ak2_A,eval-val,297,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,all,L/2,0.06756756756756757,40186,594,148
+8ak2_A,eval-val,297,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,all,L/5,0.0847457627118644,40186,594,59
+8ak2_A,eval-val,297,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,all,R,0.06397306397306397,40186,594,594
+8ak2_A,eval-val,297,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,all,AUC,0.5245341923648147,40186,594,40186
+8ak2_A,eval-val,297,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,short,L,0.08080808080808081,1683,87,297
+8ak2_A,eval-val,297,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,short,L/2,0.08108108108108109,1683,87,148
+8ak2_A,eval-val,297,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,short,L/5,0.1016949152542373,1683,87,59
+8ak2_A,eval-val,297,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,short,R,0.08045977011494253,1683,87,87
+8ak2_A,eval-val,297,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,short,AUC,0.5185089159680812,1683,87,1683
+8ak2_A,eval-val,297,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,medium,L,0.08080808080808081,3258,117,297
+8ak2_A,eval-val,297,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,medium,L/2,0.0472972972972973,3258,117,148
+8ak2_A,eval-val,297,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,medium,L/5,0.06779661016949153,3258,117,59
+8ak2_A,eval-val,297,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,medium,R,0.05982905982905983,3258,117,117
+8ak2_A,eval-val,297,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,medium,AUC,0.5448833595920511,3258,117,3258
+8ak2_A,eval-val,297,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,long,L,0.006734006734006734,35245,390,297
+8ak2_A,eval-val,297,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,long,L/2,0.013513513513513514,35245,390,148
+8ak2_A,eval-val,297,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,long,L/5,0.03389830508474576,35245,390,59
+8ak2_A,eval-val,297,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,long,R,0.007692307692307693,35245,390,390
+8ak2_A,eval-val,297,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,long,AUC,0.501875535644005,35245,390,35245
+8akh_A,eval-val,374,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,all,L,0.6470588235294118,49770,755,374
+8akh_A,eval-val,374,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,all,L/2,0.7967914438502673,49770,755,187
+8akh_A,eval-val,374,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,all,L/5,0.8783783783783784,49770,755,74
+8akh_A,eval-val,374,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,all,R,0.46357615894039733,49770,755,755
+8akh_A,eval-val,374,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,all,AUC,0.8135496837364964,49770,755,49770
+8akh_A,eval-val,374,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,short,L,0.19786096256684493,1875,117,374
+8akh_A,eval-val,374,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,short,L/2,0.35294117647058826,1875,117,187
+8akh_A,eval-val,374,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,short,L/5,0.6351351351351351,1875,117,74
+8akh_A,eval-val,374,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,short,R,0.5042735042735043,1875,117,117
+8akh_A,eval-val,374,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,short,AUC,0.774401271841545,1875,117,1875
+8akh_A,eval-val,374,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,medium,L,0.20053475935828877,3642,124,374
+8akh_A,eval-val,374,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,medium,L/2,0.32620320855614976,3642,124,187
+8akh_A,eval-val,374,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,medium,L/5,0.5945945945945946,3642,124,74
+8akh_A,eval-val,374,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,medium,R,0.43548387096774194,3642,124,124
+8akh_A,eval-val,374,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,medium,AUC,0.7740491298208292,3642,124,3642
+8akh_A,eval-val,374,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,long,L,0.5614973262032086,44253,514,374
+8akh_A,eval-val,374,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,long,L/2,0.732620320855615,44253,514,187
+8akh_A,eval-val,374,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,long,L/5,0.8648648648648649,44253,514,74
+8akh_A,eval-val,374,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,long,R,0.4688715953307393,44253,514,514
+8akh_A,eval-val,374,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,long,AUC,0.824643714755452,44253,514,44253
+8akh_A,eval-val,374,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,all,L,0.339572192513369,49770,755,374
+8akh_A,eval-val,374,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,all,L/2,0.5187165775401069,49770,755,187
+8akh_A,eval-val,374,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,all,L/5,0.8783783783783784,49770,755,74
+8akh_A,eval-val,374,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,all,R,0.20132450331125828,49770,755,755
+8akh_A,eval-val,374,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,all,AUC,0.5954190398533223,49770,755,49770
+8akh_A,eval-val,374,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,short,L,0.13101604278074866,1875,117,374
+8akh_A,eval-val,374,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,short,L/2,0.1925133689839572,1875,117,187
+8akh_A,eval-val,374,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,short,L/5,0.43243243243243246,1875,117,74
+8akh_A,eval-val,374,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,short,R,0.3076923076923077,1875,117,117
+8akh_A,eval-val,374,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,short,AUC,0.6308645216495046,1875,117,1875
+8akh_A,eval-val,374,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,medium,L,0.1443850267379679,3642,124,374
+8akh_A,eval-val,374,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,medium,L/2,0.24598930481283424,3642,124,187
+8akh_A,eval-val,374,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,medium,L/5,0.4864864864864865,3642,124,74
+8akh_A,eval-val,374,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,medium,R,0.33064516129032256,3642,124,124
+8akh_A,eval-val,374,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,medium,AUC,0.6704620477177282,3642,124,3642
+8akh_A,eval-val,374,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,long,L,0.18449197860962566,44253,514,374
+8akh_A,eval-val,374,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,long,L/2,0.26737967914438504,44253,514,187
+8akh_A,eval-val,374,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,long,L/5,0.44594594594594594,44253,514,74
+8akh_A,eval-val,374,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,long,R,0.13618677042801555,44253,514,514
+8akh_A,eval-val,374,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,long,AUC,0.5644607208856426,44253,514,44253
+8akh_A,eval-val,374,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,all,L,0.09893048128342247,49770,321,374
+8akh_A,eval-val,374,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,all,L/2,0.13903743315508021,49770,321,187
+8akh_A,eval-val,374,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,all,L/5,0.17567567567567569,49770,321,74
+8akh_A,eval-val,374,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,all,R,0.1059190031152648,49770,321,321
+8akh_A,eval-val,374,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,all,AUC,0.5728249294767276,49770,321,49770
+8akh_A,eval-val,374,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,short,L,0.0374331550802139,1875,42,374
+8akh_A,eval-val,374,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,short,L/2,0.058823529411764705,1875,42,187
+8akh_A,eval-val,374,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,short,L/5,0.12162162162162163,1875,42,74
+8akh_A,eval-val,374,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,short,R,0.09523809523809523,1875,42,42
+8akh_A,eval-val,374,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,short,AUC,0.5983815239134388,1875,42,1875
+8akh_A,eval-val,374,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,medium,L,0.0374331550802139,3642,50,374
+8akh_A,eval-val,374,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,medium,L/2,0.06951871657754011,3642,50,187
+8akh_A,eval-val,374,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,medium,L/5,0.13513513513513514,3642,50,74
+8akh_A,eval-val,374,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,medium,R,0.16,3642,50,50
+8akh_A,eval-val,374,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,medium,AUC,0.6083351893095768,3642,50,3642
+8akh_A,eval-val,374,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,long,L,0.06951871657754011,44253,229,374
+8akh_A,eval-val,374,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,long,L/2,0.09090909090909091,44253,229,187
+8akh_A,eval-val,374,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,long,L/5,0.0945945945945946,44253,229,74
+8akh_A,eval-val,374,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,long,R,0.08296943231441048,44253,229,229
+8akh_A,eval-val,374,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,long,AUC,0.5547237235426171,44253,229,44253
+8akh_A,eval-val,374,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,all,L,0.12834224598930483,49770,755,374
+8akh_A,eval-val,374,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,all,L/2,0.1443850267379679,49770,755,187
+8akh_A,eval-val,374,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,all,L/5,0.20270270270270271,49770,755,74
+8akh_A,eval-val,374,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,all,R,0.09536423841059603,49770,755,755
+8akh_A,eval-val,374,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,all,AUC,0.5415057290882032,49770,755,49770
+8akh_A,eval-val,374,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,short,L,0.11497326203208556,1875,117,374
+8akh_A,eval-val,374,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,short,L/2,0.16042780748663102,1875,117,187
+8akh_A,eval-val,374,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,short,L/5,0.24324324324324326,1875,117,74
+8akh_A,eval-val,374,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,short,R,0.19658119658119658,1875,117,117
+8akh_A,eval-val,374,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,short,AUC,0.6045866028801182,1875,117,1875
+8akh_A,eval-val,374,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,medium,L,0.08288770053475936,3642,124,374
+8akh_A,eval-val,374,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,medium,L/2,0.11229946524064172,3642,124,187
+8akh_A,eval-val,374,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,medium,L/5,0.12162162162162163,3642,124,74
+8akh_A,eval-val,374,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,medium,R,0.08870967741935484,3642,124,124
+8akh_A,eval-val,374,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,medium,AUC,0.5672348658511984,3642,124,3642
+8akh_A,eval-val,374,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,long,L,0.013368983957219251,44253,514,374
+8akh_A,eval-val,374,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,long,L/2,0.026737967914438502,44253,514,187
+8akh_A,eval-val,374,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,long,L/5,0.02702702702702703,44253,514,74
+8akh_A,eval-val,374,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,long,R,0.013618677042801557,44253,514,514
+8akh_A,eval-val,374,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,long,AUC,0.5037023205300846,44253,514,44253
+8akh_A,eval-val,374,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,all,L,0.0481283422459893,49770,321,374
+8akh_A,eval-val,374,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,all,L/2,0.0481283422459893,49770,321,187
+8akh_A,eval-val,374,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,all,L/5,0.08108108108108109,49770,321,74
+8akh_A,eval-val,374,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,all,R,0.04361370716510903,49770,321,321
+8akh_A,eval-val,374,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,all,AUC,0.5401274695115248,49770,321,49770
+8akh_A,eval-val,374,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,short,L,0.045454545454545456,1875,42,374
+8akh_A,eval-val,374,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,short,L/2,0.058823529411764705,1875,42,187
+8akh_A,eval-val,374,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,short,L/5,0.10810810810810811,1875,42,74
+8akh_A,eval-val,374,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,short,R,0.11904761904761904,1875,42,42
+8akh_A,eval-val,374,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,short,AUC,0.6207362377575143,1875,42,1875
+8akh_A,eval-val,374,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,medium,L,0.0427807486631016,3642,50,374
+8akh_A,eval-val,374,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,medium,L/2,0.0481283422459893,3642,50,187
+8akh_A,eval-val,374,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,medium,L/5,0.02702702702702703,3642,50,74
+8akh_A,eval-val,374,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,medium,R,0.0,3642,50,50
+8akh_A,eval-val,374,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,medium,AUC,0.5873830734966592,3642,50,3642
+8akh_A,eval-val,374,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,long,L,0.00267379679144385,44253,229,374
+8akh_A,eval-val,374,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,long,L/2,0.0053475935828877,44253,229,187
+8akh_A,eval-val,374,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,long,L/5,0.0,44253,229,74
+8akh_A,eval-val,374,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,long,R,0.004366812227074236,44253,229,229
+8akh_A,eval-val,374,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,long,AUC,0.5009885437637429,44253,229,44253
+8akh_A,eval-val,374,Claude Fable 5.2 native prompt (32k),invalid_output,pilot,cb8,all,L,0.0,49770,755,374
+8akh_A,eval-val,374,Claude Fable 5.2 native prompt (32k),invalid_output,pilot,cb8,all,L/2,0.0,49770,755,187
+8akh_A,eval-val,374,Claude Fable 5.2 native prompt (32k),invalid_output,pilot,cb8,all,L/5,0.0,49770,755,74
+8akh_A,eval-val,374,Claude Fable 5.2 native prompt (32k),invalid_output,pilot,cb8,all,R,0.0,49770,755,755
+8akh_A,eval-val,374,Claude Fable 5.2 native prompt (32k),invalid_output,pilot,cb8,all,AUC,,49770,755,49770
+8akh_A,eval-val,374,Claude Fable 5.2 native prompt (32k),invalid_output,pilot,cb8,short,L,0.0,1875,117,374
+8akh_A,eval-val,374,Claude Fable 5.2 native prompt (32k),invalid_output,pilot,cb8,short,L/2,0.0,1875,117,187
+8akh_A,eval-val,374,Claude Fable 5.2 native prompt (32k),invalid_output,pilot,cb8,short,L/5,0.0,1875,117,74
+8akh_A,eval-val,374,Claude Fable 5.2 native prompt (32k),invalid_output,pilot,cb8,short,R,0.0,1875,117,117
+8akh_A,eval-val,374,Claude Fable 5.2 native prompt (32k),invalid_output,pilot,cb8,short,AUC,,1875,117,1875
+8akh_A,eval-val,374,Claude Fable 5.2 native prompt (32k),invalid_output,pilot,cb8,medium,L,0.0,3642,124,374
+8akh_A,eval-val,374,Claude Fable 5.2 native prompt (32k),invalid_output,pilot,cb8,medium,L/2,0.0,3642,124,187
+8akh_A,eval-val,374,Claude Fable 5.2 native prompt (32k),invalid_output,pilot,cb8,medium,L/5,0.0,3642,124,74
+8akh_A,eval-val,374,Claude Fable 5.2 native prompt (32k),invalid_output,pilot,cb8,medium,R,0.0,3642,124,124
+8akh_A,eval-val,374,Claude Fable 5.2 native prompt (32k),invalid_output,pilot,cb8,medium,AUC,,3642,124,3642
+8akh_A,eval-val,374,Claude Fable 5.2 native prompt (32k),invalid_output,pilot,cb8,long,L,0.0,44253,514,374
+8akh_A,eval-val,374,Claude Fable 5.2 native prompt (32k),invalid_output,pilot,cb8,long,L/2,0.0,44253,514,187
+8akh_A,eval-val,374,Claude Fable 5.2 native prompt (32k),invalid_output,pilot,cb8,long,L/5,0.0,44253,514,74
+8akh_A,eval-val,374,Claude Fable 5.2 native prompt (32k),invalid_output,pilot,cb8,long,R,0.0,44253,514,514
+8akh_A,eval-val,374,Claude Fable 5.2 native prompt (32k),invalid_output,pilot,cb8,long,AUC,,44253,514,44253
+8akh_A,eval-val,374,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,all,L,0.14171122994652408,49770,755,374
+8akh_A,eval-val,374,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,all,L/2,0.1497326203208556,49770,755,187
+8akh_A,eval-val,374,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,all,L/5,0.1891891891891892,49770,755,74
+8akh_A,eval-val,374,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,all,R,0.10596026490066225,49770,755,755
+8akh_A,eval-val,374,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,all,AUC,0.5467320653969289,49770,755,49770
+8akh_A,eval-val,374,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,short,L,0.10962566844919786,1875,117,374
+8akh_A,eval-val,374,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,short,L/2,0.1657754010695187,1875,117,187
+8akh_A,eval-val,374,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,short,L/5,0.2702702702702703,1875,117,74
+8akh_A,eval-val,374,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,short,R,0.20512820512820512,1875,117,117
+8akh_A,eval-val,374,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,short,AUC,0.6021362659587916,1875,117,1875
+8akh_A,eval-val,374,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,medium,L,0.0962566844919786,3642,124,374
+8akh_A,eval-val,374,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,medium,L/2,0.10695187165775401,3642,124,187
+8akh_A,eval-val,374,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,medium,L/5,0.0945945945945946,3642,124,74
+8akh_A,eval-val,374,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,medium,R,0.12903225806451613,3642,124,124
+8akh_A,eval-val,374,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,medium,AUC,0.5867325184764071,3642,124,3642
+8akh_A,eval-val,374,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,long,L,0.026737967914438502,44253,514,374
+8akh_A,eval-val,374,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,long,L/2,0.053475935828877004,44253,514,187
+8akh_A,eval-val,374,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,long,L/5,0.10810810810810811,44253,514,74
+8akh_A,eval-val,374,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,long,R,0.023346303501945526,44253,514,514
+8akh_A,eval-val,374,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,long,AUC,0.5083348137870884,44253,514,44253
+8b2e_A,eval-val,143,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,all,L,0.5034965034965035,9180,297,143
+8b2e_A,eval-val,143,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,all,L/2,0.6619718309859155,9180,297,71
+8b2e_A,eval-val,143,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,all,L/5,0.7857142857142857,9180,297,28
+8b2e_A,eval-val,143,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,all,R,0.37037037037037035,9180,297,297
+8b2e_A,eval-val,143,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,all,AUC,0.7603455850106757,9180,297,9180
+8b2e_A,eval-val,143,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,short,L,0.17482517482517482,795,50,143
+8b2e_A,eval-val,143,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,short,L/2,0.2676056338028169,795,50,71
+8b2e_A,eval-val,143,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,short,L/5,0.5357142857142857,795,50,28
+8b2e_A,eval-val,143,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,short,R,0.36,795,50,50
+8b2e_A,eval-val,143,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,short,AUC,0.7430872483221476,795,50,795
+8b2e_A,eval-val,143,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,medium,L,0.24475524475524477,1482,85,143
+8b2e_A,eval-val,143,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,medium,L/2,0.323943661971831,1482,85,71
+8b2e_A,eval-val,143,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,medium,L/5,0.6071428571428571,1482,85,28
+8b2e_A,eval-val,143,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,medium,R,0.3058823529411765,1482,85,85
+8b2e_A,eval-val,143,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,medium,AUC,0.7052802223251505,1482,85,1482
+8b2e_A,eval-val,143,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,long,L,0.45454545454545453,6903,162,143
+8b2e_A,eval-val,143,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,long,L/2,0.676056338028169,6903,162,71
+8b2e_A,eval-val,143,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,long,L/5,0.8214285714285714,6903,162,28
+8b2e_A,eval-val,143,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,long,R,0.41975308641975306,6903,162,162
+8b2e_A,eval-val,143,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,long,AUC,0.7703362141749127,6903,162,6903
+8b2e_A,eval-val,143,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,all,L,0.18181818181818182,9180,297,143
+8b2e_A,eval-val,143,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,all,L/2,0.2535211267605634,9180,297,71
+8b2e_A,eval-val,143,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,all,L/5,0.25,9180,297,28
+8b2e_A,eval-val,143,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,all,R,0.13804713804713806,9180,297,297
+8b2e_A,eval-val,143,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,all,AUC,0.5498983985981621,9180,297,9180
+8b2e_A,eval-val,143,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,short,L,0.07692307692307693,795,50,143
+8b2e_A,eval-val,143,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,short,L/2,0.14084507042253522,795,50,71
+8b2e_A,eval-val,143,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,short,L/5,0.10714285714285714,795,50,28
+8b2e_A,eval-val,143,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,short,R,0.14,795,50,50
+8b2e_A,eval-val,143,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,short,AUC,0.5375704697986579,795,50,795
+8b2e_A,eval-val,143,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,medium,L,0.11188811188811189,1482,85,143
+8b2e_A,eval-val,143,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,medium,L/2,0.19718309859154928,1482,85,71
+8b2e_A,eval-val,143,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,medium,L/5,0.25,1482,85,28
+8b2e_A,eval-val,143,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,medium,R,0.18823529411764706,1482,85,85
+8b2e_A,eval-val,143,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,medium,AUC,0.5668280769716619,1482,85,1482
+8b2e_A,eval-val,143,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,long,L,0.1048951048951049,6903,162,143
+8b2e_A,eval-val,143,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,long,L/2,0.19718309859154928,6903,162,71
+8b2e_A,eval-val,143,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,long,L/5,0.32142857142857145,6903,162,28
+8b2e_A,eval-val,143,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,long,R,0.09259259259259259,6903,162,162
+8b2e_A,eval-val,143,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,long,AUC,0.5378469875700752,6903,162,6903
+8b2e_A,eval-val,143,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,all,L,0.08391608391608392,9180,130,143
+8b2e_A,eval-val,143,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,all,L/2,0.08450704225352113,9180,130,71
+8b2e_A,eval-val,143,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,all,L/5,0.14285714285714285,9180,130,28
+8b2e_A,eval-val,143,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,all,R,0.08461538461538462,9180,130,130
+8b2e_A,eval-val,143,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,all,AUC,0.5559260518487037,9180,130,9180
+8b2e_A,eval-val,143,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,short,L,0.03496503496503497,795,22,143
+8b2e_A,eval-val,143,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,short,L/2,0.07042253521126761,795,22,71
+8b2e_A,eval-val,143,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,short,L/5,0.07142857142857142,795,22,28
+8b2e_A,eval-val,143,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,short,R,0.09090909090909091,795,22,22
+8b2e_A,eval-val,143,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,short,AUC,0.58235328707515,795,22,795
+8b2e_A,eval-val,143,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,medium,L,0.04895104895104895,1482,33,143
+8b2e_A,eval-val,143,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,medium,L/2,0.08450704225352113,1482,33,71
+8b2e_A,eval-val,143,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,medium,L/5,0.07142857142857142,1482,33,28
+8b2e_A,eval-val,143,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,medium,R,0.09090909090909091,1482,33,33
+8b2e_A,eval-val,143,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,medium,AUC,0.5818641905598427,1482,33,1482
+8b2e_A,eval-val,143,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,long,L,0.04195804195804196,6903,75,143
+8b2e_A,eval-val,143,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,long,L/2,0.08450704225352113,6903,75,71
+8b2e_A,eval-val,143,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,long,L/5,0.07142857142857142,6903,75,28
+8b2e_A,eval-val,143,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,long,R,0.08,6903,75,75
+8b2e_A,eval-val,143,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,long,AUC,0.5308914274555752,6903,75,6903
+8b2e_A,eval-val,143,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,all,L,0.06293706293706294,9180,297,143
+8b2e_A,eval-val,143,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,all,L/2,0.11267605633802817,9180,297,71
+8b2e_A,eval-val,143,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,all,L/5,0.14285714285714285,9180,297,28
+8b2e_A,eval-val,143,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,all,R,0.05387205387205387,9180,297,297
+8b2e_A,eval-val,143,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,all,AUC,0.5051236595759843,9180,297,9180
+8b2e_A,eval-val,143,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,short,L,0.06993006993006994,795,50,143
+8b2e_A,eval-val,143,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,short,L/2,0.08450704225352113,795,50,71
+8b2e_A,eval-val,143,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,short,L/5,0.17857142857142858,795,50,28
+8b2e_A,eval-val,143,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,short,R,0.1,795,50,50
+8b2e_A,eval-val,143,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,short,AUC,0.5142013422818792,795,50,795
+8b2e_A,eval-val,143,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,medium,L,0.027972027972027972,1482,85,143
+8b2e_A,eval-val,143,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,medium,L/2,0.056338028169014086,1482,85,71
+8b2e_A,eval-val,143,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,medium,L/5,0.07142857142857142,1482,85,28
+8b2e_A,eval-val,143,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,medium,R,0.047058823529411764,1482,85,85
+8b2e_A,eval-val,143,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,medium,AUC,0.495296644069224,1482,85,1482
+8b2e_A,eval-val,143,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,long,L,0.02097902097902098,6903,162,143
+8b2e_A,eval-val,143,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,long,L/2,0.028169014084507043,6903,162,71
+8b2e_A,eval-val,143,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,long,L/5,0.03571428571428571,6903,162,28
+8b2e_A,eval-val,143,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,long,R,0.018518518518518517,6903,162,162
+8b2e_A,eval-val,143,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,long,AUC,0.49913739581444677,6903,162,6903
+8b2e_A,eval-val,143,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,all,L,0.027972027972027972,9180,130,143
+8b2e_A,eval-val,143,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,all,L/2,0.056338028169014086,9180,130,71
+8b2e_A,eval-val,143,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,all,L/5,0.03571428571428571,9180,130,28
+8b2e_A,eval-val,143,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,all,R,0.03076923076923077,9180,130,130
+8b2e_A,eval-val,143,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,all,AUC,0.5040348491287718,9180,130,9180
+8b2e_A,eval-val,143,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,short,L,0.027972027972027972,795,22,143
+8b2e_A,eval-val,143,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,short,L/2,0.056338028169014086,795,22,71
+8b2e_A,eval-val,143,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,short,L/5,0.14285714285714285,795,22,28
+8b2e_A,eval-val,143,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,short,R,0.09090909090909091,795,22,22
+8b2e_A,eval-val,143,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,short,AUC,0.5478654592496767,795,22,795
+8b2e_A,eval-val,143,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,medium,L,0.0,1482,33,143
+8b2e_A,eval-val,143,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,medium,L/2,0.0,1482,33,71
+8b2e_A,eval-val,143,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,medium,L/5,0.0,1482,33,28
+8b2e_A,eval-val,143,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,medium,R,0.0,1482,33,33
+8b2e_A,eval-val,143,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,medium,AUC,0.4772256728778468,1482,33,1482
+8b2e_A,eval-val,143,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,long,L,0.006993006993006993,6903,75,143
+8b2e_A,eval-val,143,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,long,L/2,0.0,6903,75,71
+8b2e_A,eval-val,143,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,long,L/5,0.0,6903,75,28
+8b2e_A,eval-val,143,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,long,R,0.0,6903,75,75
+8b2e_A,eval-val,143,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,long,AUC,0.4964010935364187,6903,75,6903
+8b2e_A,eval-val,143,Claude Fable 5.2 native prompt (32k),valid,pilot,cb8,all,L,0.18181818181818182,9180,297,143
+8b2e_A,eval-val,143,Claude Fable 5.2 native prompt (32k),valid,pilot,cb8,all,L/2,0.23943661971830985,9180,297,71
+8b2e_A,eval-val,143,Claude Fable 5.2 native prompt (32k),valid,pilot,cb8,all,L/5,0.2857142857142857,9180,297,28
+8b2e_A,eval-val,143,Claude Fable 5.2 native prompt (32k),valid,pilot,cb8,all,R,0.1414141414141414,9180,297,297
+8b2e_A,eval-val,143,Claude Fable 5.2 native prompt (32k),valid,pilot,cb8,all,AUC,0.5515015440153345,9180,297,9180
+8b2e_A,eval-val,143,Claude Fable 5.2 native prompt (32k),valid,pilot,cb8,short,L,0.08391608391608392,795,50,143
+8b2e_A,eval-val,143,Claude Fable 5.2 native prompt (32k),valid,pilot,cb8,short,L/2,0.15492957746478872,795,50,71
+8b2e_A,eval-val,143,Claude Fable 5.2 native prompt (32k),valid,pilot,cb8,short,L/5,0.14285714285714285,795,50,28
+8b2e_A,eval-val,143,Claude Fable 5.2 native prompt (32k),valid,pilot,cb8,short,R,0.12,795,50,50
+8b2e_A,eval-val,143,Claude Fable 5.2 native prompt (32k),valid,pilot,cb8,short,AUC,0.5460671140939597,795,50,795
+8b2e_A,eval-val,143,Claude Fable 5.2 native prompt (32k),valid,pilot,cb8,medium,L,0.09090909090909091,1482,85,143
+8b2e_A,eval-val,143,Claude Fable 5.2 native prompt (32k),valid,pilot,cb8,medium,L/2,0.16901408450704225,1482,85,71
+8b2e_A,eval-val,143,Claude Fable 5.2 native prompt (32k),valid,pilot,cb8,medium,L/5,0.17857142857142858,1482,85,28
+8b2e_A,eval-val,143,Claude Fable 5.2 native prompt (32k),valid,pilot,cb8,medium,R,0.15294117647058825,1482,85,85
+8b2e_A,eval-val,143,Claude Fable 5.2 native prompt (32k),valid,pilot,cb8,medium,AUC,0.5484483557202408,1482,85,1482
+8b2e_A,eval-val,143,Claude Fable 5.2 native prompt (32k),valid,pilot,cb8,long,L,0.1258741258741259,6903,162,143
+8b2e_A,eval-val,143,Claude Fable 5.2 native prompt (32k),valid,pilot,cb8,long,L/2,0.16901408450704225,6903,162,71
+8b2e_A,eval-val,143,Claude Fable 5.2 native prompt (32k),valid,pilot,cb8,long,L/5,0.2857142857142857,6903,162,28
+8b2e_A,eval-val,143,Claude Fable 5.2 native prompt (32k),valid,pilot,cb8,long,R,0.1111111111111111,6903,162,162
+8b2e_A,eval-val,143,Claude Fable 5.2 native prompt (32k),valid,pilot,cb8,long,AUC,0.5473653943712787,6903,162,6903
+8b2e_A,eval-val,143,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,all,L,0.11188811188811189,9180,297,143
+8b2e_A,eval-val,143,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,all,L/2,0.09859154929577464,9180,297,71
+8b2e_A,eval-val,143,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,all,L/5,0.07142857142857142,9180,297,28
+8b2e_A,eval-val,143,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,all,R,0.08080808080808081,9180,297,297
+8b2e_A,eval-val,143,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,all,AUC,0.5190762743954234,9180,297,9180
+8b2e_A,eval-val,143,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,short,L,0.07692307692307693,795,50,143
+8b2e_A,eval-val,143,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,short,L/2,0.14084507042253522,795,50,71
+8b2e_A,eval-val,143,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,short,L/5,0.10714285714285714,795,50,28
+8b2e_A,eval-val,143,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,short,R,0.14,795,50,50
+8b2e_A,eval-val,143,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,short,AUC,0.5335302013422819,795,50,795
+8b2e_A,eval-val,143,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,medium,L,0.06993006993006994,1482,85,143
+8b2e_A,eval-val,143,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,medium,L/2,0.09859154929577464,1482,85,71
+8b2e_A,eval-val,143,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,medium,L/5,0.10714285714285714,1482,85,28
+8b2e_A,eval-val,143,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,medium,R,0.11764705882352941,1482,85,85
+8b2e_A,eval-val,143,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,medium,AUC,0.5269948208345615,1482,85,1482
+8b2e_A,eval-val,143,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,long,L,0.027972027972027972,6903,162,143
+8b2e_A,eval-val,143,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,long,L/2,0.056338028169014086,6903,162,71
+8b2e_A,eval-val,143,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,long,L/5,0.07142857142857142,6903,162,28
+8b2e_A,eval-val,143,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,long,R,0.024691358024691357,6903,162,162
+8b2e_A,eval-val,143,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,long,AUC,0.5024568652121438,6903,162,6903
+8ka7_A,eval-denovo,124,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,all,L,0.41935483870967744,5995,252,124
+8ka7_A,eval-denovo,124,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,all,L/2,0.5483870967741935,5995,252,62
+8ka7_A,eval-denovo,124,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,all,L/5,0.7083333333333334,5995,252,24
+8ka7_A,eval-denovo,124,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,all,R,0.36507936507936506,5995,252,252
+8ka7_A,eval-denovo,124,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,all,AUC,0.7916151892296763,5995,252,5995
+8ka7_A,eval-denovo,124,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,short,L,0.29838709677419356,639,47,124
+8ka7_A,eval-denovo,124,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,short,L/2,0.43548387096774194,639,47,62
+8ka7_A,eval-denovo,124,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,short,L/5,0.625,639,47,24
+8ka7_A,eval-denovo,124,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,short,R,0.5106382978723404,639,47,47
+8ka7_A,eval-denovo,124,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,short,AUC,0.8470205577918344,639,47,639
+8ka7_A,eval-denovo,124,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,medium,L,0.25806451612903225,1170,47,124
+8ka7_A,eval-denovo,124,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,medium,L/2,0.3387096774193548,1170,47,62
+8ka7_A,eval-denovo,124,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,medium,L/5,0.5,1170,47,24
+8ka7_A,eval-denovo,124,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,medium,R,0.40425531914893614,1170,47,47
+8ka7_A,eval-denovo,124,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,medium,AUC,0.8239233815198651,1170,47,1170
+8ka7_A,eval-denovo,124,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,long,L,0.31451612903225806,4186,158,124
+8ka7_A,eval-denovo,124,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,long,L/2,0.3548387096774194,4186,158,62
+8ka7_A,eval-denovo,124,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,long,L/5,0.5,4186,158,24
+8ka7_A,eval-denovo,124,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,long,R,0.31645569620253167,4186,158,158
+8ka7_A,eval-denovo,124,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,long,AUC,0.7657057244855631,4186,158,4186
+8ka7_A,eval-denovo,124,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,all,L,0.25806451612903225,5995,252,124
+8ka7_A,eval-denovo,124,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,all,L/2,0.3064516129032258,5995,252,62
+8ka7_A,eval-denovo,124,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,all,L/5,0.3333333333333333,5995,252,24
+8ka7_A,eval-denovo,124,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,all,R,0.1746031746031746,5995,252,252
+8ka7_A,eval-denovo,124,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,all,AUC,0.5736714675422667,5995,252,5995
+8ka7_A,eval-denovo,124,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,short,L,0.14516129032258066,639,47,124
+8ka7_A,eval-denovo,124,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,short,L/2,0.25806451612903225,639,47,62
+8ka7_A,eval-denovo,124,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,short,L/5,0.4166666666666667,639,47,24
+8ka7_A,eval-denovo,124,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,short,R,0.3404255319148936,639,47,47
+8ka7_A,eval-denovo,124,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,short,AUC,0.6447311673375502,639,47,639
+8ka7_A,eval-denovo,124,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,medium,L,0.14516129032258066,1170,47,124
+8ka7_A,eval-denovo,124,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,medium,L/2,0.22580645161290322,1170,47,62
+8ka7_A,eval-denovo,124,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,medium,L/5,0.375,1170,47,24
+8ka7_A,eval-denovo,124,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,medium,R,0.2553191489361702,1170,47,47
+8ka7_A,eval-denovo,124,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,medium,AUC,0.6310698925749797,1170,47,1170
+8ka7_A,eval-denovo,124,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,long,L,0.11290322580645161,4186,158,124
+8ka7_A,eval-denovo,124,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,long,L/2,0.1774193548387097,4186,158,62
+8ka7_A,eval-denovo,124,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,long,L/5,0.041666666666666664,4186,158,24
+8ka7_A,eval-denovo,124,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,long,R,0.12025316455696203,4186,158,158
+8ka7_A,eval-denovo,124,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,long,AUC,0.5339058552160194,4186,158,4186
+8ka7_A,eval-denovo,124,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,all,L,0.0967741935483871,5995,87,124
+8ka7_A,eval-denovo,124,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,all,L/2,0.11290322580645161,5995,87,62
+8ka7_A,eval-denovo,124,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,all,L/5,0.20833333333333334,5995,87,24
+8ka7_A,eval-denovo,124,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,all,R,0.12643678160919541,5995,87,87
+8ka7_A,eval-denovo,124,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,all,AUC,0.5785939968404423,5995,87,5995
+8ka7_A,eval-denovo,124,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,short,L,0.056451612903225805,639,15,124
+8ka7_A,eval-denovo,124,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,short,L/2,0.11290322580645161,639,15,62
+8ka7_A,eval-denovo,124,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,short,L/5,0.16666666666666666,639,15,24
+8ka7_A,eval-denovo,124,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,short,R,0.2,639,15,15
+8ka7_A,eval-denovo,124,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,short,AUC,0.7028846153846154,639,15,639
+8ka7_A,eval-denovo,124,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,medium,L,0.04032258064516129,1170,21,124
+8ka7_A,eval-denovo,124,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,medium,L/2,0.08064516129032258,1170,21,62
+8ka7_A,eval-denovo,124,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,medium,L/5,0.08333333333333333,1170,21,24
+8ka7_A,eval-denovo,124,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,medium,R,0.09523809523809523,1170,21,21
+8ka7_A,eval-denovo,124,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,medium,AUC,0.5965435782668159,1170,21,1170
+8ka7_A,eval-denovo,124,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,long,L,0.03225806451612903,4186,51,124
+8ka7_A,eval-denovo,124,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,long,L/2,0.06451612903225806,4186,51,62
+8ka7_A,eval-denovo,124,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,long,L/5,0.041666666666666664,4186,51,24
+8ka7_A,eval-denovo,124,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,long,R,0.0784313725490196,4186,51,51
+8ka7_A,eval-denovo,124,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,long,AUC,0.5312824525215164,4186,51,4186
+8ka7_A,eval-denovo,124,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,all,L,0.23387096774193547,5995,252,124
+8ka7_A,eval-denovo,124,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,all,L/2,0.2903225806451613,5995,252,62
+8ka7_A,eval-denovo,124,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,all,L/5,0.375,5995,252,24
+8ka7_A,eval-denovo,124,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,all,R,0.19444444444444445,5995,252,252
+8ka7_A,eval-denovo,124,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,all,AUC,0.5804347044987825,5995,252,5995
+8ka7_A,eval-denovo,124,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,short,L,0.1532258064516129,639,47,124
+8ka7_A,eval-denovo,124,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,short,L/2,0.27419354838709675,639,47,62
+8ka7_A,eval-denovo,124,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,short,L/5,0.4166666666666667,639,47,24
+8ka7_A,eval-denovo,124,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,short,R,0.2553191489361702,639,47,47
+8ka7_A,eval-denovo,124,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,short,AUC,0.6480376653248993,639,47,639
+8ka7_A,eval-denovo,124,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,medium,L,0.12903225806451613,1170,47,124
+8ka7_A,eval-denovo,124,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,medium,L/2,0.1774193548387097,1170,47,62
+8ka7_A,eval-denovo,124,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,medium,L/5,0.3333333333333333,1170,47,24
+8ka7_A,eval-denovo,124,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,medium,R,0.23404255319148937,1170,47,47
+8ka7_A,eval-denovo,124,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,medium,AUC,0.595024724806275,1170,47,1170
+8ka7_A,eval-denovo,124,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,long,L,0.16129032258064516,4186,158,124
+8ka7_A,eval-denovo,124,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,long,L/2,0.22580645161290322,4186,158,62
+8ka7_A,eval-denovo,124,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,long,L/5,0.08333333333333333,4186,158,24
+8ka7_A,eval-denovo,124,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,long,R,0.12658227848101267,4186,158,158
+8ka7_A,eval-denovo,124,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,long,AUC,0.5524665945973125,4186,158,4186
+8ka7_A,eval-denovo,124,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,all,L,0.10483870967741936,5995,87,124
+8ka7_A,eval-denovo,124,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,all,L/2,0.0967741935483871,5995,87,62
+8ka7_A,eval-denovo,124,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,all,L/5,0.041666666666666664,5995,87,24
+8ka7_A,eval-denovo,124,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,all,R,0.08045977011494253,5995,87,87
+8ka7_A,eval-denovo,124,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,all,AUC,0.6039424431318532,5995,87,5995
+8ka7_A,eval-denovo,124,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,short,L,0.056451612903225805,639,15,124
+8ka7_A,eval-denovo,124,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,short,L/2,0.11290322580645161,639,15,62
+8ka7_A,eval-denovo,124,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,short,L/5,0.125,639,15,24
+8ka7_A,eval-denovo,124,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,short,R,0.13333333333333333,639,15,15
+8ka7_A,eval-denovo,124,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,short,AUC,0.6840811965811966,639,15,639
+8ka7_A,eval-denovo,124,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,medium,L,0.04032258064516129,1170,21,124
+8ka7_A,eval-denovo,124,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,medium,L/2,0.06451612903225806,1170,21,62
+8ka7_A,eval-denovo,124,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,medium,L/5,0.08333333333333333,1170,21,24
+8ka7_A,eval-denovo,124,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,medium,R,0.09523809523809523,1170,21,21
+8ka7_A,eval-denovo,124,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,medium,AUC,0.5692942102863774,1170,21,1170
+8ka7_A,eval-denovo,124,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,long,L,0.08064516129032258,4186,51,124
+8ka7_A,eval-denovo,124,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,long,L/2,0.12903225806451613,4186,51,62
+8ka7_A,eval-denovo,124,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,long,L/5,0.08333333333333333,4186,51,24
+8ka7_A,eval-denovo,124,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,long,R,0.1568627450980392,4186,51,51
+8ka7_A,eval-denovo,124,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,long,AUC,0.5896009673518742,4186,51,4186
+8ka7_A,eval-denovo,124,Claude Fable 5.2 native prompt (32k),valid,pilot,cb8,all,L,0.23387096774193547,5995,252,124
+8ka7_A,eval-denovo,124,Claude Fable 5.2 native prompt (32k),valid,pilot,cb8,all,L/2,0.24193548387096775,5995,252,62
+8ka7_A,eval-denovo,124,Claude Fable 5.2 native prompt (32k),valid,pilot,cb8,all,L/5,0.375,5995,252,24
+8ka7_A,eval-denovo,124,Claude Fable 5.2 native prompt (32k),valid,pilot,cb8,all,R,0.15476190476190477,5995,252,252
+8ka7_A,eval-denovo,124,Claude Fable 5.2 native prompt (32k),valid,pilot,cb8,all,AUC,0.5609485944241298,5995,252,5995
+8ka7_A,eval-denovo,124,Claude Fable 5.2 native prompt (32k),valid,pilot,cb8,short,L,0.13709677419354838,639,47,124
+8ka7_A,eval-denovo,124,Claude Fable 5.2 native prompt (32k),valid,pilot,cb8,short,L/2,0.25806451612903225,639,47,62
+8ka7_A,eval-denovo,124,Claude Fable 5.2 native prompt (32k),valid,pilot,cb8,short,L/5,0.375,639,47,24
+8ka7_A,eval-denovo,124,Claude Fable 5.2 native prompt (32k),valid,pilot,cb8,short,R,0.3191489361702128,639,47,47
+8ka7_A,eval-denovo,124,Claude Fable 5.2 native prompt (32k),valid,pilot,cb8,short,AUC,0.6404003737780334,639,47,639
+8ka7_A,eval-denovo,124,Claude Fable 5.2 native prompt (32k),valid,pilot,cb8,medium,L,0.12096774193548387,1170,47,124
+8ka7_A,eval-denovo,124,Claude Fable 5.2 native prompt (32k),valid,pilot,cb8,medium,L/2,0.1935483870967742,1170,47,62
+8ka7_A,eval-denovo,124,Claude Fable 5.2 native prompt (32k),valid,pilot,cb8,medium,L/5,0.25,1170,47,24
+8ka7_A,eval-denovo,124,Claude Fable 5.2 native prompt (32k),valid,pilot,cb8,medium,R,0.23404255319148937,1170,47,47
+8ka7_A,eval-denovo,124,Claude Fable 5.2 native prompt (32k),valid,pilot,cb8,medium,AUC,0.6272048653871658,1170,47,1170
+8ka7_A,eval-denovo,124,Claude Fable 5.2 native prompt (32k),valid,pilot,cb8,long,L,0.07258064516129033,4186,158,124
+8ka7_A,eval-denovo,124,Claude Fable 5.2 native prompt (32k),valid,pilot,cb8,long,L/2,0.12903225806451613,4186,158,62
+8ka7_A,eval-denovo,124,Claude Fable 5.2 native prompt (32k),valid,pilot,cb8,long,L/5,0.125,4186,158,24
+8ka7_A,eval-denovo,124,Claude Fable 5.2 native prompt (32k),valid,pilot,cb8,long,R,0.056962025316455694,4186,158,158
+8ka7_A,eval-denovo,124,Claude Fable 5.2 native prompt (32k),valid,pilot,cb8,long,AUC,0.5152964061694719,4186,158,4186
+8ka7_A,eval-denovo,124,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,all,L,0.2661290322580645,5995,252,124
+8ka7_A,eval-denovo,124,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,all,L/2,0.25806451612903225,5995,252,62
+8ka7_A,eval-denovo,124,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,all,L/5,0.16666666666666666,5995,252,24
+8ka7_A,eval-denovo,124,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,all,R,0.21031746031746032,5995,252,252
+8ka7_A,eval-denovo,124,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,all,AUC,0.5897075528801108,5995,252,5995
+8ka7_A,eval-denovo,124,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,short,L,0.1693548387096774,639,47,124
+8ka7_A,eval-denovo,124,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,short,L/2,0.27419354838709675,639,47,62
+8ka7_A,eval-denovo,124,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,short,L/5,0.3333333333333333,639,47,24
+8ka7_A,eval-denovo,124,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,short,R,0.2553191489361702,639,47,47
+8ka7_A,eval-denovo,124,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,short,AUC,0.6717581943645773,639,47,639
+8ka7_A,eval-denovo,124,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,medium,L,0.12903225806451613,1170,47,124
+8ka7_A,eval-denovo,124,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,medium,L/2,0.1774193548387097,1170,47,62
+8ka7_A,eval-denovo,124,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,medium,L/5,0.125,1170,47,24
+8ka7_A,eval-denovo,124,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,medium,R,0.2127659574468085,1170,47,47
+8ka7_A,eval-denovo,124,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,medium,AUC,0.6028968757696899,1170,47,1170
+8ka7_A,eval-denovo,124,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,long,L,0.1693548387096774,4186,158,124
+8ka7_A,eval-denovo,124,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,long,L/2,0.2903225806451613,4186,158,62
+8ka7_A,eval-denovo,124,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,long,L/5,0.3333333333333333,4186,158,24
+8ka7_A,eval-denovo,124,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,long,R,0.13291139240506328,4186,158,158
+8ka7_A,eval-denovo,124,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,long,AUC,0.5558464168541727,4186,158,4186
+8oys_A,eval-denovo,190,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,all,L,0.7368421052631579,16653,424,190
+8oys_A,eval-denovo,190,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,all,L/2,0.8842105263157894,16653,424,95
+8oys_A,eval-denovo,190,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,all,L/5,0.9473684210526315,16653,424,38
+8oys_A,eval-denovo,190,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,all,R,0.5141509433962265,16653,424,424
+8oys_A,eval-denovo,190,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,all,AUC,0.7997750649024516,16653,424,16653
+8oys_A,eval-denovo,190,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,short,L,0.18947368421052632,1077,57,190
+8oys_A,eval-denovo,190,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,short,L/2,0.3684210526315789,1077,57,95
+8oys_A,eval-denovo,190,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,short,L/5,0.8157894736842105,1077,57,38
+8oys_A,eval-denovo,190,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,short,R,0.6140350877192983,1077,57,57
+8oys_A,eval-denovo,190,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,short,AUC,0.798641210870313,1077,57,1077
+8oys_A,eval-denovo,190,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,medium,L,0.46842105263157896,2046,146,190
+8oys_A,eval-denovo,190,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,medium,L/2,0.6526315789473685,2046,146,95
+8oys_A,eval-denovo,190,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,medium,L/5,0.868421052631579,2046,146,38
+8oys_A,eval-denovo,190,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,medium,R,0.5,2046,146,146
+8oys_A,eval-denovo,190,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,medium,AUC,0.7869268204758472,2046,146,2046
+8oys_A,eval-denovo,190,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,long,L,0.5421052631578948,13530,221,190
+8oys_A,eval-denovo,190,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,long,L/2,0.7263157894736842,13530,221,95
+8oys_A,eval-denovo,190,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,long,L/5,0.8947368421052632,13530,221,38
+8oys_A,eval-denovo,190,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,long,R,0.497737556561086,13530,221,221
+8oys_A,eval-denovo,190,MarinFold exp277 native-contact scores,frozen_baseline,native-contact training,cb8,long,AUC,0.8044228227828004,13530,221,13530
+8oys_A,eval-denovo,190,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,all,L,0.5263157894736842,16653,424,190
+8oys_A,eval-denovo,190,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,all,L/2,0.5157894736842106,16653,424,95
+8oys_A,eval-denovo,190,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,all,L/5,0.5526315789473685,16653,424,38
+8oys_A,eval-denovo,190,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,all,R,0.3466981132075472,16653,424,424
+8oys_A,eval-denovo,190,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,all,AUC,0.6669827015928859,16653,424,16653
+8oys_A,eval-denovo,190,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,short,L,0.15789473684210525,1077,57,190
+8oys_A,eval-denovo,190,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,short,L/2,0.28421052631578947,1077,57,95
+8oys_A,eval-denovo,190,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,short,L/5,0.631578947368421,1077,57,38
+8oys_A,eval-denovo,190,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,short,R,0.45614035087719296,1077,57,57
+8oys_A,eval-denovo,190,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,short,AUC,0.7248194014447884,1077,57,1077
+8oys_A,eval-denovo,190,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,medium,L,0.34210526315789475,2046,146,190
+8oys_A,eval-denovo,190,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,medium,L/2,0.43157894736842106,2046,146,95
+8oys_A,eval-denovo,190,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,medium,L/5,0.5526315789473685,2046,146,38
+8oys_A,eval-denovo,190,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,medium,R,0.3561643835616438,2046,146,146
+8oys_A,eval-denovo,190,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,medium,AUC,0.689506128334535,2046,146,2046
+8oys_A,eval-denovo,190,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,long,L,0.2894736842105263,13530,221,190
+8oys_A,eval-denovo,190,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,long,L/2,0.5684210526315789,13530,221,95
+8oys_A,eval-denovo,190,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,long,L/5,0.6842105263157895,13530,221,38
+8oys_A,eval-denovo,190,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,long,R,0.248868778280543,13530,221,221
+8oys_A,eval-denovo,190,Claude Fable 5.2 Cβ8 prompt,valid,cb8,cb8,long,AUC,0.6227902120464871,13530,221,13530
+8oys_A,eval-denovo,190,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,all,L,0.20526315789473684,17020,148,190
+8oys_A,eval-denovo,190,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,all,L/2,0.1368421052631579,17020,148,95
+8oys_A,eval-denovo,190,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,all,L/5,0.21052631578947367,17020,148,38
+8oys_A,eval-denovo,190,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,all,R,0.19594594594594594,17020,148,148
+8oys_A,eval-denovo,190,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,all,AUC,0.6736484884600105,17020,148,17020
+8oys_A,eval-denovo,190,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,short,L,0.08421052631578947,1089,24,190
+8oys_A,eval-denovo,190,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,short,L/2,0.15789473684210525,1089,24,95
+8oys_A,eval-denovo,190,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,short,L/5,0.3684210526315789,1089,24,38
+8oys_A,eval-denovo,190,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,short,R,0.3333333333333333,1089,24,24
+8oys_A,eval-denovo,190,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,short,AUC,0.7973982785602504,1089,24,1089
+8oys_A,eval-denovo,190,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,medium,L,0.11052631578947368,2070,35,190
+8oys_A,eval-denovo,190,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,medium,L/2,0.11578947368421053,2070,35,95
+8oys_A,eval-denovo,190,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,medium,L/5,0.21052631578947367,2070,35,38
+8oys_A,eval-denovo,190,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,medium,R,0.22857142857142856,2070,35,35
+8oys_A,eval-denovo,190,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,medium,AUC,0.7598034398034399,2070,35,2070
+8oys_A,eval-denovo,190,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,long,L,0.09473684210526316,13861,89,190
+8oys_A,eval-denovo,190,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,long,L/2,0.17894736842105263,13861,89,95
+8oys_A,eval-denovo,190,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,long,L/5,0.2631578947368421,13861,89,38
+8oys_A,eval-denovo,190,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,long,R,0.1797752808988764,13861,89,89
+8oys_A,eval-denovo,190,Claude Fable 5.2 Cβ8 prompt,valid,cb8,native,long,AUC,0.5982346529516003,13861,89,13861
+8oys_A,eval-denovo,190,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,all,L,0.6,16653,424,190
+8oys_A,eval-denovo,190,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,all,L/2,0.7578947368421053,16653,424,95
+8oys_A,eval-denovo,190,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,all,L/5,0.8421052631578947,16653,424,38
+8oys_A,eval-denovo,190,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,all,R,0.41037735849056606,16653,424,424
+8oys_A,eval-denovo,190,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,all,AUC,0.7000820799477294,16653,424,16653
+8oys_A,eval-denovo,190,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,short,L,0.18421052631578946,1077,57,190
+8oys_A,eval-denovo,190,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,short,L/2,0.35789473684210527,1077,57,95
+8oys_A,eval-denovo,190,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,short,L/5,0.47368421052631576,1077,57,38
+8oys_A,eval-denovo,190,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,short,R,0.3684210526315789,1077,57,57
+8oys_A,eval-denovo,190,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,short,AUC,0.7682748538011697,1077,57,1077
+8oys_A,eval-denovo,190,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,medium,L,0.4105263157894737,2046,146,190
+8oys_A,eval-denovo,190,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,medium,L/2,0.5684210526315789,2046,146,95
+8oys_A,eval-denovo,190,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,medium,L/5,0.7368421052631579,2046,146,38
+8oys_A,eval-denovo,190,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,medium,R,0.4589041095890411,2046,146,146
+8oys_A,eval-denovo,190,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,medium,AUC,0.7470007209805335,2046,146,2046
+8oys_A,eval-denovo,190,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,long,L,0.3263157894736842,13530,221,190
+8oys_A,eval-denovo,190,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,long,L/2,0.6526315789473685,13530,221,95
+8oys_A,eval-denovo,190,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,long,L/5,0.8421052631578947,13530,221,38
+8oys_A,eval-denovo,190,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,long,R,0.28054298642533937,13530,221,221
+8oys_A,eval-denovo,190,GPT-6.2 Astra Cβ8 prompt,valid,cb8,cb8,long,AUC,0.6392255232314811,13530,221,13530
+8oys_A,eval-denovo,190,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,all,L,0.21578947368421053,17020,148,190
+8oys_A,eval-denovo,190,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,all,L/2,0.29473684210526313,17020,148,95
+8oys_A,eval-denovo,190,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,all,L/5,0.2894736842105263,17020,148,38
+8oys_A,eval-denovo,190,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,all,R,0.25675675675675674,17020,148,148
+8oys_A,eval-denovo,190,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,all,AUC,0.7079176438173593,17020,148,17020
+8oys_A,eval-denovo,190,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,short,L,0.1,1089,24,190
+8oys_A,eval-denovo,190,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,short,L/2,0.18947368421052632,1089,24,95
+8oys_A,eval-denovo,190,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,short,L/5,0.3157894736842105,1089,24,38
+8oys_A,eval-denovo,190,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,short,R,0.2916666666666667,1089,24,24
+8oys_A,eval-denovo,190,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,short,AUC,0.8444053208137715,1089,24,1089
+8oys_A,eval-denovo,190,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,medium,L,0.12105263157894737,2070,35,190
+8oys_A,eval-denovo,190,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,medium,L/2,0.17894736842105263,2070,35,95
+8oys_A,eval-denovo,190,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,medium,L/5,0.23684210526315788,2070,35,38
+8oys_A,eval-denovo,190,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,medium,R,0.2571428571428571,2070,35,35
+8oys_A,eval-denovo,190,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,medium,AUC,0.7977255177255177,2070,35,2070
+8oys_A,eval-denovo,190,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,long,L,0.12105263157894737,13861,89,190
+8oys_A,eval-denovo,190,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,long,L/2,0.24210526315789474,13861,89,95
+8oys_A,eval-denovo,190,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,long,L/5,0.3157894736842105,13861,89,38
+8oys_A,eval-denovo,190,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,long,R,0.2247191011235955,13861,89,89
+8oys_A,eval-denovo,190,GPT-6.2 Astra Cβ8 prompt,valid,cb8,native,long,AUC,0.6266859643569268,13861,89,13861
+8oys_A,eval-denovo,190,Claude Fable 5.2 native prompt (32k),valid,pilot,cb8,all,L,0.5578947368421052,16653,424,190
+8oys_A,eval-denovo,190,Claude Fable 5.2 native prompt (32k),valid,pilot,cb8,all,L/2,0.5894736842105263,16653,424,95
+8oys_A,eval-denovo,190,Claude Fable 5.2 native prompt (32k),valid,pilot,cb8,all,L/5,0.7105263157894737,16653,424,38
+8oys_A,eval-denovo,190,Claude Fable 5.2 native prompt (32k),valid,pilot,cb8,all,R,0.36792452830188677,16653,424,424
+8oys_A,eval-denovo,190,Claude Fable 5.2 native prompt (32k),valid,pilot,cb8,all,AUC,0.6778436167726769,16653,424,16653
+8oys_A,eval-denovo,190,Claude Fable 5.2 native prompt (32k),valid,pilot,cb8,short,L,0.17894736842105263,1077,57,190
+8oys_A,eval-denovo,190,Claude Fable 5.2 native prompt (32k),valid,pilot,cb8,short,L/2,0.3473684210526316,1077,57,95
+8oys_A,eval-denovo,190,Claude Fable 5.2 native prompt (32k),valid,pilot,cb8,short,L/5,0.5,1077,57,38
+8oys_A,eval-denovo,190,Claude Fable 5.2 native prompt (32k),valid,pilot,cb8,short,R,0.543859649122807,1077,57,57
+8oys_A,eval-denovo,190,Claude Fable 5.2 native prompt (32k),valid,pilot,cb8,short,AUC,0.7760405916752666,1077,57,1077
+8oys_A,eval-denovo,190,Claude Fable 5.2 native prompt (32k),valid,pilot,cb8,medium,L,0.2736842105263158,2046,146,190
+8oys_A,eval-denovo,190,Claude Fable 5.2 native prompt (32k),valid,pilot,cb8,medium,L/2,0.47368421052631576,2046,146,95
+8oys_A,eval-denovo,190,Claude Fable 5.2 native prompt (32k),valid,pilot,cb8,medium,L/5,0.5526315789473685,2046,146,38
+8oys_A,eval-denovo,190,Claude Fable 5.2 native prompt (32k),valid,pilot,cb8,medium,R,0.3493150684931507,2046,146,146
+8oys_A,eval-denovo,190,Claude Fable 5.2 native prompt (32k),valid,pilot,cb8,medium,AUC,0.6484643114635905,2046,146,2046
+8oys_A,eval-denovo,190,Claude Fable 5.2 native prompt (32k),valid,pilot,cb8,long,L,0.3736842105263158,13530,221,190
+8oys_A,eval-denovo,190,Claude Fable 5.2 native prompt (32k),valid,pilot,cb8,long,L/2,0.6421052631578947,13530,221,95
+8oys_A,eval-denovo,190,Claude Fable 5.2 native prompt (32k),valid,pilot,cb8,long,L/5,0.7894736842105263,13530,221,38
+8oys_A,eval-denovo,190,Claude Fable 5.2 native prompt (32k),valid,pilot,cb8,long,R,0.3212669683257919,13530,221,221
+8oys_A,eval-denovo,190,Claude Fable 5.2 native prompt (32k),valid,pilot,cb8,long,AUC,0.6588563721552012,13530,221,13530
+8oys_A,eval-denovo,190,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,all,L,0.37894736842105264,16653,424,190
+8oys_A,eval-denovo,190,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,all,L/2,0.43157894736842106,16653,424,95
+8oys_A,eval-denovo,190,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,all,L/5,0.42105263157894735,16653,424,38
+8oys_A,eval-denovo,190,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,all,R,0.2665094339622642,16653,424,424
+8oys_A,eval-denovo,190,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,all,AUC,0.6258653418002017,16653,424,16653
+8oys_A,eval-denovo,190,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,short,L,0.1368421052631579,1077,57,190
+8oys_A,eval-denovo,190,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,short,L/2,0.25263157894736843,1077,57,95
+8oys_A,eval-denovo,190,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,short,L/5,0.23684210526315788,1077,57,38
+8oys_A,eval-denovo,190,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,short,R,0.22807017543859648,1077,57,57
+8oys_A,eval-denovo,190,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,short,AUC,0.6732542139662884,1077,57,1077
+8oys_A,eval-denovo,190,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,medium,L,0.23684210526315788,2046,146,190
+8oys_A,eval-denovo,190,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,medium,L/2,0.3473684210526316,2046,146,95
+8oys_A,eval-denovo,190,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,medium,L/5,0.3684210526315789,2046,146,38
+8oys_A,eval-denovo,190,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,medium,R,0.3082191780821918,2046,146,146
+8oys_A,eval-denovo,190,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,medium,AUC,0.6307227829848595,2046,146,2046
+8oys_A,eval-denovo,190,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,long,L,0.23157894736842105,13530,221,190
+8oys_A,eval-denovo,190,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,long,L/2,0.4421052631578947,13530,221,95
+8oys_A,eval-denovo,190,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,long,L/5,0.6052631578947368,13530,221,38
+8oys_A,eval-denovo,190,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,long,R,0.19909502262443438,13530,221,221
+8oys_A,eval-denovo,190,GPT-6.2 Astra native prompt (32k),valid,pilot,cb8,long,AUC,0.5966003340712184,13530,221,13530

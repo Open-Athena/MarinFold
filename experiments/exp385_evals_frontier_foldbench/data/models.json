@@ -1,0 +1,278 @@
+{
+  "anthropic/claude-fable-5.2": {
+    "architecture": {
+      "input_modalities": [
+        "text",
+        "image",
+        "file"
+      ],
+      "instruct_type": null,
+      "modality": "text+image+file->text",
+      "output_modalities": [
+        "text"
+      ],
+      "tokenizer": "Claude"
+    },
+    "benchmarks": {
+      "artificial_analysis": {
+        "agentic_index": null,
+        "coding_index": null,
+        "cyber_index": null,
+        "decision_index": null,
+        "economics_index": 66.5,
+        "engineering_index": 72.8,
+        "finance_and_accounting_index": 64.7,
+        "healthcare_and_medical_index": 65.4,
+        "intelligence_index": 64.8,
+        "legal_index": 63.3,
+        "multilingual_index": null,
+        "openness_index": null,
+        "strategy_and_ops_index": 67.4
+      },
+      "design_arena": [
+        {
+          "arena": "agents",
+          "category": "androidnative",
+          "elo": 1360,
+          "rank": 2,
+          "win_rate": 69.9
+        },
+        {
+          "arena": "agents",
+          "category": "codetovideo",
+          "elo": 1453,
+          "rank": 1,
+          "win_rate": 83
+        },
+        {
+          "arena": "agents",
+          "category": "fullstack",
+          "elo": 1472,
+          "rank": 1,
+          "win_rate": 72.8
+        },
+        {
+          "arena": "agents",
+          "category": "mobileapps",
+          "elo": 1320,
+          "rank": 2,
+          "win_rate": 65.6
+        },
+        {
+          "arena": "agents",
+          "category": "pdf",
+          "elo": 1316,
+          "rank": 2,
+          "win_rate": 66.2
+        },
+        {
+          "arena": "agents",
+          "category": "spreadsheet",
+          "elo": 1424,
+          "rank": 1,
+          "win_rate": 73.7
+        },
+        {
+          "arena": "agents",
+          "category": "webapps",
+          "elo": 1334,
+          "rank": 1,
+          "win_rate": 64.8
+        },
+        {
+          "arena": "models",
+          "category": "3d",
+          "elo": 1507,
+          "rank": 1,
+          "win_rate": 75
+        },
+        {
+          "arena": "models",
+          "category": "codecategories",
+          "elo": 1460,
+          "rank": 1,
+          "win_rate": 66.2
+        },
+        {
+          "arena": "models",
+          "category": "gamedev",
+          "elo": 1531,
+          "rank": 1,
+          "win_rate": 78.7
+        },
+        {
+          "arena": "models",
+          "category": "uicomponent",
+          "elo": 1390,
+          "rank": 1,
+          "win_rate": 65.6
+        },
+        {
+          "arena": "models",
+          "category": "website",
+          "elo": 1406,
+          "rank": 3,
+          "win_rate": 61
+        }
+      ]
+    },
+    "canonical_slug": "anthropic/claude-fable-5.2-20261109",
+    "context_length": 1000000,
+    "created": 1794253781,
+    "default_parameters": {},
+    "description": "Claude Fable 5.2 is Anthropic's most capable model for the most demanding technical work, with gains over Fable 5.1 in coding, reasoning, and vision. In prerelease testing it completed otherwise-infeasible...",
+    "endpoints": [
+      "/api/v1/chat/completions",
+      "/api/v1/completions",
+      "/api/v1/messages",
+      "/api/v1/responses"
+    ],
+    "expiration_date": null,
+    "hugging_face_id": null,
+    "id": "anthropic/claude-fable-5.2",
+    "knowledge_cutoff": null,
+    "links": {
+      "details": "/api/v1/models/anthropic/claude-fable-5.2-20261109/endpoints"
+    },
+    "name": "Anthropic: Claude Fable 5.2",
+    "per_request_limits": null,
+    "pricing": {
+      "completion": "0.00004",
+      "input_cache_read": "0.0000002",
+      "input_cache_write": "0.00001",
+      "input_cache_write_1h": "0.000016",
+      "prompt": "0.000008",
+      "web_search": "0.01"
+    },
+    "reasoning": {
+      "default_effort": "high",
+      "mandatory": true,
+      "supported_efforts": [
+        "max",
+        "xhigh",
+        "high",
+        "medium",
+        "low"
+      ]
+    },
+    "supported_parameters": [
+      "include_reasoning",
+      "max_completion_tokens",
+      "max_tokens",
+      "reasoning",
+      "reasoning_effort",
+      "response_format",
+      "stop",
+      "structured_outputs",
+      "tool_choice",
+      "tools",
+      "verbosity"
+    ],
+    "supported_voices": null,
+    "top_provider": {
+      "context_length": 1000000,
+      "is_moderated": true,
+      "max_completion_tokens": 128000
+    }
+  },
+  "openai/gpt-6.2-astra": {
+    "architecture": {
+      "input_modalities": [
+        "file",
+        "image",
+        "text"
+      ],
+      "instruct_type": null,
+      "modality": "text+image+file->text",
+      "output_modalities": [
+        "text"
+      ],
+      "tokenizer": "GPT"
+    },
+    "benchmarks": {
+      "artificial_analysis": {
+        "agentic_index": null,
+        "coding_index": null,
+        "cyber_index": 40.8,
+        "decision_index": null,
+        "economics_index": 61.1,
+        "engineering_index": 66.7,
+        "finance_and_accounting_index": 60.9,
+        "healthcare_and_medical_index": 57,
+        "intelligence_index": 62.2,
+        "legal_index": 58.7,
+        "multilingual_index": null,
+        "openness_index": null,
+        "strategy_and_ops_index": 63.3
+      },
+      "design_arena": []
+    },
+    "canonical_slug": "openai/gpt-6.2-astra-20261117",
+    "context_length": 1050000,
+    "created": 1794938423,
+    "default_parameters": {},
+    "description": "GPT-6.2 Astra is the flagship model in the GPT-6.2 series from OpenAI, built for the hardest projects. It is suited for real-world engineering, professional work and scientific research, with stronger...",
+    "endpoints": [
+      "/api/v1/chat/completions",
+      "/api/v1/completions",
+      "/api/v1/messages",
+      "/api/v1/responses"
+    ],
+    "expiration_date": null,
+    "hugging_face_id": null,
+    "id": "openai/gpt-6.2-astra",
+    "knowledge_cutoff": null,
+    "links": {
+      "details": "/api/v1/models/openai/gpt-6.2-astra-20261117/endpoints"
+    },
+    "name": "OpenAI: GPT-6.2 Astra",
+    "per_request_limits": null,
+    "pricing": {
+      "completion": "0.00004",
+      "input_cache_read": "0.0000004",
+      "input_cache_write": "0.00001",
+      "overrides": [
+        {
+          "completion": "0.00006",
+          "input_cache_read": "0.0000008",
+          "input_cache_write": "0.00002",
+          "min_prompt_tokens": 272000,
+          "prompt": "0.000016"
+        }
+      ],
+      "prompt": "0.000008",
+      "web_search": "0.01"
+    },
+    "reasoning": {
+      "default_effort": "medium",
+      "default_enabled": true,
+      "mandatory": true,
+      "supported_efforts": [
+        "max",
+        "xhigh",
+        "high",
+        "medium",
+        "low"
+      ]
+    },
+    "supported_parameters": [
+      "include_reasoning",
+      "max_completion_tokens",
+      "max_tokens",
+      "reasoning",
+      "reasoning_effort",
+      "response_format",
+      "seed",
+      "structured_outputs",
+      "tool_choice",
+      "tools",
+      "verbosity"
+    ],
+    "supported_voices": null,
+    "top_provider": {
+      "context_length": 1050000,
+      "is_moderated": true,
+      "max_completion_tokens": 128000
+    }
+  }
+}
