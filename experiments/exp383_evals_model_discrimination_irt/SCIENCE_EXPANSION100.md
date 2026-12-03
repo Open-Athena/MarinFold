@@ -134,7 +134,20 @@ All100 final items passed live positive/negative controls and actual shell/input
 submission/isolation checks with zero inference. Original31 anchors/analysis plan
 were frozen before paid admission. The first paid wave passed the delivery-only
 gate with8 usable grades across14 respondents and2 usable reserved-reference
-models; correctness was not used. Collection is now running at concurrency3.
-Missing/truncated/limited/uncertain first-wave outcomes are retained, not replayed.
+models; correctness was not used. Missing/truncated/limited/uncertain first-wave
+outcomes are retained, not replayed.
+
+At116 terminal episodes an actor reported machine-closed during advance after
+104.56s total/39.13s API time, consistent with bounded tool/worker closure but not
+proof of a shared-controller outage. All698 recorded owned IDs were terminal;
+reviewed run2 admitted only1,204 untouched allocations, with no core/limit changes.
+
+After199 records, the expensive20-item audit and100 initial coverage attempts were
+complete. A graceful operator stop adjusted the already allowed worker fanout
+from3 to4; stop-affected episodes remain explicitly missing. All796 recorded
+owned IDs were terminal; run3 admitted only1,121 untouched allocations. There is
+no model/route/task/decoding/grade/allocation/budget change or started-cell replay.
+Collection continues at concurrency4. Original owner/final, control-diagnostic,
+review and scheduler-launcher hashes remain auditable.
 Public progress lives in `data/science_expansion100_v1/`; see `analysis_plan.json`
 and `calibration_anchors.json` for the pre-expansion statistical freeze.

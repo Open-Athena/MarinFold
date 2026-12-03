@@ -1,9 +1,12 @@
+import csv
+from pathlib import Path
+
 import numpy as np
 import pytest
 
 from analyze import Instrument
 from probe_efficiency import make_design
-from science_expansion_analysis import replay_candidates, reserved_score
+from science_expansion_analysis import refit_secondary, replay_candidates, reserved_score
 
 
 def test_reference_labels_are_rejected_before_any_probe_selection() -> None:
@@ -22,6 +25,17 @@ def test_reference_labels_are_rejected_before_any_probe_selection() -> None:
     leaked[8] = 1
     with pytest.raises(ValueError, match="masked BEFORE selection"):
         replay_candidates(design, leaked, allowed, "adaptive_rank", 383)
+
+
+def test_secondary_fit_does_not_invent_difficulty_for_unobserved_item(tmp_path: Path) -> None:
+    calibration = np.array([[0.0, 1.0], [1.0, 0.0]])
+    refit_secondary(calibration, np.full((1, 2), np.nan), np.arange(2), tmp_path)
+    with (tmp_path / "full_fit_items.csv").open() as f:
+        rows = list(csv.DictReader(f))
+    missing = [r for r in rows if r["item"] == "2"]
+    assert len(missing) == 2
+    assert all(r["estimate_status"] == "unobserved_item_no_estimate" for r in missing)
+    assert all(r["map_b"] == "" and r["conditional_mean_b"] == "" for r in missing)
 
 
 def test_fixed_reference_scores_do_not_remove_candidate_probes_or_impute_missing() -> None:

@@ -94,7 +94,31 @@ def load_public(root: Path) -> tuple[np.ndarray, np.ndarray, dict]:
 
 def refit_secondary(calibration: np.ndarray, new: np.ndarray, active: np.ndarray, output: Path) -> None:
     """Whole-bank descriptive fits never supply primary held-out selectors."""
-    full_tables(np.concatenate([calibration, new[:, active]], axis=0), active, output)
+    combined = np.concatenate([calibration, new[:, active]], axis=0)
+    observed = np.isfinite(combined).any(axis=1)
+    indices = np.flatnonzero(observed)
+    full_tables(combined[observed], active, output)
+    with (output / "full_fit_items.csv").open() as f:
+        rows = list(csv.DictReader(f))
+    for r in rows:
+        r["item"] = int(indices[int(r["item"])])
+        r["estimate_status"] = "fit_with_observations"
+    for i in np.flatnonzero(~observed):
+        for kind in KINDS:
+            r = {k: None for k in rows[0]}
+            r.update(fit=kind, item=int(i), observed=0, estimate_status="unobserved_item_no_estimate")
+            rows.append(r)
+    write_csv(output / "full_fit_items.csv", rows)
+    (output / "secondary_fit_coverage.json").write_bytes(
+        canonical(
+            {
+                "items_total": len(combined),
+                "items_with_observations": int(observed.sum()),
+                "unobserved_global_item_ordinals": np.flatnonzero(~observed).tolist(),
+                "no_prior_only_difficulty_estimates_for_unobserved_items": True,
+            }
+        )
+    )
 
 
 def run(root: Path, output: Path) -> None:
