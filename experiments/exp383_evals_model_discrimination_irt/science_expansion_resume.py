@@ -27,6 +27,9 @@ def main() -> None:
     parser.add_argument("--review", type=Path, required=True)
     parser.add_argument("--name", required=True)
     parser.add_argument("--concurrency", type=int, default=3)
+    parser.add_argument(
+        "--reason", choices=("worker_closed_reviewed", "operator_fanout_adjustment"), default="worker_closed_reviewed"
+    )
     parser.add_argument("--controller", default=os.environ.get("IRIS_CONTROLLER_URL"))
     args = parser.parse_args()
     if not args.controller or not re.fullmatch(r"[a-z0-9-]+", args.name) or not 1 <= args.concurrency <= 4:
@@ -40,7 +43,6 @@ def main() -> None:
     if review["active_after"] != 0 or not review["owned_only"]:
         raise ValueError("Only after owned-resource cleanup and explicit review")
     assert_no_live_owner(args.root)
-    args.reason = "worker_closed_reviewed"
     write_once(
         args.root / "continuations" / f"{args.name}-launcher.json",
         canonical(
