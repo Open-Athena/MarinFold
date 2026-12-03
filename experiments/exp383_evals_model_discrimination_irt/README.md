@@ -342,6 +342,28 @@ or general 2PL-superiority claims. See the protocol/table exports in
 ![Science sparse IRT](plots/science_irt_sparse.png)
 ![Science respondent discrimination](plots/science_irt_slopes.png)
 
+## Prospective 100-item expansion
+
+The user approved **100 more items**. [SCIENCE_EXPANSION100.md](SCIENCE_EXPANSION100.md)
+freezes one item from each of100 new source-record families, without overlap with
+the original seven; study-level independence remains unqualified. Original31
+calibration anchors and a reserved-reference analysis plan are frozen before any
+new episode. Test practical1/2/4-respondent-episode estimates using independent
+reference predictions, not only optimistic shared-response rank correlations.
+
+The original **$50 total cap** remains:13 observed respondents x100 plus Sonnet
+on a preselected20-item audit = **1,320 planned episodes**, with original16 ordinals
+and280 explicitly not-allocated cells. Original ordinals2/5 remain unobserved;
+Sonnet's80 planned omissions are not failures. Approximate incremental historical
+cost projection$21, not a guarantee; all prior exposure and outstanding requests
+count against the same$45 dispatch guard. Tasks/controls, separate-verifier
+compatibility and live input/shell/submission isolation must pass before paid
+admission. No task/grader/tolerance changes or old-cell replay.
+
+State and prospective allocation: `data/science_expansion100_v1/`. Previous
+collection/IRT outputs remain unchanged and separable; no new scientific/training
+clearance or automatic further expansion/merge.
+
 ## Reproduction
 
 See [RUNBOOK.md](RUNBOOK.md). Collection, analysis and plotting are separate

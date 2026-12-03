@@ -105,6 +105,16 @@ Precise-rank confidence reached1/31 items for either model; panel-probability co
 Mean90% rank widths at14 are0.583/0.596 of the bank: high reference rho does not establish precise rank.
 More variation helps coarse ordering, but missingness, tool compliance and seven small source groups remain limits.
 
+## Prospective expansion:100 additional items
+User approved100 new items from100 new source-record families, no overlap with original7.
+Original31 anchors and64 correlated Laplace draws frozen BEFORE any expansion episode.
+Probe1/2/4 respondent episodes (not individual HTTP turns); reserve Mistral/Haiku/GLM reference responses.
+Primary: same-reference-label prediction errors against zero-query baseline, never reference-fed selectors.
+13 respondents x100 plus20 preselected Sonnet audit episodes =1320planned;280cells explicitly not allocated.
+Original50USD cap still includes all prior17.152USD conservative exposure;45USD dispatch guard.
+All task/positive/negative/shell/input/submission/isolation checks and a delivery-only canary required.
+Source-record diversity is not independently certified study-level/scientific/rights/training clearance.
+
 ## Interpretation and limits
 Sparse calibration/replay machinery works, but the original MCQ bank is too easy for decisive rank discrimination.
 Post-hoc parsing results are not a preregistered primary analysis; resamples are not independent fresh responses.
