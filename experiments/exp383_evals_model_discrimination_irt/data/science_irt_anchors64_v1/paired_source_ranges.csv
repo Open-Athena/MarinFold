@@ -1,0 +1,5 @@
+k,paired_n,delta_brier_model2pl_minus_1pl,source_resample_low025,source_resample_high975,resamples,range_kind
+0,291,0.0003119487473870821,-0.0007088077533836598,0.0010954575928527033,2000,"conditional on already fitted cross-source predictions; seven sources, not calibrated fresh-response CI"
+2,224,-0.001390166965406805,-0.008245984931806661,0.0030126482306437746,2000,"conditional on already fitted cross-source predictions; seven sources, not calibrated fresh-response CI"
+4,182,0.00011592876332731303,-0.00063921239004527,0.0012427789814743707,2000,"conditional on already fitted cross-source predictions; seven sources, not calibrated fresh-response CI"
+8,98,-0.0001336549820871751,-0.0007460186098914837,0.0005531090948815053,2000,"conditional on already fitted cross-source predictions; seven sources, not calibrated fresh-response CI"

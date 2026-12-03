@@ -316,6 +316,32 @@ full_panel_irt_unavailable.json}` and the per-episode/per-POST timing exports.
 
 ![Science outcomes and missingness](plots/science_tools_v4_outcomes.png)
 
+## Science-item IRT recalculation (offline)
+
+[SCIENCE_IRT.md](SCIENCE_IRT.md) reruns both models on the **14 observed
+respondents**, explicitly excluding unobserved ordinals 2/5 without inventing
+parameters. The original full-16 unavailability marker remains. Seven exhaustive
+source-held-out folds, all 0–14 query budgets, calibration-only fixed/adaptive
+selectors, plug-in and 8/64-draw local Laplace, paired unprobed-response scoring,
+and source resampling require **no new paid calls**.
+
+The two full-bank rankings agree at rho **0.998**; all 14 marginal discrimination
+intervals include 1. In the 64-draw bank-matched adaptive check, four-query rank
+agreement against the optimistic shared reference is **0.812/0.819**, and
+eight-query agreement **0.921/0.936** (1PL/model2PL). Paired Brier differences
+are tiny with source-resample ranges crossing zero. Eight-draw selector noise
+changes the four-query ordering, so neither model has a robust demonstrated
+advantage. Only **1/31 items** meets the previous precise-rank confidence target
+at any budget up to 14; **0/31** meets the ±0.05 panel-probability target.
+
+The harder bank helps coarse ordering, but 31 items/seven sources, heterogeneous
+missingness and polarized respondent success still prevent precise minimal-panel
+or general 2PL-superiority claims. See the protocol/table exports in
+`data/science_irt_v1/` and `data/science_irt_anchors64_v1/`.
+
+![Science sparse IRT](plots/science_irt_sparse.png)
+![Science respondent discrimination](plots/science_irt_slopes.png)
+
 ## Reproduction
 
 See [RUNBOOK.md](RUNBOOK.md). Collection, analysis and plotting are separate

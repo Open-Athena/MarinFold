@@ -1,0 +1,12 @@
+{
+  "script": "science_irt_report.py",
+  "args": [
+    "--results",
+    "data/science_irt_anchors64_v1",
+    "--eight-draws",
+    "data/science_irt_v1",
+    "--plots",
+    "plots"
+  ],
+  "caption": "Observed14 sensitivity, calibration-only bank-matched prior and adaptive rank-variance probing. All items tested once by source group; rank reference reuses outcomes, not truth. Prediction masks match across fits and exclude either method's probes. Baseline curve uses different remaining label sets as k changes, not new baseline queries. No dollar savings or calibrated real coverage claim."
+}

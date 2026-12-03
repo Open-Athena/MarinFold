@@ -1,0 +1,172 @@
+{
+  "all_slope_intervals_include_one": true,
+  "bank_items": 31,
+  "conclusion": "More response variation, but no robust model2PL advantage or precise rank guarantee. 8->64 draws changes selectors and apparent four-query ordering. Common-reference ranks optimistic; small source count and nonignorable missingness remain.",
+  "display_anchor_draws": 64,
+  "full_fit_rank_agreement": {
+    "comparable_pairs": 465,
+    "inversions": 4,
+    "kendall_tau_b": 0.9827956989247313,
+    "predicted_ties_on_comparable": 0,
+    "spearman": 0.997983870967742
+  },
+  "initial_anchor_draws": 8,
+  "new_paid_calls": 0,
+  "observed_respondents": 14,
+  "paired_prediction_ranges": [
+    {
+      "delta_brier_model2pl_minus_1pl": 0.0003119487473870821,
+      "k": 0,
+      "paired_n": 291,
+      "range_kind": "conditional on already fitted cross-source predictions; seven sources, not calibrated fresh-response CI",
+      "resamples": 2000,
+      "source_resample_high975": 0.0010954575928527033,
+      "source_resample_low025": -0.0007088077533836598
+    },
+    {
+      "delta_brier_model2pl_minus_1pl": -0.001390166965406805,
+      "k": 2,
+      "paired_n": 224,
+      "range_kind": "conditional on already fitted cross-source predictions; seven sources, not calibrated fresh-response CI",
+      "resamples": 2000,
+      "source_resample_high975": 0.0030126482306437746,
+      "source_resample_low025": -0.008245984931806661
+    },
+    {
+      "delta_brier_model2pl_minus_1pl": 0.00011592876332731303,
+      "k": 4,
+      "paired_n": 182,
+      "range_kind": "conditional on already fitted cross-source predictions; seven sources, not calibrated fresh-response CI",
+      "resamples": 2000,
+      "source_resample_high975": 0.0012427789814743707,
+      "source_resample_low025": -0.00063921239004527
+    },
+    {
+      "delta_brier_model2pl_minus_1pl": -0.0001336549820871751,
+      "k": 8,
+      "paired_n": 98,
+      "range_kind": "conditional on already fitted cross-source predictions; seven sources, not calibrated fresh-response CI",
+      "resamples": 2000,
+      "source_resample_high975": 0.0005531090948815053,
+      "source_resample_low025": -0.0007460186098914837
+    }
+  ],
+  "selected_metrics": [
+    {
+      "common_full_model2pl_spearman": "-0.22039388568065454",
+      "fit": "1pl",
+      "k": "0",
+      "paired_baseline_brier": "0.09987716220059696",
+      "paired_brier": "0.1019984554354332",
+      "paired_withheld_n": "291",
+      "q_confidence_fraction": "0.0",
+      "rank_confidence_fraction": "0.0",
+      "rank_mean_width90": "0.8995029594029047"
+    },
+    {
+      "common_full_model2pl_spearman": "0.6654561080887041",
+      "fit": "1pl",
+      "k": "2",
+      "paired_baseline_brier": "0.08095217541972928",
+      "paired_brier": "0.08244685050562153",
+      "paired_withheld_n": "224",
+      "q_confidence_fraction": "0.0",
+      "rank_confidence_fraction": "0.0",
+      "rank_mean_width90": "0.7517159356266648"
+    },
+    {
+      "common_full_model2pl_spearman": "0.8122605529134133",
+      "fit": "1pl",
+      "k": "4",
+      "paired_baseline_brier": "0.0591123307442091",
+      "paired_brier": "0.05533172974570664",
+      "paired_withheld_n": "182",
+      "q_confidence_fraction": "0.0",
+      "rank_confidence_fraction": "0.0",
+      "rank_mean_width90": "0.6708828448190747"
+    },
+    {
+      "common_full_model2pl_spearman": "0.9212622286963675",
+      "fit": "1pl",
+      "k": "8",
+      "paired_baseline_brier": "0.03570340247810617",
+      "paired_brier": "0.032810715656962385",
+      "paired_withheld_n": "98",
+      "q_confidence_fraction": "0.0",
+      "rank_confidence_fraction": "0.03225806451612903",
+      "rank_mean_width90": "0.6264906154342467"
+    },
+    {
+      "common_full_model2pl_spearman": "0.985483870967742",
+      "fit": "1pl",
+      "k": "14",
+      "paired_baseline_brier": "",
+      "paired_brier": "",
+      "paired_withheld_n": "0",
+      "q_confidence_fraction": "0.0",
+      "rank_confidence_fraction": "0.03225806451612903",
+      "rank_mean_width90": "0.5826360177775924"
+    },
+    {
+      "common_full_model2pl_spearman": "-0.2759553694656935",
+      "fit": "model_2pl",
+      "k": "0",
+      "paired_baseline_brier": "0.09987716220059696",
+      "paired_brier": "0.1023104041828203",
+      "paired_withheld_n": "291",
+      "q_confidence_fraction": "0.0",
+      "rank_confidence_fraction": "0.0",
+      "rank_mean_width90": "0.8992129984745917"
+    },
+    {
+      "common_full_model2pl_spearman": "0.660601004821851",
+      "fit": "model_2pl",
+      "k": "2",
+      "paired_baseline_brier": "0.08095217541972928",
+      "paired_brier": "0.08105668354021474",
+      "paired_withheld_n": "224",
+      "q_confidence_fraction": "0.0",
+      "rank_confidence_fraction": "0.0",
+      "rank_mean_width90": "0.7605397500867371"
+    },
+    {
+      "common_full_model2pl_spearman": "0.8187595594779037",
+      "fit": "model_2pl",
+      "k": "4",
+      "paired_baseline_brier": "0.0591123307442091",
+      "paired_brier": "0.05544765850903395",
+      "paired_withheld_n": "182",
+      "q_confidence_fraction": "0.0",
+      "rank_confidence_fraction": "0.0",
+      "rank_mean_width90": "0.6811872777058151"
+    },
+    {
+      "common_full_model2pl_spearman": "0.9362903225806453",
+      "fit": "model_2pl",
+      "k": "8",
+      "paired_baseline_brier": "0.03570340247810617",
+      "paired_brier": "0.03267706067487521",
+      "paired_withheld_n": "98",
+      "q_confidence_fraction": "0.0",
+      "rank_confidence_fraction": "0.03225806451612903",
+      "rank_mean_width90": "0.6467565124571475"
+    },
+    {
+      "common_full_model2pl_spearman": "0.9866935483870969",
+      "fit": "model_2pl",
+      "k": "14",
+      "paired_baseline_brier": "",
+      "paired_brier": "",
+      "paired_withheld_n": "0",
+      "q_confidence_fraction": "0.0",
+      "rank_confidence_fraction": "0.03225806451612903",
+      "rank_mean_width90": "0.5961602488407151"
+    }
+  ],
+  "slope_map_max": 1.1987618167292424,
+  "slope_map_min": 0.8472670754361825,
+  "unobserved_original_ordinals": [
+    2,
+    5
+  ]
+}

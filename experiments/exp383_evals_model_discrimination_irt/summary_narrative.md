@@ -87,6 +87,24 @@ Known science charges $11.492 including qualifications; shared-key-aware conserv
 Three reviewed scheduler continuations retained all old intents and admitted only untouched cells; zero episode replays.
 625 owned sandbox IDs verified terminal three times. Private archive uploaded/readback SHA verified; no active collector.
 
+## Science IRT recalculation: observed-panel sensitivity
+31 items / 291 binary grades / 14 observed respondents / 7 source groups; no new paid calls.
+Unobserved model ordinals2/5 remain without parameters; original full16 primary fit still unavailable.
+Exhaustive source-held-out folds (22-29 train / 2-9 test); all items tested once, no source leakage.
+1PL versus respondent-discrimination 2PL; same identified Gaussian priors, not conventional item2PL.
+Full-bank model/item tables plus joint local-Laplace intervals and100 source-bootstrap anchor fits.
+Rank references reuse full-bank outcomes and are optimistic, not latent truth.
+
+## Science IRT results and uncertainty
+Full-bank rank agreement rho0.998; all14 discrimination intervals include1.
+64-draw bank-matched adaptive rank rho:4queries0.812/0.819;8queries0.921/0.936 (1PL/model2PL).
+Paired identical-unprobed-label Brier:4queries0.05533/0.05545;8queries0.03281/0.03268.
+Model2PL-minus-1PL source-resample prediction ranges cross0; no robust superiority established.
+Eight versus64 Laplace draws changes selectors and flips the apparent4-query method ordering.
+Precise-rank confidence reached1/31 items for either model; panel-probability confidence0/31, even up to14queries.
+Mean90% rank widths at14 are0.583/0.596 of the bank: high reference rho does not establish precise rank.
+More variation helps coarse ordering, but missingness, tool compliance and seven small source groups remain limits.
+
 ## Interpretation and limits
 Sparse calibration/replay machinery works, but the original MCQ bank is too easy for decisive rank discrimination.
 Post-hoc parsing results are not a preregistered primary analysis; resamples are not independent fresh responses.
