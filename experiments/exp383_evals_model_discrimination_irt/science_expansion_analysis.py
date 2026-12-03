@@ -9,17 +9,29 @@ import argparse
 import csv
 import json
 from collections import defaultdict
+from dataclasses import replace
 from pathlib import Path
 
 import numpy as np
 
 from analyze import KINDS, Instrument
 from prepare import canonical, sha
-from probe_efficiency import Design, choose, conditioned, make_design, target_summary, write_csv
+from probe_efficiency import Design, choose, conditioned, greedy_fixed_order, make_design, target_summary, write_csv
 from science_irt import full_tables
 
 BUDGETS = (0, 1, 2, 4, 8)
 POLICIES = ("random", "fixed_information", "adaptive_rank")
+
+
+def candidate_design(instruments: list[Instrument], calibration: np.ndarray, prior: str, allowed: set[int]) -> Design:
+    """Train fixed orders on eligible candidates, never assuming reference queries."""
+    d = make_design(instruments, calibration, np.ones(calibration.shape[1]), prior)
+    availability = d.availability.copy()
+    availability[list(set(range(calibration.shape[1])) - allowed)] = 0
+    slopes = np.array([i.slope for i in instruments])
+    information = slopes[:, None, :] ** 2 * d.probability * (1 - d.probability)
+    order = greedy_fixed_order(information, d.bank_density / len(instruments), availability)
+    return replace(d, fixed_order=order)
 
 
 def replay_candidates(design: Design, candidates: np.ndarray, allowed: set[int], policy: str, seed: int) -> list[dict]:
@@ -159,7 +171,7 @@ def run(root: Path, output: Path) -> None:
         baseline = (1 + np.nansum(calibration, axis=0)) / (2 + np.isfinite(calibration).sum(0))
         for uncertainty, instruments in [("plugin", [point]), ("laplace", draws)]:
             for prior in ("diffuse", "bank_matched"):
-                design = make_design(instruments, calibration, np.ones(len(active)), prior)
+                design = candidate_design(instruments, calibration, prior, candidate_indices)
                 for i in range(100):
                     candidates = np.full(len(active), np.nan)
                     indices = sorted(candidate_indices)

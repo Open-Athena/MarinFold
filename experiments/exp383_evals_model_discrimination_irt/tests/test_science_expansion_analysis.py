@@ -6,7 +6,7 @@ import pytest
 
 from analyze import Instrument
 from probe_efficiency import make_design
-from science_expansion_analysis import refit_secondary, replay_candidates, reserved_score
+from science_expansion_analysis import candidate_design, refit_secondary, replay_candidates, reserved_score
 
 
 def test_reference_labels_are_rejected_before_any_probe_selection() -> None:
@@ -25,6 +25,15 @@ def test_reference_labels_are_rejected_before_any_probe_selection() -> None:
     leaked[8] = 1
     with pytest.raises(ValueError, match="masked BEFORE selection"):
         replay_candidates(design, leaked, allowed, "adaptive_rank", 383)
+
+
+def test_fixed_design_uses_candidate_only_information_before_reserved_models() -> None:
+    instrument = Instrument(np.linspace(-3, 3, 10), np.ones(10), np.zeros(4), 0.0, 0)
+    train = np.array([[0] * 5 + [1] * 5, [0] * 6 + [1] * 4, [0] * 4 + [1] * 6, [0] * 5 + [1] * 5], dtype=float)
+    allowed = {0, 1, 2, 3, 4, 5, 6, 7}
+    design = candidate_design([instrument], train, "bank_matched", allowed)
+    assert set(design.fixed_order[:8]) == allowed
+    assert set(design.fixed_order[8:]) == {8, 9}
 
 
 def test_secondary_fit_does_not_invent_difficulty_for_unobserved_item(tmp_path: Path) -> None:
