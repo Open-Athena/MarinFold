@@ -279,6 +279,35 @@ fresh official predictions, recomputed contact degrees, the pinned canonical
 scorer/ground truth, the official notebook, and selected-pair diagnostics.
 Per-protein inference timings are in `data/audit_predictor_timings.csv`.
 
+## Ground-truth contact counts and overlap
+
+To compare contact density, count each unordered residue pair once on the
+**same candidate universe for all three definitions**, using the audit's
+deposited residue numbering. Requiring valid idealized and observed Cβ coordinates
+leaves 81,000 residues across all 305 proteins (14 fewer than the resolved set).
+There are 13,923,215 candidate pairs at sequence separation ≥6 and 12,560,646
+at separation ≥24. These are total ground-truth contacts, before any L/2
+prediction budget is applied.
+
+| Definition | Total contacts, ≥6 | Mean per protein, ≥6 | Total contacts, ≥24 | Mean per protein, ≥24 |
+|---|---:|---:|---:|---:|
+| Native ConFind >0.001 | **85,150** | 279.18 | **60,484** | 198.31 |
+| Idealized Cβ <8 Å | **188,940** | 619.48 | **131,188** | 430.12 |
+| Observed Cβ <8 Å, glycine uses Cα | 187,442 | 614.56 | 129,797 | 425.56 |
+
+Idealized Cβ yields **2.22 times** as many contacts as native ConFind overall
+and **2.17 times** as many long-range contacts. At separation ≥6, the definitions
+share 68,167 contacts, with 16,983 ConFind-only and 120,773 idealized-Cβ-only
+contacts. Thus 80.1% of ConFind contacts satisfy the Cβ criterion, while 36.1%
+of Cβ contacts satisfy ConFind; the sets are not nested. At separation ≥24,
+47,458 contacts are shared, with 13,026 ConFind-only and 83,730 Cβ-only contacts.
+
+The [per-protein counts and overlaps](data/audit_ground_truth_counts_common.csv)
+preserve both separation ranges and candidate counts. These density diagnostics
+do not alter Figure 3: its focused comparison retains the exact archived native
+ConFind test labels and floor(L/2) budget for the retrained head and all nine
+original baselines.
+
 ## Reproduction and artifacts
 
 `uv.lock` pins local dependencies. `data/esm_provenance.json` records the ESM

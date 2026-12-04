@@ -21,6 +21,18 @@ Deposited numbering fixes 22 misaligned residues in 14 proteins; the effect on
 released precision is only -0.0039 percentage points. The blog is unchanged.
 All 1,310,720 training/validation labels checked; replayed head weights identical.
 
+## Ground-truth contact density differs substantially
+
+Same 305 proteins and common eligible residues across all three definitions.
+Separation >=6: native ConFind 85,150 contacts; idealized Cβ 188,940;
+observed Cβ 187,442. Idealized Cβ has 2.22 times as many contacts.
+Separation >=24: native ConFind 60,484; idealized Cβ 131,188 (2.17 times).
+
+68,167 contacts satisfy both ConFind and idealized Cβ at separation >=6:
+80.1% of ConFind contacts, but only 36.1% of Cβ contacts. The sets are not nested.
+These are ground-truth totals, before applying any prediction budget.
+The focused Figure 3 retains the original native ConFind labels and L/2 budget.
+
 ## Small, independently trained readout
 
 Frozen ESM-2 backbone; 660 channel weights and one intercept fit.
