@@ -12,6 +12,21 @@ Long-range (separation >=24) Cβ precision: 67.4%; ConFind precision: 39.5%.
 66% of the selected ConFind-negative pairs are valid Cβ contacts.
 The refit scores 47.5% on ConFind and 69.5% on Cβ; it does not improve ranking.
 
+## New ESM-C native-ConFind head improves contact precision
+
+Frozen ESM-C 600M; 648 attention features and 649 trainable head parameters.
+Same 256/64 independent PDB training/validation proteins and sampled labels as ESM2.
+Validation BCE selects step 1500 before any FoldBench prediction.
+
+Native-ConFind precision at L/2 on the exact 305-protein Figure 3 benchmark:
+ESM-C 50.66% [48.89%, 52.46%]; ESM2 refit 47.46%; MarinFold 71.66%.
+Paired ESM-C minus ESM2 gain: +3.20 percentage points [2.34, 4.05].
+Neff <10 (14 proteins): ESM-C 25.18%, ESM2 25.94%; no gain in this subset.
+
+Training loop: 2.15 seconds. Training feature extraction: 13.73 GPU-seconds.
+All 305 predictions independently rescored; original baseline statistics match.
+This extension evaluates contacts; ESM-C-conditioned Helico folding is untested.
+
 ## Independent audit: implementation and labels verified
 
 Official ESM API rerun on all 305 proteins reproduces every archived precision.

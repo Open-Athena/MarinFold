@@ -1,0 +1,75 @@
+{
+  "repository": "biohub/ESMC-600M",
+  "revision": "5e366569e675ad5ae3512f66bf0b53ffe80ee83e",
+  "files_sha256": {
+    "config.json": "2494562385804f86db4ba04cba57e4453b1c080ce9eb758443df67ee852bfd31",
+    "model.safetensors": "526573c304b7718f9cfd2a8adf79638feb6752eb38056968bf21d9036b7882ce",
+    "special_tokens_map.json": "0b7245ec86c8c3aeaf61523ba70dfa79be137e6283f127bd651adc30b4f15c74",
+    "tokenizer.json": "8d3447b278176e65fb3ef0224472927bf5fee3be46ea2bd77fad0111423cee1f",
+    "tokenizer_config.json": "dd886af5f7a21ee11455a243e57e421bcd0289dfd15a2d2df4f5135986766a12"
+  },
+  "channels": 648,
+  "config": {
+    "transformers_version": "5.16.1",
+    "architectures": [
+      "EsmcForMaskedLM"
+    ],
+    "output_hidden_states": false,
+    "return_dict": true,
+    "dtype": "float32",
+    "chunk_size_feed_forward": 0,
+    "is_encoder_decoder": false,
+    "id2label": {
+      "0": "LABEL_0",
+      "1": "LABEL_1"
+    },
+    "label2id": {
+      "LABEL_0": 0,
+      "LABEL_1": 1
+    },
+    "problem_type": null,
+    "vocab_size": 64,
+    "hidden_size": 1152,
+    "intermediate_size": 3072,
+    "num_hidden_layers": 36,
+    "num_attention_heads": 18,
+    "num_key_value_heads": 18,
+    "hidden_act": "silu",
+    "max_position_embeddings": 2048,
+    "initializer_range": 0.02,
+    "pad_token_id": 1,
+    "bos_token_id": 0,
+    "eos_token_id": 2,
+    "tie_word_embeddings": false,
+    "rope_parameters": {
+      "rope_theta": 10000.0,
+      "rope_type": "default"
+    },
+    "attention_bias": false,
+    "attention_dropout": 0.0,
+    "mlp_bias": false,
+    "head_dim": 64,
+    "mask_token_id": 32,
+    "classifier_dropout": 0.1,
+    "_name_or_path": "/home/bizon/.codex/worktrees/0dd3/MarinFold/experiments/exp387_evals_esm_contacts_helico/scratch/esmc_backbone",
+    "auto_map": {
+      "AutoConfig": "modeling_esmc_remote.EsmcRemoteConfig",
+      "AutoModel": "modeling_esmc_remote.EsmcRemoteModel",
+      "AutoModelForMaskedLM": "modeling_esmc_remote.EsmcRemoteForMaskedLM",
+      "AutoModelForSequenceClassification": "modeling_esmc_remote.EsmcRemoteForSequenceClassification",
+      "AutoModelForTokenClassification": "modeling_esmc_remote.EsmcRemoteForTokenClassification"
+    },
+    "model_type": "esmc",
+    "output_attentions": false
+  },
+  "model_load_seconds": 0.6746684145182371,
+  "gpu_name": "NVIDIA RTX A5000",
+  "gpu_total_memory_gb": 25.42272512,
+  "gpu_compute_capability": "8.6",
+  "hostname": "ip1",
+  "platform": "Linux-5.15.0-33-generic-x86_64-with-glibc2.35",
+  "torch_version": "2.10.0+cu128",
+  "runner_tag": "local",
+  "model_nickname": "esmc-600m",
+  "transformers_version": "5.16.1"
+}

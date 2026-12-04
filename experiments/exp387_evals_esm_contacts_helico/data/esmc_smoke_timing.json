@@ -1,0 +1,19 @@
+{
+  "stem": "3rpf_B",
+  "n_residues": 146,
+  "n_pairs": 10585,
+  "mode": "esmc_smoke_validation",
+  "elapsed_seconds": 0.19981981627643108,
+  "timestamp_utc": "2026-12-04T18:41:28.718867+00:00",
+  "model_load_seconds": 0.8626378588378429,
+  "gpu_name": "NVIDIA RTX A5000",
+  "gpu_total_memory_gb": 25.42272512,
+  "gpu_compute_capability": "8.6",
+  "hostname": "ip1",
+  "platform": "Linux-5.15.0-33-generic-x86_64-with-glibc2.35",
+  "torch_version": "2.10.0+cu128",
+  "runner_tag": "local",
+  "model_nickname": "esmc-600m",
+  "transformers_version": "5.16.1",
+  "total_seconds": 1.334584129974246
+}

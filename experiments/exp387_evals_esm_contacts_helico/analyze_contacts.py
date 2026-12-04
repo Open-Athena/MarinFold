@@ -137,6 +137,7 @@ def bootstrap(values: np.ndarray) -> tuple[float, float, float]:
 
 def plot(summary: pd.DataFrame, cohort: str, filename: str, *, native_head_only: bool = False) -> None:
     """Render the original Figure 3 baselines with the requested ESM heads."""
+    colors = {**COLORS, "esmc_confind": "#297b58"}
     rows = summary[summary.cohort == cohort].sort_values("mean").reset_index(drop=True)
     if native_head_only:
         rows = rows[rows.method != "esm2_released"].reset_index(drop=True)
@@ -144,16 +145,17 @@ def plot(summary: pd.DataFrame, cohort: str, filename: str, *, native_head_only:
     fig.patch.set_facecolor("#faf8f5")
     ax.set_facecolor("#faf8f5")
     for index, row in enumerate(rows.itertuples()):
-        color = COLORS.get(row.method, "#777573")
+        color = colors.get(row.method, "#777573")
         ax.errorbar(row.mean, index, xerr=[[row.mean - row.ci_low], [row.ci_high - row.mean]],
-                    fmt="o", color=color, capsize=3, markersize=8 if row.method in COLORS else 6, elinewidth=2)
+                    fmt="o", color=color, capsize=3, markersize=8 if row.method in colors else 6, elinewidth=2)
         ax.text(1.025, index, f"{row.mean:.3f}", ha="left", va="center", fontsize=11, color=color)
     labels = {**LABELS, "esm2_confind": "ESM-2, native-ConFind-trained head"} if native_head_only else LABELS
+    labels = {**labels, "esmc_confind": "ESM-C 600M, native-ConFind-trained head"}
     ax.set_yticks(range(len(rows)), [labels[m] for m in rows.method], fontsize=11)
     if native_head_only:
         for label, method in zip(ax.get_yticklabels(), rows.method):
-            if method == "esm2_confind":
-                label.set_color(COLORS[method])
+            if method in {"esm2_confind", "esmc_confind"}:
+                label.set_color(colors[method])
                 label.set_fontweight("bold")
     ax.set_xlim(0, 1)
     ax.set_xlabel("Contact precision at L/2  (higher is better)", fontsize=12)

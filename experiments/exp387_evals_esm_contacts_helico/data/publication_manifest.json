@@ -3,8 +3,8 @@
   "checkpoint": "hf://buckets/open-athena/MarinFold/checkpoints/exp387-esm2-650m-confind-head-seed387/step-200",
   "artifacts": {
     "README.md": {
-      "size": 23797,
-      "sha256": "0c427d5f8ad44af88e77da93900c0f0372ed11126fedba4f2e775b12fb71df97"
+      "size": 29457,
+      "sha256": "5def9ce7cd7d9c496ad4f8939013d44e090c706422dc9ace5c3645395004d203"
     },
     "analyze.py": {
       "size": 9552,
@@ -15,8 +15,12 @@
       "sha256": "4b9ed24c516d5349b69c28931cc2b2db7e1df636fd5dcfe2234e039cfa70524a"
     },
     "analyze_contacts.py": {
-      "size": 14346,
-      "sha256": "b330df8da86b648690ce610af3b13a9cc888cedb132b592038fa62eab8d28b8e"
+      "size": 14498,
+      "sha256": "cba2c85b7ce6b62cf2a07ea28ea445579cb1472753850df8adeb4e1be76d9e1b"
+    },
+    "analyze_esmc.py": {
+      "size": 3221,
+      "sha256": "1a818f18f37cfe0bf9e4003cd505f6507a20dcd4a33859e308f28e96e2dfa1de"
     },
     "audit.tar.gz": {
       "size": 155466890,
@@ -107,8 +111,8 @@
       "sha256": "d85ea9f5181967a8546d3bb06b9be47587141b2a241c6e074291e6d0f1ac05d1"
     },
     "data/code_provenance.json": {
-      "size": 2326,
-      "sha256": "dd8f0e374f9ce7a61070290f4d3cf4a3c8de3debf999e94bea9f3e49e6b4fbbe"
+      "size": 2899,
+      "sha256": "614fff417776a7d87eed40b41a7047cf01f64c70f9ee32610b40df121f692ffe"
     },
     "data/contact_precision.csv": {
       "size": 25659,
@@ -125,6 +129,66 @@
     "data/esm_provenance.json": {
       "size": 989,
       "sha256": "a84209bc2d7892177464cae0f701aa88dbb74549417ecb49076abbcb2adaa934"
+    },
+    "data/esmc_contact_timings.csv": {
+      "size": 76778,
+      "sha256": "bf80461ed970cc92f8a0a398679624b994336136483f27ccda9a86ff7a041ce3"
+    },
+    "data/esmc_figure3_paired_deltas.csv": {
+      "size": 4364,
+      "sha256": "845a310953454e7e4d912f6e3583da6cb620595df39a48625018adf2d5308aff"
+    },
+    "data/esmc_figure3_per_protein.csv": {
+      "size": 17839,
+      "sha256": "46d048285c3ca62bf7480d736c27f7249d6b810cefe1f46c8109f171293e7424"
+    },
+    "data/esmc_figure3_summary.csv": {
+      "size": 10520,
+      "sha256": "b2368f6b0075288a07f014c26c710b1805a91965327675f2299b4d1bb1d92c12"
+    },
+    "data/esmc_prediction_hashes.json": {
+      "size": 24403,
+      "sha256": "22980f2171700dd9a0e1c796645e2ead046a316e534a759da835ab1f3e4567db"
+    },
+    "data/esmc_prediction_validation.json": {
+      "size": 288,
+      "sha256": "0685d4bb2f5291490998d7dd0b976c21c9a740a2228972cdb3936f662a315f98"
+    },
+    "data/esmc_protocol.json": {
+      "size": 2511,
+      "sha256": "313eb06ea7662071eb31da5a82e100f55e31d149d6e6c51d806ef574ac5ca2c1"
+    },
+    "data/esmc_provenance.json": {
+      "size": 2618,
+      "sha256": "fe5be33a8e8105af9050e42d584d548d2ff6673b39795ac4a1213b0b43548114"
+    },
+    "data/esmc_smoke_timing.json": {
+      "size": 598,
+      "sha256": "0f36e4dc89b7de5ef052f875f679528159db83a217b5ede4f871b3c304c2645e"
+    },
+    "data/esmc_smoke_timings.csv": {
+      "size": 471,
+      "sha256": "0b261c39f500c4b3d2b2de33c0512ff14985cb197b5a28aba3611a580dfcbf43"
+    },
+    "data/esmc_smoke_validation.json": {
+      "size": 215,
+      "sha256": "8391101910e7bd26fb0d849941d53061d507987fecb1e0e895199e94f78776a3"
+    },
+    "data/esmc_training_curve.csv": {
+      "size": 1325,
+      "sha256": "f1ac1fdb8e32aecd45b680538b9cf887ac80030c26cbd444c8c68ffb10eb96ed"
+    },
+    "data/esmc_training_feature_timings.csv": {
+      "size": 80538,
+      "sha256": "12fb20eb9c3ae8b6121d6aadeede7d8d4a4ce04abc26e4b350eb12e0482710fe"
+    },
+    "data/esmc_training_result.json": {
+      "size": 502,
+      "sha256": "2dc3f3861ca4f478b82ca45d0f6039292d5562bfe18cb8313373eaa46c23bc53"
+    },
+    "data/esmc_wandb_run.json": {
+      "size": 148,
+      "sha256": "27cb2f210c69e8164dfc55162f217b1ea2aaeded1d90f8ed8a1c19ff59662a39"
     },
     "data/figure3_analysis_protocol.json": {
       "size": 722,
@@ -254,6 +318,14 @@
       "size": 4268,
       "sha256": "84b6ff1f9aee11870e4a8c40f8ce52fe32f5d10de149cea77866d980052bb54d"
     },
+    "esmc_pipeline.py": {
+      "size": 16495,
+      "sha256": "5aa0f3e24fef70cfe9e7f4b8dcb6b01bb08a7abd1a8f966dd84ae04e6f8b44c1"
+    },
+    "esmc_predictions.tar.gz": {
+      "size": 112139611,
+      "sha256": "41862997b5d7ceec1ceedf603d50500448391bb0c9b59b0312e35001031da164"
+    },
     "extract_training.py": {
       "size": 1992,
       "sha256": "3713dad6298cc08013eac64463ec72d71ba55e9032fc3b77bf6c4fdf2d5b8ef0"
@@ -341,6 +413,54 @@
     "plots/figure3_esm_contact_accuracy_low_neff.svg.meta.json": {
       "size": 389,
       "sha256": "0705001c139663077d23a5c4a6569415c8a627b8acd62f028e44c2d057152658"
+    },
+    "plots/figure3_esmc_native_confind_heads.pdf": {
+      "size": 31508,
+      "sha256": "32337d57c4ee022fc5d22789c9001efcc76f5df02ca58518ba5c680c68a7c0a9"
+    },
+    "plots/figure3_esmc_native_confind_heads.pdf.meta.json": {
+      "size": 349,
+      "sha256": "f261a7b57b9e25257e788f119c6a4a89b833da97b25edf9199d1a9d653c662eb"
+    },
+    "plots/figure3_esmc_native_confind_heads.png": {
+      "size": 169623,
+      "sha256": "415f12a88816cd96398a84dc0e29a5c749cba4e787e0febbae1e7dda0a3ac18c"
+    },
+    "plots/figure3_esmc_native_confind_heads.png.meta.json": {
+      "size": 349,
+      "sha256": "f261a7b57b9e25257e788f119c6a4a89b833da97b25edf9199d1a9d653c662eb"
+    },
+    "plots/figure3_esmc_native_confind_heads.svg": {
+      "size": 80990,
+      "sha256": "d4d401c59416a11b5d4cb01a0cf752046987ebff93418497d4c18295ec523a46"
+    },
+    "plots/figure3_esmc_native_confind_heads.svg.meta.json": {
+      "size": 349,
+      "sha256": "f261a7b57b9e25257e788f119c6a4a89b833da97b25edf9199d1a9d653c662eb"
+    },
+    "plots/figure3_esmc_native_confind_heads_low_neff.pdf": {
+      "size": 32679,
+      "sha256": "18d97fd0aa3321de441bee93e4cd319accb741825c78ade67842d4232b7997a2"
+    },
+    "plots/figure3_esmc_native_confind_heads_low_neff.pdf.meta.json": {
+      "size": 362,
+      "sha256": "80ffd565f4e3a50a8fa6f5d24bd29084addd5d92f079d4387ff44d54d8a7b550"
+    },
+    "plots/figure3_esmc_native_confind_heads_low_neff.png": {
+      "size": 175796,
+      "sha256": "8bc70e3ead2cab579cf99a32fb229db4bdf7f0155780cc4b7f6b2519975fe396"
+    },
+    "plots/figure3_esmc_native_confind_heads_low_neff.png.meta.json": {
+      "size": 362,
+      "sha256": "80ffd565f4e3a50a8fa6f5d24bd29084addd5d92f079d4387ff44d54d8a7b550"
+    },
+    "plots/figure3_esmc_native_confind_heads_low_neff.svg": {
+      "size": 83210,
+      "sha256": "e1229b0d3fc052b22f9b46a3ac4594372d37b45081b60dbf2cce10038b1a7828"
+    },
+    "plots/figure3_esmc_native_confind_heads_low_neff.svg.meta.json": {
+      "size": 362,
+      "sha256": "80ffd565f4e3a50a8fa6f5d24bd29084addd5d92f079d4387ff44d54d8a7b550"
     },
     "plots/figure3_native_confind_head.pdf": {
       "size": 30304,
@@ -439,8 +559,8 @@
       "sha256": "3a1b7c889fbc3b485a804320531281a0813d14a63815d7c5e799d83cfb647e28"
     },
     "plots/summary.pdf": {
-      "size": 662966,
-      "sha256": "9b85869b2c9b241055bdb3ae57f24a428040b9019d624259cb3dea115c2f1be7"
+      "size": 823900,
+      "sha256": "be49bbe784ac67a8afc6b5b42f5d796bbacefb68685b6d8fb025c6a2e5a7d61f"
     },
     "predict_contacts.py": {
       "size": 3927,
@@ -455,41 +575,52 @@
       "sha256": "4c7376bbc8353f04b97af9f93016f6c0fd4dcd6af15365f6fec95f01375faa9c"
     },
     "publish_to_hf.py": {
-      "size": 2883,
-      "sha256": "9a3009b41b3a82b51b3990fa756284ad7be5d0501ca712330bf53bc444bcc7d1"
+      "size": 4298,
+      "sha256": "e691eb6d2ce4e2a5f2455d3cdb4c773af8771f621d8ac33db5f49e59d66e92dc"
     },
     "pyproject.toml": {
-      "size": 421,
-      "sha256": "cbea6dd4bbe752b6d6042d157bcca459657490b34d38eaba265defc275c26120"
+      "size": 475,
+      "sha256": "0dbe6a31d0d15611970e945e5f60738f52b467d7cfc735d1f23a695b369f8cee"
     },
     "run_helico.py": {
       "size": 13561,
       "sha256": "c69f62b2f99d21d697e34ad43c15f10ac263089e24e5ad9c2f6d52d7c30e9a72"
     },
     "summary_narrative.md": {
-      "size": 4415,
-      "sha256": "cdef043778c983801cc474eb4c0c056a9e9cc38801405cb9c57715a7d5cfced5"
+      "size": 5233,
+      "sha256": "8fe13ddce25e2675ddf52e7f556db70de72e79d5b1c13a74653306d53da16f45"
+    },
+    "test_esmc.py": {
+      "size": 1135,
+      "sha256": "b264bec31dcce02fc53c00db37fb8e646360dd70de0107a6410a752068fe48b9"
     },
     "test_protocol.py": {
       "size": 4357,
       "sha256": "1bb86c446d79f2746430223164e909f96c1e2c4dfa9e0148114201e07b8e658f"
     },
     "train_head.py": {
-      "size": 5310,
-      "sha256": "03f0742ccfe6f7148ea2c9f699dfaf3eb340479630eeee2c32c67bb28ba29628"
+      "size": 5349,
+      "sha256": "b69ccd8072c3b84adb43ec35308927b91264c28bcb2352798f28ffc634f8afec"
     },
     "train_structures.tar.gz": {
       "size": 17908264,
       "sha256": "8e17b132530c48e331298e5679c99c934d975aa1f6b401caeffcb988dad72859"
     },
     "uv.lock": {
-      "size": 321835,
-      "sha256": "3416ac91d8cdface19124eedc5b7d9adac98d0e4a626d9933a4ad31d82e8bc77"
+      "size": 344537,
+      "sha256": "884e3b025b2ce9df532ae47a2c7717f4597d1e225ed3f52e0261550c841cd603"
+    },
+    "validate_esmc.py": {
+      "size": 2328,
+      "sha256": "6dec9d5c8835ef2226064571faa37287cf5f648b4fdf1858e16edd369bf1eb63"
     },
     "validate_head.py": {
       "size": 2252,
       "sha256": "292144fdf0e4502d24c123e6ee5c6711e6702368435aff9668f88654aa7e6ce7"
     }
   },
-  "total_bytes": 494878238
+  "total_bytes": 608032432,
+  "additional_checkpoints": {
+    "esmc_confind": "hf://buckets/open-athena/MarinFold/checkpoints/exp387-esmc-600m-confind-head-seed387-c953dfc8/step-1500"
+  }
 }

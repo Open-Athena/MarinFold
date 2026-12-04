@@ -1,0 +1,9 @@
+{
+  "stem": "3rpf_B",
+  "channels": 648,
+  "n_residues": 146,
+  "maximum_eager_sdpa_hidden_difference": 2.0712614059448242e-06,
+  "numpy_apc_matches": true,
+  "frozen_backbone": true,
+  "symmetric_features": true
+}

@@ -3,10 +3,23 @@ name = "exp387-esm-contacts-helico"
 version = "0.1.0"
 requires-python = ">=3.11,<3.13"
 dependencies = [
-  "torch==2.10.0", "fair-esm==2.0.0", "numpy>=2,<3", "pandas>=2,<3",
-  "pyarrow>=19", "scipy>=1.15", "scikit-learn>=1.6", "matplotlib>=3.9",
-  "pyconfind==0.6.0", "gemmi>=0.7", "biopython>=1.85", "modal>=1.0",
-  "huggingface-hub>=1.5", "wandb>=0.20", "pytest>=8", "ruff>=0.11",
+  "torch==2.10.0",
+  "fair-esm==2.0.0",
+  "numpy>=2,<3",
+  "pandas>=2,<3",
+  "pyarrow>=19",
+  "scipy>=1.15",
+  "scikit-learn>=1.6",
+  "matplotlib>=3.9",
+  "pyconfind==0.6.0",
+  "gemmi>=0.7",
+  "biopython>=1.85",
+  "modal>=1.0",
+  "huggingface-hub>=1.5",
+  "wandb>=0.20",
+  "pytest>=8",
+  "ruff>=0.11",
+  "transformers>=5.15,<5.17",
 ]
 
 [tool.uv]

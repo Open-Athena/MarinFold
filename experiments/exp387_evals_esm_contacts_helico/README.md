@@ -11,6 +11,9 @@ marinfold_experiment:
 [Issue #387](https://github.com/Open-Athena/MarinFold/issues/387).
 This experiment adds two ESM contact-head comparisons to standalone versions
 of the blog's Figure 3 (contacts) and Figure 5 (structures). It does not edit the blog.
+An additional **ESM-C 600M head trained on native ConFind** extends the Figure 3
+comparison below: precision at L/2 is **50.66%**, versus **47.46%** for the
+ConFind-trained ESM2 head.
 
 ## Question
 
@@ -27,6 +30,9 @@ arms. Its [released readout](https://github.com/facebookresearch/esm/blob/main/e
 is logistic regression over all 33×20 symmetrized, average-product-corrected
 attention channels. Both arms share the same frozen backbone; only the
 **660 coefficients and one intercept** differ.
+The absence of a released ESM-C contact head does not prevent fitting one from
+scratch. The ESM-C extension uses its exposed attention weights and is described
+in the dedicated section below.
 
 ## Fixed protocol
 
@@ -196,6 +202,71 @@ Neff tiers, and the five-protein raw-MSA<10 subset. Paired comparisons are in
 `data/figure3_paired_deltas.csv`. Full selected pairs are published as
 `figure3_ranked_pairs.csv.gz` alongside the public artifact bundle.
 
+## ESM-C 600M with a new native-ConFind contact head
+
+The additional arm freezes [ESM-C 600M](https://huggingface.co/biohub/ESMC-600M/tree/5e366569e675ad5ae3512f66bf0b53ffe80ee83e)
+at revision `5e366569e675ad5ae3512f66bf0b53ffe80ee83e`, using the official
+Transformers 5.16.1 implementation in float32 with explicit attention output.
+It symmetrizes and applies APC to all **36 layers × 18 heads = 648 channels**,
+then fits a **649-parameter logistic readout**. ESM-C backbone weights remain
+frozen throughout.
+
+This is a controlled backbone comparison: the same 256 training and 64
+independent validation proteins, exact same 1,310,720 sampled residue pairs and
+native-ConFind labels, and the same optimizer, regularization, training length,
+and independent-validation BCE selection as the ESM2 arm. Pair/label equality is
+checked for every protein during extraction. Standardization uses training
+features only. The protocol was saved before ESM-C feature extraction; no
+FoldBench score selects a checkpoint or hyperparameter.
+
+[W&B run](https://wandb.ai/open-athena/MarinFold/runs/c953dfc8):
+`exp387-esmc-600m-confind-head-seed387-c953dfc8`, selected **step 1500**.
+Validation BCE is **0.0343375** (ESM2: 0.0369274), AP **0.339473**
+(ESM2: 0.325184), and ROC AUC **0.927041** (ESM2: 0.915203).
+The optimization loop takes **2.15 seconds**. Measured training/validation
+feature extraction totals **13.73 GPU-seconds**, and prediction on all 305
+FoldBench proteins totals **15.82 GPU-seconds**, on an RTX A5000. These are
+component timings, excluding downloads, startup, model loading, disk I/O,
+analysis, and publication; per-input CSVs retain setup and total timings.
+
+| Predictor | Native-ConFind precision at L/2 | 95% protein-bootstrap interval |
+|---|---:|---:|
+| ESM-C 600M, ConFind-trained head | **0.506642** | **[0.488880, 0.524613]** |
+| ESM2 650M, ConFind-trained head | 0.474599 | [0.457960, 0.491057] |
+| ESM2 650M, released head | 0.474965 | [0.459418, 0.490277] |
+| MarinFold | 0.716577 | [0.690649, 0.742676] |
+| Sequence KNN | 0.541086 | [0.513006, 0.569833] |
+
+All methods use the **same 305 proteins, exact archived native-ConFind truth,
+resolved original-sequence pairs at separation ≥6, and floor(full L/2) budget**.
+ESM-C improves over the matched ESM2 head by **3.204 percentage points**,
+paired 95% interval **[2.340, 4.047]**, but remains 20.994 points below MarinFold
+and 3.444 points below sequence KNN. This is one seed and one fixed head recipe;
+bootstrap intervals quantify protein sampling, not training-seed uncertainty.
+
+![Figure 3 with native-ConFind-trained ESM-C and ESM2 heads](plots/figure3_esmc_native_confind_heads.png)
+
+On the **14 Neff<10 proteins**, ESM-C gives **0.251808** [0.191418, 0.314959],
+versus ESM2's 0.259402 and MarinFold's 0.394264. The overall gain does not extend
+to this small subset. Eval-val / eval-test precision is **0.490481 / 0.513953**;
+viral / nonviral precision is 0.409513 / 0.513095. The
+[low-Neff plot](plots/figure3_esmc_native_confind_heads_low_neff.png),
+`data/esmc_figure3_summary.csv`, and `data/esmc_figure3_paired_deltas.csv` preserve
+the splits and intervals. The eval-test read is recorded in exp245's ledger.
+
+Validation checks cover the ESM-C feature construction against independent
+NumPy calculations, exact feature symmetry, frozen backbone parameters, and
+agreement of eager versus SDPA hidden states (maximum difference 2.08e-6 on a
+training protein). Independent Python pair enumeration/ranking reproduces all
+305 saved precisions. Every score matrix is finite and symmetric, all prediction
+hashes match, and all 45 original Figure 3 baseline means and intervals still
+reproduce within 1e-12. Ten protocol/adapter tests pass.
+
+This extension measures contact prediction accuracy. The Figure 5 Helico results
+remain the two completed ESM2 arms; ESM-C-conditioned folding has not been run.
+The saved ESM-C rankings include valid L/2 Helico conditioning pairs for a future
+folding comparison.
+
 ## Independent audit of the surprising contact precision
 
 **The 47.5% native-ConFind result reproduces. On the 8 Å Cβ target used in
@@ -317,6 +388,7 @@ normalization statistics, tokenizer vocabulary/settings, and backbone identity.
 
 - [Public inputs, predictions, all coordinates, source, tables, and figures](https://huggingface.co/buckets/open-athena/MarinFold/tree/data/exp387-esm-contacts-helico)
 - [Trained head and tokenizer, step 200](https://huggingface.co/buckets/open-athena/MarinFold/tree/checkpoints/exp387-esm2-650m-confind-head-seed387/step-200)
+- [ESM-C head and tokenizer, step 1500](https://huggingface.co/buckets/open-athena/MarinFold/tree/checkpoints/exp387-esmc-600m-confind-head-seed387-c953dfc8/step-1500)
 - [Summary slides](plots/summary.pdf), [main figure PDF](plots/figure5_esm_contact_heads.pdf), and [low-depth figure PDF](plots/figure5_esm_low_neff.pdf)
 
 `data/publication_manifest.json` records artifact sizes and SHA-256 hashes.
@@ -382,6 +454,17 @@ low-Neff counterpart. All scoring data and benchmark definitions are unchanged.
 The audit plot can be regenerated from committed tables alone with
 `uv run python analyze_audit.py --render-only`.
 
+For the ESM-C arm, download the pinned backbone into `scratch/esmc_backbone`
+with `uv run hf download biohub/ESMC-600M --revision 5e366569e675ad5ae3512f66bf0b53ffe80ee83e --include '*.json' --include 'model.safetensors' --local-dir scratch/esmc_backbone`.
+Run `uv run python esmc_pipeline.py extract`, then `train`, then `predict`.
+Extraction checks the sampled pairs against the ESM2 feature cache produced by
+`extract_training.py`. Published `esmc_predictions.tar.gz` contains all saved
+score matrices, timings, Figure 3 ranked pairs, and Helico conditioning maps.
+`uv run python analyze_esmc.py` regenerates both ESM-C plots entirely from
+committed CSVs. `publish_to_hf.py --archive esmc_predictions --upload` refreshes
+this archive, all reports, and both head checkpoints while retaining previously
+packaged ESM2 archives; omitting `--archive` rebuilds every archive.
+
 ## Conclusion
 
 The released ESM-2 contact head is a useful L/2-contact baseline: Helico achieves
@@ -393,7 +476,11 @@ refit improves validation probability loss without improving contact ranking.
 Under Figure 3's exact contact metric, both ESM heads achieve about 0.475 precision,
 substantially below MarinFold's 0.717 despite similar downstream Helico GDT-TS.
 This conclusion concerns the tested linear head and training recipe; it does
-not establish a ceiling for ESM-C or other heads. The blog is unchanged.
+not establish a ceiling for larger backbones or richer heads. The ESM-C 600M
+extension improves ConFind precision to **0.5066**, a **+0.0320** paired gain over
+the ESM2 refit, while remaining below MarinFold's **0.7166**. Its low-Neff score
+does not improve. ESM-C-conditioned Helico folding remains untested.
+The blog is unchanged.
 The independent audit reproduces the model outputs and training exactly;
 the released head achieves 78.3% at L/2 on the conventional 8 Å Cβ target.
 The low ConFind precision is primarily a target-definition mismatch, with a

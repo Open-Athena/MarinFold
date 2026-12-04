@@ -1,0 +1,13 @@
+{
+  "wandb_url": "https://wandb.ai/open-athena/MarinFold/runs/c953dfc8",
+  "wandb_run_name": "exp387-esmc-600m-confind-head-seed387-c953dfc8",
+  "best_step": 1500,
+  "validation_bce": 0.03433752432465553,
+  "validation_ap": 0.3394733649583459,
+  "validation_auc": 0.927040724197988,
+  "elapsed_seconds": 2.150139542296529,
+  "head_parameters": 649,
+  "checkpoint": "scratch/checkpoints/exp387-esmc-600m-confind-head-seed387-c953dfc8/step-1500",
+  "train_pairs": 1048576,
+  "validation_pairs": 262144
+}

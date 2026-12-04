@@ -3,6 +3,7 @@
 import json
 import subprocess
 import time
+import uuid
 from pathlib import Path
 
 import numpy as np
@@ -43,13 +44,14 @@ def main() -> None:
     y = torch.from_numpy(train_y).cuda()
     vx = torch.from_numpy((val_x - mean) / scale).cuda()
     vy = torch.from_numpy(val_y).cuda()
+    prevalence = float(train_y.mean())
     del train_x, val_x
     head = torch.nn.Linear(660, 1, device="cuda")
     torch.nn.init.zeros_(head.weight)
-    torch.nn.init.constant_(head.bias, float(np.log(train_y.mean() / (1 - train_y.mean()))))
+    torch.nn.init.constant_(head.bias, float(np.log(prevalence / (1 - prevalence))))
     optimizer = torch.optim.AdamW(head.parameters(), lr=0.01, weight_decay=0.01)
     run_record = ROOT / "data/wandb_run.json"
-    run_id = wandb.util.generate_id()
+    run_id = uuid.uuid4().hex[:8]
     run = wandb.init(entity="open-athena", project="MarinFold", name=f"exp387-esm2-650m-confind-head-seed387-{run_id}",
                      id=run_id,
                      config={**protocol, "train_pairs": len(y), "validation_pairs": len(vy), "parameters": 661})

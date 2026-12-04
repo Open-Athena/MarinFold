@@ -1,0 +1,2 @@
+stem,n_residues,n_pairs,mode,elapsed_seconds,timestamp_utc,model_load_seconds,gpu_name,gpu_total_memory_gb,gpu_compute_capability,hostname,platform,torch_version,runner_tag,model_nickname,transformers_version,total_seconds
+3rpf_B,146,10585,esmc_smoke_validation,0.19981981627643108,2026-12-04T18:41:28.718867+00:00,0.8626378588378429,NVIDIA RTX A5000,25.42272512,8.6,ip1,Linux-5.15.0-33-generic-x86_64-with-glibc2.35,2.10.0+cu128,local,esmc-600m,5.16.1,1.334584129974246
