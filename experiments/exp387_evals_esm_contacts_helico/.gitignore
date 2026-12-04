@@ -1,0 +1,6 @@
+scratch/
+.venv/
+wandb/
+scratch-*.log
+scratch-*.json
+data/predicted_pairs.csv

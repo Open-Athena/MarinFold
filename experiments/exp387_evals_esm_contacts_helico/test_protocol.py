@@ -1,0 +1,48 @@
+"""Exercise contact-coordinate invariants that could silently change the comparison."""
+
+import numpy as np
+import pytest
+import torch
+from esm.modules import ContactPredictionHead, apc, symmetrize
+
+from esm_head import eligible_pairs, top_pairs
+from prepare import residue_map
+
+
+def test_apc_features_match_released_head() -> None:
+    """Removing BOS/EOS before APC must reproduce fair-esm's public head."""
+    torch.manual_seed(387)
+    tokens = torch.tensor([[0,5,6,7,8,9,10,11,12,2]])
+    attentions = torch.rand(1,3,2,10,10).softmax(-1)
+    head = ContactPredictionHead(6, prepend_bos=True, append_eos=True, eos_idx=2)
+    expected = head(tokens, attentions)
+    features = apc(symmetrize(attentions[0,:,:,1:-1,1:-1].reshape(6,8,8)))
+    actual = torch.nn.functional.linear(features.permute(1,2,0),head.regression.weight,head.regression.bias).squeeze(-1).sigmoid()
+    torch.testing.assert_close(actual, expected[0])
+
+
+def test_filter_mapped_separation_before_budget() -> None:
+    """Missing residues can make a high-ranked prompt pair too short for Helico."""
+    mapping = {0:0, 3:1, 6:2, 9:3, 12:4, 15:5, 18:6, 21:7}
+    scores = np.zeros((22,22))
+    scores[0,6] = 1
+    scores[0,18] = .8
+    scores[3,21] = .7
+    assert top_pairs(scores,mapping,2) == [[0,18],[3,21]]
+    i,j = eligible_pairs(mapping)
+    assert all(mapping[b]-mapping[a] >= 6 for a,b in zip(i,j))
+
+
+def test_mapping_and_ambiguous_insertion() -> None:
+    assert residue_map("ACDEFG", "AXCDEFG", [0,2,3,4,5,6]) == {0:0,2:1,3:2,4:3,5:4,6:5}
+    with pytest.raises(ValueError, match="Ambiguous"):
+        residue_map("AAXCD", "ACD", [0,1,2])
+
+
+def test_top_pairs_fail_loudly() -> None:
+    matrix = np.zeros((8,8))
+    matrix[0,7] = np.nan
+    with pytest.raises(ValueError, match="nonfinite"):
+        top_pairs(matrix, dict(enumerate(range(8))), 1)
+    with pytest.raises(ValueError, match="Insufficient"):
+        top_pairs(np.zeros((5,5)), dict(enumerate(range(5))), 2)

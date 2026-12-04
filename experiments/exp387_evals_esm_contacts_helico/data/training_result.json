@@ -1,0 +1,10 @@
+{
+  "wandb_url": "https://forge.coreweave.com/wandb/open-athena/MarinFold/runs/1eti9zgt",
+  "wandb_run_name": "exp387-esm2-650m-confind-head-seed387",
+  "best_step": 200,
+  "validation_bce": 0.03692740947008133,
+  "elapsed_seconds": 2.2074616942554712,
+  "checkpoint": "/home/bizon/.codex/worktrees/0dd3/MarinFold/experiments/exp387_evals_esm_contacts_helico/scratch/checkpoints/exp387-esm2-650m-confind-head-seed387/step-200",
+  "train_pairs": 1048576,
+  "validation_pairs": 262144
+}
