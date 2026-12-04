@@ -4,6 +4,23 @@
 Compare ESM-2 650M's released contact head with a new native-ConFind head.
 Both conditions provide exactly floor(L/2) contacts to the same Helico model.
 
+## Independent audit: the contact definition explains the gap
+
+Released ESM-2 precision at L/2: 47.5% on native ConFind, 78.3% on 8 Å Cβ.
+Same 305 proteins and fixed predictions; sequence separation at least six.
+Long-range (separation >=24) Cβ precision: 67.4%; ConFind precision: 39.5%.
+66% of the selected ConFind-negative pairs are valid Cβ contacts.
+The refit scores 47.5% on ConFind and 69.5% on Cβ; it does not improve ranking.
+
+## Independent audit: implementation and labels verified
+
+Official ESM API rerun on all 305 proteins reproduces every archived precision.
+Fresh released head weights match exactly; maximum score difference 8.64e-7.
+All 305 original ConFind maps reproduce under the archived residue mapping.
+Deposited numbering fixes 22 misaligned residues in 14 proteins; the effect on
+released precision is only -0.0039 percentage points. The blog is unchanged.
+All 1,310,720 training/validation labels checked; replayed head weights identical.
+
 ## Small, independently trained readout
 
 Frozen ESM-2 backbone; 660 channel weights and one intercept fit.

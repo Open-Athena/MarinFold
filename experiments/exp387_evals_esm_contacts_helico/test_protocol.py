@@ -8,6 +8,7 @@ from esm.modules import ContactPredictionHead, apc, symmetrize
 
 from analyze import confidence_select, summarize
 from analyze_contacts import score_head
+from audit_ground_truth import idealized_cb
 from esm_head import eligible_pairs, top_pairs
 from prepare import residue_map
 
@@ -79,3 +80,19 @@ def test_figure3_separation_uses_original_sequence_gaps() -> None:
     assert pairs == [(0, 8)]
     assert correct == 1
     assert candidates == 3
+
+
+def test_idealized_cb_matches_reference_and_preserves_missing_atoms() -> None:
+    """Preserve ESM's dihedral sign and propagate unobserved backbones as NaN."""
+    n = np.array([[1.4, 0.0, 0.0], [np.nan, np.nan, np.nan]])
+    ca = np.zeros((2, 3))
+    c = np.array([[0.6, 1.4, 0.0], [0.6, 1.4, 0.0]])
+    predicted = idealized_cb(n, ca, c)
+    # Fixed output from the official notebook's extend(C, N, CA, ...) routine.
+    expected = np.array([-0.5307499118059058, -0.7724082119060806, 1.1992389608823064])
+    np.testing.assert_allclose(predicted[0], expected, rtol=0, atol=1e-14)
+    assert np.isnan(predicted[1]).all()
+    rotation = np.array([[0., -1., 0.], [1., 0., 0.], [0., 0., 1.]])
+    translation = np.array([3., 5., -8.])
+    transformed = idealized_cb(n @ rotation + translation, ca @ rotation + translation, c @ rotation + translation)
+    np.testing.assert_allclose(transformed[0], expected @ rotation + translation, rtol=0, atol=1e-14)

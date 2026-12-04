@@ -187,6 +187,89 @@ Neff tiers, and the five-protein raw-MSA<10 subset. Paired comparisons are in
 `data/figure3_paired_deltas.csv`. Full selected pairs are published as
 `figure3_ranked_pairs.csv.gz` alongside the public artifact bundle.
 
+## Independent audit of the surprising contact precision
+
+**The 47.5% native-ConFind result reproduces. On the 8 Å Cβ target used in
+ESM's official example, the released head reaches 78.3%.** Both numbers use the
+same 305 proteins, the same fixed score matrices, and floor(full-sequence L/2)
+predictions. The metric's contact definition explains the large numerical gap.
+It does not make the Figure 3 ConFind comparison incorrect.
+
+| Target definition | Released head, separation ≥6 | New head, separation ≥6 | Released head, separation ≥24 | New head, separation ≥24 |
+|---|---:|---:|---:|---:|
+| Native ConFind >0.001, corrected mapping | **47.493%** | 47.460% | 39.549% | 38.061% |
+| Idealized Cβ <8 Å, official ESM geometry | **78.298%** | 69.534% | **67.357%** | 58.440% |
+| Observed Cβ <8 Å, glycine uses Cα | 78.257% | 69.413% | 67.279% | 58.363% |
+
+The released head's idealized-Cβ precision has a protein-bootstrap 95% interval
+of **[76.24%, 80.35%]**. Its paired Cβ-minus-ConFind difference is **30.81
+percentage points**, interval [29.73, 31.91]. At L/5, released-head Cβ precision
+is 87.31% (separation ≥6) and 80.01% (≥24); those smaller budgets are diagnostics,
+not changes to the L/2 Helico experiment. All audit means remain protein-macro
+averages. The 78.3% Cβ result and MarinFold's 71.7% ConFind result are different
+metrics and cannot be used as a direct model comparison.
+
+![Independent contact-definition audit](plots/audit_contact_definitions.png)
+
+The audit checks the model, scoring, ground truth, and training separately:
+
+- **Independent official inference on all 305 proteins.** A fresh download of
+  the official regression weights matches the loaded head exactly. Calling
+  `model.predict_contacts()` directly, without the experiment's inference
+  wrapper, reproduces every protein's archived Figure 3 precision exactly when
+  scored with exp89's canonical scorer. Maximum score-matrix difference is
+  **8.64e-7**; no unknown tokens, truncation, or BOS/EOS offset errors were found.
+  Explicit standardized readout algebra also agrees on 16 deterministic
+  proteins (maximum probability difference 3.18e-6).
+- **All 305 native ConFind maps recomputed from the original evaluation CIFs.**
+  All binary labels reproduce exactly under the archived sequence mapping.
+  Helico's cleaned CIF copies alter two maps because of alternative-conformer
+  handling; the audit therefore freezes and uses the original contact-evaluation
+  structures. These preprocessing differences were not used in Figure 3's
+  archived truth and do not explain its low ESM precision.
+- **Independent residue numbering check.** Deposited mmCIF `label_seq_id`,
+  verified against every amino-acid identity, exposes **22 misaligned residues
+  among 81,014 positions, in 14 proteins**, caused by the shared sequence-only
+  alignment around missing regions. Correcting those positions changes 28
+  binary contact-pair labels in seven proteins. Released-head precision changes
+  only from **0.474965 to 0.474926** (−0.0039 percentage points); the refit changes
+  from 0.474599 to 0.474595. The original Figure 3 reproduction retains its shared
+  archived labels; the audit figure uses deposited numbering. The blog is unchanged.
+- **Independent distance labels.** The idealized Cβ construction matches the
+  [official ESM notebook](https://github.com/facebookresearch/esm/blob/main/examples/contact_prediction.ipynb)
+  to 8.9e-16 Å over 1,000 test backbones. Four resolved residues lack complete
+  N/Cα/C coordinates; the matched ConFind and idealized-Cβ analyses both exclude
+  them. The observed-Cβ check excludes 12 residues missing the required atom.
+  These tiny candidate differences do not change the displayed ConFind result.
+- **All training labels and the selected checkpoint checked.** Recomputed
+  native-ConFind labels match all **1,310,720 sampled pairs across 320 proteins**.
+  Training-only normalization statistics reproduce exactly, step 200 is the
+  minimum recorded independent-validation BCE, and deterministic replay yields
+  **bit-identical head coefficients and intercept**. No checkpoint or
+  hyperparameter was selected using the audit results.
+
+Of the released head's **22,529 ConFind-negative selected pairs**, **14,868
+(66.0%) are positive Cβ contacts**. Among those, 7,088 involve glycine or alanine.
+The native ConFind target here uses rotamer-mediated sidechain contacts and
+excludes Cβ from the contact count; glycine/alanine lack sidechain atoms beyond
+that point. Thus geometric proximity often does not satisfy this target.
+These counts pool selected pairs; they are distinct from the protein-macro
+precision averages above. Exact pair diagnostics are in the public audit archive.
+
+The refit really does fail to improve ConFind ranking under this recipe, while
+reducing Cβ precision from 78.3% to 69.5% (paired change −8.76 percentage points,
+95% interval [−9.40, −8.18]). Its lower validation BCE demonstrates better
+probability loss, not a better contact ranking. A more extensive head-training
+study would need an independent validation objective suited to top-contact
+ranking; this audit does not tune a replacement on FoldBench.
+
+Audit sources and per-protein tables are `audit_official_esm.py`,
+`audit_ground_truth.py`, `audit_training.py`, `analyze_audit.py`, and
+`data/audit_*.{csv,json}`. `audit.tar.gz` publishes original evaluation CIFs,
+fresh official predictions, recomputed contact degrees, the pinned canonical
+scorer/ground truth, the official notebook, and selected-pair diagnostics.
+Per-protein inference timings are in `data/audit_predictor_timings.csv`.
+
 ## Reproduction and artifacts
 
 `uv.lock` pins local dependencies. `data/esm_provenance.json` records the ESM
@@ -202,7 +285,7 @@ normalization statistics, tokenizer vocabulary/settings, and backbone identity.
 `data/code_provenance.json` records the reproduction-code snapshot and official
 released-head parity check (maximum absolute error 3.87e-7). All 1,830 saved
 structures are finite; all 610 stored conditioning maps are symmetric, have
-exactly the requested contact count, and match their saved hashes. Seven protocol
+exactly the requested contact count, and match their saved hashes. Eight protocol
 tests cover the attention readout, mapping, selection, cohort checks, and
 Figure 3's treatment of gaps in the sequence.
 
@@ -219,6 +302,10 @@ MODAL_IMAGE_BUILDER_VERSION=2025.06 uv run modal run run_helico.py --limit 1
 MODAL_IMAGE_BUILDER_VERSION=2025.06 uv run python run_helico.py
 uv run python analyze.py
 uv run python analyze_contacts.py
+uv run python audit_official_esm.py
+uv run python audit_ground_truth.py --cif-cache /path/to/exp245/cif
+uv run python audit_training.py
+uv run python analyze_audit.py
 uv run python build_summary.py
 uv run python publish_to_hf.py --upload
 uv run pytest -q test_protocol.py
@@ -227,7 +314,11 @@ uv run pytest -q test_protocol.py
 Preparation additionally needs the local exp222 corpus and MMseqs2 (`--corpus`
 and `--mmseqs`). Published frozen inputs permit downstream reproduction without
 those source checkouts. Large inputs and predictions go to the public HF bucket;
-small tables, plots, timings, and source live here.
+small tables, plots, timings, and source live here. Extract `audit.tar.gz` into
+`scratch/` before rerunning the audit: its frozen references remove the need for
+the original source worktrees. The ground-truth audit uses frozen CIFs when
+present; `--cif-cache` only supplies originals on the initial run. The training
+audit requires the feature cache produced by `extract_training.py`.
 
 For a published head downloaded to a different location, pass
 `uv run python predict_contacts.py --checkpoint /path/to/step-200`.
@@ -236,7 +327,7 @@ The public bundle preserves the experiment's top-level script/data/plot layout.
 To reproduce the analysis without rerunning inference, download it into an empty
 directory with `hf buckets sync hf://buckets/open-athena/MarinFold/data/exp387-esm-contacts-helico .`,
 then run `uv sync`, `uv run python analyze.py`, and
-`uv run python build_summary.py`. For prediction reproduction, extract the four
+`uv run python build_summary.py`. For prediction reproduction, extract the five
 `*.tar.gz` files into `scratch/`; each archive contains its named directory.
 Download the head separately using the checkpoint URI in the publication manifest.
 Running Helico additionally requires the pinned Helico checkout and Modal
@@ -247,6 +338,8 @@ all comparisons from committed per-protein scores. To rescore the saved full ESM
 matrices, extract `inputs.tar.gz` and `predictions.tar.gz` into `scratch/` and run
 without `--render-only`. Baseline inputs are already frozen under `data/`;
 `--blog-data /path/to/blog/scripts/marinfold/data` explicitly refreshes them.
+The audit plot can be regenerated from committed tables alone with
+`uv run python analyze_audit.py --render-only`.
 
 ## Conclusion
 
@@ -260,3 +353,7 @@ Under Figure 3's exact contact metric, both ESM heads achieve about 0.475 precis
 substantially below MarinFold's 0.717 despite similar downstream Helico GDT-TS.
 This conclusion concerns the tested linear head and training recipe; it does
 not establish a ceiling for ESM-C or other heads. The blog is unchanged.
+The independent audit reproduces the model outputs and training exactly;
+the released head achieves 78.3% at L/2 on the conventional 8 Å Cβ target.
+The low ConFind precision is primarily a target-definition mismatch, with a
+negligible contribution from the shared ground-truth alignment errors.

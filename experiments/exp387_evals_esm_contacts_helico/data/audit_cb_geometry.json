@@ -1,0 +1,6 @@
+{
+  "official_notebook_url": "https://github.com/facebookresearch/esm/blob/main/examples/contact_prediction.ipynb",
+  "notebook_sha256": "5db1d059c6e9f296779c9ee67bd71c48c6775dcfbc10f7d935f3723929c70810",
+  "random_backbones_checked": 1000,
+  "maximum_coordinate_difference": 8.881784197001252e-16
+}

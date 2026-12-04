@@ -1,0 +1,10 @@
+{
+  "proteins": 320,
+  "sampled_pairs_checked": 1310720,
+  "label_disagreements": 0,
+  "train_only_feature_standardization_exact": true,
+  "selected_step": 200,
+  "selected_step_minimizes_independent_validation_bce": true,
+  "replayed_weight_max_abs_error": 0.0,
+  "replayed_intercept_abs_error": 0.0
+}

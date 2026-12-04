@@ -31,7 +31,7 @@ def main() -> None:
     for path in [*ROOT.glob("*.py"), ROOT/"pyproject.toml", ROOT/"uv.lock", ROOT/"summary_narrative.md"]:
         shutil.copyfile(path, destination/path.name)
     shutil.copyfile(ROOT/"scratch/figure3/ranked_pairs.csv.gz", destination/"figure3_ranked_pairs.csv.gz")
-    for name in ("inputs", "train_structures", "predictions", "helico_results"):
+    for name in ("inputs", "train_structures", "predictions", "helico_results", "audit"):
         with tarfile.open(destination/f"{name}.tar.gz", "w:gz") as archive:
             archive.add(ROOT/"scratch"/name, arcname=name)
     artifacts = {}
