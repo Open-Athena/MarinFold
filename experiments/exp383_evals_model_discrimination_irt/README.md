@@ -360,9 +360,27 @@ count against the same$45 dispatch guard. Tasks/controls, separate-verifier
 compatibility and live input/shell/submission isolation must pass before paid
 admission. No task/grader/tolerance changes or old-cell replay.
 
-State and prospective allocation: `data/science_expansion100_v1/`. Previous
-collection/IRT outputs remain unchanged and separable; no new scientific/training
-clearance or automatic further expansion/merge.
+**Expansion and prospective analysis complete.** All1,320 allocated episodes
+processed:920 usable grades (437 full passes/483 non-passes),400 unscored;280
+planned omissions remain separate. Combined science bank:131 items/107 source-
+record groups/1,211 grades. All2,099 owned sandbox IDs terminal in three checks;
+no collector or further paid work. Additional known charges$20.4937; conservative
+all-science-phase accounting **$41.5920**, including unknowns/shared-key floor.
+
+On the same264 independently reserved reference grades, frozen-anchor adaptive
+1PL Brier is **.1384 at zero, .1282 at one, .1262 at two and .1252 at four respondent
+episodes** (~9.6% reduction at four; paired record-resample delta range
+`[-.0246,-.0010]`). Model2PL is slightly worse by point estimate, not an established
+advantage. Four1PL episodes average2.34 usable probe grades and24.3 HTTP requests:
+this is few respondents, not four API calls. Reference-only rank intervals remain
+very broad and large rank discrepancies do not improve monotonically. Evidence
+supports modest predictive usefulness, not precise true difficulty certification.
+
+Final data: `data/science_expansion100_v1/`; prospective metrics and separate
+secondary full131 parameters: `data/science_expansion100_analysis_v1/`. Details,
+recovery records and limits: [SCIENCE_EXPANSION100.md](SCIENCE_EXPANSION100.md).
+Previous collection/IRT outputs remain unchanged and separable; no new scientific/
+training clearance or automatic further expansion/merge.
 
 ## Reproduction
 

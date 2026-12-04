@@ -115,6 +115,30 @@ Original50USD cap still includes all prior17.152USD conservative exposure;45USD 
 All task/positive/negative/shell/input/submission/isolation checks and a delivery-only canary required.
 Source-record diversity is not independently certified study-level/scientific/rights/training clearance.
 
+## Expansion complete below the original cap
+1320/1320 allocated episodes:920 grades,437 full passes,483 graded non-passes;400 unscored.
+280 planned omissions remain separate; combined science bank131items/107record groups/1211grades.
+6185 new physical intents/receipts; zero paid retries or started-cell replays.
+Additional known API charges20.4937USD; conservative all-science-phase accounting41.5920USD including unknown reservations and shared-key floor.
+2099 owned sandbox IDs terminal in three checks; no collector remains active.
+Private archive268152208bytes, credential-scanned and readback hash verified.
+
+## Independent-reference few-respondent results
+Frozen original31 anchors,64 Laplace draws, adaptive-rank policy; same264 reserved grades across budgets and fits.
+1PL Brier at0/1/2/4 episodes:.1384/.1282/.1262/.1252; simple respondent-mean baseline.1371.
+Four-episode improvement.01322 (~9.6%); paired source-record resample delta range[-.02457,-.00102].
+Model2PL at four:.12596; no observed predictive advantage.
+Four1PL episodes average2.34 usable probe grades and24.3 HTTP requests: few respondents, not four API calls.
+Modest practical predictive usefulness within this collection, not an independent-study or latent-truth guarantee.
+
+## Rank precision remains unresolved
+1PL reference-only median percentile discrepancy:16.8pp at zero,9.3pp at two,11.5pp at four episodes.
+Four-episode p80 discrepancy24.1pp; >25pp errors12/97 at zero versus18/97 at four: not monotonic rank improvement.
+Reference-only90% rank intervals average71.8pp wide; these are noisy estimates, not true difficulties.
+Tercile agreement is prior/cutoff-sensitive: model2PL zero-query82.5% exceeds four-episode79.4%.
+Secondary131-item fits never enter prospective selection; unobserved original respondents2/5 remain parameterless.
+Source-record diversity does not certify study-level independence or scientific/rights/training clearance.
+
 ## Interpretation and limits
 Sparse calibration/replay machinery works, but the original MCQ bank is too easy for decisive rank discrimination.
 Post-hoc parsing results are not a preregistered primary analysis; resamples are not independent fresh responses.

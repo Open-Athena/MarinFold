@@ -128,7 +128,7 @@ All tasks remain provisional: controls/adversarial/native acceptance are not
 independent scientific, rights, overlap or training clearance. No BioTasks frozen
 held-out inputs/outcomes are used. No automatic merge or further paid expansion.
 
-## Current state
+## Completion and recovery record
 
 All100 final items passed live positive/negative controls and actual shell/input/
 submission/isolation checks with zero inference. Original31 anchors/analysis plan
@@ -166,6 +166,79 @@ more than3 isolated backend losses in a recent20-episode window also stop global
 This is an admission/error-isolation refinement for the remaining952 allocations,
 not a task/MDP/reward/budget change or paid retry. Original scores are not relabeled.
 `science_expansion_scheduler.py` records immutable coordinator/review/protocol/
-pending hashes and per-failure missingness audits. Collection continues at4 workers.
-Public progress lives in `data/science_expansion100_v1/`; see `analysis_plan.json`
-and `calibration_anchors.json` for the pre-expansion statistical freeze.
+pending hashes and per-failure missingness audits.
+
+Run6 stopped at776 on HTTP200 containing only an upstream504 timeout error and
+opaque ID: no completion, model or provider identity. The conservative identity
+label/reservation remains unchanged; this is not evidence of a served wrong model.
+All1,468 owned IDs were terminal before544 untouched allocations resumed. Run7
+stopped at870 on two more identical envelopes; all1,582 owned IDs were terminal.
+A third exact signature was reviewed: an error-only504 timeout with no completion
+or identity can end that trial without cancelling healthy peers. Served identity
+mismatches, auth/funding/unknown errors and the recent-loss-rate guard stay fatal.
+No prior label/reservation was repaired, released or replayed. Run8 completed the
+450 untouched allocations with zero further isolated-loss events.
+
+**Complete:1,320/1,320 allocated episodes;920 graded (437 full passes,483 graded
+non-passes),400 unscored.** The280 planned omissions are separate. Conditional
+full-pass rate47.5%;437/1,320 verified passes is not an all-missing-as-failure rate.
+All100 items have observations. There are6,185 new physical intents/receipts and
+zero paid retries. All2,099 recorded owned sandbox IDs were terminal in three
+checks `[0,0,0]`; no collector remains active.
+
+Additional known charges **$20.493706591**, additional unresolved reservations
+**$3.637166880**. Across all science phases: **$31.985537126 known + $9.144909420
+reserved = $41.130446546 local upper accounting**. The final maximum shared-key
+floor raises conservative accounting to **$41.592029102**, below45/50USD. No
+unknown charge is assumed free. The private268,152,208-byte archive covers all
+four preparation/collection roots, receipts, ledgers, controls, reviews and code;
+credential scan/readback SHA256:
+`b04be3f96e7c01de9a8ebc43072c8c2583ffc1320a182bb70538b71dbdbc87b8`.
+
+## Prospective results: modest predictive usefulness, not precise ranks
+
+Primary adaptive-rank policy, frozen31-item bank-matched anchors and64 correlated
+Laplace draws; **the same264 reserved reference grades** at every budget and fit,
+covering97/100 new items (75 have all three references):
+
+| Attempted respondent episodes | 1PL Brier | Model2PL Brier | Simple respondent-mean baseline |
+|---:|---:|---:|---:|
+|0|.138404|.138177|.137105|
+|1|.128200|.128636|.137105|
+|2|.126152|.126552|.137105|
+|4|.125184|.125964|.137105|
+|8 (secondary)|.122026|.123085|.137105|
+
+Four episodes reduce1PL Brier by **.013219 (~9.6%)** versus zero queries; paired
+source-record resampling gives `[-.024571,-.001021]`. Model2PL delta is
+**-.012213**, range `[-.021792,-.002053]`. These are conditional resampling ranges,
+not independent-study or latent-truth confidence guarantees. Both also improve
+on the simple baseline by point estimate;2PL has no observed predictive advantage.
+This is stronger evidence of practical few-respondent utility than the original
+shared-full-bank correlations, but still only within a provisional collection.
+
+Missing delivery matters: four1PL attempts yield **2.34 observed probe grades** on
+average and **24.30 physical HTTP intents**; model2PL yields2.32 grades/20.80 HTTP
+intents. These are few *respondents*, not four literal API calls. Four-episode1PL
+selected known charges average$0.0422/item, excluding unknown charges and reference
+collection; this is not an all-in price or new cost guarantee.
+
+Rank diagnostics are much weaker. Against the independent **noisy reference-only
+posterior**,1PL median percentile discrepancy is16.8pp at zero,9.3pp at two and
+11.5pp at four episodes. Its four-episode p80 discrepancy is24.1pp. More-than25pp
+discrepancies are12/97 at zero versus18/97 at four; monotonic rank improvement
+is not demonstrated. Reference90% intervals average **71.8 percentile points**
+wide (model2PL72.6pp). Tercile agreement is sensitive to prior means near cutoffs:
+model2PL's zero-query82.5% already exceeds its four-episode79.4%, so it does not
+establish useful easy/medium/hard classification. None of these are true ranks.
+
+Secondary descriptive131-item/107-record-group fits use1,211 observed grades and
+retain all14 observed respondents; original ordinals2/5 remain parameterless.
+They never feed the prospective selectors. Original31 results remain unchanged.
+
+Final data: `data/science_expansion100_v1/`; primary metrics/curves/paired ranges
+and secondary parameters: `data/science_expansion100_analysis_v1/`. The frozen
+`analysis_plan.json`/`calibration_anchors.json` predate expansion intents. Tests:
+109 lightweight passed/20 native-only skipped; all20 targeted native tests passed;
+Ruff and both Pyrefly environments passed. No scientific/rights/training clearance,
+further paid work or merge follows automatically.
