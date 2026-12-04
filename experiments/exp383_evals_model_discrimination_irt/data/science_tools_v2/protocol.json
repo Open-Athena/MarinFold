@@ -1,0 +1,42 @@
+{
+  "authorization": "User: fix the tool harness, then finish the new run; total study cap $50 including shakedown.",
+  "canary_gate": {
+    "answer_correctness_used": false,
+    "item": 0,
+    "tool_protocol_failures_stop": 4,
+    "unexpected_infrastructure_failures_stop": 1
+  },
+  "code_hashes": {
+    "collect.py": "f67ac376f4fd550dbc24b54247c932c06a8d4acec492937332261ea2933be9e7",
+    "prepare.py": "7e7fc22b38a01b245a124bf859396be751bcae5d6f32ffe9a7b093cc3c7e7c4d",
+    "science_pilot.py": "634d3a73b638de126e00277f850295f230457de845dcd581b86f5e9a118272ac",
+    "science_run.py": "d3e24e1a625d2c284dc18ae887fff2699f466b280eebb65e0805c8e81212686a",
+    "science_tools.py": "023fa1d062ca6249810c22bd4714bfd3ecb873178ba8d6a036afaefa38173be3"
+  },
+  "code_sha256": "d3e24e1a625d2c284dc18ae887fff2699f466b280eebb65e0805c8e81212686a",
+  "cohort_sha256": "f7140c5a64a4cfdb93fa62e33059b14a6095a73aaa1524eb01516309e8c127b8",
+  "dispatch_ceiling_usd": "45",
+  "episode_input_tokens": 131072,
+  "episode_output_tokens": 16384,
+  "hard_ceiling_usd": "50",
+  "independent_scientific_validation": false,
+  "items": 31,
+  "logical_cells": 496,
+  "max_turns": 16,
+  "models": 16,
+  "native_commit": "c3288dc50222ea81d94d730bce1cf14e62d15004",
+  "paid_retries": 0,
+  "panel_sha256": "3b8b47dfb5cd09d7191f9fc65d526dc57014ad0af5ea17797579b49e33bf63b9",
+  "parent_ledger_sha256": "738afeae67f38d88c3e6309315717881b51d6acfc2013c14e2a9d7fbb5647d82",
+  "parent_protocol_sha256": "5495d237f4f277b910b677da678a73b79f00827e94c93d472d76b364f1e1f03d",
+  "per_turn_output_tokens": 8192,
+  "prior_observations": "separate superseded qualification study; never pooled with new scores",
+  "profile": "science_tools_v2",
+  "reasoning": "provider_default",
+  "runtime_instruction": "You are executing a computational task in a Linux shell sandbox.\nPython 3 and its STANDARD LIBRARY are available. Do not assume pandas, numpy,\nscipy, R, jq or bc are installed. Internet access and package installation are\nunavailable. Use Python's csv/json/math/statistics/itertools modules as needed.\nCommands run in the task's working directory; use pwd and find to locate inputs\nrather than guessing absolute paths. Files persist between tool calls.\nUse the shell to inspect data and compute, then return the task's required final\nanswer. Final JSON must be a bare JSON value unless the task explicitly says\notherwise. Do not claim a command has run before receiving its tool result.\nYou have up to 16 responses, 8192 completion tokens per response and 16384 total\ncompletion tokens including reasoning. Preserve the input files.\n",
+  "seed": 3830203,
+  "temperature": 0,
+  "text_instruction": "To invoke the shell, include a fenced bash/sh block containing commands, or a\nfenced python/python3 block containing Python code. Short explanatory prose is\nallowed. Multiple executable blocks are executed in order as one shell call;\nif one fails, the remaining blocks are not run. Code goes to a real tool, NOT\nthe grader. A response without executable blocks is your final answer. Never mix\nexecutable blocks and a final JSON answer in one response.\n",
+  "top_p": 1,
+  "training_approved": false
+}

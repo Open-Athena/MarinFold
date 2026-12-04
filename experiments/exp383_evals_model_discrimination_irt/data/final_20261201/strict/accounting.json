@@ -1,0 +1,17 @@
+{
+  "dispatch_stop": null,
+  "known_cost_usd": "1.606229741",
+  "logical_pairs_attempted": 4800,
+  "physical_intents": 5032,
+  "physical_retries": 232,
+  "selected_status_counts": {
+    "format_failure": 1730,
+    "graded": 3042,
+    "nonterminal_response": 1,
+    "provider_error": 17,
+    "response_invalid": 1,
+    "truncation": 9
+  },
+  "unresolved_reserve_usd": "4.175134720",
+  "upper_accounted_usd": "5.781364461"
+}

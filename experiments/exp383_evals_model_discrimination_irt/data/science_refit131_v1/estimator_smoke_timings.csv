@@ -1,0 +1,5 @@
+stem,n_residues,n_pairs,mode,elapsed_seconds,model_load_seconds,total_seconds,model_nickname,runner_tag,gpu_name,gpu_total_memory_gb,gpu_compute_capability,hostname,platform,torch_version,timestamp_utc,attempts,policy
+irt-grade-vector,,,offline_irt_grade_conditioning,0.001590450294315815,1.8963174233213067,1.8979078736156225,1pl,local,,,,private,Linux,,2026-12-04T18:43:25.979425+00:00,0,fixed_information
+irt-grade-vector,,,offline_irt_grade_conditioning,0.001764180138707161,1.8900823527947068,1.891846532933414,model_2pl,local,,,,private,Linux,,2026-12-04T18:43:28.741745+00:00,1,fixed_information
+irt-grade-vector,,,offline_irt_grade_conditioning,0.0021537700667977333,1.8512839432805777,1.8534377133473754,1pl,local,,,,private,Linux,,2026-12-04T18:47:30.137539+00:00,4,fixed_information
+irt-grade-vector,,,offline_irt_grade_conditioning,0.0020309491083025932,1.8680413523688912,1.8700723014771938,model_2pl,local,,,,private,Linux,,2026-12-04T18:47:32.798997+00:00,4,fixed_information

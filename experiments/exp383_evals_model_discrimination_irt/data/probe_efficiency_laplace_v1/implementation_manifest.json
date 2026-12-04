@@ -1,0 +1,11 @@
+{
+  "code_sha256": {
+    "analyze.py": "d8278219c1f42eeb18a0a4c5b442613f60bd97b7c762c2791041b8dd70f057ba",
+    "parameter_uncertainty.py": "205e061c4b9890a52a8e380aa51b0707477236e4dc7f44abc810e68648968ba3",
+    "probe_efficiency.py": "f211085905e6f72febfa24d7c9185b945c12dc00c97c4570aa1238eb63bf998e",
+    "probe_efficiency_report.py": "0f7505ad920dbb3df9a8fcd92be6ba477cc0ae7fb4af88eeff1209331a368b79"
+  },
+  "generation_calls": 0,
+  "note": "Recorded after execution; source algorithms unchanged during both runs",
+  "source": "existing anonymous posthoc explicit-choice matrix"
+}

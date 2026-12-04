@@ -1,0 +1,14 @@
+{
+  "allowed_normalizations": [
+    "whole Markdown fenced JSON object",
+    "whole uppercase A/B/C/D letter, optional period"
+  ],
+  "freeform_search_allowed": false,
+  "motivation": "systematic wrapper-only format failures in initial replies; no keyed-accuracy-based rule selection",
+  "new_model_calls": 0,
+  "normalizer_code_sha256": "fd3a440ed73c6fd050d8d9da2232a57e42dca6e74ab997a27ef8b7068631ccc4",
+  "original_collection_unchanged": true,
+  "original_strict_scoring_unchanged": true,
+  "status": "posthoc_not_frozen_primary",
+  "truncation_recovery_allowed": false
+}

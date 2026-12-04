@@ -1,0 +1,15 @@
+{
+  "authorization": "user-authorized bounded retries; explicit 429 and 5xx errors without completions; maximum backoff 8 seconds",
+  "collection_protocol_sha256": "e1f35d7a27f83f12a4a2dcacbae4d8a3d75a93342914b0a7da5b495d632d2335",
+  "critical_stops": "identity mismatch, invalid request/config, authorization, funding, budget",
+  "dispatch_ceiling_usd": "80",
+  "global_cooldown_on_429": true,
+  "isolated_ambiguous_outcomes": "never retry; retain missingness/reservation and continue other cells",
+  "max_attempts_per_pair": 8,
+  "max_backoff_seconds": 8.0,
+  "original_ledger_sha256": "9b232b3a505f2531485045dfb9fb9de13b366751e32fcbb6ec6f35160a7d7749",
+  "retryable_http_status": "429 or 500..599; no completion choices",
+  "runner_code_sha256": "e3b1373de6c78a9b42b24dd05e3fca013488501ec1002723d0c1f9b18e5ff48d",
+  "sdk_retries": 0,
+  "timeout_retries": false
+}

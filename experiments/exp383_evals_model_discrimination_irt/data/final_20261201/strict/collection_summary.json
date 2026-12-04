@@ -1,0 +1,16 @@
+{
+  "expected_pairs": 4800,
+  "note": "logical outcomes select the last authorized attempt; all physical attempts audited separately",
+  "paid_retries": 232,
+  "recorded_pairs": 4800,
+  "remote_worker_metadata": "unavailable; not fabricated",
+  "status_counts": {
+    "format_failure": 1730,
+    "graded": 3042,
+    "nonterminal_response": 1,
+    "provider_error": 17,
+    "response_invalid": 1,
+    "truncation": 9
+  },
+  "timing_semantics": "client request wall-time, including network/queue; not pure GPU inference"
+}

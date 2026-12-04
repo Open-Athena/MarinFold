@@ -1,0 +1,9 @@
+fit,k,delta_brier_vs_zero,record_resample_low025,record_resample_high975,replicates,interpretation
+1pl,1,-0.010203541736882878,-0.018458882781338396,-0.0011567348372683852,2000,"Source-record paired resampling; study-level independence not certified, not latent truth coverage."
+1pl,2,-0.01225160621760304,-0.02330373150736041,-0.0016440152423692056,2000,"Source-record paired resampling; study-level independence not certified, not latent truth coverage."
+1pl,4,-0.013219057437580652,-0.02457135291050392,-0.001020682746834656,2000,"Source-record paired resampling; study-level independence not certified, not latent truth coverage."
+1pl,8,-0.016377892357558106,-0.029516421197149933,-0.003991169829204677,2000,"Source-record paired resampling; study-level independence not certified, not latent truth coverage."
+model_2pl,1,-0.009540671216517745,-0.01803436932130625,-0.0013656432630216543,2000,"Source-record paired resampling; study-level independence not certified, not latent truth coverage."
+model_2pl,2,-0.011624760744602647,-0.02268665511455772,-0.001374540021265756,2000,"Source-record paired resampling; study-level independence not certified, not latent truth coverage."
+model_2pl,4,-0.012212683916045911,-0.021791802979095738,-0.002053283656987286,2000,"Source-record paired resampling; study-level independence not certified, not latent truth coverage."
+model_2pl,8,-0.015091863454213582,-0.026873706879142655,-0.0029261768927695436,2000,"Source-record paired resampling; study-level independence not certified, not latent truth coverage."

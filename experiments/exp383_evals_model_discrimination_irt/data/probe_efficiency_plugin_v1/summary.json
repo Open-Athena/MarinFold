@@ -1,0 +1,6 @@
+{
+  "curve_rows": 2176,
+  "new_paid_calls": 0,
+  "stopping_rows": 256,
+  "warning": "Ceiling-limited/posthoc parsed bank; no real latent-truth coverage claim"
+}

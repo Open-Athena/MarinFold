@@ -1,0 +1,85 @@
+{
+  "passed": true,
+  "task_observations": 0,
+  "charges_included": true,
+  "routes": [
+    {
+      "model": 1,
+      "http_status": 200,
+      "routing_accepted": true,
+      "status": "served"
+    },
+    {
+      "model": 2,
+      "http_status": 200,
+      "routing_accepted": true,
+      "status": "served"
+    },
+    {
+      "model": 4,
+      "http_status": 200,
+      "routing_accepted": true,
+      "status": "served"
+    },
+    {
+      "model": 5,
+      "http_status": 429,
+      "routing_accepted": true,
+      "status": "provider_error"
+    },
+    {
+      "model": 7,
+      "http_status": 200,
+      "routing_accepted": true,
+      "status": "served"
+    },
+    {
+      "model": 8,
+      "http_status": 200,
+      "routing_accepted": true,
+      "status": "served"
+    },
+    {
+      "model": 9,
+      "http_status": 200,
+      "routing_accepted": true,
+      "status": "served"
+    },
+    {
+      "model": 10,
+      "http_status": 200,
+      "routing_accepted": true,
+      "status": "served"
+    },
+    {
+      "model": 11,
+      "http_status": 200,
+      "routing_accepted": true,
+      "status": "served"
+    },
+    {
+      "model": 12,
+      "http_status": 200,
+      "routing_accepted": true,
+      "status": "served"
+    },
+    {
+      "model": 13,
+      "http_status": 200,
+      "routing_accepted": true,
+      "status": "served"
+    },
+    {
+      "model": 14,
+      "http_status": 200,
+      "routing_accepted": true,
+      "status": "served"
+    },
+    {
+      "model": 15,
+      "http_status": 200,
+      "routing_accepted": true,
+      "status": "served"
+    }
+  ]
+}

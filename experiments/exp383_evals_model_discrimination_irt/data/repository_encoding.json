@@ -1,0 +1,89 @@
+{
+  "conversion": "CSV CRLF to LF for repository formatting; no fields/values changed; private receipt/export bytes remain immutable",
+  "files": {
+    "data/analysis_posthoc_bootstrap/instruments.csv": {
+      "repository_lf_sha256": "1cb09a5dad149180e5ebc28dc6e391e73c6c6f77499a49ebf10ab0ec36cd2c8a",
+      "source_crlf_sha256": "69ff483c25a2185decbc6e743a8ab266cb8bca905be056ec9acd7c3763666301"
+    },
+    "data/analysis_posthoc_bootstrap/metrics.csv": {
+      "repository_lf_sha256": "38496a946c5b42a6d0bc1fa1a2d05ac00ebe7ca5ac4f99fceade162a8192d09f",
+      "source_crlf_sha256": "a2edea11b3527cfd84428ab667a7256954baf74cf295bd824f519795d6de270c"
+    },
+    "data/analysis_posthoc_bootstrap/report/paired_deltas.csv": {
+      "repository_lf_sha256": "5dda3149035f6c7985214e7396d27b6df550d097efc1dcaa1c4716b70459ec82",
+      "source_crlf_sha256": "7a04fbf0f8ccf26b8ffefe58c93da6826daaacb07201259764d6305eb37ea1c5"
+    },
+    "data/analysis_posthoc_bootstrap/report/replicate_summary.csv": {
+      "repository_lf_sha256": "ff2310c9e1ca915c5a85e28b0af968febccc96994e63d9427acafaea3c1f35a0",
+      "source_crlf_sha256": "ae2fb1e0487d60a22398d7fdc2148b75edd69cf64e4e8896d283db960a54b110"
+    },
+    "data/analysis_posthoc_jackknife/instruments.csv": {
+      "repository_lf_sha256": "b565c0bed6a42afd7f6e693bea78fe61e59b6ef325a5ca63c4f3d8f00cbc77ea",
+      "source_crlf_sha256": "eda561d18da8ab7dd7917bbc5d160461a6756444151ffbe0c80e91f016a4a701"
+    },
+    "data/analysis_posthoc_jackknife/metrics.csv": {
+      "repository_lf_sha256": "b272050e8af4678ebde320580536e88b6de6db7987efb507b892745496cfe44e",
+      "source_crlf_sha256": "51dc8506fcd86c15c4d792e1d7a9989d24f1676d56c5a7cde2668bc0a8056c85"
+    },
+    "data/analysis_posthoc_jackknife/report/paired_deltas.csv": {
+      "repository_lf_sha256": "2543430c245a97b631bb2d9f9990bab3979889686dec4620f4ae006858f3756e",
+      "source_crlf_sha256": "fe930074b2d76cf922752ace3f5a1fff6543a0ffd2c2e2dd2e3f15410755c88f"
+    },
+    "data/analysis_posthoc_jackknife/report/replicate_summary.csv": {
+      "repository_lf_sha256": "37191ce52dbc85a2fe0b04d7b4454c055452cf207f7287a2a781c45984df2e81",
+      "source_crlf_sha256": "4c275e4779be1da3496e86e05ec1db55b80ab08d0c071cfd5dd376aae71c0a40"
+    },
+    "data/analysis_posthoc_repeated/instruments.csv": {
+      "repository_lf_sha256": "d8799c965307ad84e43de03a77829e8b91d94b16c4c67158f28e22893430a2e2",
+      "source_crlf_sha256": "33a219f10a5098c48063a6d0ce198a6360f658a9e6b1e56aecf33883fdc5348e"
+    },
+    "data/analysis_posthoc_repeated/metrics.csv": {
+      "repository_lf_sha256": "be6fc604921ac12e3e8724bcd23a53269b9b02309131291e98f0e6be00a8319e",
+      "source_crlf_sha256": "3bf8ea6ab79bab41108dbc85a39ccf3ed0a129b9e8796b206f24702c3d229001"
+    },
+    "data/analysis_posthoc_repeated/report/paired_deltas.csv": {
+      "repository_lf_sha256": "51225f48b6d5ca4cc814e4ae6f97d196b3b1d06cfa31a4cdd81d2564a5c99c2d",
+      "source_crlf_sha256": "aa340cd7b85b065143b92105f147dea652ae0dda6c40e98852d9c080a9c920b6"
+    },
+    "data/analysis_posthoc_repeated/report/replicate_summary.csv": {
+      "repository_lf_sha256": "badfb9820a96194b36429c30aaf3943f89f0d55b4111fe5c99fea3f95fb00e8c",
+      "source_crlf_sha256": "3704c0383fc179a38550837e83a6a7d041b2cae1039360d4b3fd800b851f6dca"
+    },
+    "data/analysis_strict_format_zero/instruments.csv": {
+      "repository_lf_sha256": "13d0171ad618f293314de02e9956b33e4d54b47cd13755b06a2aed879973d7a4",
+      "source_crlf_sha256": "b3a0562e77d406be8ae8bb50537705dfc760c0c6733c4b0dc4632edc88b1fb56"
+    },
+    "data/analysis_strict_format_zero/metrics.csv": {
+      "repository_lf_sha256": "bc7b13e94faf446841b142c72a9dc34fa43696186524730b6b8dcaa5d48562b6",
+      "source_crlf_sha256": "0341fd78480d3d4b5af3e2290e2d71383cc8bcbef5f117763852d7613dc35549"
+    },
+    "data/final_20261201/physical_timings.csv": {
+      "repository_lf_sha256": "5f8d8feaadd0cd792ea6514529ee2ed52df16bd110a33acfa15db03c99e88607",
+      "source_crlf_sha256": "a3a453b7be6f65ddeb9762abaa0fcd93cd46973f8ca756aef5fb28a628bdc1c9"
+    },
+    "data/final_20261201/posthoc_explicit_choice/items.csv": {
+      "repository_lf_sha256": "d5bcce3525e7f88c78ef46de109c4169cbb354a51debbb80accb7ea98dbff009",
+      "source_crlf_sha256": "8ef9118c2fcb75031b748b9a3a4dd5aaf1fa4e606f81dceceaea6604fef9a28d"
+    },
+    "data/final_20261201/posthoc_explicit_choice/responses.csv": {
+      "repository_lf_sha256": "1e2e854bf535ad75211b6edbbb3aa466839d3040f6432e4322756c755aef586a",
+      "source_crlf_sha256": "ac209886433432bb2a27cff07b3d46a07d23f21caa54504636a8e360f617db46"
+    },
+    "data/final_20261201/strict/items.csv": {
+      "repository_lf_sha256": "d5bcce3525e7f88c78ef46de109c4169cbb354a51debbb80accb7ea98dbff009",
+      "source_crlf_sha256": "8ef9118c2fcb75031b748b9a3a4dd5aaf1fa4e606f81dceceaea6604fef9a28d"
+    },
+    "data/final_20261201/strict/physical_attempts.csv": {
+      "repository_lf_sha256": "37ab8f4990a9d05a5a0428826b7032dbafcb834d267213b445f341463be74317",
+      "source_crlf_sha256": "486ad003c7bf1080e7bc4c560b361fa5de5d6698a7b61c5fbf04f1ea2696b967"
+    },
+    "data/final_20261201/strict/responses.csv": {
+      "repository_lf_sha256": "a9c585f1b86c376d2bf71926fac12082e269e5f500054842e570c0d957c1f3f3",
+      "source_crlf_sha256": "ae40008a16b2b2ba7cda74819625f2297e4fe8f7ab47dff00ce3d1a6fcfa6920"
+    },
+    "data/timings.csv": {
+      "repository_lf_sha256": "5f8d8feaadd0cd792ea6514529ee2ed52df16bd110a33acfa15db03c99e88607",
+      "source_crlf_sha256": "a3a453b7be6f65ddeb9762abaa0fcd93cd46973f8ca756aef5fb28a628bdc1c9"
+    }
+  }
+}

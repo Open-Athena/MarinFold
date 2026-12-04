@@ -1,0 +1,12 @@
+{
+  "script": "science_expansion_report.py",
+  "args": [
+    "--results",
+    "data/science_expansion100_v1",
+    "--plots",
+    "plots",
+    "--analysis",
+    "data/science_expansion100_analysis_v1"
+  ],
+  "caption": "100 new source records;13 respondents allocated100 episodes each, Sonnet20audit, ordinals2/5not allocated. Planned omissions/unscored differ from verified non-pass. Conditional grade fractions use different observed task subsets and do not give an unbiased model ranking. All raw task/reference/ID content stays private."
+}

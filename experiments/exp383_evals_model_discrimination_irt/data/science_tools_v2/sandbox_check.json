@@ -1,0 +1,10 @@
+{
+  "actor_secrets_absent": true,
+  "all_tasks": 31,
+  "grader_hidden_from_actor": true,
+  "metadata_egress_denied": true,
+  "native_transport": true,
+  "new_paid_calls": 0,
+  "positive_negative_controls": true,
+  "text_transport": true
+}

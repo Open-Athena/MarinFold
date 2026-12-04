@@ -1,0 +1,10 @@
+{
+  "actor_secrets_absent": true,
+  "grader_hidden_from_actor": true,
+  "metadata_egress_denied": true,
+  "model_calls": 0,
+  "rewards": [
+    1.0,
+    0.0
+  ]
+}

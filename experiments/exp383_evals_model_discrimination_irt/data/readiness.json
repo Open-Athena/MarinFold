@@ -1,0 +1,43 @@
+{
+  "account_credit_access_required": false,
+  "advertised_provider_metadata_verified": 16,
+  "authorized_maximum_usd": "100",
+  "automatic_next_action": false,
+  "collection_snapshot": {
+    "dispatch_stop": null,
+    "known_cost_usd": "1.606229741",
+    "logical_pairs_attempted": 4800,
+    "physical_intents": 5032,
+    "physical_retries": 232,
+    "selected_status_counts": {
+      "format_failure": 1730,
+      "graded": 3042,
+      "nonterminal_response": 1,
+      "provider_error": 17,
+      "response_invalid": 1,
+      "truncation": 9
+    },
+    "unresolved_reserve_usd": "4.175134720",
+    "upper_accounted_usd": "5.781364461"
+  },
+  "completion_allowance": 16384,
+  "credential_validated": true,
+  "dispatch_ceiling_usd": "80",
+  "items": 300,
+  "key_allowance_verified": true,
+  "live_inference_qualified": false,
+  "max_prompt_bytes": 752,
+  "models": 16,
+  "new_paid_spend_usd": "1.606229741",
+  "offline_tests": 81,
+  "physical_retries": 232,
+  "planned_physical_pairs": 4800,
+  "protocol_sha256": "e1f35d7a27f83f12a4a2dcacbae4d8a3d75a93342914b0a7da5b495d632d2335",
+  "remaining_unattempted": 4434,
+  "rights_cleared": false,
+  "scientific_validation": false,
+  "selected_source_components": 77,
+  "source_hashes_verified": true,
+  "stage": "completed_all_logical_cells",
+  "timestamp_utc": "2026-12-01T22:54:40.772823+00:00"
+}

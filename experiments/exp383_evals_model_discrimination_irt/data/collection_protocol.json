@@ -1,0 +1,317 @@
+{
+  "absolute_authorized_usd": "100",
+  "attempts_per_pair": 1,
+  "code_sha256": {
+    "collect.py": "f67ac376f4fd550dbc24b54247c932c06a8d4acec492937332261ea2933be9e7",
+    "prepare.py": "7e7fc22b38a01b245a124bf859396be751bcae5d6f32ffe9a7b093cc3c7e7c4d"
+  },
+  "cohort_sha256": "b441c3f4048b83a097b62f304cad023e836d40b05bc0348c0cbaa18c33f8ce9c",
+  "dispatch_ceiling_usd": "80",
+  "format_failures_primary": "missing",
+  "grading": "strict-single-choice-json; decoded-key-agreement-primary; format-zero-sensitivity",
+  "grouping": "connected components of page URL, archived page SHA and exact passage SHA",
+  "items": 300,
+  "panel": [
+    {
+      "completion_parameter": "max_tokens",
+      "context_length": 131072,
+      "endpoint_model_id": "google/gemma-3-4b-it",
+      "endpoint_name": "DeepInfra | google/gemma-3-4b-it",
+      "max_tokens": 16384,
+      "model": "google/gemma-3-4b-it",
+      "ordinal": 0,
+      "pricing": {
+        "completion": "0.0000001",
+        "input_reserve_rate": "5E-8",
+        "prompt": "0.00000005",
+        "request": "0"
+      },
+      "provider_name": "DeepInfra",
+      "provider_tag": "deepinfra/bf16",
+      "quantization": "bf16"
+    },
+    {
+      "completion_parameter": "max_tokens",
+      "context_length": 131072,
+      "endpoint_model_id": "google/gemma-3-27b-it",
+      "endpoint_name": "DeepInfra | google/gemma-3-27b-it",
+      "max_tokens": 16384,
+      "model": "google/gemma-3-27b-it",
+      "ordinal": 1,
+      "pricing": {
+        "completion": "0.00000016",
+        "input_reserve_rate": "8E-8",
+        "prompt": "0.00000008",
+        "request": "0"
+      },
+      "provider_name": "DeepInfra",
+      "provider_tag": "deepinfra/fp8",
+      "quantization": "fp8"
+    },
+    {
+      "completion_parameter": "max_tokens",
+      "context_length": 1048576,
+      "endpoint_model_id": "google/gemini-2.5-flash-lite",
+      "endpoint_name": "Google AI Studio | google/gemini-2.5-flash-lite",
+      "max_tokens": 16384,
+      "model": "google/gemini-2.5-flash-lite",
+      "ordinal": 2,
+      "pricing": {
+        "completion": "0.0000004",
+        "input_reserve_rate": "1E-7",
+        "prompt": "0.0000001",
+        "request": "0"
+      },
+      "provider_name": "Google AI Studio",
+      "provider_tag": "google-ai-studio",
+      "quantization": "unknown"
+    },
+    {
+      "completion_parameter": "max_tokens",
+      "context_length": 131072,
+      "endpoint_model_id": "meta-llama/llama-3.1-8b-instruct",
+      "endpoint_name": "DeepInfra | meta-llama/llama-3.1-8b-instruct",
+      "max_tokens": 16384,
+      "model": "meta-llama/llama-3.1-8b-instruct",
+      "ordinal": 3,
+      "pricing": {
+        "completion": "0.00000004",
+        "input_reserve_rate": "2E-8",
+        "prompt": "0.00000002",
+        "request": "0"
+      },
+      "provider_name": "DeepInfra",
+      "provider_tag": "deepinfra/fp8",
+      "quantization": "fp8"
+    },
+    {
+      "completion_parameter": "max_tokens",
+      "context_length": 131072,
+      "endpoint_model_id": "meta-llama/llama-3.3-70b-instruct",
+      "endpoint_name": "DeepInfra | meta-llama/llama-3.3-70b-instruct",
+      "max_tokens": 16384,
+      "model": "meta-llama/llama-3.3-70b-instruct",
+      "ordinal": 4,
+      "pricing": {
+        "completion": "0.00000032",
+        "input_reserve_rate": "1E-7",
+        "prompt": "0.0000001",
+        "request": "0"
+      },
+      "provider_name": "DeepInfra",
+      "provider_tag": "deepinfra/turbo",
+      "quantization": "fp8"
+    },
+    {
+      "completion_parameter": "max_tokens",
+      "context_length": 262144,
+      "endpoint_model_id": "qwen/qwen3.5-9b",
+      "endpoint_name": "DeepInfra | qwen/qwen3.5-9b-20260310",
+      "max_tokens": 16384,
+      "model": "qwen/qwen3.5-9b",
+      "ordinal": 5,
+      "pricing": {
+        "completion": "0.00000015",
+        "input_reserve_rate": "1E-7",
+        "prompt": "0.0000001",
+        "request": "0"
+      },
+      "provider_name": "DeepInfra",
+      "provider_tag": "deepinfra/bf16",
+      "quantization": "bf16"
+    },
+    {
+      "completion_parameter": "max_tokens",
+      "context_length": 262144,
+      "endpoint_model_id": "qwen/qwen3.5-35b-a3b",
+      "endpoint_name": "SiliconFlow | qwen/qwen3.5-35b-a3b-20260224",
+      "max_tokens": 16384,
+      "model": "qwen/qwen3.5-35b-a3b",
+      "ordinal": 6,
+      "pricing": {
+        "completion": "0.0000018",
+        "input_reserve_rate": "2.4E-7",
+        "prompt": "0.00000024",
+        "request": "0"
+      },
+      "provider_name": "SiliconFlow",
+      "provider_tag": "siliconflow/fp8",
+      "quantization": "fp8"
+    },
+    {
+      "completion_parameter": "max_tokens",
+      "context_length": 262144,
+      "endpoint_model_id": "mistralai/mistral-small-2603",
+      "endpoint_name": "Mistral | mistralai/mistral-small-2603",
+      "max_tokens": 16384,
+      "model": "mistralai/mistral-small-2603",
+      "ordinal": 7,
+      "pricing": {
+        "completion": "0.0000006",
+        "input_reserve_rate": "1.5E-7",
+        "prompt": "0.00000015",
+        "request": "0"
+      },
+      "provider_name": "Mistral",
+      "provider_tag": "mistral/zdr",
+      "quantization": "unknown"
+    },
+    {
+      "completion_parameter": "max_tokens",
+      "context_length": 163840,
+      "endpoint_model_id": "deepseek/deepseek-v3.2",
+      "endpoint_name": "SiliconFlow | deepseek/deepseek-v3.2-20251201",
+      "max_tokens": 16384,
+      "model": "deepseek/deepseek-v3.2",
+      "ordinal": 8,
+      "pricing": {
+        "completion": "0.0000008",
+        "input_reserve_rate": "2.59E-7",
+        "prompt": "0.000000259",
+        "request": "0"
+      },
+      "provider_name": "SiliconFlow",
+      "provider_tag": "siliconflow/fp8",
+      "quantization": "fp8"
+    },
+    {
+      "completion_parameter": "max_completion_tokens",
+      "context_length": 1047576,
+      "endpoint_model_id": "openai/gpt-4.1-nano",
+      "endpoint_name": "Azure | openai/gpt-4.1-nano-2025-04-14",
+      "max_tokens": 16384,
+      "model": "openai/gpt-4.1-nano",
+      "ordinal": 9,
+      "pricing": {
+        "completion": "0.0000004",
+        "input_reserve_rate": "1E-7",
+        "prompt": "0.0000001",
+        "request": "0"
+      },
+      "provider_name": "Azure",
+      "provider_tag": "azure",
+      "quantization": "unknown"
+    },
+    {
+      "completion_parameter": "max_tokens",
+      "context_length": 1047576,
+      "endpoint_model_id": "openai/gpt-4.1-mini",
+      "endpoint_name": "OpenAI | openai/gpt-4.1-mini-2025-04-14",
+      "max_tokens": 16384,
+      "model": "openai/gpt-4.1-mini",
+      "ordinal": 10,
+      "pricing": {
+        "completion": "0.0000016",
+        "input_reserve_rate": "4E-7",
+        "prompt": "0.0000004",
+        "request": "0"
+      },
+      "provider_name": "OpenAI",
+      "provider_tag": "openai",
+      "quantization": "unknown"
+    },
+    {
+      "completion_parameter": "max_tokens",
+      "context_length": 200000,
+      "endpoint_model_id": "anthropic/claude-haiku-4.5",
+      "endpoint_name": "Anthropic | anthropic/claude-4.5-haiku-20251001",
+      "max_tokens": 16384,
+      "model": "anthropic/claude-haiku-4.5",
+      "ordinal": 11,
+      "pricing": {
+        "completion": "0.000005",
+        "input_reserve_rate": "0.000002",
+        "prompt": "0.000001",
+        "request": "0"
+      },
+      "provider_name": "Anthropic",
+      "provider_tag": "anthropic",
+      "quantization": "unknown"
+    },
+    {
+      "completion_parameter": "max_tokens",
+      "context_length": 1000000,
+      "endpoint_model_id": "anthropic/claude-sonnet-4.6",
+      "endpoint_name": "Anthropic | anthropic/claude-4.6-sonnet-20260217",
+      "max_tokens": 16384,
+      "model": "anthropic/claude-sonnet-4.6",
+      "ordinal": 12,
+      "pricing": {
+        "completion": "0.000015",
+        "input_reserve_rate": "0.000006",
+        "prompt": "0.000003",
+        "request": "0"
+      },
+      "provider_name": "Anthropic",
+      "provider_tag": "anthropic",
+      "quantization": "unknown"
+    },
+    {
+      "completion_parameter": "max_tokens",
+      "context_length": 262144,
+      "endpoint_model_id": "moonshotai/kimi-k2.5",
+      "endpoint_name": "SiliconFlow | moonshotai/kimi-k2.5-0127",
+      "max_tokens": 16384,
+      "model": "moonshotai/kimi-k2.5",
+      "ordinal": 13,
+      "pricing": {
+        "completion": "0.0000025",
+        "input_reserve_rate": "5E-7",
+        "prompt": "0.0000005",
+        "request": "0"
+      },
+      "provider_name": "SiliconFlow",
+      "provider_tag": "siliconflow/int4",
+      "quantization": "int4"
+    },
+    {
+      "completion_parameter": "max_tokens",
+      "context_length": 1048576,
+      "endpoint_model_id": "z-ai/glm-5.3",
+      "endpoint_name": "Mistral | z-ai/glm-5.3-20260816",
+      "max_tokens": 16384,
+      "model": "z-ai/glm-5.3",
+      "ordinal": 14,
+      "pricing": {
+        "completion": "0.0000044",
+        "input_reserve_rate": "0.0000014",
+        "prompt": "0.0000014",
+        "request": "0"
+      },
+      "provider_name": "Mistral",
+      "provider_tag": "mistral/zdr",
+      "quantization": "nvfp4"
+    },
+    {
+      "completion_parameter": "max_tokens",
+      "context_length": 262144,
+      "endpoint_model_id": "nvidia/nemotron-3-super-120b-a12b",
+      "endpoint_name": "DeepInfra | nvidia/nemotron-3-super-120b-a12b-20230311",
+      "max_tokens": 16384,
+      "model": "nvidia/nemotron-3-super-120b-a12b",
+      "ordinal": 15,
+      "pricing": {
+        "completion": "0.0000004",
+        "input_reserve_rate": "7.5E-8",
+        "prompt": "0.000000075",
+        "request": "0"
+      },
+      "provider_name": "DeepInfra",
+      "provider_tag": "deepinfra/bf16",
+      "quantization": "bf16"
+    }
+  ],
+  "profile": "exp383-private-one-shot-key-agreement-v1",
+  "reasoning": "provider-default; retained privately when returned; included in billing",
+  "rights_cleared": false,
+  "scientifically_validated": false,
+  "seed": 383,
+  "source_groups": 77,
+  "source_mapping_sha256": "ecd2aa72799660bb28b53b87a246ebf5246a1be1d9df470e04a6d5338b108137",
+  "source_task_sha256": "d3668d55069220f1f7f4000d95b4f27bf9983bb0b644bc2cc27c0334191a7df3",
+  "student_proxy_model_ordinal": 5,
+  "temperature": 0,
+  "tools": false,
+  "top_p": 1,
+  "truncation_primary": "missing"
+}

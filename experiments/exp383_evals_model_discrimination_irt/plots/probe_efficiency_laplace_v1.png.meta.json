@@ -1,0 +1,10 @@
+{
+  "script": "probe_efficiency_report.py",
+  "args": [
+    "--results",
+    "data/probe_efficiency_laplace_v1",
+    "--plot",
+    "plots/probe_efficiency_laplace_v1.png"
+  ],
+  "caption": "Exploratory five source-grouped outer splits; local Laplace anchor mixture. Curves show posterior confidence, NOT real latent-truth coverage. Zero-query and full-panel baselines included."
+}

@@ -1,0 +1,16 @@
+{
+  "collection_protocol_sha256": "e1f35d7a27f83f12a4a2dcacbae4d8a3d75a93342914b0a7da5b495d632d2335",
+  "converted_by_wrapper": {
+    "markdown_json_fence": 1624
+  },
+  "model_calls": 0,
+  "motivation": "format categories in initial requests; not a pre-registered primary scoring rule",
+  "normalizer_code_sha256": "fd3a440ed73c6fd050d8d9da2232a57e42dca6e74ab997a27ef8b7068631ccc4",
+  "original_receipts_modified": false,
+  "repository_strict_export_lf_sha256": "a9c585f1b86c376d2bf71926fac12082e269e5f500054842e570c0d957c1f3f3",
+  "restriction": "wrapper-only decoding, same attribution/usage/natural-termination requirements",
+  "rows": 4800,
+  "source_export_encoding": "strict_export_sha256 above refers to immutable original CRLF export; repository copy is LF",
+  "status": "posthoc_explicit_choice_sensitivity_not_frozen_primary",
+  "strict_export_sha256": "ae40008a16b2b2ba7cda74819625f2297e4fe8f7ab47dff00ce3d1a6fcfa6920"
+}

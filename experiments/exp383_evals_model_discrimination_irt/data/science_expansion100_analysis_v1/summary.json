@@ -1,0 +1,11 @@
+{
+  "code_sha256": "9d1dca84ddd83ca6f5a9805364624991e0e45c6497056ff48868452d04f16250",
+  "frozen_anchor_sha256": "3dbfc3a623e763e262a9bb67af6a8619b2046862f565dcd37ec0667d76c5e4ea",
+  "full131_fits": "Secondary descriptive only; never selector inputs",
+  "items": 100,
+  "new_paid_calls": 0,
+  "observed_reference_grades": 264,
+  "reference_only_rank": "Not latent truth; independent noisy reference posterior.",
+  "selector_reference_access": false,
+  "source_record_groups": 100
+}

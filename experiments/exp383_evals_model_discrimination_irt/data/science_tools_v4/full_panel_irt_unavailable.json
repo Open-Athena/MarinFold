@@ -1,0 +1,10 @@
+{
+  "format_failure_zeros_imputed": false,
+  "missingness": "Model/provider/interface dependent; conditional model rates use different item subsets.",
+  "primary_full_panel_fit": false,
+  "reason": "No usable observations for some frozen respondents. Do not invent parameters or silently drop them.",
+  "unobserved_model_ordinals": [
+    2,
+    5
+  ]
+}

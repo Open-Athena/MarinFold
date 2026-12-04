@@ -1,0 +1,98 @@
+[
+  {
+    "model": "google/gemma-3-4b-it",
+    "provisional_provider_tag": "deepinfra/bf16",
+    "input_per_million": "0.05000000",
+    "output_per_million": "0.1000000"
+  },
+  {
+    "model": "google/gemma-3-27b-it",
+    "provisional_provider_tag": "deepinfra/fp8",
+    "input_per_million": "0.08000000",
+    "output_per_million": "0.16000000"
+  },
+  {
+    "model": "google/gemini-2.5-flash-lite",
+    "provisional_provider_tag": "google-ai-studio",
+    "input_per_million": "0.1000000",
+    "output_per_million": "0.4000000"
+  },
+  {
+    "model": "meta-llama/llama-3.1-8b-instruct",
+    "provisional_provider_tag": "deepinfra/fp8",
+    "input_per_million": "0.02000000",
+    "output_per_million": "0.04000000"
+  },
+  {
+    "model": "meta-llama/llama-3.3-70b-instruct",
+    "provisional_provider_tag": "deepinfra/turbo",
+    "input_per_million": "0.1000000",
+    "output_per_million": "0.32000000"
+  },
+  {
+    "model": "qwen/qwen3.5-9b",
+    "provisional_provider_tag": "deepinfra/bf16",
+    "input_per_million": "0.1000000",
+    "output_per_million": "0.15000000"
+  },
+  {
+    "model": "qwen/qwen3.5-35b-a3b",
+    "provisional_provider_tag": "siliconflow/fp8",
+    "input_per_million": "0.24000000",
+    "output_per_million": "1.8000000"
+  },
+  {
+    "model": "mistralai/mistral-small-2603",
+    "provisional_provider_tag": "mistral/zdr",
+    "input_per_million": "0.15000000",
+    "output_per_million": "0.6000000"
+  },
+  {
+    "model": "deepseek/deepseek-v3.2",
+    "provisional_provider_tag": "siliconflow/fp8",
+    "input_per_million": "0.259000000",
+    "output_per_million": "0.8000000"
+  },
+  {
+    "model": "openai/gpt-4.1-nano",
+    "provisional_provider_tag": "azure",
+    "input_per_million": "0.1000000",
+    "output_per_million": "0.4000000"
+  },
+  {
+    "model": "openai/gpt-4.1-mini",
+    "provisional_provider_tag": "openai",
+    "input_per_million": "0.4000000",
+    "output_per_million": "1.6000000"
+  },
+  {
+    "model": "anthropic/claude-haiku-4.5",
+    "provisional_provider_tag": "anthropic",
+    "input_per_million": "1.000000",
+    "output_per_million": "5.000000"
+  },
+  {
+    "model": "anthropic/claude-sonnet-4.6",
+    "provisional_provider_tag": "anthropic",
+    "input_per_million": "3.000000",
+    "output_per_million": "15.000000"
+  },
+  {
+    "model": "moonshotai/kimi-k2.5",
+    "provisional_provider_tag": "siliconflow/int4",
+    "input_per_million": "0.5000000",
+    "output_per_million": "2.5000000"
+  },
+  {
+    "model": "z-ai/glm-5.3",
+    "provisional_provider_tag": "mistral/zdr",
+    "input_per_million": "1.4000000",
+    "output_per_million": "4.4000000"
+  },
+  {
+    "model": "nvidia/nemotron-3-super-120b-a12b",
+    "provisional_provider_tag": "deepinfra/bf16",
+    "input_per_million": "0.075000000",
+    "output_per_million": "0.4000000"
+  }
+]

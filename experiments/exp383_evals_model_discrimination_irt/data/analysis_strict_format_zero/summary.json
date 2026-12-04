@@ -1,0 +1,106 @@
+{
+  "all_observed_failure_items": 0,
+  "all_observed_success_items": 0,
+  "caveats": [
+    "key agreement, not validated biology correctness",
+    "reference/probe response overlap",
+    "resampling does not measure fresh-response randomness",
+    "bootstrap varies both sampled source bank and held-out split",
+    "jackknife rows are deletion sensitivity, not a calibrated jackknife confidence interval",
+    "all fitted respondent uncertainty is conditional except where varied by source resampling",
+    "cost-aware selection sees calibration costs only; metrics use expected, not actual test cost"
+  ],
+  "complete_panel_items": 278,
+  "include_format_zeros": true,
+  "inference": "Gaussian-regularized MAP; conditional item grid posterior",
+  "items": 300,
+  "models": 16,
+  "observed_outcomes": 4772,
+  "respondents": [
+    {
+      "key_agree": 0,
+      "model": 0,
+      "observed": 300
+    },
+    {
+      "key_agree": 0,
+      "model": 1,
+      "observed": 289
+    },
+    {
+      "key_agree": 0,
+      "model": 2,
+      "observed": 300
+    },
+    {
+      "key_agree": 249,
+      "model": 3,
+      "observed": 297
+    },
+    {
+      "key_agree": 295,
+      "model": 4,
+      "observed": 300
+    },
+    {
+      "key_agree": 269,
+      "model": 5,
+      "observed": 298
+    },
+    {
+      "key_agree": 254,
+      "model": 6,
+      "observed": 297
+    },
+    {
+      "key_agree": 266,
+      "model": 7,
+      "observed": 297
+    },
+    {
+      "key_agree": 235,
+      "model": 8,
+      "observed": 300
+    },
+    {
+      "key_agree": 296,
+      "model": 9,
+      "observed": 300
+    },
+    {
+      "key_agree": 0,
+      "model": 10,
+      "observed": 300
+    },
+    {
+      "key_agree": 0,
+      "model": 11,
+      "observed": 300
+    },
+    {
+      "key_agree": 291,
+      "model": 12,
+      "observed": 299
+    },
+    {
+      "key_agree": 265,
+      "model": 13,
+      "observed": 299
+    },
+    {
+      "key_agree": 292,
+      "model": 14,
+      "observed": 296
+    },
+    {
+      "key_agree": 298,
+      "model": 15,
+      "observed": 300
+    }
+  ],
+  "rows": 720,
+  "scheme": "repeated",
+  "seed": 383,
+  "source_groups": 77,
+  "unobserved_items": 0
+}
