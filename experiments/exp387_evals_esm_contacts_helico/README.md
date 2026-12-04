@@ -162,7 +162,16 @@ does not translate into a comparable advantage in this Helico reconstruction
 comparison. These results do not identify the cause: coverage, redundant
 constraints, and the locations of errors are possible follow-up questions.
 
-![Standalone Figure 3 with ESM contact heads](plots/figure3_esm_contact_accuracy.png)
+The focused comparison below shows **only the native-ConFind-trained ESM-2
+head alongside all nine original Figure 3 baselines**. Every method uses the
+same archived native-ConFind ground truth, 305-protein cohort, resolved-pair
+universe, and floor(L/2) prediction budget. The refitted head scores **0.474599**
+(95% interval [0.457960, 0.491057]). This view adds no distance-based metric.
+
+![Figure 3 with the native-ConFind-trained ESM-2 head](plots/figure3_native_confind_head.png)
+
+The earlier [two-head comparison](plots/figure3_esm_contact_accuracy.png) is
+retained as part of the experiment record.
 
 All nine original baselines are preserved. Structural predictors rank contacts
 by predicted ConFind degree × pLDDT_i × pLDDT_j; MarinFold uses rollout consensus,
@@ -338,6 +347,9 @@ all comparisons from committed per-protein scores. To rescore the saved full ESM
 matrices, extract `inputs.tar.gz` and `predictions.tar.gz` into `scratch/` and run
 without `--render-only`. Baseline inputs are already frozen under `data/`;
 `--blog-data /path/to/blog/scripts/marinfold/data` explicitly refreshes them.
+Add `--native-head-only` to render the focused Figure 3 with the nine original
+baselines and only the native-ConFind-trained ESM head; this also writes its
+low-Neff counterpart. All scoring data and benchmark definitions are unchanged.
 The audit plot can be regenerated from committed tables alone with
 `uv run python analyze_audit.py --render-only`.
 

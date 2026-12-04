@@ -48,6 +48,10 @@ does not (0.3357 -> 0.3252). Better probability loss did not improve ranking.
 
 ## Figure 3: a large contact-precision gap
 
+The focused Figure 3 shows the native-ConFind-trained ESM-2 head alongside
+the nine original baselines, all evaluated against the same native ConFind truth.
+Refitted ESM-2 precision: 0.4746; 95% interval [0.4580, 0.4911].
+
 Exact Figure 3 precision at L/2 on the same 305 natural proteins:
 MarinFold 0.7166; Sequence KNN 0.5411; released ESM-2 0.4750; new head 0.4746.
 MarinFold minus released ESM: +0.2416, paired 95% interval [0.2237, 0.2593].

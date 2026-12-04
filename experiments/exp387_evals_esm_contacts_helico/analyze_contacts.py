@@ -135,9 +135,11 @@ def bootstrap(values: np.ndarray) -> tuple[float, float, float]:
     return float(values.mean()), float(low), float(high)
 
 
-def plot(summary: pd.DataFrame, cohort: str, filename: str) -> None:
-    """Render a standalone Figure 3, with the nine original methods and two heads."""
+def plot(summary: pd.DataFrame, cohort: str, filename: str, *, native_head_only: bool = False) -> None:
+    """Render the original Figure 3 baselines with the requested ESM heads."""
     rows = summary[summary.cohort == cohort].sort_values("mean").reset_index(drop=True)
+    if native_head_only:
+        rows = rows[rows.method != "esm2_released"].reset_index(drop=True)
     fig, ax = plt.subplots(figsize=(10, 7.2), layout="constrained")
     fig.patch.set_facecolor("#faf8f5")
     ax.set_facecolor("#faf8f5")
@@ -146,14 +148,21 @@ def plot(summary: pd.DataFrame, cohort: str, filename: str) -> None:
         ax.errorbar(row.mean, index, xerr=[[row.mean - row.ci_low], [row.ci_high - row.mean]],
                     fmt="o", color=color, capsize=3, markersize=8 if row.method in COLORS else 6, elinewidth=2)
         ax.text(1.025, index, f"{row.mean:.3f}", ha="left", va="center", fontsize=11, color=color)
-    ax.set_yticks(range(len(rows)), [LABELS[m] for m in rows.method], fontsize=11)
+    labels = {**LABELS, "esm2_confind": "ESM-2, native-ConFind-trained head"} if native_head_only else LABELS
+    ax.set_yticks(range(len(rows)), [labels[m] for m in rows.method], fontsize=11)
+    if native_head_only:
+        for label, method in zip(ax.get_yticklabels(), rows.method):
+            if method == "esm2_confind":
+                label.set_color(COLORS[method])
+                label.set_fontweight("bold")
     ax.set_xlim(0, 1)
     ax.set_xlabel("Contact precision at L/2  (higher is better)", fontsize=12)
     ax.grid(axis="x", alpha=.18)
     ax.spines[["top", "right", "left"]].set_visible(False)
     ax.tick_params(axis="y", length=0)
     title = "305 natural FoldBench monomers" if cohort == "all" else f"Low-depth natural monomers: Neff <10 (n={int(rows.n.iloc[0])})"
-    ax.set_title(f"{title}\nContact prediction: Figure 3 with both ESM-2 heads", loc="left", fontsize=15, pad=18)
+    comparison = "Figure 3 · native ConFind contact prediction" if native_head_only else "Contact prediction: Figure 3 with both ESM-2 heads"
+    ax.set_title(f"{title}\n{comparison}", loc="left", fontsize=15, pad=18)
     fig.supxlabel("Native ConFind >0.001 · sequence separation ≥6 · 95% protein-bootstrap intervals", fontsize=9)
     for extension in ("png", "pdf", "svg"):
         path = save_plot_with_meta(fig, ROOT / "plots" / f"{filename}.{extension}", dpi=200,
@@ -168,6 +177,8 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--blog-data", type=Path, help="Freeze Figure 3 baseline inputs from this directory")
     parser.add_argument("--render-only", action="store_true", help="Use committed per-protein scores; no raw predictions needed")
+    parser.add_argument("--native-head-only", action="store_true",
+                        help="Show the nine original baselines and only the native-ConFind-trained ESM head")
     args = parser.parse_args()
     if args.blog_data:
         freeze_baselines(args.blog_data)
@@ -214,8 +225,12 @@ def main() -> None:
             raise ValueError(f"Published Figure 3 statistics did not reproduce: {row.method}/{row.tier}")
     summary.to_csv(DATA / "figure3_summary.csv", index=False)
     pd.DataFrame(deltas).to_csv(DATA / "figure3_paired_deltas.csv", index=False)
-    plot(summary, "all", "figure3_esm_contact_accuracy")
-    plot(summary, "Neff<10", "figure3_esm_contact_accuracy_low_neff")
+    if args.native_head_only:
+        plot(summary, "all", "figure3_native_confind_head", native_head_only=True)
+        plot(summary, "Neff<10", "figure3_native_confind_head_low_neff", native_head_only=True)
+    else:
+        plot(summary, "all", "figure3_esm_contact_accuracy")
+        plot(summary, "Neff<10", "figure3_esm_contact_accuracy_low_neff")
     protocol = {"cohort": "Exact 305 natural Figure 3 proteins", "metric": "Precision at floor(L_full/2)",
         "eligibility": "Both residues resolved; separation >=6 in original full sequence only",
         "truth": "Native ConFind degree >0.001; no exact-threshold ties, so identical to archived >=0.001",

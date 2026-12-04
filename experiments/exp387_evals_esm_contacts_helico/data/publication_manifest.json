@@ -3,8 +3,8 @@
   "checkpoint": "hf://buckets/open-athena/MarinFold/checkpoints/exp387-esm2-650m-confind-head-seed387/step-200",
   "artifacts": {
     "README.md": {
-      "size": 21316,
-      "sha256": "134527dfc83ef4ffd05c3765952d6b0aefd31d26abe9dd5e8c28c315e6d623a2"
+      "size": 22071,
+      "sha256": "c359d7cf7e1b927024ae47a71a7586667cc9086f6b10bb9a1f219f9e555fa18a"
     },
     "analyze.py": {
       "size": 9552,
@@ -15,8 +15,8 @@
       "sha256": "4b9ed24c516d5349b69c28931cc2b2db7e1df636fd5dcfe2234e039cfa70524a"
     },
     "analyze_contacts.py": {
-      "size": 13371,
-      "sha256": "a29d0af4e61b5d122475f8185495af167316275b5e2607dc044416bad1231c25"
+      "size": 14346,
+      "sha256": "b330df8da86b648690ce610af3b13a9cc888cedb132b592038fa62eab8d28b8e"
     },
     "audit.tar.gz": {
       "size": 155466890,
@@ -104,7 +104,7 @@
     },
     "data/code_provenance.json": {
       "size": 2326,
-      "sha256": "bd654dffa5590b7d039829fcbae5fa14a46fadd3955d12526bc9a6f58fd96bdc"
+      "sha256": "dd8f0e374f9ce7a61070290f4d3cf4a3c8de3debf999e94bea9f3e49e6b4fbbe"
     },
     "data/contact_precision.csv": {
       "size": 25659,
@@ -387,8 +387,8 @@
       "sha256": "3a1b7c889fbc3b485a804320531281a0813d14a63815d7c5e799d83cfb647e28"
     },
     "plots/summary.pdf": {
-      "size": 515818,
-      "sha256": "5c19bc51b8731d9245d40b696618ec2ddd8daf256167fd1f0a16dd2bbdd67f10"
+      "size": 660624,
+      "sha256": "7d12e2d22857f3e1fb3166790f310d0815ff58d1cd6d2b22789d283bff39e1a1"
     },
     "predict_contacts.py": {
       "size": 3927,
@@ -415,8 +415,8 @@
       "sha256": "c69f62b2f99d21d697e34ad43c15f10ac263089e24e5ad9c2f6d52d7c30e9a72"
     },
     "summary_narrative.md": {
-      "size": 3534,
-      "sha256": "84762089618de6ffd1e83d2f8ee9ffccec560dfb3ed758e8e28aaae759929477"
+      "size": 3757,
+      "sha256": "78b6ccfd6ee078821dfb56cc2377d1658ba66357d3bc1e3ca617d0785f84f952"
     },
     "test_protocol.py": {
       "size": 4357,
@@ -437,7 +437,55 @@
     "validate_head.py": {
       "size": 2252,
       "sha256": "292144fdf0e4502d24c123e6ee5c6711e6702368435aff9668f88654aa7e6ce7"
+    },
+    "plots/figure3_native_confind_head.pdf": {
+      "size": 30304,
+      "sha256": "ff2d897f12ca2240ec7d12f0e3188966b90d0926509ccd22e56cddd388ca8969"
+    },
+    "plots/figure3_native_confind_head.pdf.meta.json": {
+      "size": 402,
+      "sha256": "f28df385a9dee9bb8fa4774cec46ba9b556b5c1af1cc4fca53d9d4462d63f4d9"
+    },
+    "plots/figure3_native_confind_head.png": {
+      "size": 159011,
+      "sha256": "4fcdd32d1893b616479afad0b857e87262a6e901d033fafc23f54538e53a96b5"
+    },
+    "plots/figure3_native_confind_head.png.meta.json": {
+      "size": 402,
+      "sha256": "f28df385a9dee9bb8fa4774cec46ba9b556b5c1af1cc4fca53d9d4462d63f4d9"
+    },
+    "plots/figure3_native_confind_head.svg": {
+      "size": 74707,
+      "sha256": "a83e22ce27c5cc0018da3bac67d42b032dab4beb897ad1b5b4c58b0945096e2d"
+    },
+    "plots/figure3_native_confind_head.svg.meta.json": {
+      "size": 402,
+      "sha256": "f28df385a9dee9bb8fa4774cec46ba9b556b5c1af1cc4fca53d9d4462d63f4d9"
+    },
+    "plots/figure3_native_confind_head_low_neff.pdf": {
+      "size": 31497,
+      "sha256": "c7cf6f7034fa65fcaa37fcabbabcef70e045eaeba40e86142ede1adba18153bf"
+    },
+    "plots/figure3_native_confind_head_low_neff.pdf.meta.json": {
+      "size": 415,
+      "sha256": "2e4053836c1f60dd580ee678a400c6e93215ed7d546f13e84257342a877687a0"
+    },
+    "plots/figure3_native_confind_head_low_neff.png": {
+      "size": 165535,
+      "sha256": "08cea86d4926552f8fb990498dee79674a2a485e7b06140b201726f7d11b74d3"
+    },
+    "plots/figure3_native_confind_head_low_neff.png.meta.json": {
+      "size": 415,
+      "sha256": "2e4053836c1f60dd580ee678a400c6e93215ed7d546f13e84257342a877687a0"
+    },
+    "plots/figure3_native_confind_head_low_neff.svg": {
+      "size": 76913,
+      "sha256": "5612d41302579dd9838d03538e35f41172defb646c04172845a1c2c4a0797e1d"
+    },
+    "plots/figure3_native_confind_head_low_neff.svg.meta.json": {
+      "size": 415,
+      "sha256": "2e4053836c1f60dd580ee678a400c6e93215ed7d546f13e84257342a877687a0"
     }
   },
-  "total_bytes": 494153463
+  "total_bytes": 494840640
 }
