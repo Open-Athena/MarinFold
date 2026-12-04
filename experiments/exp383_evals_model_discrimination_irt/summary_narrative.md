@@ -139,6 +139,22 @@ Tercile agreement is prior/cutoff-sensitive: model2PL zero-query82.5% exceeds fo
 Secondary131-item fits never enter prospective selection; unobserved original respondents2/5 remain parameterless.
 Source-record diversity does not certify study-level independence or scientific/rights/training clearance.
 
+## Expanded131 refit: fixed1PL versus2PL panels
+Retrospective five-fold source-group cross-validation;104-105train/26-27test;64Laplace anchor draws.
+Same348 reserved reference grades at every budget and fit; fixed panels, shared1PL-panel control, adaptive/random sensitivities.
+Fixed1PL Brier0/1/2/4:.1381/.1379/.1343/.1286; fixed2PL:.1381/.1388/.1340/.1290.
+Four-attempt2PL-minus1PL range[-.00239,+.00342]; no established2PL advantage.
+Second partition fixed four-attempt1PL/2PL:.1289/.1315; prior and partition/draw sensitivities retained.
+This retrospective refit does not rewrite the earlier prospective original31-anchor validation.
+
+## Fast computation does not remove respondent cost
+Full131 fixed candidate prefixes match: ordinals10,6,8,15 (GPTmini/Qwen35B/DeepSeek/Nemotron).
+Reusable calibrators plus science_difficulty.py: actual binary grades only, null means attempted but unavailable.
+No API calls; cached posterior update~2ms after~1.9s design reconstruction, interpreter startup separate.
+Four respondent attempts still average2.2usable grades and27-29HTTP requests, not four literal model calls.
+Four-attempt posterior rank widths66.4/64.4pp, not true-difficulty precision or coverage certification.
+Keep simpler1PL default; no additional paid inference, source clearance or merge.
+
 ## Interpretation and limits
 Sparse calibration/replay machinery works, but the original MCQ bank is too easy for decisive rank discrimination.
 Post-hoc parsing results are not a preregistered primary analysis; resamples are not independent fresh responses.

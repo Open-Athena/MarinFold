@@ -1,0 +1,82 @@
+{
+  "anchor_draws": 64,
+  "candidate_model_ordinals": [
+    0,
+    1,
+    3,
+    4,
+    6,
+    8,
+    9,
+    10,
+    13,
+    15
+  ],
+  "folds": 5,
+  "grades": 1211,
+  "included_model_ordinals": [
+    0,
+    1,
+    3,
+    4,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "input_code_hashes": {
+    "/home/zack/agent_workspaces/beta/experiments/exp383_evals_model_discrimination_irt/analyze.py": "d8278219c1f42eeb18a0a4c5b442613f60bd97b7c762c2791041b8dd70f057ba",
+    "/home/zack/agent_workspaces/beta/experiments/exp383_evals_model_discrimination_irt/parameter_uncertainty.py": "205e061c4b9890a52a8e380aa51b0707477236e4dc7f44abc810e68648968ba3",
+    "/home/zack/agent_workspaces/beta/experiments/exp383_evals_model_discrimination_irt/probe_efficiency.py": "f211085905e6f72febfa24d7c9185b945c12dc00c97c4570aa1238eb63bf998e",
+    "/home/zack/agent_workspaces/beta/experiments/exp383_evals_model_discrimination_irt/science_expansion_analysis.py": "9d1dca84ddd83ca6f5a9805364624991e0e45c6497056ff48868452d04f16250",
+    "/home/zack/agent_workspaces/beta/experiments/exp383_evals_model_discrimination_irt/science_refit.py": "f085c754d1a4a2004bfb09f612f817e32b63f64d8ad981642b77bb6043c6aaf2",
+    "data/science_expansion100_v1/items.csv": "c68413e0c946183777ed919337189aacb29ed04698e324d5c8e950b7ab18b569",
+    "data/science_expansion100_v1/responses.csv": "ec4d9d90408f13bf96bafe57bf318363b8cffbe40d3307ab72f46f053d13982b",
+    "data/science_tools_v4/items.csv": "0390b4b8e54421ff32758b9c3da01b6b76c5ffd8bb19ad1179497faa8c097d46",
+    "data/science_tools_v4/responses.csv": "0ed5628384f5b186288a715abf9ca872c353aea85ec6537d5be726bfeb34f71e"
+  },
+  "items": 131,
+  "leakage_guard": "All train sources excluded from test; test reference labels used only after selection. Training-source reference labels allowed for calibration.",
+  "missingness": "Missing/not-allocated never zero; each unavailable probe consumes an attempt.",
+  "model": "sigmoid(a_m*(theta_m-b_i)); identified Gaussian MAP; theta SD2, item SD2.5, log-slope SD.35",
+  "new_paid_calls": 0,
+  "not_prospective": "Responses already collected. Original prospective31-anchor experiment preserved separately.",
+  "policies": [
+    "fixed_information",
+    "shared_1pl_fixed",
+    "adaptive_rank",
+    "random"
+  ],
+  "primary_budgets": [
+    0,
+    1,
+    2,
+    4
+  ],
+  "primary_policy": "fixed_information",
+  "priors": [
+    "bank_matched",
+    "diffuse"
+  ],
+  "reserved_reference_model_ordinals": [
+    7,
+    11,
+    14
+  ],
+  "secondary_budget": 8,
+  "seed": 38305,
+  "shared_1pl_fixed": "Same fold-train 1PL fixed panel for BOTH estimators, isolates estimator from panel choice.",
+  "source_record_groups": 107,
+  "stage": "retrospective_expanded_bank_refit_grouped_cross_validation",
+  "uncertainty": "64-draw local Laplace, not MCMC; source resampling conditional on fitted folds/losses, not fresh-response/latent/study-level coverage. No integrated prior/rank-map learning uncertainty.",
+  "unobserved_original_models": [
+    2,
+    5
+  ]
+}

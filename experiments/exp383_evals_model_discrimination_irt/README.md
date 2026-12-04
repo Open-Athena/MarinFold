@@ -382,6 +382,25 @@ recovery records and limits: [SCIENCE_EXPANSION100.md](SCIENCE_EXPANSION100.md).
 Previous collection/IRT outputs remain unchanged and separable; no new scientific/
 training clearance or automatic further expansion/merge.
 
+## Expanded-bank refit: small 1PL versus 2PL panels
+
+[SCIENCE_REFIT131.md](SCIENCE_REFIT131.md) reports the requested **retrospective**
+refit on131 science items: five source-group folds, calibration104–105/test26–27,
+64 correlated local-Laplace draws, same348 reserved reference grades at all budgets.
+Both fixed panels and a shared1PL-panel control are evaluated; a second partition
+and diffuse prior are retained. This does not replace the prospective study above.
+
+Fixed-panel Brier at0/1/2/4 attempts: **1PL .1381/.1379/.1343/.1286**, versus
+**2PL .1381/.1388/.1340/.1290**. Four-attempt 2PL-minus1PL source-resample range
+`[-.00239,+.00342]`: no established gain. Both full-bank candidate panels begin
+with model ordinals10,6,8,15. Prefer the simpler1PL baseline for now.
+
+Reusable calibrators and `science_difficulty.py` supply model-conditional estimates
+from actual verified grades, with no model/API calls. Updates take~2ms after~1.9s
+design construction; getting four respondent outcomes still averaged27–29 HTTP
+requests and only~2.2 usable grades. Rank precision/coverage remain unqualified.
+Outputs: `data/science_refit131_v1/` and `data/science_refit131_seed38305_v1/`.
+
 ## Reproduction
 
 See [RUNBOOK.md](RUNBOOK.md). Collection, analysis and plotting are separate

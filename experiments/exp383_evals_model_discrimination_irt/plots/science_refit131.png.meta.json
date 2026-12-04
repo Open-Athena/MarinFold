@@ -1,0 +1,12 @@
+{
+  "script": "science_refit_report.py",
+  "args": [
+    "--results",
+    "data/science_refit131_v1",
+    "--sensitivity",
+    "data/science_refit131_seed38305_v1",
+    "--plots",
+    "plots"
+  ],
+  "caption": "Train104-105/test26-27items; same348 reserved reference grades across fits/budgets. Solid seed38304, dotted38305partition/draw sensitivity. Conditional cross-validation, not the earlier prospective experiment or latent truth. Few respondents are multiple HTTP turns."
+}
