@@ -7,6 +7,7 @@ import torch
 from esm.modules import ContactPredictionHead, apc, symmetrize
 
 from analyze import confidence_select, summarize
+from analyze_contacts import score_head
 from esm_head import eligible_pairs, top_pairs
 from prepare import residue_map
 
@@ -65,3 +66,16 @@ def test_incomplete_paired_cohort_is_rejected() -> None:
     scores=pd.DataFrame([{"stem":"target1", "method":"released", "metric":"gdt_ts", "value":.7}])
     with pytest.raises(ValueError,match="Incomplete paired cohort"):
         summarize(scores,{"all":{"target1","target2"}})
+
+
+def test_figure3_separation_uses_original_sequence_gaps() -> None:
+    """Figure 3 retains a valid full-sequence pair that Helico's mapping excludes."""
+    scores = np.zeros((9, 9))
+    scores[0, 7] = 1.0  # Unresolved residue: ineligible despite the highest score.
+    scores[3, 8] = .95
+    scores[0, 8] = .8
+    scores[1, 8] = .7
+    correct, candidates, pairs = score_head(scores, [0, 1, 2, 3, 4, 8], {(0, 8)}, 1)
+    assert pairs == [(0, 8)]
+    assert correct == 1
+    assert candidates == 3

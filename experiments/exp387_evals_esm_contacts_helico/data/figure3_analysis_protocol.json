@@ -1,0 +1,10 @@
+{
+  "cohort": "Exact 305 natural Figure 3 proteins",
+  "metric": "Precision at floor(L_full/2)",
+  "eligibility": "Both residues resolved; separation >=6 in original full sequence only",
+  "truth": "Native ConFind degree >0.001; no exact-threshold ties, so identical to archived >=0.001",
+  "ranking": "ESM head probabilities descending; stable (i,j) ties; no use of correctness labels",
+  "intervals": "5000 protein-bootstrap draws, seed325, sorted stems; differences paired within protein",
+  "validation": "All 45 original baseline means AND intervals reproduce within 1e-12; every ESM candidate and truth count matches Figure 3",
+  "scores_sha256": "a8f8fa3f0a36401874f6cf9382b5ace6cbc9d35068dc9e03c57ac557cb971529"
+}

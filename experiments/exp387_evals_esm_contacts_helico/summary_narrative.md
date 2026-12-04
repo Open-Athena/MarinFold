@@ -29,6 +29,18 @@ Paired change: -0.0005; 95% interval [-0.0056, +0.0046].
 Independent validation BCE improves (0.0523 -> 0.0369), but average precision
 does not (0.3357 -> 0.3252). Better probability loss did not improve ranking.
 
+## Figure 3: a large contact-precision gap
+
+Exact Figure 3 precision at L/2 on the same 305 natural proteins:
+MarinFold 0.7166; Sequence KNN 0.5411; released ESM-2 0.4750; new head 0.4746.
+MarinFold minus released ESM: +0.2416, paired 95% interval [0.2237, 0.2593].
+Refit minus released: -0.0004, interval [-0.0056, +0.0046].
+
+These contact-precision differences do not translate into a comparable Helico
+structure-accuracy advantage. This comparison does not identify the cause.
+Figure 3 uses original-sequence separation >=6; the extra Helico mapped-sequence
+filter is removed. This changes aggregate ESM precision by less than 0.0003.
+
 ## Low-depth subset remains difficult
 
 14 natural proteins with Neff <10, using the original Figure 5 membership.

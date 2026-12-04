@@ -1,0 +1,7 @@
+{
+  "script": "analyze_contacts.py",
+  "args": [
+    "--render-only"
+  ],
+  "caption": "305 natural FoldBench monomers. Exact Figure 3 resolved pair universe, original-sequence separation >=6, floor(L/2) denominator. Structural baselines rank by pLDDT_i \u00d7 pLDDT_j \u00d7 ConFind degree; ESM uses its head scores. Equal protein weights; 5,000 bootstrap draws, seed 325."
+}

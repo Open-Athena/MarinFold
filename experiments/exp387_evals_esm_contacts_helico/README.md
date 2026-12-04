@@ -9,8 +9,8 @@ marinfold_experiment:
 # exp: ESM contact heads through Helico on 305 FoldBench monomers
 
 [Issue #387](https://github.com/Open-Athena/MarinFold/issues/387).
-This experiment adds two ESM contact-head comparisons to a standalone version
-of the blog's Figure 5. It does not edit the blog.
+This experiment adds two ESM contact-head comparisons to standalone versions
+of the blog's Figure 3 (contacts) and Figure 5 (structures). It does not edit the blog.
 
 ## Question
 
@@ -138,6 +138,55 @@ versions are saved. `total_seconds` includes model setup, inference, scoring,
 and coordinate serialization but excludes initial input parsing/tokenization;
 model setup is amortizable and is reported separately.
 
+## Figure 3: contact prediction accuracy
+
+The Figure 3 comparison uses the same 305 proteins and the exact published
+**precision at floor(L/2)** protocol. Both residues must be resolved, with
+separation ≥6 in the original full sequence. Saved ESM score matrices are
+reranked with those rules; no new model inference or training is performed.
+The native-ConFind truth threshold is >0.001; no ground-truth degree equals
+0.001, so this agrees exactly with the archive's ≥0.001 rule.
+
+| Predictor | Precision at L/2 | 95% interval |
+|---|---:|---:|
+| MarinFold | **0.716577** | [0.690649, 0.742676] |
+| Sequence KNN | 0.541086 | [0.513006, 0.569833] |
+| Released ESM-2 head | **0.474965** | [0.459418, 0.490277] |
+| New ConFind head | **0.474599** | [0.457960, 0.491057] |
+
+MarinFold exceeds the released head by **0.241612**, paired 95% interval
+**[0.223720, 0.259267]**, and the new head by 0.241978
+[0.224711, 0.258954]. Refitting changes precision by −0.000366
+[−0.005603, +0.004615]. Thus, the large contact-precision advantage of MarinFold
+does not translate into a comparable advantage in this Helico reconstruction
+comparison. These results do not identify the cause: coverage, redundant
+constraints, and the locations of errors are possible follow-up questions.
+
+![Standalone Figure 3 with ESM contact heads](plots/figure3_esm_contact_accuracy.png)
+
+All nine original baselines are preserved. Structural predictors rank contacts
+by predicted ConFind degree × pLDDT_i × pLDDT_j; MarinFold uses rollout consensus,
+KNN uses transferred scores, and ESM uses the contact-head probabilities.
+The plot uses the blog's 5,000 protein-bootstrap draws, seed 325 and sorted
+protein IDs. All 45 published baseline means **and intervals** (nine methods,
+five depth groups) reproduce within 1e-12. Every ESM candidate-pair and true-contact
+count matches the corresponding Figure 3 count.
+
+The Figure 3 precision is slightly different from the precision of contacts
+actually supplied to Helico above. Helico additionally requires separation ≥6
+after unresolved residues are removed. Removing that extra restriction changes
+86 selected pairs across 35 proteins for the released head and 59 pairs across
+29 proteins for the new head; the aggregate precision changes by less than
+0.0003. The completed Helico run and its input maps are unchanged.
+
+On the 14 Neff<10 proteins, MarinFold / released ESM / new ESM precision is
+**0.394264 / 0.261048 / 0.259402**. Sequence KNN gives 0.034529.
+The [low-Neff figure](plots/figure3_esm_contact_accuracy_low_neff.png) and
+`data/figure3_summary.csv` also cover validation/test, viral/nonviral, all four
+Neff tiers, and the five-protein raw-MSA<10 subset. Paired comparisons are in
+`data/figure3_paired_deltas.csv`. Full selected pairs are published as
+`figure3_ranked_pairs.csv.gz` alongside the public artifact bundle.
+
 ## Reproduction and artifacts
 
 `uv.lock` pins local dependencies. `data/esm_provenance.json` records the ESM
@@ -153,8 +202,9 @@ normalization statistics, tokenizer vocabulary/settings, and backbone identity.
 `data/code_provenance.json` records the reproduction-code snapshot and official
 released-head parity check (maximum absolute error 3.87e-7). All 1,830 saved
 structures are finite; all 610 stored conditioning maps are symmetric, have
-exactly the requested contact count, and match their saved hashes. Six protocol
-tests cover the attention readout, mapping, selection, and cohort checks.
+exactly the requested contact count, and match their saved hashes. Seven protocol
+tests cover the attention readout, mapping, selection, cohort checks, and
+Figure 3's treatment of gaps in the sequence.
 
 ```bash
 uv sync
@@ -168,6 +218,7 @@ HELICO_DRY_RUN=1 uv run python run_helico.py
 MODAL_IMAGE_BUILDER_VERSION=2025.06 uv run modal run run_helico.py --limit 1
 MODAL_IMAGE_BUILDER_VERSION=2025.06 uv run python run_helico.py
 uv run python analyze.py
+uv run python analyze_contacts.py
 uv run python build_summary.py
 uv run python publish_to_hf.py --upload
 uv run pytest -q test_protocol.py
@@ -191,6 +242,12 @@ Download the head separately using the checkpoint URI in the publication manifes
 Running Helico additionally requires the pinned Helico checkout and Modal
 checkpoint volume described in `run_helico.py`.
 
+For Figure 3 alone, `uv run python analyze_contacts.py --render-only` regenerates
+all comparisons from committed per-protein scores. To rescore the saved full ESM
+matrices, extract `inputs.tar.gz` and `predictions.tar.gz` into `scratch/` and run
+without `--render-only`. Baseline inputs are already frozen under `data/`;
+`--blog-data /path/to/blog/scripts/marinfold/data` explicitly refreshes them.
+
 ## Conclusion
 
 The released ESM-2 contact head is a useful L/2-contact baseline: Helico achieves
@@ -199,5 +256,7 @@ the archived MarinFold-conditioned result. Training a 661-parameter head on
 native-ConFind labels is inexpensive, but this fixed recipe gives **no clear
 improvement in contact precision or reconstructed structure accuracy**. The
 refit improves validation probability loss without improving contact ranking.
+Under Figure 3's exact contact metric, both ESM heads achieve about 0.475 precision,
+substantially below MarinFold's 0.717 despite similar downstream Helico GDT-TS.
 This conclusion concerns the tested linear head and training recipe; it does
 not establish a ceiling for ESM-C or other heads. The blog is unchanged.
