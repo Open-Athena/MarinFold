@@ -1,0 +1,7 @@
+{
+  "script": "analyze_audit.py",
+  "args": [
+    "--render-only"
+  ],
+  "caption": "Audit of fixed ESM head precision under native ConFind and two 8 \u00c5 C\u03b2 targets."
+}

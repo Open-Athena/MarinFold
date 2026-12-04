@@ -1,0 +1,14 @@
+{
+  "n_targets": 305,
+  "official_precision_mean": 0.4749649647517946,
+  "maximum_matrix_abs_error": 8.642673492431641e-07,
+  "unknown_token_count": 0,
+  "fresh_regression_url": "https://dl.fbaipublicfiles.com/fair-esm/regression/esm2_t33_650M_UR50D-contact-regression.pt",
+  "fresh_regression_sha256": "8ffe6edbd4173dc8d45c2cd5cb27d43aad77ec26b4c768200c58ae1f96693575",
+  "fresh_regression_equals_loaded_head": true,
+  "canonical_metric_source": "/home/bizon/.codex/worktrees/0dd3/MarinFold/experiments/exp89_evals_contacts_v1_model_on_eval_set/compute_metrics.py",
+  "canonical_metric_source_sha256": "6cbaa1c555763df07cb94ee81accebef25a5565590d47a32470ade78e36d824a",
+  "ground_truth_sha256": "f30c23e3d2fbab245755fc01548388b41730ddfa45da87325539698cadb153e5",
+  "refit_proteins_checked": 16,
+  "refit_max_abs_error": 3.176661351966814e-06
+}

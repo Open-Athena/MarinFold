@@ -1,0 +1,8 @@
+{
+  "n_targets": 305,
+  "maps": 610,
+  "samples": 1830,
+  "estimated_h100_hours": 5.433161111111111,
+  "estimated_usd": 41.312398798611106,
+  "basis": "exp325 measured 4905.7 H100-seconds per 305 L/2 maps; 1.7x margin, startup, us-east premium, CPU allowance"
+}

@@ -1,0 +1,9 @@
+{
+  "proteins_checked": 305,
+  "independent_python_ranking_exact": true,
+  "all_prediction_hashes_match": true,
+  "all_scores_finite_symmetric_and_probabilities": true,
+  "minimum_validation_bce_selects_recorded_step": true,
+  "best_step": 1500,
+  "foldbench_used_for_selection": false
+}

@@ -1,0 +1,13 @@
+{
+  "source": "/home/bizon/git/open-athena.github.io/scripts/marinfold/data",
+  "upstream_revision": "3638d62950494ad584e2e00817992f0e3cc2f423",
+  "sources_sha256": {
+    "/home/bizon/git/open-athena.github.io/scripts/marinfold/data/poster_product_figure_rows.csv": "61dec511cf1f096f5d613d95685c858bcb8cddc132bdbc67c8ac0b8b8de46cf6",
+    "/home/bizon/git/open-athena.github.io/scripts/marinfold/data/contact-summary-305.csv": "02a929dc2be98a5edb02c411acdb85f94e2ef2ba6f6699640f8ad850d3aa4203",
+    "/home/bizon/git/open-athena.github.io/scripts/marinfold/data/cohort-305.json": "a4e40395f82f8023fc1a1bd42ef1bc83c2834bd71e76e58050640f0508016c0f"
+  },
+  "frozen_files_sha256": {
+    "figure3_baseline_per_protein.csv": "6348177f695b53b5f63fa8c3463bdcbaa569f5ea7bdc89bc5219b1fbe2442ed6",
+    "figure3_baseline_summary.csv": "91651c3d0da9880bf758b2f89fad1abaed35866064b54cd9ca0386a2695f9a55"
+  }
+}

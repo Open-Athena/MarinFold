@@ -1,0 +1,5 @@
+{
+  "script": "analyze.py",
+  "args": [],
+  "caption": "Low-depth natural monomers: Neff <10 (n=14). New ESM arms use Figure 5's Helico checkpoint, six recycles, seed42, and confidence selection among three samples; all other methods reuse archived predictions."
+}

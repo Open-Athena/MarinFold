@@ -1,0 +1,41 @@
+{
+  "experiment_branch": "exp387/esm-contact-helico",
+  "initial_implementation_commit": "885bf25be172b98ee260ae662e907fdab1b09ffd",
+  "files_sha256": {
+    "analyze.py": "5d0de22b71cd83ab1eda9ea6641571a29727d1fe7f744bc57f6836ceb6b1214a",
+    "analyze_audit.py": "4b9ed24c516d5349b69c28931cc2b2db7e1df636fd5dcfe2234e039cfa70524a",
+    "analyze_contacts.py": "cba2c85b7ce6b62cf2a07ea28ea445579cb1472753850df8adeb4e1be76d9e1b",
+    "analyze_esmc.py": "1a818f18f37cfe0bf9e4003cd505f6507a20dcd4a33859e308f28e96e2dfa1de",
+    "audit_ground_truth.py": "f5f8a1c87088a64fab82130cf4644b2cba4b5304b1fd3dcf79d9cc71a577d70b",
+    "audit_official_esm.py": "68734edde4303485e9b5eb70e22d6143b140f5e5d9b931b085032472332c0425",
+    "audit_training.py": "982520c9c54bf88c39b5597eb4d2eafedfb497cc840f8965f656d7768dfd26e1",
+    "build_summary.py": "69a4eec0aa977f5cf576138aab42e49fbe9fcb2634031af91871c9a52f8eea4f",
+    "esm_head.py": "84b6ff1f9aee11870e4a8c40f8ce52fe32f5d10de149cea77866d980052bb54d",
+    "esmc_pipeline.py": "5aa0f3e24fef70cfe9e7f4b8dcb6b01bb08a7abd1a8f966dd84ae04e6f8b44c1",
+    "extract_training.py": "3713dad6298cc08013eac64463ec72d71ba55e9032fc3b77bf6c4fdf2d5b8ef0",
+    "predict_contacts.py": "c42fab5e7d0fa52195968cf30e324597ed07cfb0d4d6d7c894d28b43ab9bce76",
+    "prepare.py": "4c7376bbc8353f04b97af9f93016f6c0fd4dcd6af15365f6fec95f01375faa9c",
+    "publish_to_hf.py": "e691eb6d2ce4e2a5f2455d3cdb4c773af8771f621d8ac33db5f49e59d66e92dc",
+    "pyproject.toml": "0dbe6a31d0d15611970e945e5f60738f52b467d7cfc735d1f23a695b369f8cee",
+    "run_helico.py": "c69f62b2f99d21d697e34ad43c15f10ac263089e24e5ad9c2f6d52d7c30e9a72",
+    "test_esmc.py": "b264bec31dcce02fc53c00db37fb8e646360dd70de0107a6410a752068fe48b9",
+    "test_protocol.py": "1bb86c446d79f2746430223164e909f96c1e2c4dfa9e0148114201e07b8e658f",
+    "train_head.py": "b69ccd8072c3b84adb43ec35308927b91264c28bcb2352798f28ffc634f8afec",
+    "uv.lock": "884e3b025b2ce9df532ae47a2c7717f4597d1e225ed3f52e0261550c841cd603",
+    "validate_esmc.py": "6dec9d5c8835ef2226064571faa37287cf5f648b4fdf1858e16edd369bf1eb63",
+    "validate_head.py": "292144fdf0e4502d24c123e6ee5c6711e6702368435aff9668f88654aa7e6ce7"
+  },
+  "esmc_inspected_commit": "43b4548b86762edfa747b07d5f440aad3c33acee",
+  "esm2_primary_source": "https://github.com/facebookresearch/esm",
+  "released_head_parity_max_abs_error": 3.8743019104003906e-07,
+  "parity_sequence": "MKTAYIAKQRQISFVKSHFSRQLEERLGLIEVQANLDFKDNVDAWAKL",
+  "exact_threshold_ties_in_eval": 0,
+  "snapshot_description": "Reproduction code for the ESM2 comparison and audit, plus the independently trained ESM-C 600M native-ConFind head and exact Figure 3 evaluation.",
+  "esmc_head": {
+    "model_repository": "biohub/ESMC-600M",
+    "revision": "5e366569e675ad5ae3512f66bf0b53ffe80ee83e",
+    "transformers_version": "5.16.1",
+    "wandb_run": "exp387-esmc-600m-confind-head-seed387-c953dfc8",
+    "step": 1500
+  }
+}
