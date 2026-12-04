@@ -3,6 +3,8 @@
 The frozen v4 Cell, native episode/spec/grading code, limits and financial ledger
 are unchanged. Every old/new intent is nonreplayable. Exact closed-actor and
 OCI-exec126 control-server-refused cases stay infrastructure-missing, never zero.
+Exact HTTP200 error-only504 timeout envelopes remain unverified/identity-missing;
+served-response identity mismatches, auth/funding and unknown shapes stay fatal.
 Only that independently leased trial ends; healthy concurrent trials continue.
 All other fatal signals and a high local closure rate still stop globally.
 """
@@ -55,6 +57,28 @@ def isolated_backend_failure(record: dict, chain: list[dict]) -> bool:
     )
 
 
+def isolated_error_only_timeout(record: dict, receipt: dict) -> bool:
+    """Quarantine one exact no-completion upstream504, not a served identity error."""
+    if (
+        record["status"] != "identity_mismatch"
+        or record["reward"] is not None
+        or record["full_pass"] is not None
+        or receipt["status"] != "identity_mismatch"
+        or receipt["http_status"] != 200
+    ):
+        return False
+    payload = receipt["payload"]
+    if not isinstance(payload, dict) or set(payload) != {"error", "id"} or not isinstance(payload["id"], str):
+        return False
+    error = payload["error"]
+    return (
+        isinstance(error, dict)
+        and error.get("code") == 504
+        and error.get("message") == "The operation was aborted"
+        and error.get("metadata") == {"error_type": "timeout"}
+    )
+
+
 def closure_rate_stop(recent: deque[bool]) -> bool:
     """Fail closed on clustered resource failures, not a stream of silent losses."""
     return sum(recent) > 3
@@ -87,7 +111,7 @@ async def run_remaining(args: argparse.Namespace) -> None:
         "episode_replays": 0,
         "grade_relabeling": False,
         "core_task_mdp_decoding_token_financial_policy_changes": False,
-        "admission_refinement": "Only exact closed-actor or OCI-exec126 control-server-refused failures during advance end that trial. No reward/label/replay. All other fatal events or >3 backend losses in recent20 episodes stop globally.",
+        "admission_refinement": "Only exact closed-actor/OCI-exec126 loss during advance or exact HTTP200 error-only504 with no completion/identity end that trial. No reward/label/replay or identity verification claim. All served identity/auth/billing/unknown events or >3 known losses in recent20 episodes stop globally.",
         "concurrency": args.concurrency,
         "timestamp": time.time(),
     }
@@ -141,6 +165,10 @@ async def run_remaining(args: argparse.Namespace) -> None:
                     path = root / "failures" / f"i{i:03d}_m{m:02d}.json"
                     chain = json.loads(path.read_bytes())["chain"] if path.exists() else []
                     closed = isolated_backend_failure(r, chain)
+                    receipt_path = None
+                    if r["status"] == "identity_mismatch":
+                        receipt_path = root / "receipts" / f"i{i:03d}_m{m:02d}_t{r['turns'] - 1:02d}.json"
+                        closed = isolated_error_only_timeout(r, json.loads(receipt_path.read_bytes()))
                     if closed:
                         isolated += 1
                         write_once(
@@ -153,6 +181,7 @@ async def run_remaining(args: argparse.Namespace) -> None:
                                     "reward": None,
                                     "episode_replayed": False,
                                     "failure_sha256": sha(path.read_bytes()),
+                                    "receipt_sha256": None if receipt_path is None else sha(receipt_path.read_bytes()),
                                     "other_trials_cancelled": False,
                                 }
                             ),

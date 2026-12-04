@@ -37,6 +37,24 @@ def test_only_exact_unscored_advance_closure_is_isolated() -> None:
     )
 
 
+def test_error_only_timeout_never_accepts_any_served_identity_information() -> None:
+    pytest.importorskip("rolloutengine", reason="Requires pinned native environment")
+    module = importlib.import_module("science_expansion_scheduler")
+    record = {"status": "identity_mismatch", "reward": None, "full_pass": None}
+    payload = {
+        "error": {"code": 504, "message": "The operation was aborted", "metadata": {"error_type": "timeout"}},
+        "id": "synthetic-probe-id",
+    }
+    receipt = {"status": "identity_mismatch", "http_status": 200, "payload": payload}
+    assert module.isolated_error_only_timeout(record, receipt)
+    for additional in ({"choices": []}, {"model": "wrong_model"}, {"provider": "wrong_provider"}, {"usage": {}}):
+        assert not module.isolated_error_only_timeout(record, {**receipt, "payload": {**payload, **additional}})
+    assert not module.isolated_error_only_timeout({**record, "reward": 0.0}, receipt)
+    assert not module.isolated_error_only_timeout(
+        record, {**receipt, "payload": {"id": "synthetic-probe-id", "error": {"code": 402}}}
+    )
+
+
 def test_four_clustered_closures_stop_even_in_first_four_trials() -> None:
     pytest.importorskip("rolloutengine", reason="Requires pinned native environment")
     module = importlib.import_module("science_expansion_scheduler")
