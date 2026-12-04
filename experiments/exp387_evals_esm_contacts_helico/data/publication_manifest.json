@@ -1,0 +1,247 @@
+{
+  "prefix": "hf://buckets/open-athena/MarinFold/data/exp387-esm-contacts-helico",
+  "checkpoint": "hf://buckets/open-athena/MarinFold/checkpoints/exp387-esm2-650m-confind-head-seed387/step-200",
+  "artifacts": {
+    "README.md": {
+      "size": 11216,
+      "sha256": "2b8dcabd8a53d6d13bed1f17e3c82634d9115dda091843572b799c8ccd30b9b6"
+    },
+    "analyze.py": {
+      "size": 9552,
+      "sha256": "5d0de22b71cd83ab1eda9ea6641571a29727d1fe7f744bc57f6836ceb6b1214a"
+    },
+    "build_summary.py": {
+      "size": 8478,
+      "sha256": "69a4eec0aa977f5cf576138aab42e49fbe9fcb2634031af91871c9a52f8eea4f"
+    },
+    "data/analysis_protocol.json": {
+      "size": 459,
+      "sha256": "8ebec0e298537068aa381ca01bce44986963a49eac15f219277be37c2c03c8d3"
+    },
+    "data/code_provenance.json": {
+      "size": 1782,
+      "sha256": "a98c931af4459d511738d0361d449d8c2ebdfab5c94179664c11712238bbe87e"
+    },
+    "data/contact_precision.csv": {
+      "size": 25659,
+      "sha256": "cf8e89fcb7df9c6b4d4fea2fd34db1b161394a22efe98c09bbaef90425496833"
+    },
+    "data/contact_timings.csv": {
+      "size": 77104,
+      "sha256": "37b20f6511f2f7ac1dabcbdd2c403347be9aee4c1b8fec31f8936235c4ad2c46"
+    },
+    "data/decontamination_hits.tsv": {
+      "size": 126,
+      "sha256": "c6529530f0e63a5ac322807622cd4a1ba20ccf6294d963e1393a3c599e78ff9f"
+    },
+    "data/esm_provenance.json": {
+      "size": 989,
+      "sha256": "a84209bc2d7892177464cae0f701aa88dbb74549417ecb49076abbcb2adaa934"
+    },
+    "data/figure5_baseline_per_protein.csv": {
+      "size": 1263034,
+      "sha256": "8c2f62a42b6918447bfd0348d38b5fe81c6032da8c771b3ee42fdbe91a245989"
+    },
+    "data/figure5_baseline_summary.csv": {
+      "size": 82356,
+      "sha256": "342f89cfa7d1542d8d8989554a5416296c7d85e8a123062e7cf6ebd59625c97a"
+    },
+    "data/helico_cost_estimate.json": {
+      "size": 262,
+      "sha256": "14ac0049a1d134c5d240911d673b460644a176b0048706b04aecde7d6c713ae5"
+    },
+    "data/helico_environment.json": {
+      "size": 1983,
+      "sha256": "2bbee91fa96bd8f9f5fd15d78437508a94955c42583b3b2a3bcc7a01ca8246f4"
+    },
+    "data/helico_run.json": {
+      "size": 835,
+      "sha256": "2215712e8dad0460c7ccce2160d0a3d958fd67777883854b84f80693632a6ccf"
+    },
+    "data/helico_samples.csv": {
+      "size": 280971,
+      "sha256": "39342a7e573f83377cfde94cc07e066d261618a6c8b4d1de7741a551681db6cb"
+    },
+    "data/helico_selected.csv": {
+      "size": 93238,
+      "sha256": "90a3ca04041b79a41f7703c41f6e6e3207b76cd914d4fc07ad8b96edc9920f12"
+    },
+    "data/helico_timings.csv": {
+      "size": 161991,
+      "sha256": "d83c8a66408d7bd1b7be0b9937b838e99e3c65cb682811c7a8366514a90730bf"
+    },
+    "data/independent_validation.csv": {
+      "size": 275,
+      "sha256": "093d7143f4892dd1c48e70f69aa82f094f4b3f6026cb797058753e06fbebc744"
+    },
+    "data/input_provenance.json": {
+      "size": 32681,
+      "sha256": "3f03f8c84f945892f4f3ce8b690664d0c52c673a70125a290a099ebb1ee4d52b"
+    },
+    "data/paired_deltas.csv": {
+      "size": 9941,
+      "sha256": "4c0878144fa1995881bbab7ad7103682b5ef48c42bdbdd6464196b33627eba71"
+    },
+    "data/per_protein.csv": {
+      "size": 348015,
+      "sha256": "37451a582263379798e3fe5d2b804f850bac09fcc2385ab516759dfd6f49b45f"
+    },
+    "data/predicted_pairs.csv": {
+      "size": 4928961,
+      "sha256": "c9b1dbde431840c7f467f3fbe28caae64ed0217729a61cc1167e97edf7a4a759"
+    },
+    "data/summary.csv": {
+      "size": 16808,
+      "sha256": "b6b6aa7c144d1bdd40694780ecd3db683dc550c0ea94191b51f69da3d72b0bb3"
+    },
+    "data/targets.csv": {
+      "size": 118698,
+      "sha256": "d47e13d1169806d6094859f00b6721b2eb71a9a39a6328a8a2ccf4c65917abf7"
+    },
+    "data/timings.csv": {
+      "size": 243902,
+      "sha256": "96eb398f40cad2a7673d159cec08443e7ebb9444dd441df3639b8906d3b4e329"
+    },
+    "data/training_curve.csv": {
+      "size": 1329,
+      "sha256": "67e21849983df75f0af47df1aa53a2592fec9fe37084095e759f96a6104aa476"
+    },
+    "data/training_feature_timings.csv": {
+      "size": 80885,
+      "sha256": "72f327aac59c86fdad333719208903a62e5360b99fd58a20b288dbb085d44694"
+    },
+    "data/training_manifest.csv": {
+      "size": 142398,
+      "sha256": "c0879570e896b5f490521b8e2be7d31dbc491b7b1e41873632ba6be75588f50c"
+    },
+    "data/training_protocol.json": {
+      "size": 1967,
+      "sha256": "7de862f8a6986ae0b3e336d22d078afd4bca534667fc86cf21637078ff58a763"
+    },
+    "data/training_result.json": {
+      "size": 396,
+      "sha256": "04801b9b5c90fa05308cf2ba88977c645d2da915c16006335a73f8fa39cf55ed"
+    },
+    "data/wandb_run.json": {
+      "size": 82,
+      "sha256": "e4b900e08adf807ece0a1de38d0a263e47c48a7f8d4d6bfc77e0fd9367774eb5"
+    },
+    "esm_head.py": {
+      "size": 4268,
+      "sha256": "84b6ff1f9aee11870e4a8c40f8ce52fe32f5d10de149cea77866d980052bb54d"
+    },
+    "extract_training.py": {
+      "size": 1992,
+      "sha256": "3713dad6298cc08013eac64463ec72d71ba55e9032fc3b77bf6c4fdf2d5b8ef0"
+    },
+    "helico_results.tar.gz": {
+      "size": 43790068,
+      "sha256": "e7bdc7c071f900d6c35a5dd491c3302c702bc28a37c1a06d2904b3f699154293"
+    },
+    "inputs.tar.gz": {
+      "size": 40384745,
+      "sha256": "487a9e23afaefd8f7bc75d1b1c1d53d5c585211317aa365d322c9b42f7032831"
+    },
+    "plots/figure5_esm_contact_heads.pdf": {
+      "size": 24994,
+      "sha256": "65b7c8170124627fc061389949edb8fcec158e313efcf44ef26eeb7ac6f955c2"
+    },
+    "plots/figure5_esm_contact_heads.pdf.meta.json": {
+      "size": 251,
+      "sha256": "581e9d2c703ed37dce6bd8dc522d46f7f552fc1965ccb6f0fcfb8287f5db51cc"
+    },
+    "plots/figure5_esm_contact_heads.png": {
+      "size": 169190,
+      "sha256": "737c0d65d0be5b55e7bc030d52d1c7fa996fb4d5896f199de354a30a7bcb0eb9"
+    },
+    "plots/figure5_esm_contact_heads.png.meta.json": {
+      "size": 251,
+      "sha256": "581e9d2c703ed37dce6bd8dc522d46f7f552fc1965ccb6f0fcfb8287f5db51cc"
+    },
+    "plots/figure5_esm_contact_heads.svg": {
+      "size": 73974,
+      "sha256": "53bb63fc27950ee6cf8a81e8a49e007928941c2485b6676f0cfaab1baef36fac"
+    },
+    "plots/figure5_esm_contact_heads.svg.meta.json": {
+      "size": 251,
+      "sha256": "581e9d2c703ed37dce6bd8dc522d46f7f552fc1965ccb6f0fcfb8287f5db51cc"
+    },
+    "plots/figure5_esm_low_neff.pdf": {
+      "size": 25962,
+      "sha256": "90450b283cdf829e54474a1eabe63dca73f51a219698c1f8bb3192d524986bf8"
+    },
+    "plots/figure5_esm_low_neff.pdf.meta.json": {
+      "size": 264,
+      "sha256": "3a1b7c889fbc3b485a804320531281a0813d14a63815d7c5e799d83cfb647e28"
+    },
+    "plots/figure5_esm_low_neff.png": {
+      "size": 171095,
+      "sha256": "dd2ca7458b194734d17216aa300270b40bc5c50b88ad877be4ec81a0835a1e7b"
+    },
+    "plots/figure5_esm_low_neff.png.meta.json": {
+      "size": 264,
+      "sha256": "3a1b7c889fbc3b485a804320531281a0813d14a63815d7c5e799d83cfb647e28"
+    },
+    "plots/figure5_esm_low_neff.svg": {
+      "size": 75923,
+      "sha256": "b8af878fd33eaef1dcac8e98a179363cd771b2163a348f776bb570df41b95df7"
+    },
+    "plots/figure5_esm_low_neff.svg.meta.json": {
+      "size": 264,
+      "sha256": "3a1b7c889fbc3b485a804320531281a0813d14a63815d7c5e799d83cfb647e28"
+    },
+    "plots/summary.pdf": {
+      "size": 202228,
+      "sha256": "c11f2a4199486d6cb02aaa84f966d84e150d0d07fbadbe039f476fa94599efba"
+    },
+    "predict_contacts.py": {
+      "size": 3927,
+      "sha256": "c42fab5e7d0fa52195968cf30e324597ed07cfb0d4d6d7c894d28b43ab9bce76"
+    },
+    "predictions.tar.gz": {
+      "size": 222444569,
+      "sha256": "caed7cff9a5ca14a59200ff0a16407fa736c1f85490d5fd406c5f44ad23cfec4"
+    },
+    "prepare.py": {
+      "size": 12203,
+      "sha256": "4c7376bbc8353f04b97af9f93016f6c0fd4dcd6af15365f6fec95f01375faa9c"
+    },
+    "publish_to_hf.py": {
+      "size": 2767,
+      "sha256": "cdd13e3dc29a466bbf69c224d217113b6e970ddfa7631f1a605280deb2034410"
+    },
+    "pyproject.toml": {
+      "size": 421,
+      "sha256": "cbea6dd4bbe752b6d6042d157bcca459657490b34d38eaba265defc275c26120"
+    },
+    "run_helico.py": {
+      "size": 13561,
+      "sha256": "c69f62b2f99d21d697e34ad43c15f10ac263089e24e5ad9c2f6d52d7c30e9a72"
+    },
+    "summary_narrative.md": {
+      "size": 1923,
+      "sha256": "6cd42f6438a8ed63711627f0c4a87d8296e9a77fe33bb3758c86e405912e51b2"
+    },
+    "test_protocol.py": {
+      "size": 2818,
+      "sha256": "5dbdf74c318344d1db1262bac451245d917800f8ae97eae51348cce5188775c9"
+    },
+    "train_head.py": {
+      "size": 5310,
+      "sha256": "03f0742ccfe6f7148ea2c9f699dfaf3eb340479630eeee2c32c67bb28ba29628"
+    },
+    "train_structures.tar.gz": {
+      "size": 17908264,
+      "sha256": "81e5dab96700a3ed9adcbd2371f7586bff376c3c2b6ff600e9c5f0025c548006"
+    },
+    "uv.lock": {
+      "size": 321835,
+      "sha256": "3416ac91d8cdface19124eedc5b7d9adac98d0e4a626d9933a4ad31d82e8bc77"
+    },
+    "validate_head.py": {
+      "size": 2252,
+      "sha256": "292144fdf0e4502d24c123e6ee5c6711e6702368435aff9668f88654aa7e6ce7"
+    }
+  },
+  "total_bytes": 333592207
+}

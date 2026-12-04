@@ -35,6 +35,12 @@ def bootstrap(values: np.ndarray) -> tuple[float, float, float]:
     return float(values.mean()),float(low),float(high)
 
 
+def confidence_select(samples: pd.DataFrame) -> pd.DataFrame:
+    """Choose one sample per protein/arm using confidence, never native accuracy."""
+    return samples.sort_values(["stem","arm","ranking_score","sample_idx"],
+        ascending=[True,True,False,True]).groupby(["stem","arm"],sort=False).head(1)
+
+
 def subsets(targets: pd.DataFrame) -> dict[str, set[str]]:
     """Reuse frozen natural, eval-set, viral, and Neff<10 cohort definitions."""
     summary = pd.read_csv(DATA / "figure5_baseline_summary.csv")
@@ -103,8 +109,10 @@ def plot_comparison(summary: pd.DataFrame, cohort: str, filename: str) -> None:
     ax.set_title(f"{title}\nESM contact heads with the same Helico reconstruction",loc="left",fontsize=15,pad=18)
     fig.supxlabel("Contact-conditioned arms: exactly floor(L/2) contacts · 95% protein-bootstrap intervals",fontsize=9)
     for extension in ("png","pdf","svg"):
-        save_plot_with_meta(fig,ROOT/"plots"/f"{filename}.{extension}",dpi=200,
+        path = save_plot_with_meta(fig,ROOT/"plots"/f"{filename}.{extension}",dpi=200,
             caption=f"{title}. New ESM arms use Figure 5's Helico checkpoint, six recycles, seed42, and confidence selection among three samples; all other methods reuse archived predictions.")
+        if extension == "svg":
+            path.write_text("\n".join(line.rstrip() for line in path.read_text().splitlines()) + "\n")
     plt.close(fig)
 
 
@@ -123,7 +131,7 @@ def main() -> None:
     requested=targets.set_index("stem").L_exp245//2
     if not np.array_equal(samples.n_contacts.to_numpy(),samples.stem.map(requested).to_numpy()):
         raise ValueError("Incorrect L/2 contact budget")
-    selected=samples.sort_values(["stem","arm","ranking_score","sample_idx"],ascending=[True,True,False,True]).groupby(["stem","arm"],sort=False).head(1)
+    selected=confidence_select(samples)
     selected.to_csv(DATA/"helico_selected.csv",index=False)
     new=selected.melt(id_vars=["stem","arm"],value_vars=metrics,var_name="metric",value_name="value").rename(columns={"arm":"method"})
     baseline=pd.read_csv(DATA/"figure5_baseline_per_protein.csv")

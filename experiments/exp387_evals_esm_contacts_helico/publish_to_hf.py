@@ -21,17 +21,15 @@ def main() -> None:
     if manifest["n_targets"] != 305 or manifest["n_samples"] != 1830:
         raise ValueError("Refusing to publish an incomplete comparison")
     training = json.loads((ROOT / "data/training_result.json").read_text())
-    checkpoint = Path(training["checkpoint"])
+    checkpoint = ROOT / training["checkpoint"]
     checkpoint_uri = f"hf://buckets/open-athena/MarinFold/checkpoints/{training['wandb_run_name']}/step-{training['best_step']}"
     destination = ROOT / "scratch/publication"
     destination.mkdir(parents=True, exist_ok=True)
     for name in ("data", "plots"):
         shutil.copytree(ROOT/name, destination/name, dirs_exist_ok=True)
     shutil.copyfile(ROOT/"README.md", destination/"README.md")
-    source = destination / "source"
-    source.mkdir(exist_ok=True)
-    for path in [*ROOT.glob("*.py"), ROOT/"pyproject.toml", ROOT/"uv.lock"]:
-        shutil.copyfile(path, source/path.name)
+    for path in [*ROOT.glob("*.py"), ROOT/"pyproject.toml", ROOT/"uv.lock", ROOT/"summary_narrative.md"]:
+        shutil.copyfile(path, destination/path.name)
     for name in ("inputs", "train_structures", "predictions", "helico_results"):
         with tarfile.open(destination/f"{name}.tar.gz", "w:gz") as archive:
             archive.add(ROOT/"scratch"/name, arcname=name)
@@ -44,7 +42,7 @@ def main() -> None:
         artifacts[str(path.relative_to(destination))] = {"size": path.stat().st_size,"sha256": checksum}
     publication = {"prefix": PREFIX, "checkpoint": checkpoint_uri, "artifacts": artifacts,
                        "total_bytes": sum(x["size"] for x in artifacts.values())}
-    for path in (ROOT/"data/publication_manifest.json",destination/"publication_manifest.json"):
+    for path in (ROOT/"data/publication_manifest.json",destination/"publication_manifest.json",destination/"data/publication_manifest.json"):
         path.write_text(json.dumps(publication,indent=2)+"\n")
     print(json.dumps({k:v for k,v in publication.items() if k!="artifacts"},indent=2))
     if args.upload:

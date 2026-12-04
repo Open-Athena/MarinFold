@@ -3,12 +3,18 @@
   "helico_source_sha": "b10385d736673c81b10e70d1099962af6f2573c0",
   "checkpoint": "/ckpts/contacts-msafree-01/contacts-msafree-01-step-6000.pt",
   "checkpoint_sha256": "779d540e5bb45cd26bb970188da2f1937ed3079942923a1356c29d06f20fe644",
-  "n_targets": 1,
-  "n_samples": 6,
+  "n_targets": 305,
+  "n_samples": 1830,
   "seed_per_map": 42,
   "recycles": 6,
   "samples_per_map": 3,
   "selection": "highest ranking_score",
   "rankings_sha256": "3211b0620220c239465fbc2f2f391d80809eb594418592d65ddfbd596f6f1077",
-  "msa": false
+  "msa": false,
+  "modal_app_url": "https://modal.com/apps/open-athena/main/ap-zPsmRgGWcbNdRFAtTmuljx",
+  "validation": {
+    "finite_saved_structures": 1830,
+    "verified_contact_maps": 610,
+    "check": "Symmetric maps, exactly floor(L_full/2) positive contacts, no negative conditioning, matching SHA-256"
+  }
 }

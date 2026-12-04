@@ -94,7 +94,7 @@ def main() -> None:
     torch.cuda.synchronize()
     result = {"wandb_url": run.url, "wandb_run_name": run.name, "best_step": best_step,
                   "validation_bce": best, "elapsed_seconds": time.monotonic() - started,
-                  "checkpoint": str(folder / f"step-{best_step}"), "train_pairs": len(y), "validation_pairs": len(vy)}
+                  "checkpoint": str((folder / f"step-{best_step}").relative_to(ROOT)), "train_pairs": len(y), "validation_pairs": len(vy)}
     pd.DataFrame(logs).to_csv(ROOT / "data/training_curve.csv", index=False)
     (ROOT / "data/training_result.json").write_text(json.dumps(result, indent=2) + "\n")
     run.summary.update(result)

@@ -29,12 +29,28 @@ Frozen ESM2-650M logistic head fitted to native ConFind contacts
 
 ## Detailed plan
 
-_(Why we ran this, what we expect to see, unusual parameters.)_
+Fit a new 661-parameter logistic contact head on a frozen ESM2-650M backbone.
+Use native-amino-acid ConFind degree >0.001 labels from 256 curated PDB proteins
+and select the checkpoint on 64 separate validation proteins. Exclude FoldBench
+entries, shared RCSB 40% sequence clusters, and additional MMseqs homologs.
+Then compare released and refitted heads through the same Helico checkpoint on
+the blog's 305 natural proteins, always providing exactly floor(L/2) contacts.
 
 ## Changes from previous runs
 
-_(Bullet list of differences from the last run of this kind.)_
+This is the first ESM attention-head refit in this experiment. Backbone weights
+are unchanged; only a fresh linear readout and its training-only normalization
+statistics differ from the released head.
 
 ## Notes
 
-_(Anything else worth remembering — preemptions, midway tweaks, etc.)_
+Completed 2,000 AdamW steps; independent validation BCE selects step 200
+(0.0369274). The optimization loop takes 2.21 seconds on the local RTX A5000;
+cached feature extraction over the 320 proteins totals 13.94 seconds of GPU
+inference, excluding model loading and serialization. No FoldBench metric selects
+the head. Source was developed from the recorded base SHA and first committed
+as `885bf25be172b98ee260ae662e907fdab1b09ffd`.
+
+Selected head and tokenizer:
+`hf://buckets/open-athena/MarinFold/checkpoints/exp387-esm2-650m-confind-head-seed387/step-200/`.
+The experiment README and `data/training_result.json` hold the full results.

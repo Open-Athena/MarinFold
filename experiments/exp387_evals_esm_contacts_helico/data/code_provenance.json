@@ -1,0 +1,25 @@
+{
+  "experiment_branch": "exp387/esm-contact-helico",
+  "initial_implementation_commit": "885bf25be172b98ee260ae662e907fdab1b09ffd",
+  "files_sha256": {
+    "analyze.py": "5d0de22b71cd83ab1eda9ea6641571a29727d1fe7f744bc57f6836ceb6b1214a",
+    "build_summary.py": "69a4eec0aa977f5cf576138aab42e49fbe9fcb2634031af91871c9a52f8eea4f",
+    "esm_head.py": "84b6ff1f9aee11870e4a8c40f8ce52fe32f5d10de149cea77866d980052bb54d",
+    "extract_training.py": "3713dad6298cc08013eac64463ec72d71ba55e9032fc3b77bf6c4fdf2d5b8ef0",
+    "predict_contacts.py": "c42fab5e7d0fa52195968cf30e324597ed07cfb0d4d6d7c894d28b43ab9bce76",
+    "prepare.py": "4c7376bbc8353f04b97af9f93016f6c0fd4dcd6af15365f6fec95f01375faa9c",
+    "publish_to_hf.py": "cdd13e3dc29a466bbf69c224d217113b6e970ddfa7631f1a605280deb2034410",
+    "pyproject.toml": "cbea6dd4bbe752b6d6042d157bcca459657490b34d38eaba265defc275c26120",
+    "run_helico.py": "c69f62b2f99d21d697e34ad43c15f10ac263089e24e5ad9c2f6d52d7c30e9a72",
+    "test_protocol.py": "5dbdf74c318344d1db1262bac451245d917800f8ae97eae51348cce5188775c9",
+    "train_head.py": "03f0742ccfe6f7148ea2c9f699dfaf3eb340479630eeee2c32c67bb28ba29628",
+    "uv.lock": "3416ac91d8cdface19124eedc5b7d9adac98d0e4a626d9933a4ad31d82e8bc77",
+    "validate_head.py": "292144fdf0e4502d24c123e6ee5c6711e6702368435aff9668f88654aa7e6ce7"
+  },
+  "esmc_inspected_commit": "43b4548b86762edfa747b07d5f440aad3c33acee",
+  "esm2_primary_source": "https://github.com/facebookresearch/esm",
+  "released_head_parity_max_abs_error": 3.8743019104003906e-07,
+  "parity_sequence": "MKTAYIAKQRQISFVKSHFSRQLEERLGLIEVQANLDFKDNVDAWAKL",
+  "exact_threshold_ties_in_eval": 0,
+  "snapshot_description": "Final reproduction code; later changes to caching and artifact paths do not change the model or inference recipe."
+}

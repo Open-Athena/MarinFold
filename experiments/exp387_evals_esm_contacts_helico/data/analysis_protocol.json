@@ -1,0 +1,17 @@
+{
+  "n_targets": 305,
+  "n_structures": 1830,
+  "selection": "Highest Helico ranking_score; tie break by sample index",
+  "intervals": "10000 paired protein bootstrap draws, seed387",
+  "cohort_sizes": {
+    "all": 305,
+    "Neff<10": 14,
+    "eval-val": 95,
+    "eval-test": 210,
+    "viral": 19,
+    "nonviral": 286,
+    "raw_MSA<10": 5
+  },
+  "strict_confind_threshold": 0.001,
+  "head_selected_on": "64 independent PDB proteins; no FoldBench selection"
+}

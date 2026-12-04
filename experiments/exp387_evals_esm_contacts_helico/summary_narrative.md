@@ -12,9 +12,30 @@ Native-amino-acid ConFind degree strictly >0.001; separation at least six.
 FoldBench entries, 40% sequence clusters and additional MMseqs homologs excluded.
 Independent validation selects step 200; FoldBench does not select the head.
 
-## Contact prediction is complete
+## Refitting does not clearly improve folding
+
+Released ESM-2 head: GDT-TS 0.4888, lDDT 0.6356.
+New ConFind head: GDT-TS 0.4924, lDDT 0.6344.
+Archived MarinFold -> Helico: GDT-TS 0.4783, lDDT 0.6225.
+
+Refitted minus released GDT-TS: +0.0037, 95% interval [-0.0109, +0.0186].
+All 305 proteins and 1,830 structures completed. Exactly L/2 contacts per map;
+same Helico checkpoint, six recycles, three samples, confidence selection.
+
+## Contact ranking is essentially unchanged
 
 Released precision at L/2: 0.4748. Refitted precision: 0.4744.
 Paired change: -0.0005; 95% interval [-0.0056, +0.0046].
-No detectable contact-precision gain from this small linear refit.
-Helico structure evaluation is in progress.
+Independent validation BCE improves (0.0523 -> 0.0369), but average precision
+does not (0.3357 -> 0.3252). Better probability loss did not improve ranking.
+
+## Low-depth subset remains difficult
+
+14 natural proteins with Neff <10, using the original Figure 5 membership.
+Released / new / MarinFold GDT-TS: 0.2203 / 0.2465 / 0.2846.
+Refitted minus released: +0.0261, 95% interval [-0.0560, +0.1131].
+This small subset does not establish a refitting gain.
+
+Both new lines are available in standalone Figure 5 comparisons.
+The blog is unchanged. Inputs, all predictions, timings, and the trained head
+are published under open-athena/MarinFold in the HF bucket.

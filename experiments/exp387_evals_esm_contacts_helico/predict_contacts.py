@@ -1,5 +1,6 @@
 """Predict exactly L/2 contacts with released and refitted ESM-2 heads."""
 
+import argparse
 import json
 import time
 from pathlib import Path
@@ -15,8 +16,12 @@ ROOT = Path(__file__).resolve().parent
 
 def main() -> None:
     """Apply two frozen heads to all 305 proteins, retaining coordinates and timings."""
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--checkpoint", type=Path, help="Downloaded head directory; defaults to the recorded training output")
+    args = parser.parse_args()
     training = json.loads((ROOT / "data/training_result.json").read_text())
-    saved = np.load(Path(training["checkpoint"]) / "head.npz")
+    checkpoint = args.checkpoint or ROOT / training["checkpoint"]
+    saved = np.load(checkpoint / "head.npz")
     # Fold normalization into the linear coefficients, exactly, to avoid
     # materializing a second full attention-feature tensor during evaluation.
     weight = torch.tensor(saved["weight"] / saved["scale"], device="cuda")

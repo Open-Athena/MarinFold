@@ -1,10 +1,12 @@
 """Exercise contact-coordinate invariants that could silently change the comparison."""
 
 import numpy as np
+import pandas as pd
 import pytest
 import torch
 from esm.modules import ContactPredictionHead, apc, symmetrize
 
+from analyze import confidence_select, summarize
 from esm_head import eligible_pairs, top_pairs
 from prepare import residue_map
 
@@ -46,3 +48,20 @@ def test_top_pairs_fail_loudly() -> None:
         top_pairs(matrix, dict(enumerate(range(8))), 1)
     with pytest.raises(ValueError, match="Insufficient"):
         top_pairs(np.zeros((5,5)), dict(enumerate(range(5))), 2)
+
+
+def test_sample_selection_does_not_use_native_accuracy() -> None:
+    samples=pd.DataFrame([
+        {"stem":"target", "arm":"released", "sample_idx":0, "ranking_score":.1, "gdt_ts":.99},
+        {"stem":"target", "arm":"released", "sample_idx":1, "ranking_score":.9, "gdt_ts":.30},
+        {"stem":"target", "arm":"released", "sample_idx":2, "ranking_score":.9, "gdt_ts":.80},
+    ])
+    selected=confidence_select(samples)
+    assert selected.sample_idx.tolist()==[1]
+    assert selected.gdt_ts.tolist()==[.30]
+
+
+def test_incomplete_paired_cohort_is_rejected() -> None:
+    scores=pd.DataFrame([{"stem":"target1", "method":"released", "metric":"gdt_ts", "value":.7}])
+    with pytest.raises(ValueError,match="Incomplete paired cohort"):
+        summarize(scores,{"all":{"target1","target2"}})

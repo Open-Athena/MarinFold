@@ -235,7 +235,7 @@ def run(limit: int = 0) -> None:
     for filename, rows in (("helico_samples.csv",samples),("helico_timings.csv",timings)):
         path = output / filename if limit else ROOT / "data" / filename
         with path.open("w") as stream:
-            writer = csv.DictWriter(stream, fieldnames=list(rows[0]))
+            writer = csv.DictWriter(stream, fieldnames=list(rows[0]), lineterminator="\n")
             writer.writeheader()
             writer.writerows(rows)
     manifest = {"tag": TAG, "helico_source_sha": HELICO_SHA, "checkpoint": CHECKPOINT,
