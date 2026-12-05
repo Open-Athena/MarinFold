@@ -16,8 +16,8 @@ All 2,448 precision values from 204 archived baseline sessions reproduce exactly
 
 ## Current state
 
-As of 2026-12-05 16:40 EST: 33/60 attempts have ended and 60/60 have started. All planned attempts have now been dispatched; client concurrency is at most 28 on the existing server.
+As of 2026-12-05 17:14 EST: 50/60 attempts have ended and all 60 have started. No further model calls beyond the fixed attempts are being scheduled.
 
-All outputs are preserved. Recursive output collection records all file copies and prefers the explicit requested path. Empty predictions score zero. No inference is repeated. Separate completed-session and saved-contact analyses will distinguish completion failures from the quality of available predictions.
+All outputs are preserved. Recursive output collection records all file copies and prefers the explicit requested path. Empty predictions score zero. No inference is repeated. Three analyses are fixed before accuracy scoring: normal completion required (/60 attempts), saved files with missing predictions scored zero (/60), and source-style averaging of available files within each protein. Coverage will accompany the conditional average.
 
 No contact scores have been inspected. Final analysis waits for all 60 attempts and will report both native-only and full ConFind P@L/5 and P@L/2, with paired protein-bootstrap intervals.

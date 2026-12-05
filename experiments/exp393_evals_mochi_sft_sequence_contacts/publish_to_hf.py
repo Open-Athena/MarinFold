@@ -26,7 +26,9 @@ def main() -> None:
     files = [p for path in paths for p in sorted(path.rglob("*"))
              if p.is_file() and ".cache" not in p.parts and not p.is_symlink()]
     files += sorted((ROOT / "data").glob("truth_*.jsonl"))
-    files += [ROOT / "data/protocol.json", ROOT / "data/source_manifest.json", ROOT / "data/server_metadata.json"]
+    files += sorted((ROOT / "data").glob("*.csv"))
+    files += sorted(p for p in (ROOT / "data").glob("*.json") if p.name != "publication_manifest.json")
+    files += [ROOT / "prompts/var_core.txt"]
     manifest = [{"path": str(path.relative_to(ROOT)), "sha256": sha256(path.read_bytes()),
                  "bytes": path.stat().st_size} for path in files]
     with tarfile.open(archive, "w:gz") as handle:

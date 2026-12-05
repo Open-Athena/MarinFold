@@ -150,6 +150,8 @@ The run recorded {int(timings.completion_tokens.sum()):,} generated tokens acros
 
 ## Reproduction
 
+The committed CSVs are sufficient to regenerate every figure with `uv run python plot.py`; `uv run python build_summary.py` rebuilds the PDF from those figures and the committed narrative. Neither command needs the raw archive or a model server.
+
 Use the experiment's committed `uv.lock`. The public archive unpacks relative to this experiment directory; its SHA256 and anonymous-download verification are in the publication manifest. With it unpacked, `uv run python harvest_outputs.py` collects the generated files without changing any raw outcome, `uv run python audit.py` checks the complete inference record, `uv run python score.py` verifies all archived baselines and scores Mochi, `uv run python plot.py` rebuilds the PNGs, `uv run python write_report.py` regenerates this prose, and `uv run python build_summary.py` rebuilds the PDF from saved plots and narrative. These commands make no model requests.
 
 Alternatively, `prepare.py` rebuilds the frozen inputs using git revision `{SOURCE_SHA}` (fetch PR #392 if needed). Baseline contacts come from `sokrypton/marinfold-llm-agent-contacts@96d028eef7a242973471fdf2a2db5497b7ff9f4c`. `run_sessions.py` is the explicit inference entry point; it requires an endpoint file, refuses to overwrite sessions and records its own source digest. `publish_to_hf.py --upload` rebuilds and publishes the public archive and verifies an anonymous download.
