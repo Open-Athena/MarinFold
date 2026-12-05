@@ -85,7 +85,7 @@ def main() -> None:
             ax.set_title(f"{truth.capitalize()} · P@L/{'5' if cut == 'L5' else '2'}", loc="left")
             ax.set_xlabel("Mochi − reference (percentage points)")
             ax.grid(axis="x", alpha=0.15)
-            ax.legend(fontsize=9, loc="lower left")
+            ax.legend(fontsize=9, loc="upper left")
     fig.suptitle("Paired differences on the same 20 proteins\n95% protein-bootstrap intervals", fontsize=16)
     finish(fig, "paired_differences", "Each bootstrap sample uses the same protein indices for both predictors. "
            "Negative values favor the archived reference; intervals do not measure repeat-session uncertainty.")
