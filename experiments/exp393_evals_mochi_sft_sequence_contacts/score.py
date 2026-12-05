@@ -147,7 +147,11 @@ def main() -> None:
             timing["timing_definition"] = "sum(server TTFT + generation - queue), completed responses only"
             timing.update({key: server_metadata[key] for key in
                            ("gpu_name", "gpu_total_memory_gb", "gpu_compute_capability", "torch_version")})
-            timing["server_hostname"] = server_metadata["hostname"]
+            timing["client_hostname"] = outcome["hostname"]
+            timing["client_platform"] = outcome["platform"]
+            timing["hostname"] = server_metadata["hostname"]
+            timing["platform"] = server_metadata["platform"]
+            timing["worker_metadata_scope"] = "observed serving gang head task; inference uses distributed expert parallelism"
             timings.append(timing)
             pairs = read_contacts(directory / "contacts.txt") if outcome["contacts_present"] else []
             valid = {(i, j) for i, j in pairs if 1 <= i < j <= row["L"] and j - i >= 6}

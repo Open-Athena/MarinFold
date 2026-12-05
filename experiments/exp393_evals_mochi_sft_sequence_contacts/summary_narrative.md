@@ -16,6 +16,8 @@ All 2,448 precision values from 204 archived baseline sessions reproduce exactly
 
 ## Current state
 
-The 60 Mochi sessions are running with fixed prompts, model, temperature and budgets. Each attempt saves its raw token requests, responses, tool transcript, generated files and timings.
+As of 2026-12-05 16:23 EST: 21/60 attempts have ended and 37/60 have started. Up to sixteen sessions run concurrently on the existing server.
 
-Results will average sessions within each protein and then average the 20 proteins equally. Paired bootstrap intervals resample proteins. No target, prompt or checkpoint selection uses the test scores.
+All outputs are preserved. Directory-placement recovery matches the source harness without rerunning inference. Separate completed-session and saved-contact analyses will distinguish completion failures from the quality of available predictions.
+
+No contact scores have been inspected. Final analysis waits for all 60 attempts and will report both native-only and full ConFind P@L/5 and P@L/2, with paired protein-bootstrap intervals.

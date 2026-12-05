@@ -73,6 +73,8 @@ def main() -> None:
             if outcome["status"] == "completed":
                 assert outcome["finish_reason"] == "stop"
                 assert (directory / "contacts.txt").is_file()
+            if len(outcomes) % 10 == 0:
+                print(f"Audited {len(outcomes)}/60 sessions ({requests} requests)", flush=True)
     report = {"sessions": len(outcomes), "targets": len(targets), "status_counts": dict(Counter(x["status"] for x in outcomes)),
               "requests": requests, "responses": responses, "tool_calls": tool_calls,
               "prompt_checks": "All 60 task prompts match exp389 exactly after its original substitutions.",
