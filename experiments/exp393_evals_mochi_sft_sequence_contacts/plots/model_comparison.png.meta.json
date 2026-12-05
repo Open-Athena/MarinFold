@@ -1,0 +1,5 @@
+{
+  "script": "plot.py",
+  "args": [],
+  "caption": "All 20 proteins equally weighted. Mochi /60 rows retain three attempts per protein with failures zero; available files averages only saved nonempty predictions within each protein (zero for any uncovered protein). Other LLMs and MarinFold are frozen exp389 results. Intervals resample proteins, not sessions; compute and agent harnesses differ."
+}

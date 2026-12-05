@@ -1,0 +1,58 @@
+{
+  "source_repository": "Open-Athena/MarinFold",
+  "source_revision": "017a83f68cd940af5cd521e41d61f7977c68b034",
+  "source_pr": 392,
+  "baseline_prediction_dataset": "sokrypton/marinfold-llm-agent-contacts",
+  "baseline_prediction_revision": "96d028eef7a242973471fdf2a2db5497b7ff9f4c",
+  "targets": 20,
+  "files": [
+    {
+      "source": "experiments/exp389_evals_llm_agent_sequence_contacts/prompts/var_core.txt",
+      "source_sha256": "7138b02cf08d3c75017d04e97dee2dbe3abb3f4a6b9cf1ff5c7a62bc4d3dd33a",
+      "output": "prompts/var_core.txt",
+      "output_sha256": "7138b02cf08d3c75017d04e97dee2dbe3abb3f4a6b9cf1ff5c7a62bc4d3dd33a"
+    },
+    {
+      "source": "experiments/exp389_evals_llm_agent_sequence_contacts/data/targets.csv",
+      "source_sha256": "bafed1e9b4d759b57409af2524e85f579124a8700a83ac4adb39151ba1e07358",
+      "output": "data/targets.csv",
+      "output_sha256": "7d4de4582606f418bd7549a957df91d3f0895972bda2d3003da3aa4d8cdf4196"
+    },
+    {
+      "source": "experiments/exp389_evals_llm_agent_sequence_contacts/data/sessions.csv",
+      "source_sha256": "67c40fc94f27dce889eb89258f431b6f6b12e17145561eafe04e693817e7ad46",
+      "output": "data/baseline_sessions.csv",
+      "output_sha256": "d84587f630251b23382800d5fbeba2958a20b5d618da98ce11010feb06b251f7"
+    },
+    {
+      "source": "experiments/exp389_evals_llm_agent_sequence_contacts/data/per_protein.csv",
+      "source_sha256": "99927cae8ec130bab923b34d4326a93c7706086ba7d8c0a9f414b276e4c9c8c1",
+      "output": "data/baseline_per_protein.csv",
+      "output_sha256": "9459b4c846b1d8f4e136774d98317111cd23b98c3d208a3022519df731ae9dcd"
+    },
+    {
+      "source": "experiments/exp389_evals_llm_agent_sequence_contacts/data/marinfold_reference.csv",
+      "source_sha256": "0109806dc7e807362c3d56423a05e3a59d9332ddc38996c0eb666ba734987ff1",
+      "output": "data/marinfold_reference.csv",
+      "output_sha256": "0109806dc7e807362c3d56423a05e3a59d9332ddc38996c0eb666ba734987ff1"
+    },
+    {
+      "source": "experiments/exp391_evals_llm_agent_contact_prompt_variants/data/per_protein.csv",
+      "source_sha256": "c75b701fbb0aa8f4afcaf1947b4f603713965fc83a613788572bd375f8fee81b",
+      "output": "data/prompt_variant_per_protein.csv",
+      "output_sha256": "4700af5c7a3da4d9716d8455e2c61cac02b62d7053dedd736679bc64e8e3b36d"
+    },
+    {
+      "source": "experiments/exp389_evals_llm_agent_sequence_contacts/data/truth_confind_full.jsonl",
+      "source_sha256": "af54810ed51485b1d62070f383aa8954201bb429026b091dd4a27f788c1ed857",
+      "output": "data/truth_full.jsonl",
+      "output_sha256": "24d5fd8c10b1c2b4810deda9a86f24b0e1cf27c4f3732f425e61596c9979f0bc"
+    },
+    {
+      "source": "experiments/exp245_evals_foldbench_held_out_monomers/data/gt_universe_foldbench_monomers.jsonl",
+      "source_sha256": "34df1af9cb7c27e6b55308aeb35058c6d887361c9f8cfd945d7aa040df7a5790",
+      "output": "data/truth_native.jsonl",
+      "output_sha256": "9b48532cd80bb5e4381cfb0b83102fefbbde0edeb0fb33d9b2045d7e7ac90c59"
+    }
+  ]
+}

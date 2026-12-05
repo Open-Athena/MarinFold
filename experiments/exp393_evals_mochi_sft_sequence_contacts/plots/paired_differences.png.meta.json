@@ -1,0 +1,5 @@
+{
+  "script": "plot.py",
+  "args": [],
+  "caption": "Each bootstrap sample uses the same protein indices for both predictors. Negative values favor the archived reference; intervals do not measure repeat-session uncertainty."
+}

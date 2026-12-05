@@ -1,0 +1,24 @@
+{
+  "sessions": 60,
+  "targets": 20,
+  "status_counts": {
+    "completed": 42,
+    "invalid_tool_call": 5,
+    "empty_contacts": 1,
+    "turn_budget": 7,
+    "http_error": 4,
+    "truncated": 1
+  },
+  "requests": 1939,
+  "responses": 1935,
+  "tool_calls": 1886,
+  "prompt_checks": "All 60 saved user messages match exp389 exactly after its original substitutions; the pinned native template removes only the single final newline when serializing.",
+  "tokenization_checks": "All requests reproduce from pinned template/tokenizer with exactly one BOS.",
+  "sampling_checks": "All requests match the frozen generation parameters and per-session token budgets.",
+  "checkpoint_checks": "All sessions advertise the same expected step-400407 export.",
+  "source_checks": "All selected inputs match their frozen source-manifest hashes.",
+  "timing_checks": "Every response includes nonnegative server timing and queue metrics.",
+  "target_accession_mentions_in_tool_outputs": [],
+  "run_quality_retries": 0,
+  "baseline_model_requests": 0
+}
