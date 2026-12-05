@@ -1,0 +1,12 @@
+[project]
+name = "exp389-llm-agent-contacts"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy",
+    "scikit-learn",
+    "matplotlib",
+    "gemmi>=0.7",
+    "pyconfind==0.6.0",
+    "huggingface_hub>=0.25",
+]
