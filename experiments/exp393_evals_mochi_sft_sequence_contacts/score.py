@@ -1,0 +1,165 @@
+"""Reproduce exp389 scoring, audit frozen baselines, and score Mochi without inference."""
+
+import argparse
+import json
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+from prepare import ROOT
+
+METRICS = [f"{truth}_{span}_{cut}" for truth in ("native", "full")
+           for span in ("all", "long") for cut in ("L5", "L2", "L")]
+
+
+def read_contacts(path: Path) -> list[tuple[int, int]]:
+    """Use exp389's parser, retaining duplicates and order until matrix construction."""
+    pairs = []
+    for line in path.read_text().splitlines():
+        fields = line.split()
+        if len(fields) >= 2 and fields[0].isdigit() and fields[1].isdigit():
+            pairs.append(tuple(sorted((int(fields[0]), int(fields[1])))))
+    return pairs
+
+
+def score_pairs(pairs: list[tuple[int, int]], record: dict, listed_only: bool = False) -> dict:
+    """Rank resolved candidate pairs exactly as exp389/exp89, with stable zero ties.
+
+    The primary score pads a short list with zero-score candidates, reproducing
+    Sergey's scorer. The optional diagnostic counts unlisted selected pairs as
+    wrong while retaining the same full-length denominator.
+    """
+    length = record["L"]
+    truth = {(int(i), int(j)) for i, j, degree in record["contacts"]
+             if degree >= 0.001 and j - i >= 6 and 0 <= i < j < length}
+    ranks = {}
+    for rank, (i, j) in enumerate(pairs):
+        i, j = sorted((i - 1, j - 1))
+        if 0 <= i < j < length and (i, j) not in ranks:
+            ranks[i, j] = len(pairs) - rank
+    resolved = np.array(record["resolved"], dtype=int)
+    a, b = np.triu_indices(len(resolved), k=1)
+    pi, pj = resolved[a], resolved[b]
+    scores = np.array([ranks.get((i, j), 0) for i, j in zip(pi, pj, strict=True)])
+    labels = np.array([(i, j) in truth for i, j in zip(pi, pj, strict=True)])
+    if listed_only:
+        labels &= scores > 0
+    out = {}
+    for span, separation in (("all", 6), ("long", 24)):
+        selected = pj - pi >= separation
+        order = np.argsort(-scores[selected], kind="mergesort")
+        ranked = labels[selected][order]
+        for cut, budget in (("L5", max(1, length // 5)), ("L2", max(1, length // 2)), ("L", length)):
+            n = min(budget, len(ranked))
+            out[f"{span}_{cut}"] = float(ranked[:n].sum() / n) if n else float("nan")
+    return out
+
+
+def load_truth() -> dict:
+    """Load the two frozen 20-protein label files."""
+    return {mode: {rec["stem"]: rec for rec in map(json.loads, (ROOT / f"data/truth_{mode}.jsonl").read_text().splitlines())}
+            for mode in ("native", "full")}
+
+
+def audit_baselines(truth: dict, directory: Path) -> None:
+    """Re-score all archived test sessions and require published four-digit equality."""
+    sessions = pd.read_csv(ROOT / "data/baseline_sessions.csv")
+    errors = []
+    n = 0
+    for row in sessions.to_dict("records"):
+        if row["status"] != "ok":
+            raise ValueError("Unexpected failed archived test session")
+        path = directory / "exp389_predictions" / "var_core" / row["model"] / "test" / f"{row['target']}_run{row['run']}" / "contacts.txt"
+        pairs = read_contacts(path)
+        for mode in ("native", "full"):
+            metrics = score_pairs(pairs, truth[mode][row["target"]])
+            for key, value in metrics.items():
+                errors.append(abs(round(value, 4) - row[f"{mode}_{key}"]))
+                n += 1
+    report = {"sessions": len(sessions), "precision_values_checked": n,
+              "max_abs_error_after_published_rounding": max(errors),
+              "all_match": bool(max(errors) < 1e-12)}
+    (ROOT / "data/baseline_validation.json").write_text(json.dumps(report, indent=2) + "\n")
+    if not report["all_match"]:
+        raise ValueError(f"Baseline score mismatch: {report}")
+    print(report)
+
+
+def bootstrap(values: np.ndarray, draws: np.ndarray) -> tuple[float, float]:
+    """Return a protein-level percentile interval using shared bootstrap draws."""
+    lo, hi = np.quantile(values[draws].mean(axis=1), [0.025, 0.975])
+    return float(lo), float(hi)
+
+
+def summarize(per_protein: pd.DataFrame) -> None:
+    """Report equal-protein means and paired differences, never pooled sessions."""
+    targets = sorted(pd.read_csv(ROOT / "data/targets.csv").target)
+    draws = np.random.default_rng(393).integers(0, 20, size=(20000, 20))
+    summaries, paired = [], []
+    mochi = per_protein[per_protein.model == "mochi-sft"].set_index("target").loc[targets]
+    for model, group in per_protein.groupby("model", sort=False):
+        if sorted(group.target) != targets:
+            raise ValueError(f"Incomplete model: {model}")
+        group = group.set_index("target").loc[targets]
+        for metric in METRICS:
+            values = group[metric].to_numpy(dtype=float)
+            low, high = bootstrap(values, draws)
+            summaries.append({"model": model, "metric": metric, "proteins": 20,
+                              "mean": values.mean(), "ci_low": low, "ci_high": high})
+            if model != "mochi-sft":
+                difference = mochi[metric].to_numpy(dtype=float) - values
+                low, high = bootstrap(difference, draws)
+                paired.append({"reference": model, "metric": metric, "mochi_minus_reference": difference.mean(),
+                               "ci_low": low, "ci_high": high, "wins": int((difference > 1e-8).sum()),
+                               "ties": int((abs(difference) <= 1e-8).sum()), "proteins": 20})
+    pd.DataFrame(summaries).to_csv(ROOT / "data/summary.csv", index=False)
+    pd.DataFrame(paired).to_csv(ROOT / "data/paired_differences.csv", index=False)
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--baseline-dir", type=Path, default=ROOT / "artifacts/baselines")
+    parser.add_argument("--mochi-dir", type=Path, default=ROOT / "artifacts/mochi")
+    parser.add_argument("--audit-only", action="store_true")
+    args = parser.parse_args()
+    truth = load_truth()
+    audit_baselines(truth, args.baseline_dir)
+    if args.audit_only:
+        return
+    targets = pd.read_csv(ROOT / "data/targets.csv")
+    scores, timings = [], []
+    for row in targets.to_dict("records"):
+        for run in range(3):
+            directory = args.mochi_dir / f"{row['target']}_run{run}"
+            outcome = json.loads((directory / "outcome.json").read_text())
+            timings.append(outcome)
+            pairs = read_contacts(directory / "contacts.txt") if outcome["contacts_present"] else []
+            valid = {(i, j) for i, j in pairs if 1 <= i < j <= row["L"] and j - i >= 6}
+            score = {"model": "mochi-sft", "target": row["target"], "run": run,
+                     "status": outcome["status"], "L": row["L"], "requested_pairs": round(1.9 * row["L"]),
+                     "parsed_pairs": len(pairs), "unique_valid_pairs": len(valid),
+                     "script_present": outcome["script_present"]}
+            for mode in ("native", "full"):
+                for key, value in score_pairs(pairs, truth[mode][row["target"]]).items():
+                    score[f"{mode}_{key}"] = value if outcome["status"] == "completed" else 0.0
+                for key, value in score_pairs(pairs, truth[mode][row["target"]], listed_only=True).items():
+                    score[f"listed_{mode}_{key}"] = value if outcome["status"] == "completed" else 0.0
+            scores.append(score)
+    sessions = pd.DataFrame(scores)
+    sessions.to_csv(ROOT / "data/mochi_sessions.csv", index=False)
+    pd.DataFrame(timings).to_csv(ROOT / "data/timings.csv", index=False)
+    mochi = sessions.groupby(["model", "target"], as_index=False)[METRICS].mean()
+    mochi["sessions"] = 3
+    baseline = pd.read_csv(ROOT / "data/baseline_per_protein.csv")
+    reference = pd.read_csv(ROOT / "data/marinfold_reference.csv").rename(columns={"predictor": "model"})
+    reference["sessions"] = 100
+    columns = ["model", "target", "sessions", *METRICS]
+    combined = pd.concat([mochi[columns], baseline[columns], reference[columns]], ignore_index=True)
+    combined.to_csv(ROOT / "data/per_protein.csv", index=False)
+    summarize(combined)
+    print(sessions.groupby("status").size().to_string())
+
+
+if __name__ == "__main__":
+    main()

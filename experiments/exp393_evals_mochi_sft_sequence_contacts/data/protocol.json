@@ -1,0 +1,97 @@
+{
+  "model": "hero-sft-step400407",
+  "export": "hero-sft-fullab-step393k-v2/step-400407/2af3f828aa-cpu-a1",
+  "runs_per_target": 3,
+  "temperature": 1.0,
+  "top_p": 0.95,
+  "top_k": -1,
+  "max_tokens_per_turn": 65536,
+  "max_completion_tokens_per_session": 131072,
+  "max_turns": 64,
+  "request_timeout_seconds": 7200,
+  "tool_timeout_seconds": 120,
+  "thinking": true,
+  "interleaved_thinking": true,
+  "system_prompt": "You are a helpful assistant. Use the available Bash, Read and Write tools to complete the user's task. The working directory is /work. Python 3 and NumPy are installed. Network access is disabled. Relative paths are relative to /work. Finish with a final message when the requested files are ready.",
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "Bash",
+        "description": "Run a shell command in /work. Python is available.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "command": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "command"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "Write",
+        "description": "Write UTF-8 content to a file; create parent directories.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "file_path": {
+              "type": "string"
+            },
+            "content": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "file_path",
+            "content"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "Read",
+        "description": "Read a UTF-8 file in the working directory.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "file_path": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "file_path"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ],
+  "docker_image": "sha256:107f4dfb7dce49f7d658e53c573982c540a178b404f149fcad9fdafb1093364b",
+  "docker_network": "none",
+  "prompt": "var_core",
+  "prompt_sha256": "7138b02cf08d3c75017d04e97dee2dbe3abb3f4a6b9cf1ff5c7a62bc4d3dd33a",
+  "targets_sha256": "7d4de4582606f418bd7549a957df91d3f0895972bda2d3003da3aa4d8cdf4196",
+  "runner_sha256": "9f7a17dcb7175f53d196f3b6d0772fe1b9607251e201377c85189b4ad09bdb98",
+  "tokenizer": "marin-community/marin-tokenizer-tools",
+  "tokenizer_revision": "3f6879acdaf3dae7874b2d48c7d11b9d8c6faf09",
+  "seed_rule": "393000 + 100*target_index + run; turn seed = session seed + turn",
+  "retry_policy": "No automatic retries; retain any failed or incomplete session without quality retries.",
+  "transport": "completions with local pinned chat template and native Hermes parsing",
+  "tokenizer_files": {
+    ".gitattributes": "34448b82c17d60fec9b65b1f093c115ddbaadc04beb1b0140b6bfed2e012a930",
+    "README.md": "398bd66ca6dda25f4fd1c4b4bdd5f364c544859155ad7f5f655f1c8c149166aa",
+    "chat_template.jinja": "6f55d2ce5974bbcc5d1636c564cddddc945465edecc56e3a391486268af4d930",
+    "tokenizer.json": "6a61ca2105a54e9984169b409581f31cc50330d1b47104af13c221b05e462e45",
+    "tokenizer_config.json": "dd3eb712bc4023da31bff868197aec661c79df35b59ee287aad4cfd17cdc9413"
+  }
+}
