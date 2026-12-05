@@ -24,6 +24,7 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--endpoint-file", type=Path, required=True)
     parser.add_argument("--workers", type=int, default=6)
+    parser.add_argument("--record-name", choices=("additional_dispatch", "final_dispatch"), default="additional_dispatch")
     args = parser.parse_args()
     output = ROOT / "artifacts/mochi"
     config = json.loads((output / "protocol.json").read_text())
@@ -40,7 +41,7 @@ def main() -> None:
               "candidate_sessions": [f"{row['target']}_run{run}" for row, _, run in jobs],
               "reason": "Increase throughput on the existing server; no prompt, seed, budget or score change.",
               "outcomes": []}
-    record_path = output / "additional_dispatch.json"
+    record_path = output / f"{args.record_name}.json"
     if record_path.exists():
         raise FileExistsError("Additional dispatcher has already been launched")
     record_path.write_text(json.dumps(record, indent=2) + "\n")
@@ -59,7 +60,7 @@ def main() -> None:
             else:
                 record["outcomes"].append({"session": session, "dispatch_status": "ran", "status": result["status"]})
             record_path.write_text(json.dumps(record, indent=2) + "\n")
-    (ROOT / "data/additional_dispatch.json").write_text(record_path.read_text())
+    (ROOT / f"data/{args.record_name}.json").write_text(record_path.read_text())
 
 
 if __name__ == "__main__":

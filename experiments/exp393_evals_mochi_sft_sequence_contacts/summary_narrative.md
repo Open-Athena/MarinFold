@@ -16,8 +16,8 @@ All 2,448 precision values from 204 archived baseline sessions reproduce exactly
 
 ## Current state
 
-As of 2026-12-05 16:23 EST: 21/60 attempts have ended and 37/60 have started. Up to sixteen sessions run concurrently on the existing server.
+As of 2026-12-05 16:40 EST: 33/60 attempts have ended and 60/60 have started. All planned attempts have now been dispatched; client concurrency is at most 28 on the existing server.
 
-All outputs are preserved. Directory-placement recovery matches the source harness without rerunning inference. Separate completed-session and saved-contact analyses will distinguish completion failures from the quality of available predictions.
+All outputs are preserved. Recursive output collection records all file copies and prefers the explicit requested path. Empty predictions score zero. No inference is repeated. Separate completed-session and saved-contact analyses will distinguish completion failures from the quality of available predictions.
 
 No contact scores have been inspected. Final analysis waits for all 60 attempts and will report both native-only and full ConFind P@L/5 and P@L/2, with paired protein-bootstrap intervals.
