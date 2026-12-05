@@ -9,8 +9,8 @@
   "memory_units": "GiB (nvidia-smi MiB divided by 1024)",
   "hostname": "sbkvxs64",
   "platform": "Linux-6.17.13-155-gdec5393c-coreweave-arm64-aarch64-with-glibc2.41",
-  "torch_version": null,
-  "torch_version_note": "Task-exec Python environment has no torch; serving interpreter version not exposed by API.",
+  "torch_version": "2.14.1+cu132",
+  "torch_version_note": "Read torch/version.py from the package whose libraries are mapped in the running serving processes; no model import or restart.",
   "gpu_capture_timestamp_utc": "2026-12-05T20:21:02Z",
   "system_fingerprint": "vllm-0.0.0.dev20261113+marin.0ac9dcb157ee-dp16-ep-nohash",
   "model_identity": {
@@ -44,5 +44,6 @@
     ]
   },
   "tokenizer_repository": "marin-community/marin-tokenizer-tools",
-  "tokenizer_revision": "3f6879acdaf3dae7874b2d48c7d11b9d8c6faf09"
+  "tokenizer_revision": "3f6879acdaf3dae7874b2d48c7d11b9d8c6faf09",
+  "torch_capture_timestamp_utc": "2026-12-05T21:42:25.804016+00:00"
 }

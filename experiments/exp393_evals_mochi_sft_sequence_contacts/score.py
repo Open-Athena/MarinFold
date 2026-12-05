@@ -175,21 +175,32 @@ def main() -> None:
     saved = saved.rename(columns={f"saved_{m}": m for m in METRICS})
     saved["model"] = "mochi-sft-saved"
     saved["sessions"] = 3
+    nonempty = sessions[sessions.parsed_pairs > 0]
+    available = nonempty.groupby("target")[[f"saved_{m}" for m in METRICS]].mean()
+    available = available.rename(columns={f"saved_{m}": m for m in METRICS})
+    available["sessions"] = nonempty.groupby("target").size()
+    available = available.reindex(targets.target.to_list()).fillna(0).reset_index()
+    available["sessions"] = available.sessions.astype(int)
+    available["model"] = "mochi-sft-available"
     sensitivities = []
     for label, prefix in (("primary_completed_sessions", ""), ("saved_files_including_failed_sessions", "saved_"),
                           ("listed_pairs_only_completed_sessions", "listed_")):
         for metric in METRICS:
             values = sessions.groupby("target")[f"{prefix}{metric}"].mean()
             sensitivities.append({"analysis": label, "metric": metric, "mean": values.mean(), "proteins": 20})
+    for metric in METRICS:
+        sensitivities.append({"analysis": "available_files_per_protein", "metric": metric,
+                              "mean": available[metric].mean(), "proteins": 20})
     pd.DataFrame(sensitivities).to_csv(ROOT / "data/sensitivity.csv", index=False)
     baseline = pd.read_csv(ROOT / "data/baseline_per_protein.csv")
     reference = pd.read_csv(ROOT / "data/marinfold_reference.csv").rename(columns={"predictor": "model"})
     reference["sessions"] = 100
     columns = ["model", "target", "sessions", *METRICS]
-    combined = pd.concat([mochi[columns], saved[columns], baseline[columns], reference[columns]], ignore_index=True)
+    combined = pd.concat([mochi[columns], saved[columns], available[columns], baseline[columns], reference[columns]], ignore_index=True)
     combined.to_csv(ROOT / "data/per_protein.csv", index=False)
     summarize(combined)
     summarize(combined, focal="mochi-sft-saved", suffix="saved_")
+    summarize(combined, focal="mochi-sft-available", suffix="available_")
     print(sessions.groupby("status").size().to_string())
 
 

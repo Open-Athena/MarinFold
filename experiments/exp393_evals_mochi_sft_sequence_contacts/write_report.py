@@ -18,14 +18,18 @@ def main() -> None:
     sensitivity = pd.read_csv(ROOT / "data/sensitivity.csv")
     audit = json.loads((ROOT / "data/run_audit.json").read_text())
     collection = json.loads((ROOT / "data/output_collection.json").read_text())
+    per_protein = pd.read_csv(ROOT / "data/per_protein.csv")
     table = summary.pivot(index="model", columns="metric", values="mean")
     mochi = table.loc["mochi-sft"]
+    available = table.loc["mochi-sft-available"]
+    available_proteins = int(((per_protein.model == "mochi-sft-available") & (per_protein.sessions > 0)).sum())
     fable = table.loc["claude-fable-5-2"]
     successful = int((sessions.status == "completed").sum())
     failed = sessions[sessions.status != "completed"]
     saved_count = int((sessions.parsed_pairs > 0).sum())
     recovered_count = sum(r["original_status"] == "missing_contacts" and r["status"] == "completed"
                           for r in collection)
+    proxy_timeouts = int(((timings.status == "http_error") & (timings.error_type.astype(str) == "504")).sum())
     saved = sensitivity[sensitivity.analysis == "saved_files_including_failed_sessions"].set_index("metric")["mean"]
     metrics = ["native_all_L5", "native_all_L2", "full_all_L5", "full_all_L2"]
     rows = ["| Model | Native P@L/5 | Native P@L/2 | Full P@L/5 | Full P@L/2 |",
@@ -34,8 +38,8 @@ def main() -> None:
         rows.append("| " + LABELS[model] + " | " + " | ".join(f"{table.loc[model, m]:.4f}" for m in metrics) + " |")
     headline = (f"Requiring a completed agent session, Mochi-SFT scores **{mochi.native_all_L5:.4f} P@L/5 and {mochi.native_all_L2:.4f} P@L/2** "
                 f"against native-only contacts, and **{mochi.full_all_L5:.4f} / {mochi.full_all_L2:.4f}** against full ConFind. "
-                f"Scoring all saved contact files gives **{saved.native_all_L5:.4f} / {saved.native_all_L2:.4f} native** "
-                f"and **{saved.full_all_L5:.4f} / {saved.full_all_L2:.4f} full**. "
+                f"Averaging available nonempty files within each protein gives **{available.native_all_L5:.4f} / {available.native_all_L2:.4f} native** "
+                f"and **{available.full_all_L5:.4f} / {available.full_all_L2:.4f} full**. "
                 f"Claude Fable 5.2's archived scores are {fable.native_all_L5:.4f} / {fable.native_all_L2:.4f} native "
                 f"and {fable.full_all_L5:.4f} / {fable.full_all_L2:.4f} full.")
     deltas = []
@@ -51,6 +55,7 @@ def main() -> None:
             variant_rows.append("| " + f"{prompt} / {LABELS.get(model, model)}" + " | " +
                                 " | ".join(f"{group[m].mean():.4f}" for m in metrics) + " |")
     primary_vs_saved = " | ".join(f"{saved[m]:.4f}" for m in metrics)
+    available_values = " | ".join(f"{available[m]:.4f}" for m in metrics)
     protocols = "[data/protocol.json](data/protocol.json)"
     text = f"""---
 marinfold_experiment:
@@ -103,6 +108,9 @@ As a post-hoc diagnostic requiring no new inference, scoring every saved nonempt
 | Analysis | Native P@L/5 | Native P@L/2 | Full P@L/5 | Full P@L/2 |
 |---|---:|---:|---:|---:|
 | Saved contact files, failed sessions included | {primary_vs_saved} |
+| Available nonempty files per protein | {available_values} |
+
+The available-file row follows the source study's averaging of scorable files: average every nonempty saved prediction within each protein, then weight all 20 proteins equally. **{available_proteins}/20 proteins have at least one such file**, from {saved_count}/60 attempts; an uncovered protein would still receive zero. This additional diagnostic was specified before contact accuracy was inspected, after checking the source's failure filtering. It conditions on file availability and can be optimistic if missing files are associated with difficult sessions. The preregistered primary and the saved-files /60 row retain the failure penalty. [data/available_paired_differences.csv](data/available_paired_differences.csv) contains the corresponding paired comparisons.
 
 Output files are collected recursively by the requested anonymous basename, as in the original harness when a model writes directly in its work directory. If copies differ, the prompt's explicit output path takes precedence; ambiguity elsewhere fails collection. This rule was set before scoring after finding two different script copies. Every candidate path and hash is recorded, and no choice depends on accuracy. This recovered {recovered_count} normal finishes that the initial runner had marked as missing contacts. Original outcomes and a separate hashed collection record are preserved; directory-placement recovery makes no model calls. The saved-contact analysis uses all {saved_count} nonempty files and assigns zero to the remaining attempts, still averaging all three attempts for each protein. It does not condition on successful sessions.
 
@@ -124,7 +132,7 @@ Mochi-SFT is the 535B-A23B production export `hero-sft-fullab-step393k-v2/step-4
 
 The shared server has no automatic tool parser. Requests therefore use `/v1/completions`, applying the pinned native template locally with thinking enabled and passing token IDs with **exactly one BOS**. Native Hermes tool calls are parsed locally and executed inside a dedicated Docker container with Python 3.12 and NumPy 2.2.6, no network, a read-only root filesystem and only its empty work directory mounted. Bash, Read and Write capabilities match the task's needs; all reasoning is retained between turns. The exact system prompt, tool schemas, image hash and generation configuration are in {protocols}.
 
-Each session permits 64 turns, at most 65,536 generated tokens per turn and 131,072 generated tokens total; temperature 1.0, top-p 0.95, top-k disabled. Seeds are `393000 + 100*target_index + run + turn`. API timeout is two hours per call and tool timeout is 120 seconds. The run began with ten concurrent sessions. Six additional clients later claimed unstarted sessions in reverse order; a final group of twelve clients claimed the remaining unstarted attempts. These scheduling changes increased concurrency to at most 28 on the existing server. Atomic session-directory creation prevents duplicate inference; model, prompts, seeds and budgets stayed fixed. Both dispatch records are preserved in [data/additional_dispatch.json](data/additional_dispatch.json) and [data/final_dispatch.json](data/final_dispatch.json). Three implementation smoke attempts used only a synthetic file-write task: the first detected missing server tool parsing, the second detected a missing local Jinja dependency, and the third passed. All are archived; none used a protein or contributed a score.
+Each session permits 64 turns, at most 65,536 generated tokens per turn and 131,072 generated tokens total; temperature 1.0, top-p 0.95, top-k disabled. Seeds are `393000 + 100*target_index + run + turn`. The client timeout is configured to two hours per call and tool timeout to 120 seconds. The shared proxy additionally enforces a 600-second upstream response deadline; {proxy_timeouts} attempts ended with HTTP 504 from that deadline and were retained without retry. The run began with ten concurrent sessions. Six additional clients later claimed unstarted sessions in reverse order; a final group of twelve clients claimed the remaining unstarted attempts. These scheduling changes increased concurrency to at most 28 on the existing server. Atomic session-directory creation prevents duplicate inference; model, prompts, seeds and budgets stayed fixed. Both dispatch records are preserved in [data/additional_dispatch.json](data/additional_dispatch.json) and [data/final_dispatch.json](data/final_dispatch.json). Three implementation smoke attempts used only a synthetic file-write task: the first detected missing server tool parsing, the second detected a missing local Jinja dependency, and the third passed. All are archived; none used a protein or contributed a score.
 
 ## Scoring and comparability
 
@@ -136,7 +144,7 @@ Mochi, Fable 5.2 and Opus 5.5 have three sessions per protein. Opus 5 has three 
 
 ## Timing and provenance
 
-The run used {int(timings.completion_tokens.sum()):,} generated tokens across {audit['responses']} completed API responses and {audit['tool_calls']} executed tool calls. Median per-session server inference time was {timings.elapsed_seconds.median():.1f} s; median complete session wall time was {timings.total_seconds.median():.1f} s. [data/timings.csv](data/timings.csv) preserves every attempt. `elapsed_seconds` sums the server's first-token plus generation time minus queue time; `api_elapsed_seconds` separately records client request wall time. Server metrics were captured in each raw response during evaluation, and worker metadata was queried during the run. Weight loading is zero for reuse of an already-running service; this does not estimate cold-start cost. No timing comparison with Sergey's models is possible because those historical sessions lack timings.
+The run recorded {int(timings.completion_tokens.sum()):,} generated tokens across {audit['responses']} completed API responses and {audit['tool_calls']} executed tool calls. Median per-session server inference time was {timings.elapsed_seconds.median():.1f} s; median complete session wall time was {timings.total_seconds.median():.1f} s. [data/timings.csv](data/timings.csv) preserves every attempt. `elapsed_seconds` sums the server's first-token plus generation time minus queue time; `api_elapsed_seconds` separately records client request wall time. Server metrics were captured in each raw response during evaluation, and worker metadata was queried during the run. Token counts and server inference time exclude any generation whose response was lost to a timeout; client wall time still includes those failed requests. Weight loading is zero for reuse of an already-running service; this does not estimate cold-start cost. No timing comparison with Sergey's models is possible because those historical sessions lack timings.
 
 [data/source_manifest.json](data/source_manifest.json) hashes source files and selected inputs. [data/run_audit.json](data/run_audit.json) validates all 60 exact task prompts, tokenization, sampling parameters, seeds, model identities and timing coverage. [data/publication_manifest.json](data/publication_manifest.json) identifies and hashes the public archive containing requests, responses, tool traces, generated files, all attempt outcomes, tokenizer, frozen truths and baseline contact files. Capability URLs and credentials are excluded. This explicitly requested read of 20 eval-test proteins is recorded in exp245's ledger. No W&B run was initialized.
 

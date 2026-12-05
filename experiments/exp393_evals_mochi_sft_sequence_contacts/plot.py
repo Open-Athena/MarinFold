@@ -10,13 +10,13 @@ import matplotlib.pyplot as plt
 from build_summary import save_plot_with_meta
 from prepare import ROOT
 
-ORDER = ["mochi-sft", "mochi-sft-saved", "claude-fable-5-2", "claude-opus-5-5", "claude-opus-5",
+ORDER = ["mochi-sft", "mochi-sft-saved", "mochi-sft-available", "claude-fable-5-2", "claude-opus-5-5", "claude-opus-5",
          "gemini-4-neon-high", "gemini-4-carbon-high", "marinfold-single", "marinfold-consensus"]
-LABELS = {"mochi-sft": "Mochi · completion required", "mochi-sft-saved": "Mochi · saved contacts", "claude-fable-5-2": "Claude Fable 5.2", "claude-opus-5-5": "Claude Opus 5.5",
+LABELS = {"mochi-sft": "Mochi · normal finish /60", "mochi-sft-saved": "Mochi · saved files /60", "mochi-sft-available": "Mochi · available files", "claude-fable-5-2": "Claude Fable 5.2", "claude-opus-5-5": "Claude Opus 5.5",
           "claude-opus-5": "Claude Opus 5", "gemini-4-neon-high": "Gemini 4 Neon",
           "gemini-4-carbon-high": "Gemini 4 Carbon", "marinfold-single": "MarinFold · 1 rollout",
           "marinfold-consensus": "MarinFold · 100 rollouts"}
-COLORS = ["#007F86", "#73B6B8", "#C75B39", "#D68063", "#E6AB90", "#8260A5", "#AF98C4", "#738497", "#3D4B5B"]
+COLORS = ["#007F86", "#73B6B8", "#B7D8D5", "#C75B39", "#D68063", "#E6AB90", "#8260A5", "#AF98C4", "#738497", "#3D4B5B"]
 
 
 def finish(fig: plt.Figure, name: str, caption: str) -> None:
@@ -54,11 +54,13 @@ def main() -> None:
             ax.set_axisbelow(True)
     fig.suptitle("Sequence-only contact prediction on Sergey's 20 proteins\n"
                  "Exact var_core task prompt; protein means with 95% bootstrap intervals", fontsize=16)
-    finish(fig, "model_comparison", "All 20 proteins equally weighted; Mochi has three sessions per protein, with failures scored zero. "
+    finish(fig, "model_comparison", "All 20 proteins equally weighted. Mochi /60 rows retain three attempts per protein with failures zero; "
+           "available files averages only saved nonempty predictions within each protein (zero for any uncovered protein). "
            "Other LLMs and MarinFold are frozen exp389 results. Intervals resample proteins, not sessions; compute and agent harnesses differ.")
 
-    comparators = ORDER[2:]
+    comparators = ORDER[3:]
     saved_paired = pd.read_csv(ROOT / "data/saved_paired_differences.csv")
+    available_paired = pd.read_csv(ROOT / "data/available_paired_differences.csv")
     fig, axes = plt.subplots(2, 2, figsize=(15, 9), sharex=True, layout="constrained")
     for row, truth in enumerate(("native", "full")):
         for col, cut in enumerate(("L5", "L2")):
@@ -66,12 +68,17 @@ def main() -> None:
             table = paired[paired.metric == f"{truth}_all_{cut}"].set_index("reference").loc[comparators]
             values = table.mochi_minus_reference.to_numpy() * 100
             y = np.arange(len(comparators))
-            ax.errorbar(values, y, xerr=[values - table.ci_low * 100, table.ci_high * 100 - values],
-                        fmt="o", color="#007F86", capsize=4, label="Session completed")
+            ax.errorbar(values, y - 0.22, xerr=[values - table.ci_low * 100, table.ci_high * 100 - values],
+                        fmt="o", color="#007F86", capsize=4, label="Normal finish /60")
             saved_table = saved_paired[saved_paired.metric == f"{truth}_all_{cut}"].set_index("reference").loc[comparators]
             saved_values = saved_table.mochi_minus_reference.to_numpy() * 100
-            ax.errorbar(saved_values, y + 0.22, xerr=[saved_values - saved_table.ci_low * 100, saved_table.ci_high * 100 - saved_values],
-                        fmt="s", color="#73B6B8", capsize=3, label="Saved contacts")
+            ax.errorbar(saved_values, y, xerr=[saved_values - saved_table.ci_low * 100, saved_table.ci_high * 100 - saved_values],
+                        fmt="s", color="#73B6B8", capsize=3, label="Saved files /60")
+            available_table = available_paired[available_paired.metric == f"{truth}_all_{cut}"].set_index("reference").loc[comparators]
+            available_values = available_table.mochi_minus_reference.to_numpy() * 100
+            ax.errorbar(available_values, y + 0.22, xerr=[available_values - available_table.ci_low * 100,
+                                                        available_table.ci_high * 100 - available_values],
+                        fmt="^", color="#4D9B80", capsize=3, label="Available files")
             ax.axvline(0, color="gray", linestyle="--", linewidth=1)
             ax.set_yticks(y, [LABELS[model] for model in comparators])
             ax.invert_yaxis()
@@ -99,7 +106,8 @@ def main() -> None:
                             color="white" if value > 0.6 else "black")
     fig.colorbar(im, ax=axes, shrink=0.4, label="Precision")
     fig.suptitle("Per-protein precision · proteins ordered by length", fontsize=17)
-    finish(fig, "per_protein", "Means over each model's archived sessions or Mochi's three sessions; "
+    finish(fig, "per_protein", "Means over each model's archived sessions. Mochi /60 rows use three attempts per protein; "
+           "available files averages nonempty predictions, with zero for any uncovered protein. "
            "MarinFold single is the archived mean of 100 individual rollouts. No baselines were rerun.")
 
 
