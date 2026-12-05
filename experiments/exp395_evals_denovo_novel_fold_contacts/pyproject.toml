@@ -1,0 +1,10 @@
+[project]
+name = "exp395-evals-denovo-novel-fold-contacts"
+version = "0.1.0"
+description = "Purpose-trained contacts vs LLM agents on eight de novo novel folds (NF series) — issue #395."
+requires-python = ">=3.11,<3.13"
+# summarise.py reads the committed CSV and uses the standard library only: the
+# predictions were produced elsewhere (a native CUDA port of the pairwise
+# readout, and agent sessions), and this directory is the record of what they
+# scored rather than a driver for re-running them.
+dependencies = []
