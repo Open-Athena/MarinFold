@@ -92,12 +92,12 @@ def bootstrap(values: np.ndarray, draws: np.ndarray) -> tuple[float, float]:
     return float(lo), float(hi)
 
 
-def summarize(per_protein: pd.DataFrame) -> None:
+def summarize(per_protein: pd.DataFrame, focal: str = "mochi-sft", suffix: str = "") -> None:
     """Report equal-protein means and paired differences, never pooled sessions."""
     targets = sorted(pd.read_csv(ROOT / "data/targets.csv").target)
     draws = np.random.default_rng(393).integers(0, 20, size=(20000, 20))
     summaries, paired = [], []
-    mochi = per_protein[per_protein.model == "mochi-sft"].set_index("target").loc[targets]
+    mochi = per_protein[per_protein.model == focal].set_index("target").loc[targets]
     for model, group in per_protein.groupby("model", sort=False):
         if sorted(group.target) != targets:
             raise ValueError(f"Incomplete model: {model}")
@@ -107,14 +107,15 @@ def summarize(per_protein: pd.DataFrame) -> None:
             low, high = bootstrap(values, draws)
             summaries.append({"model": model, "metric": metric, "proteins": 20,
                               "mean": values.mean(), "ci_low": low, "ci_high": high})
-            if model != "mochi-sft":
+            if model != focal:
                 difference = mochi[metric].to_numpy(dtype=float) - values
                 low, high = bootstrap(difference, draws)
                 paired.append({"reference": model, "metric": metric, "mochi_minus_reference": difference.mean(),
                                "ci_low": low, "ci_high": high, "wins": int((difference > 1e-8).sum()),
                                "ties": int((abs(difference) <= 1e-8).sum()), "proteins": 20})
-    pd.DataFrame(summaries).to_csv(ROOT / "data/summary.csv", index=False)
-    pd.DataFrame(paired).to_csv(ROOT / "data/paired_differences.csv", index=False)
+    if not suffix:
+        pd.DataFrame(summaries).to_csv(ROOT / "data/summary.csv", index=False)
+    pd.DataFrame(paired).to_csv(ROOT / f"data/{suffix}paired_differences.csv", index=False)
 
 
 def main() -> None:
@@ -134,6 +135,8 @@ def main() -> None:
         for run in range(3):
             directory = args.mochi_dir / f"{row['target']}_run{run}"
             outcome = json.loads((directory / "outcome.json").read_text())
+            collection = json.loads((directory / "collection.json").read_text())
+            outcome = {**outcome, **{key: collection[key] for key in ("status", "contacts_present", "script_present")}}
             responses = [event["body"] for event in map(json.loads, (directory / "trace.jsonl").read_text().splitlines())
                          if event["event"] == "response"]
             timing = dict(outcome)
@@ -164,6 +167,10 @@ def main() -> None:
     pd.DataFrame(timings).to_csv(ROOT / "data/timings.csv", index=False)
     mochi = sessions.groupby(["model", "target"], as_index=False)[METRICS].mean()
     mochi["sessions"] = 3
+    saved = sessions.groupby("target", as_index=False)[[f"saved_{m}" for m in METRICS]].mean()
+    saved = saved.rename(columns={f"saved_{m}": m for m in METRICS})
+    saved["model"] = "mochi-sft-saved"
+    saved["sessions"] = 3
     sensitivities = []
     for label, prefix in (("primary_completed_sessions", ""), ("saved_files_including_failed_sessions", "saved_"),
                           ("listed_pairs_only_completed_sessions", "listed_")):
@@ -175,9 +182,10 @@ def main() -> None:
     reference = pd.read_csv(ROOT / "data/marinfold_reference.csv").rename(columns={"predictor": "model"})
     reference["sessions"] = 100
     columns = ["model", "target", "sessions", *METRICS]
-    combined = pd.concat([mochi[columns], baseline[columns], reference[columns]], ignore_index=True)
+    combined = pd.concat([mochi[columns], saved[columns], baseline[columns], reference[columns]], ignore_index=True)
     combined.to_csv(ROOT / "data/per_protein.csv", index=False)
     summarize(combined)
+    summarize(combined, focal="mochi-sft-saved", suffix="saved_")
     print(sessions.groupby("status").size().to_string())
 
 

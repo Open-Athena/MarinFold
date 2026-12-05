@@ -28,8 +28,10 @@ def main() -> None:
             "|---|---:|---:|---:|---:|"]
     for model in ORDER:
         rows.append("| " + LABELS[model] + " | " + " | ".join(f"{table.loc[model, m]:.4f}" for m in metrics) + " |")
-    headline = (f"Mochi-SFT scores **{mochi.native_all_L5:.4f} P@L/5 and {mochi.native_all_L2:.4f} P@L/2** "
+    headline = (f"Requiring a completed agent session, Mochi-SFT scores **{mochi.native_all_L5:.4f} P@L/5 and {mochi.native_all_L2:.4f} P@L/2** "
                 f"against native-only contacts, and **{mochi.full_all_L5:.4f} / {mochi.full_all_L2:.4f}** against full ConFind. "
+                f"Scoring all saved contact files gives **{saved.native_all_L5:.4f} / {saved.native_all_L2:.4f} native** "
+                f"and **{saved.full_all_L5:.4f} / {saved.full_all_L2:.4f} full**. "
                 f"Claude Fable 5.2's archived scores are {fable.native_all_L5:.4f} / {fable.native_all_L2:.4f} native "
                 f"and {fable.full_all_L5:.4f} / {fable.full_all_L2:.4f} full.")
     deltas = []
@@ -98,6 +100,8 @@ As a post-hoc diagnostic requiring no new inference, scoring every saved nonempt
 |---|---:|---:|---:|---:|
 | Saved contact files, failed sessions included | {primary_vs_saved} |
 
+Output files are collected recursively by the requested anonymous basename, matching the original harness when a model writes directly in its work directory. Original outcomes and a separate hashed collection record are preserved; directory-placement recovery makes no model calls.
+
 The primary scorer exactly reproduces exp389: unlisted resolved pairs tie at zero, so a short list can receive accidental credit from the stable tie order. [data/sensitivity.csv](data/sensitivity.csv) also reports a stricter diagnostic that counts unlisted pairs as wrong. Neither diagnostic replaces the preregistered primary result.
 
 ### Sergey's prompt variants (context only)
@@ -132,7 +136,7 @@ The run used {int(timings.completion_tokens.sum()):,} generated tokens across {a
 
 ## Reproduction
 
-Use the experiment's committed `uv.lock`. The public archive unpacks relative to this experiment directory; its SHA256 and anonymous-download verification are in the publication manifest. With it unpacked, `uv run python audit.py` checks the complete inference record, `uv run python score.py` verifies all archived baselines and scores Mochi, `uv run python plot.py` rebuilds the PNGs, `uv run python write_report.py` regenerates this prose, and `uv run python build_summary.py` rebuilds the PDF from saved plots and narrative. These commands make no model requests.
+Use the experiment's committed `uv.lock`. The public archive unpacks relative to this experiment directory; its SHA256 and anonymous-download verification are in the publication manifest. With it unpacked, `uv run python harvest_outputs.py` collects the generated files without changing any raw outcome, `uv run python audit.py` checks the complete inference record, `uv run python score.py` verifies all archived baselines and scores Mochi, `uv run python plot.py` rebuilds the PNGs, `uv run python write_report.py` regenerates this prose, and `uv run python build_summary.py` rebuilds the PDF from saved plots and narrative. These commands make no model requests.
 
 Alternatively, `prepare.py` rebuilds the frozen inputs using git revision `{SOURCE_SHA}` (fetch PR #392 if needed). Baseline contacts come from `sokrypton/marinfold-llm-agent-contacts@96d028eef7a242973471fdf2a2db5497b7ff9f4c`. `run_sessions.py` is the explicit inference entry point; it requires an endpoint file, refuses to overwrite sessions and records its own source digest. `publish_to_hf.py --upload` rebuilds and publishes the public archive and verifies an anonymous download.
 

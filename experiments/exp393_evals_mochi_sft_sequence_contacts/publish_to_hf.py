@@ -32,8 +32,9 @@ def main() -> None:
     with tarfile.open(archive, "w:gz") as handle:
         for path in files:
             handle.add(path, arcname=str(path.relative_to(ROOT)), recursive=False)
-    destination = f"hf://buckets/open-athena/MarinFold/{PREFIX}/{archive.name}"
-    publication = {"artifact": destination, "sha256": sha256(archive.read_bytes()),
+    archive_digest = sha256(archive.read_bytes())
+    destination = f"hf://buckets/open-athena/MarinFold/{PREFIX}/exp393-reproducibility-{archive_digest[:12]}.tar.gz"
+    publication = {"artifact": destination, "sha256": archive_digest,
                    "bytes": archive.stat().st_size, "files": manifest, "anonymous_verification": False}
     if args.upload:
         subprocess.run(["hf", "buckets", "cp", str(archive), destination], check=True)

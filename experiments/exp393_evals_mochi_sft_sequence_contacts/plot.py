@@ -10,13 +10,13 @@ import matplotlib.pyplot as plt
 from build_summary import save_plot_with_meta
 from prepare import ROOT
 
-ORDER = ["mochi-sft", "claude-fable-5-2", "claude-opus-5-5", "claude-opus-5",
+ORDER = ["mochi-sft", "mochi-sft-saved", "claude-fable-5-2", "claude-opus-5-5", "claude-opus-5",
          "gemini-4-neon-high", "gemini-4-carbon-high", "marinfold-single", "marinfold-consensus"]
-LABELS = {"mochi-sft": "Mochi-SFT", "claude-fable-5-2": "Claude Fable 5.2", "claude-opus-5-5": "Claude Opus 5.5",
+LABELS = {"mochi-sft": "Mochi · session completed", "mochi-sft-saved": "Mochi · saved contacts", "claude-fable-5-2": "Claude Fable 5.2", "claude-opus-5-5": "Claude Opus 5.5",
           "claude-opus-5": "Claude Opus 5", "gemini-4-neon-high": "Gemini 4 Neon",
           "gemini-4-carbon-high": "Gemini 4 Carbon", "marinfold-single": "MarinFold · 1 rollout",
           "marinfold-consensus": "MarinFold · 100 rollouts"}
-COLORS = ["#007F86", "#C75B39", "#D68063", "#E6AB90", "#8260A5", "#AF98C4", "#738497", "#3D4B5B"]
+COLORS = ["#007F86", "#73B6B8", "#C75B39", "#D68063", "#E6AB90", "#8260A5", "#AF98C4", "#738497", "#3D4B5B"]
 
 
 def finish(fig: plt.Figure, name: str, caption: str) -> None:
@@ -57,7 +57,8 @@ def main() -> None:
     finish(fig, "model_comparison", "All 20 proteins equally weighted; Mochi has three sessions per protein. "
            "Other LLMs and MarinFold are frozen exp389 results. Intervals resample proteins, not sessions; compute and agent harnesses differ.")
 
-    comparators = ORDER[1:]
+    comparators = ORDER[2:]
+    saved_paired = pd.read_csv(ROOT / "data/saved_paired_differences.csv")
     fig, axes = plt.subplots(2, 2, figsize=(15, 9), sharex=True, layout="constrained")
     for row, truth in enumerate(("native", "full")):
         for col, cut in enumerate(("L5", "L2")):
@@ -66,13 +67,18 @@ def main() -> None:
             values = table.mochi_minus_reference.to_numpy() * 100
             y = np.arange(len(comparators))
             ax.errorbar(values, y, xerr=[values - table.ci_low * 100, table.ci_high * 100 - values],
-                        fmt="o", color="#007F86", capsize=4)
+                        fmt="o", color="#007F86", capsize=4, label="Session completed")
+            saved_table = saved_paired[saved_paired.metric == f"{truth}_all_{cut}"].set_index("reference").loc[comparators]
+            saved_values = saved_table.mochi_minus_reference.to_numpy() * 100
+            ax.errorbar(saved_values, y + 0.22, xerr=[saved_values - saved_table.ci_low * 100, saved_table.ci_high * 100 - saved_values],
+                        fmt="s", color="#73B6B8", capsize=3, label="Saved contacts")
             ax.axvline(0, color="gray", linestyle="--", linewidth=1)
             ax.set_yticks(y, [LABELS[model] for model in comparators])
             ax.invert_yaxis()
             ax.set_title(f"{truth.capitalize()} · P@L/{'5' if cut == 'L5' else '2'}", loc="left")
             ax.set_xlabel("Mochi − reference (percentage points)")
             ax.grid(axis="x", alpha=0.15)
+            ax.legend(fontsize=9, loc="lower left")
     fig.suptitle("Paired differences on the same 20 proteins\n95% protein-bootstrap intervals", fontsize=16)
     finish(fig, "paired_differences", "Each bootstrap sample uses the same protein indices for both predictors. "
            "Negative values favor the archived reference; intervals do not measure repeat-session uncertainty.")

@@ -1,0 +1,48 @@
+{
+  "job": "/rav/hero-sft-step400407-bf16-b",
+  "task": "/rav/hero-sft-step400407-bf16-b/0",
+  "cluster": "cw-us-east-08a",
+  "gpu_name": "NVIDIA GB200",
+  "gpu_total_memory_gb": 185.0302734375,
+  "gpu_compute_capability": "10.0",
+  "gpu_count_observed_on_task": 4,
+  "memory_units": "GiB (nvidia-smi MiB divided by 1024)",
+  "hostname": "sbkvxs64",
+  "platform": "Linux (remote container; full platform string unavailable)",
+  "torch_version": null,
+  "torch_version_note": "Task-exec Python environment has no torch; serving interpreter version not exposed by API.",
+  "gpu_capture_timestamp_utc": "2026-12-05T20:21:02Z",
+  "system_fingerprint": "vllm-0.0.0.dev20261113+marin.0ac9dcb157ee-dp16-ep-nohash",
+  "model_identity": {
+    "object": "list",
+    "data": [
+      {
+        "id": "hero-sft-step400407",
+        "object": "model",
+        "created": 1796501649,
+        "owned_by": "vllm",
+        "root": "s3://marin-us-east-02a/marin/exports/mochi-sft/hero-sft-fullab-step393k-v2/step-400407/2af3f828aa-cpu-a1",
+        "parent": null,
+        "max_model_len": 262144,
+        "permission": [
+          {
+            "id": "modelperm-9b28ab98f06f8833",
+            "object": "model_permission",
+            "created": 1796501649,
+            "allow_create_engine": false,
+            "allow_sampling": true,
+            "allow_logprobs": true,
+            "allow_search_indices": false,
+            "allow_view": true,
+            "allow_fine_tuning": false,
+            "organization": "*",
+            "group": null,
+            "is_blocking": false
+          }
+        ]
+      }
+    ]
+  },
+  "tokenizer_repository": "marin-community/marin-tokenizer-tools",
+  "tokenizer_revision": "3f6879acdaf3dae7874b2d48c7d11b9d8c6faf09"
+}

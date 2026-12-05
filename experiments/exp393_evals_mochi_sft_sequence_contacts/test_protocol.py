@@ -1,9 +1,11 @@
 """Check indexing, unresolved residues, ranking ties, and native tool transport."""
 
 import json
+from pathlib import Path
 
 import pytest
 
+from harvest_outputs import select_output
 from run_sessions import parse_completion
 from score import score_pairs
 
@@ -37,3 +39,14 @@ def test_native_parser_does_not_execute_calls_inside_reasoning() -> None:
 def test_unfinished_reasoning_is_not_a_final_answer() -> None:
     with pytest.raises(ValueError, match="Unterminated"):
         parse_completion("<|start_think|>not finished", 0)
+
+
+def test_collects_files_outside_requested_subdirectory(tmp_path: Path) -> None:
+    source = tmp_path / "protein_abc_contacts.txt"
+    source.write_text("1 7 0.9\n")
+    assert select_output(tmp_path, source.name) == source
+    nested = tmp_path / "protein_abc"
+    nested.mkdir()
+    (nested / source.name).write_text("2 8 0.8\n")
+    with pytest.raises(ValueError, match="Conflicting"):
+        select_output(tmp_path, source.name)

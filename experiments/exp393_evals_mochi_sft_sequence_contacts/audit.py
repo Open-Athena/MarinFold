@@ -23,6 +23,7 @@ def main() -> None:
     assert {path.parent.name for path in root.glob("*/outcome.json")} == expected
     outcomes = []
     requests = responses = tool_calls = 0
+    accession_mentions = []
     for index, row in enumerate(targets.itertuples()):
         prompt = (ROOT / "prompts/var_core.txt").read_text().replace("{ID}", row.anon_id).replace(
             "{SEQUENCE}", row.sequence).replace("{N}", str(round(1.9 * row.L)))
@@ -34,6 +35,12 @@ def main() -> None:
             model = next(x for x in identity["data"] if x["id"] == MODEL)
             assert model["root"].endswith(EXPORT)
             outcome = json.loads((directory / "outcome.json").read_text())
+            collection = json.loads((directory / "collection.json").read_text())
+            for filename in ("contacts.txt", "script.py"):
+                if filename + "_sha256" in collection:
+                    assert sha256((directory / filename).read_bytes()) == collection[filename + "_sha256"]
+                    assert sha256((directory / collection[filename + "_source"]).read_bytes()) == collection[filename + "_sha256"]
+            outcome = {**outcome, "status": collection["status"]}
             outcomes.append(outcome)
             assert outcome["stem"] == row.target and outcome["run"] == run
             assert outcome["total_seconds"] >= outcome["elapsed_seconds"] > 0
@@ -59,6 +66,9 @@ def main() -> None:
                     completion_tokens += body["usage"]["completion_tokens"]
                 elif event["event"] == "tool_result":
                     tool_calls += 1
+                    for target in targets.target:
+                        if target.lower() in body["content"].lower():
+                            accession_mentions.append({"session": directory.name, "turn": event["turn"], "target": target})
             assert outcome["completion_tokens"] == completion_tokens
             if outcome["status"] == "completed":
                 assert outcome["finish_reason"] == "stop"
@@ -69,6 +79,7 @@ def main() -> None:
               "tokenization_checks": "All requests reproduce from pinned template/tokenizer with exactly one BOS.",
               "sampling_checks": "All requests match the frozen generation parameters and per-session token budgets.",
               "checkpoint_checks": "All sessions advertise the same expected step-400407 export.",
+              "target_accession_mentions_in_tool_outputs": accession_mentions,
               "run_quality_retries": 0, "baseline_model_requests": 0}
     (ROOT / "data/run_audit.json").write_text(json.dumps(report, indent=2) + "\n")
     print(json.dumps(report, indent=2))
