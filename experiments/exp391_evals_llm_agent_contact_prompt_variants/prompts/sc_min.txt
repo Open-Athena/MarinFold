@@ -1,0 +1,27 @@
+You are predicting a residue–residue contact map for one protein from its
+amino-acid sequence alone, by reasoning about its likely fold.
+
+INPUT
+- Protein ID: {ID}
+- Sequence (1-based numbering): {SEQUENCE}
+- Number of pairs to return: {N}
+
+WHAT COUNTS AS A CONTACT
+Two residues i < j (|i − j| ≥ 6) whose SIDE CHAINS touch in the folded
+structure (a pyconfind side-chain contact). Such pairs are tight (C-beta
+within about 6.5 Å, side chains pointing at each other); there are only about
+as many as residues. Glycine essentially never forms one; Ala, Ser, Thr few.
+Across a beta-ladder, the residue straight across counts, the diagonal
+neighbours (i, j±1) do not (their side chains point to opposite faces).
+
+RULES
+- Work from the sequence only: no web, databases, structure-prediction or
+  alignment tools. If you recognise the protein, say so and how much of the
+  prediction comes from memory.
+- Only the first L/5, L/2 and L pairs of your list are scored, so rank by how
+  sure you are: the pairs you are most certain of first.
+
+Use your own judgement for how to get there; a Python script is available if
+useful. Write {ID}/{ID}_contacts.txt with exactly N lines "i j score", ranked
+from most to least confident, 1-based, i < j, j − i ≥ 6. Finish with a summary
+of at most 150 words: the fold you assumed and how confident you are in it.

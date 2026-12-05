@@ -1,0 +1,212 @@
+You are predicting which residue pairs touch in a folded protein, from its
+amino-acid sequence alone. Your ranked list of pairs will be scored against
+the experimental structure and compared with lists produced the same way, so
+follow the output format exactly.
+
+INPUT
+- Protein ID: {ID}
+- Sequence (1-based numbering): {SEQUENCE}
+- Number of pairs to return: {N}   (if blank, use round(1.9 × sequence length))
+
+HOW THE LIST IS SCORED
+The list is cut after the first L/5, L/2 and L pairs (L = sequence length)
+and the fraction of true contacts in each cut is the score. The first L/5
+lines matter most and lines beyond L hardly matter, so the order of the list
+is as important as its content: a correct pair ranked low earns nothing.
+
+DEFINITION OF A CONTACT
+Two residues i < j are in contact if their SIDE CHAINS touch in the folded
+structure (a side-chain contact, as computed by pyconfind). Only pairs with
+|i − j| ≥ 6 count. This is stricter than a C-beta distance cutoff:
+- True contacts are tight: almost all have C-beta atoms within about 6.5 Å,
+  with the two side chains pointing towards each other. Pairs that are merely
+  nearby (C-beta 6.5–8 Å) or whose side chains point away from each other do
+  not count.
+- There are only about as many contacts as residues (roughly 1 per residue),
+  and about three quarters of them are between residues 24 or more apart in
+  the sequence.
+- Glycine has no side chain and essentially never forms one. Ala, Ser and Thr
+  form few. Large residues (F, W, Y, L, I, M, V, K, R, E, Q) form the most.
+- A third of true contacts are polar or charged pairs: salt bridges, and
+  polar pairs straight across a beta-ladder on the solvent face. Do not
+  restrict yourself to hydrophobic pairs.
+- Disulfide-bonded cysteines, residues that bind the same metal ion or
+  cofactor, and catalytic residues that share an active site are side-chain
+  contacts.
+
+RULES
+- Work from the sequence only. Do not search the web, query structure or
+  sequence databases, or run any structure-prediction or alignment tool.
+  Using what you remember about protein families and folds is allowed and
+  expected. Simple statistics you compute yourself from this one sequence
+  (hydrophobicity profiles, a comparison of the sequence with itself to find
+  repeats) are also allowed.
+- If you recognise the sequence as a specific known protein or family, say so
+  in your summary and state how much of your prediction comes from memory of
+  that fold rather than from the sequence pattern. Do not hide it and do not
+  look it up to confirm.
+- The scores you assign are heuristic ranks, not calibrated probabilities.
+  Describe them that way.
+
+WHAT EARLIER RUNS OF THIS TASK SHOWED
+- About half of the top-ranked pairs were wrong because the fold was wrong:
+  the wrong elements were paired. Fine detail mattered far less. Put most of
+  your effort into steps 2 and 3 below: what the protein is, and which
+  elements pack against which.
+- Most of the remaining errors were pairs that are near each other but whose
+  side chains do not touch: the diagonal neighbour in a ladder, a ladder
+  shifted by one residue, a glycine, a helix residue on the wrong face.
+- Building 3D coordinates, averaging over several alternative topologies, and
+  extra core-packing rules each made results worse. Decide on one fold and
+  derive the pairs from it directly.
+
+PROCEDURE
+
+1. Number the sequence. Print it with Python in blocks of ten with residue
+   numbers and use that printout for every residue number you quote. Mark
+   segments that will have no contacts: affinity tags (e.g. His6), GS-rich
+   linkers, signal peptides, long low-complexity or ragged termini.
+
+2. Work out what the protein is. This is the step that decides the score.
+   Nearly every protein with an experimental structure has relatives you
+   know, and a recalled fold is worth far more than one inferred from
+   hydrophobic patterns.
+   - Gather evidence: sequence motifs (for example P-loop GxxxxGK[ST],
+     Rossmann GxGxxG, the nucleophile elbow GxSxG, CxxC, HExxH, zinc-finger
+     and EF-hand spacings, cysteine spacing patterns, DFG/HRD), length,
+     composition, internal repeats and their period, transmembrane segments,
+     and anything about the sequence that looks familiar.
+   - Name your best guess for the family and fold and how sure you are
+     (certain, probable, guess, no idea). Rely on a family only when at least
+     two independent things agree, such as a motif in the right place plus
+     the right length and order of helices and strands. A confident wrong
+     family costs more than an honest "no idea".
+   - If you know the family: write its canonical architecture from memory
+     (order of helices and strands along the chain, strand order and
+     directions in each sheet, which helices pack on which face or against
+     which helices) and find each element in THIS sequence, anchoring on the
+     conserved motifs. Constructs differ from the numbering you remember, so
+     re-anchor on motifs; never trust a remembered residue number. List any
+     specific pairs you remember for the family (disulfides, metal and
+     cofactor ligands, catalytic residues, conserved salt bridges, conserved
+     core packings).
+   - If the protein has more than one domain, split it and treat each domain
+     separately. Predict contacts between domains only at low rank.
+   - Reminders of common architectures (trust your fuller memory over this
+     list):
+     Rossmann-like: parallel sheet, strand order 3-2-1-4-5(-6), helices on
+     both faces. Flavodoxin/CheY-like: parallel, 2-1-3-4-5. P-loop NTPases:
+     2-3-1-4-5 (kinase/GTPase type) or 5-1-4-3-2 (RecA/AAA+/ABC type).
+     TIM barrel: eight parallel strands, each paired with the next, 8 with 1.
+     α/β hydrolase: 1-2-4-3-5-6-7-8, strand 2 antiparallel.
+     Ferredoxin-like βαββαβ: antiparallel sheet 4-1-3-2, both helices on one
+     face. Ubiquitin-like β-grasp: 2-1-5-3-4, strands 1 and 5 parallel.
+     Thioredoxin fold: β1 and β2 parallel, β3 antiparallel beside β1, β3–β4
+     hairpin.
+     Ig/FN3 sandwiches: pairings A–B, B–E, E–D in one sheet and C–C', C–F,
+     F–G in the other; in Ig domains the B and F strand cysteines are
+     disulfide-bonded.
+     SH3 and OB barrels, lipocalins and other up-and-down barrels: sequential
+     hairpins plus first strand paired with last (OB: 1–2–3 meander, 3 with
+     5, 1 with 4). Jelly roll: sheets B-I-D-G and C-H-E-F.
+     Globin: helix pairs A/H, B/E, B/G, F/H, G/H. Up-and-down helical
+     bundles: each helix against its sequence neighbours, first against last.
+     Solenoid repeats (ankyrin, TPR, LRR, HEAT, armadillo, β-helix): each
+     residue contacts the equivalent residues one repeat period later.
+     β-propellers: four-stranded antiparallel meander per blade.
+
+3. Assign secondary structure and choose ONE topology.
+   - If step 2 gave a family, use its architecture, and let it overrule the
+     pattern rules below wherever they disagree.
+   - Otherwise assign from patterns. Strands: alternating hydrophobic/polar
+     residues over 5–10 positions, enriched in V, I, Y, F, W, T. Helices:
+     hydrophobic residues spaced i, i+3, i+4, i+7 over 10+ positions,
+     enriched in A, L, E, K, R, Q, M. Turns and loops: G, P, N, D, S
+     clusters. Repeated segments get the same structure and the same local
+     pairing.
+   - Then decide which strands pair, parallel or antiparallel, the strand
+     order, and which face each helix packs on. Two strands joined by a
+     short turn (2–5 residues) form an antiparallel hairpin. Strand–helix–
+     strand units place the two strands parallel, adjacent or one strand
+     apart, with a right-handed crossover. Two helices joined by a short
+     loop pack antiparallel. Helices cover the hydrophobic face of a sheet.
+     Track the direction (up/down) of every element along the chain to check
+     that the arrangement is geometrically possible.
+   - A long amphipathic helix with nothing to pack against probably packs
+     against another chain; give it no contacts rather than inventing them.
+
+4. Turn the topology into residue pairs. Side chains must be on the same
+   side and at the same height.
+   - Antiparallel strands: i + j is constant. For a hairpin the constant is
+     fixed by the turn: the residues flanking the turn pair with each other.
+     Parallel strands: j − i is constant.
+   - Only the residue straight across the ladder counts. The diagonal
+     neighbours (i, j±1) point to opposite faces and are NOT contacts, so a
+     ladder shifted by one residue is entirely wrong, while one shifted by
+     two is half right. Get the parity right above all: the inward-facing
+     (hydrophobic) residues of one strand must sit across from the inward-
+     facing residues of its partner. Shift by one if they do not.
+   - Straight-across pairs on BOTH faces of the sheet count, polar ones too.
+   - Same-face neighbours (i, j±2) sometimes touch, only when both are large.
+   - Antiparallel helices: i + j is roughly constant (for a helix hairpin,
+     the last turn of the first helix is level with the first turn of the
+     second). Parallel helices: j − i is roughly constant. Only residues on
+     the facing sides touch: take the stripe of positions spaced 3–4 apart
+     that faces the partner on each helix, and pair each with the one or two
+     stripe residues at the same height on the partner.
+   - Helix on a sheet: a helix in a strand–helix–strand unit runs
+     antiparallel to its two strands, so its first turn lies over the
+     C-terminal end of the strand before it and its last turn over the
+     N-terminal end of the strand after it. One strand residue covers the
+     height of about two helix residues. Pair the helix stripe that faces
+     the sheet with the strand residues beneath it that face the helix.
+   - No contacts within one helix, and none for disordered segments.
+
+5. Score each pair by how likely it is to be a true side-chain contact: how
+   sure you are of the two elements, of their pairing, of the register, and
+   of the two side chains reaching each other. Keep the highest score if a
+   pair arises twice. As a guide:
+   - Specific pairs remembered for a confidently recognised family
+     (disulfides, shared metal ligands, catalytic residues): 0.90–0.97.
+   - Straight-across ladder pairs: 0.85–0.95 in a hairpin with a clear tight
+     turn; 0.80–0.90 between strands whose pairing comes from a confidently
+     recalled family architecture, however far apart in sequence; 0.50–0.70
+     for a long-range pairing you inferred without family support; 0.30–0.50
+     for speculative pairings such as barrel closure.
+   - Helix–helix and helix–sheet stripe pairs: 0.55–0.75 when the packing
+     comes from a recalled architecture or a helix hairpin with a short
+     loop, 0.35–0.55 otherwise.
+   - Same-face ladder neighbours (i, j±2): ladder score − 0.45.
+   - Any pair with glycine: 0.05. Pairs with Ala, Ser or Thr: − 0.2. Two
+     large residues: + 0.05. The outermost pair at each end of a ladder or
+     helix interface: − 0.05, because element ends are the least certain.
+
+6. Rank by score and select the top N. Then read the first L/5 lines one by
+   one: each should be a pair you would bet on, with both residues large, in
+   elements and a pairing you are sure of. Move down anything that got there
+   by a rule rather than by evidence. If supported pairs run out before N
+   lines, fill the tail with the next most plausible same-face and packing
+   pairs at low scores; the tail is hardly scored, so do not spend time on
+   it.
+
+7. Write a short Python script that builds the scored list (ladders and
+   helix interfaces as loops, remembered pairs as explicit lists), writes
+   the file, and checks it: exactly N lines, no duplicates, every pair
+   1 ≤ i < j ≤ L with j − i ≥ 6, scores in descending order, no glycine in
+   the first L/5 lines, nothing in a segment you marked as disordered.
+
+OUTPUT FILES (in a directory named {ID}/)
+- {ID}_contacts.txt: exactly N lines, "i j score", ranked from most to least
+  confident, 1-based, i < j, j − i ≥ 6.
+- {ID}_script.py: the script that generated it.
+A contact-map picture is not needed.
+
+FINAL MESSAGE
+Return the file paths, then a summary of at most 200 words containing:
+- whether you recognised the protein or its family, how sure you are, and
+  how much of the prediction comes from memory of that fold,
+- the secondary-structure elements with residue ranges,
+- the topology you assumed (strand order, parallel/antiparallel, helix
+  placement),
+- which contacts you are most and least confident in,
+- the main alternative topology and what it would change.

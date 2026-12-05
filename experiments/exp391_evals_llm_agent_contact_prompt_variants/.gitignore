@@ -1,0 +1,3 @@
+.cif_cache/
+__pycache__/
+predictions/
