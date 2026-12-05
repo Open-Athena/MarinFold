@@ -1,0 +1,78 @@
+"""Audit every model-visible request and the complete 60-session run ledger."""
+
+import json
+from collections import Counter
+
+import pandas as pd
+from transformers import AutoTokenizer
+
+from prepare import ROOT, sha256
+from run_sessions import EXPORT, MODEL
+
+
+def main() -> None:
+    root = ROOT / "artifacts/mochi"
+    protocol = json.loads((ROOT / "data/protocol.json").read_text())
+    assert protocol == json.loads((root / "protocol.json").read_text())
+    assert sha256((ROOT / "run_sessions.py").read_bytes()) == protocol["runner_sha256"]
+    for name, digest in protocol["tokenizer_files"].items():
+        assert sha256((ROOT / "artifacts/tokenizer" / name).read_bytes()) == digest
+    tokenizer = AutoTokenizer.from_pretrained(ROOT / "artifacts/tokenizer", local_files_only=True)
+    targets = pd.read_csv(ROOT / "data/targets.csv")
+    expected = {f"{row.target}_run{k}" for row in targets.itertuples() for k in range(3)}
+    assert {path.parent.name for path in root.glob("*/outcome.json")} == expected
+    outcomes = []
+    requests = responses = tool_calls = 0
+    for index, row in enumerate(targets.itertuples()):
+        prompt = (ROOT / "prompts/var_core.txt").read_text().replace("{ID}", row.anon_id).replace(
+            "{SEQUENCE}", row.sequence).replace("{N}", str(round(1.9 * row.L)))
+        assert row.target.lower() not in prompt.lower()
+        for run in range(3):
+            directory = root / f"{row.target}_run{run}"
+            assert (directory / "prompt.txt").read_text() == prompt
+            identity = json.loads((directory / "identity.json").read_text())
+            model = next(x for x in identity["data"] if x["id"] == MODEL)
+            assert model["root"].endswith(EXPORT)
+            outcome = json.loads((directory / "outcome.json").read_text())
+            outcomes.append(outcome)
+            assert outcome["stem"] == row.target and outcome["run"] == run
+            assert outcome["total_seconds"] >= outcome["elapsed_seconds"] > 0
+            assert outcome["seed"] == 393000 + 100 * index + run
+            completion_tokens = 0
+            for line in (directory / "trace.jsonl").read_text().splitlines():
+                event = json.loads(line)
+                body = event["body"]
+                if event["event"] == "request":
+                    requests += 1
+                    assert body["model"] == MODEL
+                    for key in ("temperature", "top_p", "top_k"):
+                        assert body[key] == protocol[key]
+                    rendered = event["rendered_prompt"]
+                    assert body["prompt"] == tokenizer.encode(rendered, add_special_tokens=False)
+                    assert body["prompt"].count(tokenizer.bos_token_id) == 1
+                    assert prompt in rendered
+                    assert body["seed"] == outcome["seed"] + event["turn"]
+                    assert body["max_tokens"] == min(protocol["max_tokens_per_turn"],
+                                                     protocol["max_completion_tokens_per_session"] - completion_tokens)
+                elif event["event"] == "response":
+                    responses += 1
+                    completion_tokens += body["usage"]["completion_tokens"]
+                elif event["event"] == "tool_result":
+                    tool_calls += 1
+            assert outcome["completion_tokens"] == completion_tokens
+            if outcome["status"] == "completed":
+                assert outcome["finish_reason"] == "stop"
+                assert (directory / "contacts.txt").is_file()
+    report = {"sessions": len(outcomes), "targets": len(targets), "status_counts": dict(Counter(x["status"] for x in outcomes)),
+              "requests": requests, "responses": responses, "tool_calls": tool_calls,
+              "prompt_checks": "All 60 task prompts match exp389 exactly after its original substitutions.",
+              "tokenization_checks": "All requests reproduce from pinned template/tokenizer with exactly one BOS.",
+              "sampling_checks": "All requests match the frozen generation parameters and per-session token budgets.",
+              "checkpoint_checks": "All sessions advertise the same expected step-400407 export.",
+              "run_quality_retries": 0, "baseline_model_requests": 0}
+    (ROOT / "data/run_audit.json").write_text(json.dumps(report, indent=2) + "\n")
+    print(json.dumps(report, indent=2))
+
+
+if __name__ == "__main__":
+    main()

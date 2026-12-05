@@ -129,11 +129,23 @@ def main() -> None:
         return
     targets = pd.read_csv(ROOT / "data/targets.csv")
     scores, timings = [], []
+    server_metadata = json.loads((ROOT / "data/server_metadata.json").read_text())
     for row in targets.to_dict("records"):
         for run in range(3):
             directory = args.mochi_dir / f"{row['target']}_run{run}"
             outcome = json.loads((directory / "outcome.json").read_text())
-            timings.append(outcome)
+            responses = [event["body"] for event in map(json.loads, (directory / "trace.jsonl").read_text().splitlines())
+                         if event["event"] == "response"]
+            timing = dict(outcome)
+            timing["api_elapsed_seconds"] = outcome["elapsed_seconds"]
+            timing["elapsed_seconds"] = sum((response["metrics"]["time_to_first_token_ms"]
+                                              + response["metrics"]["generation_time_ms"]
+                                              - response["metrics"]["queue_time_ms"]) / 1000 for response in responses)
+            timing["timing_definition"] = "sum(server TTFT + generation - queue), completed responses only"
+            timing.update({key: server_metadata[key] for key in
+                           ("gpu_name", "gpu_total_memory_gb", "gpu_compute_capability", "torch_version")})
+            timing["server_hostname"] = server_metadata["hostname"]
+            timings.append(timing)
             pairs = read_contacts(directory / "contacts.txt") if outcome["contacts_present"] else []
             valid = {(i, j) for i, j in pairs if 1 <= i < j <= row["L"] and j - i >= 6}
             score = {"model": "mochi-sft", "target": row["target"], "run": run,
@@ -143,6 +155,7 @@ def main() -> None:
             for mode in ("native", "full"):
                 for key, value in score_pairs(pairs, truth[mode][row["target"]]).items():
                     score[f"{mode}_{key}"] = value if outcome["status"] == "completed" else 0.0
+                    score[f"saved_{mode}_{key}"] = value if pairs else 0.0
                 for key, value in score_pairs(pairs, truth[mode][row["target"]], listed_only=True).items():
                     score[f"listed_{mode}_{key}"] = value if outcome["status"] == "completed" else 0.0
             scores.append(score)
@@ -151,6 +164,13 @@ def main() -> None:
     pd.DataFrame(timings).to_csv(ROOT / "data/timings.csv", index=False)
     mochi = sessions.groupby(["model", "target"], as_index=False)[METRICS].mean()
     mochi["sessions"] = 3
+    sensitivities = []
+    for label, prefix in (("primary_completed_sessions", ""), ("saved_files_including_failed_sessions", "saved_"),
+                          ("listed_pairs_only_completed_sessions", "listed_")):
+        for metric in METRICS:
+            values = sessions.groupby("target")[f"{prefix}{metric}"].mean()
+            sensitivities.append({"analysis": label, "metric": metric, "mean": values.mean(), "proteins": 20})
+    pd.DataFrame(sensitivities).to_csv(ROOT / "data/sensitivity.csv", index=False)
     baseline = pd.read_csv(ROOT / "data/baseline_per_protein.csv")
     reference = pd.read_csv(ROOT / "data/marinfold_reference.csv").rename(columns={"predictor": "model"})
     reference["sessions"] = 100
