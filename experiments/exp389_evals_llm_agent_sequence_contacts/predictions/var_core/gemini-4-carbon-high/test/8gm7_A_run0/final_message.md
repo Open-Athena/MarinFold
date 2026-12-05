@@ -1,0 +1,11 @@
+I have analyzed the sequence periodicity, turn/capping motifs, and stereochemical sheet registers, and launched a 3D core-packing check; waiting briefly for the background docking step to complete.
+- [protein_bc2093_contacts.txt](protein_bc2093/protein_bc2093_contacts.txt)
+- [protein_bc2093_script.py](protein_bc2093/protein_bc2093_script.py)
+
+**Summary**
+- **Recognition:** I did not recognise a specific named protein (low certainty of any exact homolog); its 34% DEKR content, zero Trp, canonical helix caps (`S49–E52`, `T157–E160`, Schellman `G60/G72/G118`), `DG` hairpins, and seven cysteines suggest a hyperthermophilic or *de novo*-designed $\alpha/\beta/\alpha$ protein (~85% from sequence periodicity/capping analysis, ~15% general fold rules; assigned scores are heuristic ranks, not calibrated probabilities).
+- **Secondary structure:** $\beta1$ (1–6), $\beta2$ (11–15), $\beta3$ (18–26), $\beta4$ (29–34), $\beta5$ (37–44), $\alpha1$ (50–59), $\alpha2$ (63–71), collar bridge (78–83), $\alpha3$ (85–94), $\beta6$ (98–104), $\alpha4$ (108–117), $\alpha5$ (120–129), $\beta7$ (132–137), $\beta8$ (141–150, with an A145–A146 $\beta$-bulge), and $\alpha6$ (156–170).
+- **Topology:** Unified 8-stranded mixed sheet $\beta1\uparrow\text{–}\beta2\downarrow\text{–}\beta3\uparrow\text{–}\beta4\downarrow\text{–}\beta5\uparrow\parallel\beta6\uparrow\text{–}\beta7\downarrow\text{–}\beta8\uparrow$ (antiparallel except parallel $\beta5\parallel\beta6$). Right-handed crossover segments $\alpha1\text{–}\alpha3$/bridge and C-terminal $\alpha6$ pack on the front face; the $\alpha4\text{–}\alpha5$ hairpin packs on the back face.
+- **Confidence:** Highest in local antiparallel $\beta$-ladder core pairs (`F24–F31`, `F22–Y33`, `Y11–F22`, `F13–I20`, `F31–C40`, `I102–V133`, `C99–F136`) and $\alpha6/\alpha1\text{–}\alpha2$ core/cysteine anchors (`C134–F161`, `C40–C78`, `C134–C155`); lowest in loop contacts, peripheral salt bridges, and exact $\alpha3$ register.
+- **Alternative topology:** A two-sheet $\beta$-sandwich packing $\beta1\text{–}\beta5$ face-to-face against $\beta6\text{–}\beta8$, replacing parallel $\beta5\text{–}\beta6$ and trans $\alpha4\text{–}\beta3/\beta5$ contacts with inter-sheet core contacts.
+
