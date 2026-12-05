@@ -1,6 +1,6 @@
 """Build the ConFind ground truths in data/ (gt_universe format: stem, L, resolved, contacts [i, j, degree], 0-based).
 
-Same pipeline as experiments/exp74 pyconfind_contacts.py / exp245: the first model, the one chain, ligands and waters
+Same pipeline as experiments/exp74 pyconfind_contacts.py / exp245 (RCSB -assembly1 mmCIF): the first model, the one chain, ligands and waters
 removed, assembly=None, contact_distance 3.0, dcut 25, clash_distance 2.0, structure residues mapped onto the input
 sequence with difflib. Two modes:
 
@@ -48,9 +48,15 @@ def align(obs: str, ref: str) -> list:
 
 
 def structure(pdb_id: str, chain: str, cache: str) -> gemmi.Structure:
-    path = os.path.join(cache, '%s.cif.gz' % pdb_id.lower())
+    # (exp245 builds its truth from RCSB's -assembly1 mmCIF, so this does too; when assembly 1 does not contain the
+    #  chain - 7BNY's chain B is not in it - the asymmetric unit is used instead)
+    path = os.path.join(cache, '%s-assembly1.cif' % pdb_id.lower())
     if not os.path.exists(path):
-        urllib.request.urlretrieve('https://files.rcsb.org/download/%s.cif.gz' % pdb_id.upper(), path)
+        urllib.request.urlretrieve('https://files.rcsb.org/download/%s-assembly1.cif' % pdb_id.lower(), path)
+    if chain not in [c.name for c in gemmi.read_structure(path)[0]]:
+        path = os.path.join(cache, '%s.cif.gz' % pdb_id.lower())
+        if not os.path.exists(path):
+            urllib.request.urlretrieve('https://files.rcsb.org/download/%s.cif.gz' % pdb_id.upper(), path)
     st = gemmi.read_structure(path)
     st.setup_entities()
     while len(st) > 1:
@@ -60,7 +66,6 @@ def structure(pdb_id: str, chain: str, cache: str) -> gemmi.Structure:
             st[0].remove_chain(name)
     st.remove_ligands_and_waters()
     st.remove_empty_chains()
-    st.remove_hydrogens()
     return st
 
 

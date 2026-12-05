@@ -36,7 +36,7 @@ Each protein gets the ID `protein_<sha1(target)[:6]>` and a working directory of
 
 **Proteins.** The 20 eval-test proteins of the figure-3 set (exp325; sequences, resolved residues and native truth from exp245), and four orphan proteins with no detectable relatives in UniProt, which MarinFold has no predictions for: 7BNY chain B (EMCV 2A), 7AD5 (fungal effector AvrLm5-9), 7KWW (phage PlyCB) and 7MQQ (rust effector AvrSr50). An orphan's input sequence is its observed chain. [`data/targets.csv`](data/targets.csv) lists all 24 with MSA depth where exp245 has it.
 
-**Truths.** Both from pyconfind 0.6.0 with exp74's settings (first model, the one chain, ligands and waters removed, `assembly=None`, contact distance 3.0, dcut 25, clash 2.0), built by [`confind_truth.py`](confind_truth.py):
+**Truths.** Both from pyconfind 0.6.0 with exp74's settings on RCSB's `-assembly1` mmCIF, exp245's source (first model, the one chain, ligands and waters removed, `assembly=None`, contact distance 3.0, dcut 25, clash 2.0; the asymmetric unit when assembly 1 does not contain the chain, which happens for 7BNY chain B), built by [`confind_truth.py`](confind_truth.py):
 
 - **native** - `native_only=True`, MarinFold's setting: only the residue actually present is placed, so glycine never has a contact (about 0.9 contacts a residue). Test proteins use exp245's published file unchanged; the rerun reproduces it to 1e-15.
 - **full** - `native_only=False`, ConFind's default: all 18 substitutable amino acids and their rotamers are placed at every position, so contact degree belongs to the backbone position (about 2.6 contacts a residue). On pyconfind's own golden files (1CRN, 1EJG, 1UBQ) this mode is byte-identical to the ConFind C++ binary. 96% of native contacts are also full contacts.
@@ -135,7 +135,7 @@ Four proteins and one Gemini session each: Neon's lead at P@L/5 comes from 7KWW 
 - **Memory, not leakage.** The agents may recognise a protein family from its sequence and recall its fold; the prompt allows this and requires the session to say so (`final_message.md` in every session directory of the [raw outputs](https://huggingface.co/datasets/sokrypton/marinfold-llm-agent-contacts/tree/main/exp389_predictions)). Nothing gives the PDB code, and no Gemini transcript shows a search, but a Claude session's network use was not audited.
 - **Session counts differ.** Gemini has one session per protein, so its per-protein numbers are noisier than the Claude models' means over three. Opus 5 has three sessions on 12 test proteins and one on the other 8.
 - **No timings.** These sessions were not timed per input, so there is no `data/timings.csv`; `run_sessions.py` now writes one row per session in the root AGENTS.md schema. Observed while running: a Gemini Neon session took about 15 minutes and a Carbon session about 30; Claude session times were not recorded.
-- **Orphan truth.** Built here with the same pipeline from the RCSB mmCIF (unit cell included), not part of exp245.
+- **Orphan truth.** Built here with exp245's pipeline, not part of exp245. 7BNY chain B is not in its assembly 1, so its truth comes from the asymmetric unit.
 
 ## Files
 
