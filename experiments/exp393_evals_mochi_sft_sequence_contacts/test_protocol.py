@@ -50,3 +50,4 @@ def test_collects_files_outside_requested_subdirectory(tmp_path: Path) -> None:
     (nested / source.name).write_text("2 8 0.8\n")
     with pytest.raises(ValueError, match="Conflicting"):
         select_output(tmp_path, source.name)
+    assert select_output(tmp_path, source.name, preferred=nested / source.name) == nested / source.name

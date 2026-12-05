@@ -8,7 +8,7 @@
   "gpu_count_observed_on_task": 4,
   "memory_units": "GiB (nvidia-smi MiB divided by 1024)",
   "hostname": "sbkvxs64",
-  "platform": "Linux (remote container; full platform string unavailable)",
+  "platform": "Linux-6.17.13-155-gdec5393c-coreweave-arm64-aarch64-with-glibc2.41",
   "torch_version": null,
   "torch_version_note": "Task-exec Python environment has no torch; serving interpreter version not exposed by API.",
   "gpu_capture_timestamp_utc": "2026-12-05T20:21:02Z",

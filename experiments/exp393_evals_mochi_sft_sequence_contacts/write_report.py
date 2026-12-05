@@ -17,11 +17,15 @@ def main() -> None:
     timings = pd.read_csv(ROOT / "data/timings.csv")
     sensitivity = pd.read_csv(ROOT / "data/sensitivity.csv")
     audit = json.loads((ROOT / "data/run_audit.json").read_text())
+    collection = json.loads((ROOT / "data/output_collection.json").read_text())
     table = summary.pivot(index="model", columns="metric", values="mean")
     mochi = table.loc["mochi-sft"]
     fable = table.loc["claude-fable-5-2"]
     successful = int((sessions.status == "completed").sum())
     failed = sessions[sessions.status != "completed"]
+    saved_count = int((sessions.parsed_pairs > 0).sum())
+    recovered_count = sum(r["original_status"] == "missing_contacts" and r["status"] == "completed"
+                          for r in collection)
     saved = sensitivity[sensitivity.analysis == "saved_files_including_failed_sessions"].set_index("metric")["mean"]
     metrics = ["native_all_L5", "native_all_L2", "full_all_L5", "full_all_L2"]
     rows = ["| Model | Native P@L/5 | Native P@L/2 | Full P@L/5 | Full P@L/2 |",
@@ -62,7 +66,7 @@ marinfold_experiment:
 
 {headline}
 
-The experiment ran exactly 60 Mochi sessions (three per protein): **{successful}/60 completed**. Failed sessions count as zero in the primary results. No Claude, Gemini or MarinFold inference was rerun. This is the exact 20-protein, anonymous-sequence `var_core` task from Sergey's [PR #392](https://github.com/Open-Athena/MarinFold/pull/392), frozen at `{SOURCE_SHA}`.
+The experiment ran exactly 60 Mochi sessions (three per protein): **{successful}/60 finished normally with contact files**, and **{saved_count}/60 saved at least one parseable pair**. Failed sessions count as zero in the primary results. No Claude, Gemini or MarinFold inference was rerun. This is the exact 20-protein, anonymous-sequence `var_core` task from Sergey's [PR #392](https://github.com/Open-Athena/MarinFold/pull/392), frozen at `{SOURCE_SHA}`.
 
 ## Question and hypothesis
 
@@ -92,7 +96,7 @@ Mochi minus Claude Fable 5.2, in percentage points; 95% intervals use 20,000 pai
 
 Failures: {failure_text}
 
-All failed attempts remain in the denominator, including attempts that left a contact file before a later error. The primary result is therefore an end-to-end session score. No failed evaluation session was regenerated or selected using its score. [data/mochi_sessions.csv](data/mochi_sessions.csv) records status, parsed-pair count, unique valid-pair count and script availability for all 60 attempts.
+All failed attempts remain in the denominator, including attempts that left a contact file before a later error. A normal final message with an empty or unparseable contact file is also a failure and scores zero. The primary result is therefore an end-to-end session score. No failed evaluation session was regenerated or selected using its score. [data/mochi_sessions.csv](data/mochi_sessions.csv) records status, parsed-pair count, unique valid-pair count and script availability for all 60 attempts.
 
 As a post-hoc diagnostic requiring no new inference, scoring every saved nonempty contact file, including files from failed sessions, gives:
 
@@ -100,7 +104,7 @@ As a post-hoc diagnostic requiring no new inference, scoring every saved nonempt
 |---|---:|---:|---:|---:|
 | Saved contact files, failed sessions included | {primary_vs_saved} |
 
-Output files are collected recursively by the requested anonymous basename, matching the original harness when a model writes directly in its work directory. Original outcomes and a separate hashed collection record are preserved; directory-placement recovery makes no model calls.
+Output files are collected recursively by the requested anonymous basename, as in the original harness when a model writes directly in its work directory. If copies differ, the prompt's explicit output path takes precedence; ambiguity elsewhere fails collection. This rule was set before scoring after finding two different script copies. Every candidate path and hash is recorded, and no choice depends on accuracy. This recovered {recovered_count} normal finishes that the initial runner had marked as missing contacts. Original outcomes and a separate hashed collection record are preserved; directory-placement recovery makes no model calls. The saved-contact analysis uses all {saved_count} nonempty files and assigns zero to the remaining attempts, still averaging all three attempts for each protein. It does not condition on successful sessions.
 
 The primary scorer exactly reproduces exp389: unlisted resolved pairs tie at zero, so a short list can receive accidental credit from the stable tie order. [data/sensitivity.csv](data/sensitivity.csv) also reports a stricter diagnostic that counts unlisted pairs as wrong. Neither diagnostic replaces the preregistered primary result.
 
@@ -114,7 +118,7 @@ The separate exp391 study uses different prompts. Its archived `auto1` and `simp
 
 ## Exact task and execution
 
-The target manifest contains the same 20 test sequences, lengths (100–300 residues), anonymous IDs (`protein_` plus the first six characters of SHA1(target)) and requested pair count `round(1.9 L)` as exp389. The `var_core` template is byte-identical; only its original ID, sequence and N substitutions are applied. The four orphan proteins and every other eval-test protein are excluded. The model never sees PDB accessions, ground truth, MSA information or this repository.
+The target manifest contains the same 20 test sequences, lengths (100–300 residues), anonymous IDs (`protein_` plus the first six characters of SHA1(target)) and requested pair count `round(1.9 L)` as exp389. The `var_core` template is byte-identical; only its original ID, sequence and N substitutions are applied. The four orphan proteins and every other eval-test protein are excluded. The model is not supplied with PDB accessions, ground truth, MSA information or this repository.
 
 Mochi-SFT is the 535B-A23B production export `hero-sft-fullab-step393k-v2/step-400407/2af3f828aa-cpu-a1`, served as `hero-sft-step400407` by the existing `/rav/hero-sft-step400407-bf16-b` job. The model identity was checked before every session. The tokenizer and native chat template are `marin-community/marin-tokenizer-tools@3f6879acdaf3dae7874b2d48c7d11b9d8c6faf09`. Marin source reference: `14836af7a52c3dd8ed96215b5c123bb09cf918ad`. Server runtime and observed GB200 hardware are recorded in [data/server_metadata.json](data/server_metadata.json); no server restart, new GPU allocation or model-weight transfer was needed.
 
@@ -127,6 +131,8 @@ Each session permits 64 turns, at most 65,536 generated tokens per turn and 131,
 Ground truth is frozen from exp389: native-only labels are exp245's original file, and full labels are Sergey's full-ConFind file. Native-only uses the actual residue side chains; full ConFind considers substitutable amino acids and rotamers at each backbone position, making it a different and more permissive contact definition. Contacts require degree at least 0.001; candidates include only pairs of resolved residues. Budgets use the full input sequence length, floor(L/5) and floor(L/2), clamped to the available candidate count. Ranked contact-file order determines scores, duplicate pairs retain their first rank, and unlisted pairs have score zero with stable mergesort ties. Predicted numeric confidence values are not used to reorder the file.
 
 The independent scorer reproduces **all 2,448 precision values from all 204 archived test sessions exactly at their published four-decimal precision**. The 100-rollout MarinFold reference is reused from Sergey's table; its single-rollout row is the mean of 100 separate rollouts, not a newly sampled rollout. Claude and Gemini retain their original session counts. Claude has a proprietary system prompt and high effort; Gemini uses Antigravity high effort. Tool implementations, inference budgets, provider defaults and training exposure differ. These are matched proteins and task prompts, not matched compute or identical full harnesses. The source study allowed memory-based fold recognition; neither it nor this comparison establishes training-data decontamination for general-purpose LLMs.
+
+Mochi, Fable 5.2 and Opus 5.5 have three sessions per protein. Opus 5 has three on 12 proteins and one on eight; each Gemini model has one per protein. Mochi's network prohibition is enforced by Docker. Sergey's source reports no detected network use in Gemini transcripts, while Claude's shell could reach the network and its usage was not audited. This comparison preserves that limitation of the archived baselines.
 
 ## Timing and provenance
 

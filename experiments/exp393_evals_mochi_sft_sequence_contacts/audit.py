@@ -15,6 +15,11 @@ def main() -> None:
     protocol = json.loads((ROOT / "data/protocol.json").read_text())
     assert protocol == json.loads((root / "protocol.json").read_text())
     assert sha256((ROOT / "run_sessions.py").read_bytes()) == protocol["runner_sha256"]
+    assert sha256((ROOT / "prompts/var_core.txt").read_bytes()) == protocol["prompt_sha256"]
+    assert sha256((ROOT / "data/targets.csv").read_bytes()) == protocol["targets_sha256"]
+    sources = json.loads((ROOT / "data/source_manifest.json").read_text())
+    for source in sources["files"]:
+        assert sha256((ROOT / source["output"]).read_bytes()) == source["output_sha256"]
     for name, digest in protocol["tokenizer_files"].items():
         assert sha256((ROOT / "artifacts/tokenizer" / name).read_bytes()) == digest
     tokenizer = AutoTokenizer.from_pretrained(ROOT / "artifacts/tokenizer", local_files_only=True)
@@ -64,6 +69,9 @@ def main() -> None:
                 elif event["event"] == "response":
                     responses += 1
                     completion_tokens += body["usage"]["completion_tokens"]
+                    timing = body["metrics"]
+                    assert timing["generation_time_ms"] >= 0
+                    assert timing["time_to_first_token_ms"] >= timing["queue_time_ms"] >= 0
                 elif event["event"] == "tool_result":
                     tool_calls += 1
                     for target in targets.target:
@@ -81,6 +89,8 @@ def main() -> None:
               "tokenization_checks": "All requests reproduce from pinned template/tokenizer with exactly one BOS.",
               "sampling_checks": "All requests match the frozen generation parameters and per-session token budgets.",
               "checkpoint_checks": "All sessions advertise the same expected step-400407 export.",
+              "source_checks": "All selected inputs match their frozen source-manifest hashes.",
+              "timing_checks": "Every response includes nonnegative server timing and queue metrics.",
               "target_accession_mentions_in_tool_outputs": accession_mentions,
               "run_quality_retries": 0, "baseline_model_requests": 0}
     (ROOT / "data/run_audit.json").write_text(json.dumps(report, indent=2) + "\n")

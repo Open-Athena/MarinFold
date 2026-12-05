@@ -12,7 +12,7 @@ from prepare import ROOT
 
 ORDER = ["mochi-sft", "mochi-sft-saved", "claude-fable-5-2", "claude-opus-5-5", "claude-opus-5",
          "gemini-4-neon-high", "gemini-4-carbon-high", "marinfold-single", "marinfold-consensus"]
-LABELS = {"mochi-sft": "Mochi · session completed", "mochi-sft-saved": "Mochi · saved contacts", "claude-fable-5-2": "Claude Fable 5.2", "claude-opus-5-5": "Claude Opus 5.5",
+LABELS = {"mochi-sft": "Mochi · completion required", "mochi-sft-saved": "Mochi · saved contacts", "claude-fable-5-2": "Claude Fable 5.2", "claude-opus-5-5": "Claude Opus 5.5",
           "claude-opus-5": "Claude Opus 5", "gemini-4-neon-high": "Gemini 4 Neon",
           "gemini-4-carbon-high": "Gemini 4 Carbon", "marinfold-single": "MarinFold · 1 rollout",
           "marinfold-consensus": "MarinFold · 100 rollouts"}
@@ -54,7 +54,7 @@ def main() -> None:
             ax.set_axisbelow(True)
     fig.suptitle("Sequence-only contact prediction on Sergey's 20 proteins\n"
                  "Exact var_core task prompt; protein means with 95% bootstrap intervals", fontsize=16)
-    finish(fig, "model_comparison", "All 20 proteins equally weighted; Mochi has three sessions per protein. "
+    finish(fig, "model_comparison", "All 20 proteins equally weighted; Mochi has three sessions per protein, with failures scored zero. "
            "Other LLMs and MarinFold are frozen exp389 results. Intervals resample proteins, not sessions; compute and agent harnesses differ.")
 
     comparators = ORDER[2:]
