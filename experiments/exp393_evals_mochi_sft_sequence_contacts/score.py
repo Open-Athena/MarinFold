@@ -137,14 +137,17 @@ def main() -> None:
             outcome = json.loads((directory / "outcome.json").read_text())
             collection = json.loads((directory / "collection.json").read_text())
             outcome = {**outcome, **{key: collection[key] for key in ("status", "contacts_present", "script_present")}}
-            responses = [event["body"] for event in map(json.loads, (directory / "trace.jsonl").read_text().splitlines())
-                         if event["event"] == "response"]
+            events = list(map(json.loads, (directory / "trace.jsonl").read_text().splitlines()))
+            responses = [event["body"] for event in events if event["event"] == "response"]
             timing = dict(outcome)
+            timing["request_count"] = sum(event["event"] == "request" for event in events)
+            timing["response_count"] = len(responses)
+            timing["server_timing_complete"] = timing["request_count"] == timing["response_count"]
             timing["api_elapsed_seconds"] = outcome["elapsed_seconds"]
             timing["elapsed_seconds"] = sum((response["metrics"]["time_to_first_token_ms"]
-                                              + response["metrics"]["generation_time_ms"]
-                                              - response["metrics"]["queue_time_ms"]) / 1000 for response in responses)
-            timing["timing_definition"] = "sum(server TTFT + generation - queue), completed responses only"
+                                              + response["metrics"]["generation_time_ms"]) / 1000 for response in responses)
+            timing["queue_seconds"] = sum(response["metrics"]["queue_time_ms"] / 1000 for response in responses)
+            timing["timing_definition"] = "sum(server TTFT + generation), scheduling to last token, completed responses only"
             timing.update({key: server_metadata[key] for key in
                            ("gpu_name", "gpu_total_memory_gb", "gpu_compute_capability", "torch_version")})
             timing["client_hostname"] = outcome["hostname"]

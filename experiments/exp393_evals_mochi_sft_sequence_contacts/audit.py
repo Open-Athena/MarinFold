@@ -33,9 +33,16 @@ def main() -> None:
         prompt = (ROOT / "prompts/var_core.txt").read_text().replace("{ID}", row.anon_id).replace(
             "{SEQUENCE}", row.sequence).replace("{N}", str(round(1.9 * row.L)))
         assert row.target.lower() not in prompt.lower()
+        # The pinned native template trims message boundaries. The source task
+        # has exactly one final newline; its interior remains byte-identical.
+        assert prompt == prompt.strip() + "\n"
+        user_section = "<|start_header_id|>user<|end_header_id|>\n" + prompt.strip() + "<|eot_id|>"
         for run in range(3):
             directory = root / f"{row.target}_run{run}"
             assert (directory / "prompt.txt").read_text() == prompt
+            messages = json.loads((directory / "messages.json").read_text())
+            assert messages[0]["content"] == protocol["system_prompt"]
+            assert messages[1]["content"] == prompt
             identity = json.loads((directory / "identity.json").read_text())
             model = next(x for x in identity["data"] if x["id"] == MODEL)
             assert model["root"].endswith(EXPORT)
@@ -62,7 +69,7 @@ def main() -> None:
                     rendered = event["rendered_prompt"]
                     assert body["prompt"] == tokenizer.encode(rendered, add_special_tokens=False)
                     assert body["prompt"].count(tokenizer.bos_token_id) == 1
-                    assert prompt in rendered
+                    assert user_section in rendered
                     assert body["seed"] == outcome["seed"] + event["turn"]
                     assert body["max_tokens"] == min(protocol["max_tokens_per_turn"],
                                                      protocol["max_completion_tokens_per_session"] - completion_tokens)
@@ -71,7 +78,8 @@ def main() -> None:
                     completion_tokens += body["usage"]["completion_tokens"]
                     timing = body["metrics"]
                     assert timing["generation_time_ms"] >= 0
-                    assert timing["time_to_first_token_ms"] >= timing["queue_time_ms"] >= 0
+                    assert timing["time_to_first_token_ms"] >= 0
+                    assert timing["queue_time_ms"] >= 0
                 elif event["event"] == "tool_result":
                     tool_calls += 1
                     for target in targets.target:
@@ -85,7 +93,8 @@ def main() -> None:
                 print(f"Audited {len(outcomes)}/60 sessions ({requests} requests)", flush=True)
     report = {"sessions": len(outcomes), "targets": len(targets), "status_counts": dict(Counter(x["status"] for x in outcomes)),
               "requests": requests, "responses": responses, "tool_calls": tool_calls,
-              "prompt_checks": "All 60 task prompts match exp389 exactly after its original substitutions.",
+              "prompt_checks": "All 60 saved user messages match exp389 exactly after its original substitutions; "
+                               "the pinned native template removes only the single final newline when serializing.",
               "tokenization_checks": "All requests reproduce from pinned template/tokenizer with exactly one BOS.",
               "sampling_checks": "All requests match the frozen generation parameters and per-session token budgets.",
               "checkpoint_checks": "All sessions advertise the same expected step-400407 export.",

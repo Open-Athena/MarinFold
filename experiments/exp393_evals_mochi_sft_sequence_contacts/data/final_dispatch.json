@@ -1,0 +1,78 @@
+{
+  "timestamp_utc": "2026-12-05T21:39:56.324217+00:00",
+  "initial_dispatcher_workers": 10,
+  "additional_workers": 12,
+  "additional_dispatch_order": "reverse manifest/run order",
+  "source_sha256": "a468bf601810593108764c7d271ec779825f4bc8e3c5c3132eb93b907e238dd5",
+  "candidate_sessions": [
+    "8ew1_A_run1",
+    "8ew1_A_run0",
+    "8h5s_A_run2",
+    "8h5s_A_run1",
+    "8h5s_A_run0",
+    "8ew9_A_run2",
+    "8ew9_A_run1",
+    "8ew9_A_run0",
+    "9fce_A_run2",
+    "9fce_A_run1",
+    "9fce_A_run0"
+  ],
+  "reason": "Increase throughput on the existing server; no prompt, seed, budget or score change.",
+  "outcomes": [
+    {
+      "session": "8ew1_A_run0",
+      "dispatch_status": "ran",
+      "status": "http_error"
+    },
+    {
+      "session": "8ew9_A_run0",
+      "dispatch_status": "ran",
+      "status": "completed"
+    },
+    {
+      "session": "8h5s_A_run2",
+      "dispatch_status": "ran",
+      "status": "completed"
+    },
+    {
+      "session": "9fce_A_run2",
+      "dispatch_status": "ran",
+      "status": "completed"
+    },
+    {
+      "session": "8h5s_A_run0",
+      "dispatch_status": "ran",
+      "status": "completed"
+    },
+    {
+      "session": "8ew9_A_run2",
+      "dispatch_status": "ran",
+      "status": "completed"
+    },
+    {
+      "session": "9fce_A_run0",
+      "dispatch_status": "ran",
+      "status": "completed"
+    },
+    {
+      "session": "8ew1_A_run1",
+      "dispatch_status": "ran",
+      "status": "completed"
+    },
+    {
+      "session": "8h5s_A_run1",
+      "dispatch_status": "ran",
+      "status": "turn_budget"
+    },
+    {
+      "session": "9fce_A_run1",
+      "dispatch_status": "ran",
+      "status": "completed"
+    },
+    {
+      "session": "8ew9_A_run1",
+      "dispatch_status": "ran",
+      "status": "truncated"
+    }
+  ]
+}
