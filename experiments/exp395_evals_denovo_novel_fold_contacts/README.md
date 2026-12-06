@@ -104,28 +104,35 @@ plausible-looking helix-packing argument puts the contacts in the wrong place.
 
 ### Contact maps: where the agents go wrong
 
-![contact maps, cf-mfold against Gemini 4 Neon](plots/contact_maps_gemini-4-neon-high.png)
+![contact maps for the eight NF folds, all three predictors](plots/contact_maps.png)
 
-One panel a protein, split on the diagonal — **cf-mfold above, the agent below**, the same truth in
-grey on both sides, only the top L/5 drawn because that is what the metric scores. `plot_maps.py`
-renders it for either agent.
+The house style for these maps: **lower left is the truth** (ConFind full mode, every amino acid and
+rotamer at every position, `|i − j| ≥ 6`, grey), **upper right is the first L predicted pairs** —
+blue where correct, red where wrong, **larger and darker the higher the rank**. Mirroring the truth
+under the diagonal gives each predictor its own panel against the same ground, so all three fit a row.
 
-The table says the agents score a third of what the model does. The map says *how*, and it is not
-that their predictions are scattered noise:
+🔴 **The numbers in the panel titles are NOT the numbers in the table above, and they are not
+supposed to be.** The table is the **native** truth with each agent cell a *mean over its three
+sessions*; the panels are the **full** ConFind truth with the agent's three sessions *merged by
+vote*, which is the aggregation this plotting style has always used. Both are legitimate and they
+are different quantities — Fable reads 0.333 on 7BPL in the table and 0.50 in its panel. Read each
+against its own caption. (The first version of this experiment mixed two truths inside one table,
+which is why this is spelled out rather than left to the reader.)
 
-- **The agents' wrong calls run in short diagonal streaks.** Look at 7BPN, 7BQC and 7BQD below the
-  diagonal — the orange sits in contiguous runs parallel to the main diagonal. That is the signature
-  of predicting a *register*: committing to "this stretch packs against that stretch" and being
-  wrong about which stretch. Counted rather than eyeballed, 22% of Fable's wrong calls sit adjacent
-  to another wrong call along a diagonal, against 13% of the model's (101 and 30 wrong calls over
-  the eight, so this is a tendency and not a tight statistic).
-- **Where they are right, they are right in the same places the model is.** 7BPM and 7BQE below the
-  diagonal pick up the same clusters as above it. The agents find the obvious long-range pairings
-  and then fill the rest of their quota with plausible-looking register guesses.
-- **7BQD, the knot, is the clearest failure.** The agent's calls are almost all orange and almost
-  all in the bottom-left corner — a confident, contiguous, entirely wrong packing — while the model
-  scatters its hits across the real contact clusters. A knot is exactly the topology that defeats a
-  helix-packing argument, and the map shows the argument being made anyway.
+What the maps show that the table cannot:
+
+- **The agents' wrong calls run in long contiguous arcs**, not scattered noise — most visible on
+  7BPL, 7BPN, 7BQC and 7BQD. That is the signature of committing to a *register*: deciding that one
+  stretch of chain packs against another, and being wrong about which. Counted, 22% of Fable's wrong
+  calls sit adjacent to another wrong call along a diagonal against 13% of the model's (101 and 30
+  wrong calls over the eight, so a tendency rather than a tight statistic).
+- **Those arcs are the agents' highest-ranked predictions.** Darker is higher rank, and the dark red
+  runs are near the top of their lists. The agents are not hedging and getting unlucky at the
+  margin; they are most confident exactly where they are most wrong.
+- **7BPM is where all three agree** — 1.00, 0.92, 1.00 — and it is the smallest fold at 66 residues
+  with a clean helical hairpin. The agents' heuristics work when the topology is the textbook case.
+- **7BQD, the knot, is the clearest failure.** The agents commit a dense confident block to one
+  corner and it is almost entirely red, while cf-mfold spreads its hits across the real clusters.
 
 ### Ensembling pays to K = 8 and then stops
 
@@ -170,6 +177,6 @@ invert the agent ordering and was not visible in a table of means.
 | | |
 |---|---|
 | `summarise.py` | the tables and statistics above, from the CSV |
-| `plot_maps.py` | the contact maps, `--model=` for either agent |
-| `plots/` | the rendered maps, one per agent |
+| `plot_maps.py` | the contact maps — all three predictors, one panel each |
+| `plots/contact_maps.png` | the rendered figure |
 | `data/per_target.csv` | per target and predictor: P@L/5, L/2, L on both truths, run count, seed sd |
