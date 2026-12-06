@@ -68,11 +68,23 @@ def main():
              st.mean(acc["cf-mfold-x32"]) - st.mean(acc["cf-mfold-x8"])))
 
     if a.paired:
-        d = [get(rows, t, "cf-mfold-x8") - get(rows, t, AGENT) for t in NF]
-        se = st.stdev(d) / math.sqrt(len(d))
-        print("\npaired model - agent: mean %+.3f, sd %.3f, se %.3f -> resolves to +/- %.3f (n=%d)"
-              % (st.mean(d), st.stdev(d), se, 2 * se, len(d)))
-        print("ratio of means: %.2fx" % (st.mean(acc["cf-mfold-x8"]) / st.mean(acc[AGENT])))
+        # 🔴 PAIR AGAINST EACH AGENT, AND NAME THE STRONGER ONE RATHER THAN ASSUMING IT. The first
+        # version of this experiment compared the model against Fable because Fable looked like the
+        # better agent - on an unequal sample, where Gemini had one session on five of the eight
+        # proteins against Fable's three. At three sessions each the order swaps.
+        def paired(a_key, b_key, label):
+            d = [get(rows, t, a_key) - get(rows, t, b_key) for t in NF]
+            se = st.stdev(d) / math.sqrt(len(d))
+            verdict = "resolved" if abs(st.mean(d)) > 2 * se else "NOT resolved"
+            print("%-28s %+.3f  sd %.3f  -> +/- %.3f  %s"
+                  % (label, st.mean(d), st.stdev(d), 2 * se, verdict))
+        print()
+        for k, n in ((AGENT, "fable"), (AGENT2, "neon")):
+            paired("cf-mfold-x8", k, "model - %s" % n)
+        paired(AGENT, AGENT2, "fable - neon")
+        best = max((AGENT, AGENT2), key=lambda k: st.mean(acc[k]))
+        print("\nstronger agent: %s (%.3f); model / stronger agent = %.2fx"
+              % (best, st.mean(acc[best]), st.mean(acc["cf-mfold-x8"]) / st.mean(acc[best])))
 
 
 if __name__ == "__main__":

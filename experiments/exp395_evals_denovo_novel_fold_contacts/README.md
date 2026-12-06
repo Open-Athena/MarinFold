@@ -31,9 +31,12 @@ heuristics should work better on them than on natural proteins.
 - **`cf-mfold`** — this repo's 1.5 B contacts-v1 model through a native CUDA port of its `pairwise`
   readout, at K = 1, 8 and 32 document realisations, **four seeds each**. The pairwise readout is one
   prefill plus one batched step, so a protein costs two forward passes a realisation.
-- **Agents** — Claude Fable 5.2 and Gemini 4 Neon under a fixed prompt, **three sessions a protein**,
-  shell access and no network tools. Each protein is presented under an anonymous ID, so the
-  structure cannot be looked up by name.
+- **Agents** — Claude Fable 5.2 and Gemini 4 Neon under a fixed prompt, shell access and no network
+  tools, each protein presented under an anonymous ID so the structure cannot be looked up by name.
+  Both ran **three sessions a protein** — 24 sessions each. 🔴 **Gemini did not in the first version
+  of this experiment**: it had three on two proteins and a single session on five, so five of its
+  eight cells were one draw against Fable's mean of three. Filling those in changed the answer, as
+  below.
 - **Metric** — this repo's own: precision in the top L/5 ranked pairs over residue pairs
   `|i - j| >= 6`, L the full input length. Scored against **pyconfind native-only** contacts
   (~0.9 contacts a residue; glycine never in contact).
@@ -52,13 +55,13 @@ below the table, rather than beside the agents.
 |---|---:|---:|---:|---:|---:|---:|
 | 7BPL | 100 | 0.625 | 0.650 | 0.675 | 0.333 | 0.367 |
 | 7BPM | 66 | 0.923 | 0.981 | **1.000** | 0.692 | 0.795 |
-| 7BPN | 114 | 0.602 | 0.705 | 0.727 | 0.121 | 0.045 |
-| 7BPP | 99 | 0.776 | 0.855 | 0.842 | 0.456 | 0.263 |
-| 7BQB | 96 | 0.947 | 0.908 | 0.947 | 0.298 | 0.316 |
-| 7BQC | 116 | 0.783 | 0.837 | 0.880 | 0.145 | 0.087 |
+| 7BPN | 114 | 0.602 | 0.705 | 0.727 | 0.121 | 0.167 |
+| 7BPP | 99 | 0.776 | 0.855 | 0.842 | 0.456 | 0.368 |
+| 7BQB | 96 | 0.947 | 0.908 | 0.947 | 0.298 | 0.404 |
+| 7BQC | 116 | 0.783 | 0.837 | 0.880 | 0.145 | 0.203 |
 | 7BQD | 78 | 0.617 | 0.633 | 0.633 | 0.044 | 0.067 |
-| 7BQE | 101 | 0.525 | 0.750 | 0.762 | 0.617 | 0.450 |
-| **mean** | | **0.725** | **0.790** | **0.809** | **0.338** | **0.299** |
+| 7BQE | 101 | 0.525 | 0.750 | 0.762 | 0.617 | 0.433 |
+| **mean** | | **0.725** | **0.790** | **0.809** | **0.338** | **0.350** |
 
 Gemini 4 Carbon ran on two of the eight only and is left out of the mean; where it ran it scored
 0.233 (7BPL) and 0.808 (7BPM). On ConFind's **full** truth `cf-mfold ×8` scores **0.840** on this
@@ -66,11 +69,26 @@ set — given only so these eight can be matched against tables elsewhere that u
 
 ### The hypothesis is wrong
 
-The gap does not narrow. Paired across the eight, model minus agent is **+0.451 with a per-protein
-sd of 0.196**, which at n = 8 resolves to about **±0.14** — so the gap is three times its own
-resolution and is the one thing in this table that is firmly established. The ratio, 2.33×, is close
-to what the same comparison gives on a broader 38-protein de novo set (0.835 against 0.437) and on
-the natural eval set, so it looks like a property of the task rather than of these eight.
+The gap does not narrow. Paired across the eight:
+
+| | difference | sd | resolves to | |
+|---|---:|---:|---:|---|
+| model − Fable | +0.451 | 0.196 | ±0.138 | resolved |
+| model − Gemini | +0.439 | 0.158 | ±0.111 | resolved |
+| Fable − Gemini | −0.012 | 0.099 | ±0.070 | **not resolved** |
+
+The model is **2.25×** the stronger agent, and that gap is three to four times its own resolution —
+the one thing in this table that is firmly established. The ratio is close to what the same
+comparison gives on a broader 38-protein de novo set (0.835 against 0.437) and on the natural eval
+set, so it looks like a property of the task rather than of these eight.
+
+🔴 **The two agents are NOT distinguishable, and the first version of this experiment said they
+were.** On the unequal sample Fable read 0.338 against Gemini's 0.299 and the write-up treated Fable
+as the better agent — including by pairing the model against it. At three sessions each the order
+**swaps** (0.338 against 0.350) and the difference is −0.012 against a resolution of ±0.070, which
+resolves nothing. Gemini gained +0.051 entirely on the five proteins that had been a single draw,
+and every one of the eleven new sessions scored above the single session it was added to. A mean of
+one is not a mean.
 
 ### The agents are bimodal, not uniformly weak
 
@@ -81,7 +99,7 @@ what reasoning from secondary-structure heuristics looks like when the topology 
 heuristic.
 
 **7BQD is the hardest for everything and hardest by far for the agents** — 0.633 for the model,
-0.044 and 0.067 for the two agents. It is the knotted fold, which is precisely the case where a
+0.044 and 0.067 for the two agents, and those two held up at three sessions each. It is the knotted fold, which is precisely the case where a
 plausible-looking helix-packing argument puts the contacts in the wrong place.
 
 ### Ensembling pays to K = 8 and then stops
@@ -96,23 +114,31 @@ to about a tenth, not to the third digit printed. Only the K = 1 → 8 step clea
 
 ## Caveats
 
-- **Eight proteins resolve very little.** Only the model-agent gap clears ±0.14. No two adjacent
-  cf-mfold columns are separated by anything like it, and neither are the two agents.
+- **Eight proteins resolve very little.** Only the model-agent gap clears its resolution. No two
+  adjacent cf-mfold columns do, and neither do the two agents — which is how the first version of
+  this experiment came to report an agent ordering that reversed once the sampling was equalised.
 - **Gemini's web search cannot be disabled** in the harness it ran through, so every transcript was
   audited for searches and network calls; none were found.
-- Agent cells are a mean over three sessions, which is noisier than the model's four seeds.
+- Agent cells are a mean over three sessions, which is noisier than the model's four seeds. Three is
+  still few: Gemini's per-protein session sd runs to 0.1 on this set, so a cell is good to roughly
+  ±0.06 at best.
 - The eight are all from one paper and all solution-NMR. They are novel folds, but they are not a
   random sample of design space.
 
 ## Conclusion
 
 Designed proteins with novel topologies do not close the gap between a purpose-trained contact model
-and an LLM agent — the model is 2.33× the better agent, on folds neither can have memorised. What
+and an LLM agent — the model is 2.25× the stronger agent, on folds neither can have memorised. The
+two agents are not separable from each other at this sample size. What
 the de novo setting does reveal is the *shape* of the agents' failure: bimodal rather than uniform,
 near-total on a knot, and best on the small helical bundle that most resembles a textbook case.
 
 A natural follow-up is whether the agents' per-protein successes are predictable from the fold's
 secondary-structure content, which would say whether the heuristic is identifiable in advance.
+
+The methodological lesson is cheaper to state than it was to learn: **equalise the sampling before
+comparing, not after.** Five of Gemini's eight cells were a single session, which was enough to
+invert the agent ordering and was not visible in a table of means.
 
 ## Files
 
