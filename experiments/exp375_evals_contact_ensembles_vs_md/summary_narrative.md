@@ -44,7 +44,9 @@ Contacts come in random order. Precision is 0.27 in the first tenth of a rollout
 
 The model grows more confident through a rollout: the mean token log-probability goes from -2.50 nats over the first 5% to -2.07 nats over the full rollout.
 
-Rank the rollouts of a protein by mean log-probability over their first 10%. The top quarter has 31% of contacts correct and the bottom quarter 25%. This holds in 29 of 30 proteins.
+Rank the rollouts of a protein by mean log-probability. Over the first 10%, the top quarter has 31% of contacts correct and the bottom quarter 25% (Spearman 0.34). Over the whole rollout, the figures are 33% and 24% (Spearman 0.48). Both hold in 29 of 30 proteins.
+
+The most confident rollout sits at about the 76th percentile of the precision of its protein. It does not find the best rollout: 0.36 against 0.46. Agreement with the other rollouts ranks better than the log-probability (Spearman 0.67).
 
 Plots: steps/precision_vs_position.png, steps/token_curves.png, steps/prefix_prediction.png.
 

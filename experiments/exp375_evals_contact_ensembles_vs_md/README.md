@@ -57,7 +57,7 @@ All numbers are for the 30 pilot proteins at T=1 with 256 rollouts per protein, 
 2. **The spread does not follow flexibility.** MarinFold is no more uncertain about contacts that vary in MD than about contacts that are stable in MD (difference -0.004, CI -0.022 to 0.016).
 3. **Across rollouts, calibration is good.** Contact frequencies are well calibrated at T=0.7, mildly underconfident at T=1 and clearly underconfident at T=1.3.
 4. **Within one rollout, the model trusts its own earlier contacts too much.** It is calibrated when the earlier contacts are mostly correct and strongly overconfident when they are mostly wrong.
-5. **Confident rollouts are more accurate.** Within a protein, the rollouts with the highest log-probability over their first 10% have 31% of contacts correct, against 25% for the lowest.
+5. **Confident rollouts are more accurate.** Within a protein, the top quarter of rollouts by log-probability has 31% of contacts correct over the first 10% (33% over the whole rollout), against 25% (24%) for the bottom quarter. The most confident rollout is at the 76th percentile and does not find the best one. Agreement with the other rollouts ranks better (Spearman 0.67 against 0.48).
 6. **The Brier table of the first run is not reproduced.** MarinFold scores 0.174 here against 0.104 there, and the experimental-structure baseline matches (0.147 against 0.149).
 
 ### 1. Calibration across rollouts
@@ -167,8 +167,17 @@ Every token probability was recorded for 256 rollouts of each protein: 7,680 rol
 - **Rollouts share almost nothing early.** Two rollouts of one protein overlap by 0.003 on their first contact and 0.04 on their first 30. The order of contacts looks random, as in the training documents.
 - **The second position narrows, the first does not.** Each contact is two position tokens. The entropy of the first falls from 4.6 to 4.2 nats through the rollout. The entropy of the second falls from 2.5 to 1.2 nats.
 - **The model grows more confident.** The mean token log-probability is -2.50 nats over the first 5% of a rollout and -2.07 nats over the full rollout.
-- **Confident rollouts are more accurate.** Rank the rollouts of a protein by mean log-probability over their first 10%. The top quarter has 31% of contacts correct and the bottom quarter 25%. This holds in 29 of 30 proteins (`data/steps/prefix_confidence_quartiles.csv`).
-- Part of that difference can be selectivity: the confident rollouts write fewer contacts (155 against 170).
+- **Confident rollouts are more accurate.** Rank the rollouts of a protein by mean token log-probability, over the first 10% or over the whole rollout. The table gives means over the 30 proteins (`data/steps/confidence_selection.csv`). Precision is against the experimental structure.
+
+| Confidence measured over | Spearman with precision | Top quarter | Bottom quarter | Most confident rollout | Best rollout |
+|---|---|---|---|---|---|
+| First 10% | 0.34 | 0.31 | 0.25 | 0.35 | 0.46 |
+| Whole rollout | 0.48 | 0.33 | 0.24 | 0.36 | 0.46 |
+
+- **The whole rollout is a better signal than the first 10%.** The Spearman correlation rises from 0.34 to 0.48. The top quarter beats the bottom quarter in 29 of 30 proteins at both points. The mean precision of all rollouts is 0.29.
+- **The most confident rollout does not find the best rollout.** It sits at about the 76th percentile of the precision of its protein (0.74 for the first 10%). It beats the protein mean in 24 of 30 proteins. Its precision is 0.36 and the best rollout reaches 0.46.
+- **Part of the effect is selectivity.** The top quarter writes fewer contacts (152 against 173 for the bottom quarter over the whole rollout, 155 against 170 for the first 10%). F1 shows the same direction: the within-protein Spearman of the log-probability with F1 is 0.43 over the whole rollout (`data/steps/REPORT.md`).
+- **Agreement with the other rollouts ranks better than the model's own log-probability.** The within-protein Spearman of `agree_final` with precision is 0.67 over the whole rollout, against 0.48 for the log-probability.
 
 ![Token entropy and log-probability by position](plots/steps/token_curves.png)
 
@@ -213,7 +222,7 @@ On 30 ATLAS proteins, the spread between MarinFold rollouts is mostly epistemic.
 
 The contact frequencies over many rollouts are well calibrated against the experimental structure at T=0.7 and T=1. One rollout is not: the model conditions on its own earlier contacts as if they were true, and it is strongly overconfident when they are wrong.
 
-The model has some knowledge of which rollouts are good. The log-probability of the first 10% of a rollout ranks the rollouts of a protein by final accuracy, with a small effect.
+The model has some knowledge of which rollouts are good. The log-probability of a rollout ranks the rollouts of a protein by final accuracy: Spearman 0.34 over the first 10% and 0.48 over the whole rollout. The most confident rollout sits at the 76th percentile and does not find the best rollout. Agreement with the other rollouts ranks better (0.67).
 
 ## Limits
 
@@ -268,9 +277,9 @@ The analysis commands above reproduce the committed tables and figures byte for 
 | Path | Content |
 |---|---|
 | `src/exp375/` | Rollout engine and runner, ATLAS dataset builder, analysis modules |
-| `scripts/` | Launch scripts for the rollout phases, benchmarks, small analyses |
+| `scripts/` | Launch scripts for the rollout phases, the inference benchmarks of `docs/BENCHMARK.md`, small analyses |
 | `tests/` | Unit tests for the runner and every analysis module |
-| `docs/` | Methods and working notes: `CONTRACT`, `DATASET`, `BENCHMARK`, `ANALYSIS`, `CHECKS`, `BRIER_DIAG`, `MDVAR`, `TARGETS_375` |
+| `docs/` | Methods and working notes: `CONTRACT` (data schema), `DATASET`, `BENCHMARK`, `ANALYSIS`, `CHECKS`, `BRIER_DIAG`, `MDVAR` |
 | `data/proteins.parquet` | The protein sets, with sequences and strata. `in_pilot30` marks the 30 proteins used here |
 | `data/<analysis>/` | Summary tables (parquet, JSON, CSV) and a `REPORT.md` for each analysis |
 | `data/timings.csv` | Generation time per protein and sampling condition |
