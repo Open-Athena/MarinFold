@@ -1,0 +1,8 @@
+{
+  "script": "python -m exp375.mdvar",
+  "args": [
+    "--split",
+    "pilot30"
+  ],
+  "caption": "One point per protein. Left: Jaccard overlap between rollouts against the overlap between MD frames. Middle: contacts per rollout against contacts per MD frame. Right: rollout overlap against the ATLAS average RMSF."
+}

@@ -1,0 +1,8 @@
+{
+  "script": "python -m exp375.mdvar",
+  "args": [
+    "--split",
+    "pilot30"
+  ],
+  "caption": "Distribution of the MD contact frequency f over the residue pairs that are in contact in at least one frame."
+}

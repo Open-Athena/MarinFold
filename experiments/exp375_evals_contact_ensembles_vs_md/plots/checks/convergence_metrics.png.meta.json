@@ -1,0 +1,7 @@
+{
+  "script": "python -m exp375.checks",
+  "args": [
+    "samplecount"
+  ],
+  "caption": "Brier score and the other headline metrics against the number of rollouts, with protein-bootstrap CIs."
+}

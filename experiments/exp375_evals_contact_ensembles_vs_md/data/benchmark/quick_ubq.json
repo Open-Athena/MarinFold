@@ -1,0 +1,82 @@
+{
+ "engine": {
+  "model_path": "checkpoints/hf_cache/buckets/open-athena/MarinFold/checkpoints/contacts-v1-exp277-m2-p06-full-epoch-1.5B/hf/step-266344",
+  "dtype": "bfloat16",
+  "device": "mps",
+  "sampling": {
+   "temperature": 1.0,
+   "top_p": 1.0,
+   "top_k": 0,
+   "repetition_penalty": 1.0,
+   "min_seq_separation": 6
+  },
+  "logits_processors": [
+   "SuppressTokensAtBeginLogitsProcessor"
+  ],
+  "stop_id": 10,
+  "load_timings": {
+   "resolve_s": 0.2910673748701811,
+   "load_s": 4.296232583001256
+  }
+ },
+ "rows": [
+  {
+   "protein": "1UBQ",
+   "L": 76,
+   "batch_size": 1,
+   "n": 8,
+   "wall_s": 71.02916904096492,
+   "s_per_sample": 8.878646130120615,
+   "samples_per_hour": 405.4672240835321,
+   "gen_tokens": 1859,
+   "agg_tok_per_s": 26.172346165669655,
+   "decode_steps": 1859,
+   "steps_per_s": 26.177836554466783,
+   "mean_tokens": 232.375,
+   "mean_contacts": 77.125,
+   "frac_finished": 1.0,
+   "dropped_near": 0,
+   "dropped_invalid": 0,
+   "dups": 0,
+   "cpu_pct_mean": 26.60928571428571,
+   "rss_peak_gb": 0.3289794921875,
+   "temperature": 1.0,
+   "mps_current_gb": 2.7416536808013916,
+   "mps_driver_gb": 3.049591064453125,
+   "per_seq_tok_per_s": 26.172346165669655,
+   "load_s": 6.355818033218384,
+   "dtype": "bfloat16",
+   "device": "mps",
+   "jaccard_mean_first_batch": null
+  },
+  {
+   "protein": "1UBQ",
+   "L": 76,
+   "batch_size": 8,
+   "n": 8,
+   "wall_s": 11.987741416087374,
+   "s_per_sample": 1.4984676770109218,
+   "samples_per_hour": 2402.4542238916515,
+   "gen_tokens": 1817,
+   "agg_tok_per_s": 151.57150433371982,
+   "decode_steps": 265,
+   "steps_per_s": 22.11604188283162,
+   "mean_tokens": 227.125,
+   "mean_contacts": 75.0,
+   "frac_finished": 1.0,
+   "dropped_near": 1,
+   "dropped_invalid": 2,
+   "dups": 0,
+   "cpu_pct_mean": 10.643478260869564,
+   "rss_peak_gb": 0.331634521484375,
+   "temperature": 1.0,
+   "mps_current_gb": 2.7416536808013916,
+   "mps_driver_gb": 3.0730438232421875,
+   "per_seq_tok_per_s": 18.946438041714977,
+   "load_s": 6.355818033218384,
+   "dtype": "bfloat16",
+   "device": "mps",
+   "jaccard_mean_first_batch": 0.6511229338135206
+  }
+ ]
+}

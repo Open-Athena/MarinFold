@@ -1,0 +1,7 @@
+{
+  "script": "python -m exp375.checks",
+  "args": [
+    "samplecount"
+  ],
+  "caption": "Calibration at T=1 against the MD contact frequency for nested subsets of 64 to 1000 rollouts. 10 proteins."
+}

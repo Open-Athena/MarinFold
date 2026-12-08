@@ -1,0 +1,5 @@
+{
+  "script": "python -m exp375.brier_diag",
+  "args": [],
+  "caption": "Brier score against MD frames per protein: MarinFold (T=1, 512 rollouts) against the experimental structure."
+}

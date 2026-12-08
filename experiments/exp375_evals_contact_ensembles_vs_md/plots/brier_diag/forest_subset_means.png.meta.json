@@ -1,0 +1,5 @@
+{
+  "script": "python -m exp375.brier_diag",
+  "args": [],
+  "caption": "Mean Brier score against MD frames of MarinFold, the experimental structure and climatology for each named subset of the 30 proteins. 95% protein-bootstrap CI."
+}

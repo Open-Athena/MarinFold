@@ -1,0 +1,7 @@
+{
+  "script": "python -m exp375.checks",
+  "args": [
+    "fp32"
+  ],
+  "caption": "Calibration with float32 weights against bfloat16 weights. 3 proteins, 256 rollouts each, same seeds."
+}

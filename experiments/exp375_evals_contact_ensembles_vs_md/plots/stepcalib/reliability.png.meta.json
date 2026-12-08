@@ -1,0 +1,10 @@
+{
+  "script": "python -m exp375.stepcalib",
+  "args": [
+    "--split",
+    "pilot30",
+    "--B",
+    "1000"
+  ],
+  "caption": "Calibration of one rollout step: the implied probability that the pair written next is a real contact, against the observed fraction. By third of the rollout and for both residue-order factors. 1.25 million written contacts."
+}

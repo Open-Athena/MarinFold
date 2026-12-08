@@ -1,0 +1,8 @@
+{
+  "script": "python -m exp375.steps",
+  "args": [
+    "--split",
+    "pilot30"
+  ],
+  "caption": "Mean entropy and log-probability of the sampled token against the position in the rollout, by token type."
+}

@@ -1,0 +1,5 @@
+{
+  "script": "python -m exp375.brier_diag",
+  "args": [],
+  "caption": "Brier scores as the set of scored residue pairs changes: MD-frequency thresholds and other pair universes."
+}

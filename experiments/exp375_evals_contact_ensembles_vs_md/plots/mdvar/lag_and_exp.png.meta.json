@@ -1,0 +1,8 @@
+{
+  "script": "python -m exp375.mdvar",
+  "args": [
+    "--split",
+    "pilot30"
+  ],
+  "caption": "Left: mean Jaccard overlap of two MD frames against their time lag within a replicate run, one line per protein. Right: overlap of the experimental contact map with MD frames against the overlap between MD frames."
+}

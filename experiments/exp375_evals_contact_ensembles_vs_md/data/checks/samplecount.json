@@ -1,0 +1,79 @@
+{
+ "jaccard_summary": {
+  "sd_between_proteins": 0.18096074932804618,
+  "n_low_all30": 8,
+  "gap_at_boundary_J200": 0.0008686654908943298,
+  "block_sd_J200": 0.005421896570419734
+ },
+ "config": {
+  "ns": [
+   64,
+   128,
+   256,
+   512,
+   1000
+  ],
+  "B": 2000,
+  "seed": 0,
+  "pilot10": [
+   "1lsl_A",
+   "1sei_A",
+   "2op6_A",
+   "3im3_A",
+   "3wur_B",
+   "4mmj_A",
+   "4zav_A",
+   "6asd_C",
+   "6fbz_B",
+   "6uof_A"
+  ],
+  "all30": [
+   "1fd3_A",
+   "1g6g_A",
+   "1jyo_F",
+   "1lsl_A",
+   "1ois_A",
+   "1qxy_A",
+   "1rm6_B",
+   "1sei_A",
+   "1u6r_B",
+   "1vaj_A",
+   "2cc6_A",
+   "2fip_A",
+   "2op6_A",
+   "2p54_A",
+   "2qud_A",
+   "3ho6_A",
+   "3im3_A",
+   "3mfd_A",
+   "3wur_B",
+   "4hwx_A",
+   "4mmj_A",
+   "4rsw_B",
+   "4zav_A",
+   "5b5i_B",
+   "5ef9_A",
+   "5jak_A",
+   "6asd_C",
+   "6fbz_B",
+   "6fub_B",
+   "6uof_A"
+  ],
+  "edges": [
+   0.0,
+   0.005,
+   0.02,
+   0.05,
+   0.1,
+   0.2,
+   0.3,
+   0.4,
+   0.5,
+   0.6,
+   0.7,
+   0.8,
+   0.9,
+   1.0
+  ]
+ }
+}
