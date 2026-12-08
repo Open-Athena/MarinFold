@@ -27,7 +27,7 @@ import pandas as pd
 import pyarrow.parquet as pq
 
 from core import FIELDS, SCREEN_FIELDS, identity, numeric
-from prepare import digest, read_fasta
+from prepare import read_fasta
 
 EXPECTED = {"native-afdb": 3963003, "native-esm": 65553178, "mpnn-afdb": 31702680, "mpnn-esm": 130872044}
 AA = dict(zip("ALA ARG ASN ASP CYS GLN GLU GLY HIS ILE LEU LYS MET PHE PRO SER THR TRP TYR VAL UNK".split(), "ARNDCQEGHILKMFPSTWYVX", strict=True))
@@ -35,9 +35,14 @@ RESIDUE = re.compile(r"<p(\d+)>\s+<([A-Z]{3})>")
 CONTACT = re.compile(r"<contact>\s+<p(\d+)>\s+<p(\d+)>")
 
 
+def filesystem(uri: str) -> tuple:
+    """Use Iris-injected storage credentials and virtual-hosted S3 addressing."""
+    return fsspec.core.url_to_fs(uri, config_kwargs={"s3": {"addressing_style": "virtual"}})
+
+
 def put(path: Path, output: str) -> None:
     """Upload one completed artifact to the same-region result prefix."""
-    fs, target = fsspec.core.url_to_fs(output.rstrip("/") + "/" + path.name)
+    fs, target = filesystem(output.rstrip("/") + "/" + path.name)
     fs.put_file(str(path), target)
 
 
@@ -52,12 +57,12 @@ def fetch_cache(job: tuple[dict, Path]) -> dict:
     """Verify cache metadata against the pinned source before reusing a shard."""
     row, directory = job
     before = time.perf_counter()
-    fs, base = fsspec.core.url_to_fs(row["cache_uri"])
+    fs, base = filesystem(row["cache_uri"])
     with fs.open(base + ".json", "rt") as stream:
         cached = json.load(stream)
     assert cached["source_fingerprint"] == row["source_fingerprint"]
     assert cached["documents"] == row["documents"] and cached["residues"] == row["residues"]
-    source_fs, source = fsspec.core.url_to_fs(row["uri"])
+    source_fs, source = filesystem(row["uri"])
     info = source_fs.info(source)
     assert {key: info.get(key) for key in ["size", "ETag"]} == row["source_fingerprint"]
     path = directory / f'{row["arm"]}-{row["shard"]:05d}.fasta'
@@ -71,7 +76,7 @@ def fetch_cache(job: tuple[dict, Path]) -> dict:
 def selected_documents(job: tuple[dict, set[int]]) -> list[dict]:
     """Read source row groups containing selected documents and decode contacts."""
     shard, wanted = job
-    fs, source = fsspec.core.url_to_fs(shard["uri"])
+    fs, source = filesystem(shard["uri"])
     output = []
     with fs.open(source, "rb", block_size=8 * 1024**2) as stream:
         parquet = pq.ParquetFile(stream)
@@ -147,7 +152,9 @@ def screen_matches(path: Path, reverse: bool = False) -> tuple[set[str], list[di
                 continue
             target = row["query"] if reverse else row["target"]
             excluded.add(target)
-            evidence.append({k: v for k, v in (row | stats).items() if k not in ["qaln", "taln"]})
+            evidence.append({k: v for k, v in (row | stats | dict(excluded_target=target,
+                reference=row["target"] if reverse else row["query"], direction="reverse" if reverse else "forward")).items()
+                if k not in ["qaln", "taln"]})
     return excluded, evidence
 
 
@@ -167,26 +174,39 @@ def retained_keys(database: Path, excluded: set[str], destination: Path) -> dict
     return dict(retained=dict(retained), removed=dict(removed))
 
 
-def main() -> None:
-    """Run global filtering, refill and final selected-neighbor verification."""
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--work", type=Path, required=True)
-    parser.add_argument("--inputs", type=Path, required=True)
-    parser.add_argument("--mmseqs", type=Path, required=True)
-    parser.add_argument("--output", required=True)
-    parser.add_argument("--threads", type=int, default=48)
-    parser.add_argument("--workers", type=int, default=32)
-    parser.add_argument("--memory", default="80G")
-    parser.add_argument("--max-seqs", type=int, default=1000000)
-    parser.add_argument("--smoke", action="store_true")
-    args = parser.parse_args()
+def check_selected(runner: Runner, sequences: dict[str, str], ref: Path, iteration: int) -> tuple[set[str], list[dict], int]:
+    """Align every selected sequence to every reference, with no prefilter."""
+    args = runner.args
+    check = args.work / f"check-{iteration}.tsv"
+    if not sequences:
+        check.write_text("")
+        put(check, args.output)
+        return set(), [], 0
+    selected_fasta = args.work / f"selected-{iteration}.fasta"
+    selected_fasta.write_text("".join(f">{target}\n{seq}\n" for target, seq in sequences.items()))
+    selected_db = args.work / f"selected{iteration}DB"
+    check_db = args.work / f"check{iteration}DB"
+    references = len(read_fasta(args.inputs / "protected.fasta"))
+    runner.run(f"selected-db-{iteration}", ["createdb", selected_fasta, selected_db])
+    # MMseqs's similarly named --exhaustive-search is a profile-search workflow
+    # that still prefilters. Mode 2 is the all-pairs sequence alignment path.
+    runner.run(f"exhaustive-check-{iteration}", ["search", selected_db, ref, check_db, args.work / f"checktmp{iteration}",
+        "--prefilter-mode", "2", "--max-seqs", references, "-e", "1000", "--min-seq-id", "0.299",
+        "-a", "1", "--alignment-mode", "3", "--seq-id-mode", "0", "--threads", args.threads])
+    log = (args.work / f"exhaustive-check-{iteration}.log").read_text()
+    calculated = sum(map(int, re.findall(r"(\d+) alignments calculated", log)))
+    assert calculated == len(sequences) * references, (calculated, len(sequences), references)
+    runner.run(f"check-export-{iteration}", ["convertalis", selected_db, ref, check_db, check,
+        "--format-output", ",".join(SCREEN_FIELDS), "--threads", args.threads])
+    violations, evidence = screen_matches(check, reverse=True)
+    put(check, args.output)
+    return violations, evidence, calculated
+
+
+def execute(args: argparse.Namespace, records: list[dict]) -> None:
+    """Execute the pipeline against validated shards, also usable by a fixture."""
     args.work.mkdir(parents=True, exist_ok=True)
     runner = Runner(args)
-    manifest = json.loads((args.inputs / "original_corpus_manifest.json").read_text())
-    records = manifest["shards"]
-    assert {arm: sum(r["documents"] for r in records if r["arm"] == arm) for arm in EXPECTED} == EXPECTED
-    if args.smoke:
-        records = [next(row for row in records if row["arm"] == arm) for arm in EXPECTED]
     fasta = args.work / "fasta"
     fasta.mkdir(exist_ok=True)
     runner.progress("fetching same-region sequence cache")
@@ -208,10 +228,11 @@ def main() -> None:
     counts = args.work / "prefilter_counts.tsv"
     runner.run("prefilter-counts", ["result2stats", ref, train, pre, counts, "--stat", "linecount", "--tsv", "1", "--threads", args.threads])
     count_rows = pd.read_csv(counts, sep="\t", header=None)
+    assert len(count_rows) == len(read_fasta(args.inputs / "protected.fasta"))
     maximum = int(count_rows.iloc[:, -1].max())
     assert maximum < args.max_seqs, f"Global prefilter hit the candidate limit: {maximum}; rerun with a higher cap"
     put(counts, args.output)
-    runner.run("global-align", ["align", ref, train, pre, screen, "-e", "1000", "--min-seq-id", ".299",
+    runner.run("global-align", ["align", ref, train, pre, screen, "-e", "1000", "--min-seq-id", "0.299",
                                "-a", "1", "--alignment-mode", "3", "--seq-id-mode", "0", "--threads", args.threads])
     global_hits = args.work / "global_hits.tsv"
     runner.run("global-export", ["convertalis", ref, train, screen, global_hits,
@@ -246,20 +267,18 @@ def main() -> None:
         selected["rank"] = selected.groupby("query").cumcount() + 1
         selected.to_csv(args.work / f"neighbors-{iteration}.csv", index=False)
         sequences = dict(zip(selected.target, selected.tseq, strict=True))
-        selected_fasta = args.work / f"selected-{iteration}.fasta"
-        selected_fasta.write_text("".join(f">{target}\n{seq}\n" for target, seq in sequences.items()))
-        selected_db = args.work / f"selected{iteration}DB"
-        check_db = args.work / f"check{iteration}DB"
-        runner.run(f"selected-db-{iteration}", ["createdb", selected_fasta, selected_db])
-        runner.run(f"exhaustive-check-{iteration}", ["search", selected_db, ref, check_db, args.work / f"checktmp{iteration}",
-            "--exhaustive-search", "1", "--max-seqs", len(read_fasta(args.inputs / "protected.fasta")),
-            "-e", "1000", "--min-seq-id", ".299", "-a", "1", "--alignment-mode", "3", "--seq-id-mode", "0", "--threads", args.threads])
-        check = args.work / f"check-{iteration}.tsv"
-        runner.run(f"check-export-{iteration}", ["convertalis", selected_db, ref, check_db, check,
-            "--format-output", ",".join(SCREEN_FIELDS), "--threads", args.threads])
-        violations, extra_evidence = screen_matches(check, reverse=True)
-        put(check, args.output)
-        refinements.append(dict(iteration=iteration, selected=len(selected), unique_selected=len(sequences), violations=len(violations)))
+        violations, extra_evidence, calculated = check_selected(runner, sequences, ref, iteration)
+        # Composition correction can make opposite search orientations choose
+        # different local alignments. Enforce the rule on retrieval alignments
+        # too, in addition to the exhaustive training-to-reference comparison.
+        for row in selected.to_dict("records"):
+            stats = identity(row)
+            if stats["exact_rule"]:
+                violations.add(row["target"])
+                extra_evidence.append({k:v for k,v in (row | stats | dict(excluded_target=row["target"],
+                    reference=row["query"], direction="retrieval")).items() if k not in ["qaln", "taln", "qseq", "tseq"]})
+        refinements.append(dict(iteration=iteration, selected=len(selected), unique_selected=len(sequences),
+                                violations=len(violations), all_pair_alignments=calculated))
         if not violations:
             break
         assert not violations & excluded
@@ -293,6 +312,27 @@ def main() -> None:
     for name in ["neighbors.csv", "documents.jsonl", "excluded_targets.txt", "run.json"]:
         put(args.work / name, args.output)
     runner.progress("DONE")
+
+
+def main() -> None:
+    """Validate production inputs and run the global-filter/refill experiment."""
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--work", type=Path, required=True)
+    parser.add_argument("--inputs", type=Path, required=True)
+    parser.add_argument("--mmseqs", type=Path, required=True)
+    parser.add_argument("--output", required=True)
+    parser.add_argument("--threads", type=int, default=48)
+    parser.add_argument("--workers", type=int, default=32)
+    parser.add_argument("--memory", default="80G")
+    parser.add_argument("--max-seqs", type=int, default=1000000)
+    parser.add_argument("--smoke", action="store_true")
+    args = parser.parse_args()
+    manifest = json.loads((args.inputs / "original_corpus_manifest.json").read_text())
+    records = manifest["shards"]
+    assert {arm: sum(r["documents"] for r in records if r["arm"] == arm) for arm in EXPECTED} == EXPECTED
+    if args.smoke:
+        records = [next(row for row in records if row["arm"] == arm) for arm in EXPECTED]
+    execute(args, records)
 
 
 if __name__ == "__main__":

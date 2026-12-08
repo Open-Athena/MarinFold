@@ -8,7 +8,6 @@ from pathlib import Path
 import tarfile
 
 HERE = Path(__file__).resolve().parent
-REPO = HERE.parents[1]
 
 
 def digest(path: Path) -> str:
@@ -41,13 +40,14 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--prior", type=Path, required=True)
     args = parser.parse_args()
+    repo = HERE.parents[1]
     inputs = HERE / "scratch/inputs"
     inputs.mkdir(parents=True, exist_ok=True)
     data = HERE / "data"
     data.mkdir(exist_ok=True)
     references = {
-        "legacy225": REPO / "experiments/exp225_data_decontaminate_training_corpora/data/reference/eval_queries.fasta",
-        "foldbench225": REPO / "experiments/exp225_data_decontaminate_training_corpora/data/reference/foldbench_all_queries.fasta",
+        "legacy225": repo / "experiments/exp225_data_decontaminate_training_corpora/data/reference/eval_queries.fasta",
+        "foldbench225": repo / "experiments/exp225_data_decontaminate_training_corpora/data/reference/foldbench_all_queries.fasta",
         "queries325": args.prior / "data/full_corpus_knn/queries.fasta",
     }
     by_sequence, sources = {}, []

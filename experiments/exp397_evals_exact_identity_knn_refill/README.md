@@ -36,8 +36,73 @@ A traceable filter manifest and corpus inventory; actual refilled neighbor align
 
 ## Results
 
-_(Fill in after the run completes.)_
+The implementation is complete; the production experiment is waiting for working
+CoreWeave object-storage credentials. No full-corpus result is available yet.
+
+Local validation reproduces all **570** archived validation scores (95 proteins,
+two contact definitions, three budgets). The end-to-end worker test exercises
+all four source types, filtering, database subsetting, replacement-neighbor
+retrieval, repeated exclusion/refill, all-pairs verification and contact recovery
+using a small locally packaged subset of archived sequences and contacts. Its
+scores are not scientific results for the full corpus.
+
+Three remote smoke attempts stopped before reading any training shards:
+`/bizon/exp397-knn-smoke-a01` exposed a standalone import-path issue;
+`smoke-a02` exposed an fsspec configuration-type issue; `smoke-a03` reached the
+storage call but had no forwarded credentials. These implementation issues have
+been addressed, and the launcher now checks storage access before submitting.
+Both saved workstation CoreWeave credential configurations return HTTP 403 for
+the existing #325 artifacts. The current Iris runtime delivers explicitly
+forwarded credentials as secret files; cluster submission permission alone does
+not supply training-bucket access. No jobs are currently running for #397.
+
+The frozen inputs contain **1,844 distinct protection sequences** from 3,375
+source records and exactly **95 eval-val proteins**. The corpus has **8,942
+shards**, with **61.17 GB** of cached sequence FASTAs; all large reads and outputs
+stay in `cw-us-east-02a`. The production allocation is 48 CPUs, 128 GB RAM and
+900 GB scratch at batch priority, with no GPU.
+
+The pinned input bundle is public at
+[inputs.tar.gz](https://huggingface.co/buckets/open-athena/MarinFold/resolve/data/exp397-exact-knn-refill/inputs.tar.gz).
+The complete launch, recovery, scoring and publication commands are in
+[REPRODUCE.txt](REPRODUCE.txt). [plots/summary.pdf](plots/summary.pdf) records the
+current experiment status.
+
+### Measurement details
+
+The primary comparison is original KNN versus globally filtered, refilled KNN.
+Two deletion-only controls distinguish matches to the individual query from
+documents excluded by any protection sequence. A final diagnostic deletes
+short-coverage neighbors from the refilled lists without refilling again.
+
+Global filtering uses sensitivity 7.5, a one-million-candidate prefilter limit,
+alignment mode 3 with backtraces, and an E-value reporting ceiling of 1,000.
+The worker counts identical non-gap aligned columns itself and applies integer
+comparisons at the 30% identity and 50% coverage boundaries. It records each
+prefilter list's length and fails if any reaches the candidate limit. The
+subsequent retrieval keeps the original search parameters: sensitivity 7.5,
+300 prefilter candidates and an E-value ceiling of 10, selecting up to ten
+neighbors by bitscore with target-ID ties.
+
+Every selected replacement is additionally aligned to every protection sequence
+with `--prefilter-mode 2`, and the worker verifies the reported alignment count
+equals selected documents times protection sequences. MMseqs's similarly named
+`--exhaustive-search` option is a profile-search workflow and is not used.
+Any new violation expands the single global exclusion list and triggers another
+fresh search, up to six passes; failure to converge stops the experiment rather
+than reporting a partially checked result. The retrieval-direction alignments
+are also checked because composition correction can make search orientations
+choose different alignments.
+
+The global search is still heuristic: lack of a discovered hit is not proof
+that no possible local alignment crosses the rule. The all-pairs verification
+checks MMseqs's chosen local alignments under its scoring model and reporting
+threshold. The filter operates on emitted sequences/documents; exclusions do
+not automatically propagate to every redesign sharing a backbone. It is not a
+structural-homology filter, nor does this experiment retrain MarinFold.
 
 ## Conclusion
 
-_(Fill in after results are in.)_
+Pending the full run. The previous deletion-only score is not an estimate of
+the refilled baseline. This experiment is prepared to make that comparison
+without reading new eval-test contact scores.

@@ -74,7 +74,7 @@ def test_mmseqs_soft_subset_and_exhaustive_mode(tmp_path: Path) -> None:
     commands = [
         ["createdb", "train.fasta", "trainDB"], ["createdb", "ref.fasta", "refDB"],
         ["createsubdb", "keep", "trainDB", "filteredDB", "--subdb-mode", "1"],
-        ["search", "refDB", "filteredDB", "hitsDB", "tmp", "--exhaustive-search", "1", "-a", "1", "--alignment-mode", "3", "--threads", "1"],
+        ["search", "refDB", "filteredDB", "hitsDB", "tmp", "--prefilter-mode", "2", "-a", "1", "--alignment-mode", "3", "--threads", "1"],
         ["result2stats", "refDB", "filteredDB", "hitsDB", "counts.tsv", "--stat", "linecount", "--tsv", "1", "--threads", "1"],
         ["convertalis", "refDB", "filteredDB", "hitsDB", "hits.tsv", "--format-output", "query,target,qaln,taln"],
     ]
