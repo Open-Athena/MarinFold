@@ -1,0 +1,28 @@
+[project]
+name = "exp375"
+version = "0.1.0"
+description = "exp375: MarinFold contact ensembles against ATLAS molecular dynamics (Apple Silicon run)"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "marinfold[transformers,contacts-v1]",
+    "numpy",
+    "pandas",
+    "pyarrow",
+    "scipy",
+    "matplotlib",
+    "psutil",
+    "pyyaml",
+    "gemmi",
+    "mdtraj>=1.11.1.post2",
+]
+[dependency-groups]
+dev = ["pytest>=8"]
+[tool.uv.sources]
+marinfold = { path = "../../marinfold", editable = true }
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+[tool.hatch.build.targets.wheel]
+packages = ["src/exp375"]
+[tool.pytest.ini_options]
+testpaths = ["tests"]

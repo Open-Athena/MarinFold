@@ -1,0 +1,28 @@
+.venv/
+__pycache__/
+.pytest_cache/
+logs/
+exports/
+
+# Model checkpoint cache (about 3 GB). scripts/xet_download_checkpoint.py fills it.
+checkpoints/hf_cache
+
+# Rollout samples (about 46 MB). `python -m exp375.runner` writes them.
+raw_samples
+raw_samples_fp32
+raw_samples_steps
+
+# ATLAS downloads (about 3.3 GB) and the per-protein contact maps built from them.
+# `python -m exp375.dataset` writes them.
+data/raw
+data/reference
+data/reference_md
+data/reference_md_frames
+data/reference_af2
+
+# Per-temperature intermediate tables and figures from `python -m exp375.analyze`.
+data/T*/
+plots/T*/
+
+# The analysis modules write each figure as PNG and PDF. Only the PNG is committed.
+plots/*/*.pdf

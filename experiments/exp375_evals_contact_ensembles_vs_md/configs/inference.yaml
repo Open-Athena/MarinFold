@@ -1,0 +1,11 @@
+# exp375 inference defaults (issue #375: T=1 default, top-p=1, top-k=0, 1000 rollouts/protein)
+model: null            # null -> MODELS.yaml default (contacts-v1-exp277-m2-p06-full-epoch-1.5B)
+dtype: bfloat16        # upstream default
+device: null           # null -> best (mps)
+temperature: 1.0
+top_p: 1.0
+top_k: 0
+repetition_penalty: 1.0
+min_seq_separation: 6
+batch_size: 16
+base_seed: 375
