@@ -10,6 +10,34 @@ AF2 is available for 25 of the 30 proteins.
 assumptions *could* explain the gap, and how much each conclusion depends on them. Subset analyses are exploratory (30 proteins, ~23 named subsets):
 read the CIs, not the point estimates.
 
+## Targets from the first run
+
+Source: the first-run comment on issue #375 (by gideonite, 2026-11-05). The figure is `docs/original_issue375_calibration.png`.
+
+Brier table. The outcomes are MD frames. The data are ATLAS, 600 frames per protein, and 80 of about 1.9k ATLAS proteins.
+
+| Proteins (split by MarinFold's own confidence) | n | MarinFold | AlphaFold2 | Experimental structure | Always guess the average |
+|---|---|---|---|---|---|
+| Most confident (samples agree) | 59 | 0.083 | 0.104 | 0.152 | 0.233 |
+| Least confident (samples scatter) | 21 | 0.165 | 0.097 | 0.138 | 0.197 |
+| All | 80 | 0.104 | 0.102 | 0.149 | 0.224 |
+
+Calibration figure. The caption is "Contacts grouped by how often they appear in 1,000 predictions; 30 proteins."
+The figure shows the temperatures 0.7, 1.0 (default) and 1.3. The x axis is the MarinFold frequency. The y axis is how often the contact is real.
+The point x-positions at T=1 (bin means, read off the figure) are about 0.00, 0.01, 0.03, 0.07, 0.14, 0.25, 0.35, 0.45, 0.55, 0.65, 0.75, 0.85 and 0.96.
+The bins are likely [0,.005), [.005,.02), [.02,.05), [.05,.1) and [.1,.2). Then the bins are 0.1 wide, and the last bin is [.9,1].
+The T=1 curve follows the diagonal. The T=1.3 curve is above it (underconfident). The T=0.7 curve is slightly below it in the middle.
+
+Unknowns. Reconstruct each item and document it. Never invent an item silently.
+- The exact protein lists (30 and 80).
+- The definition and threshold of the "own confidence" split.
+- Which ATLAS replicates and frames the original used.
+- The AF2 model source.
+- The climatology aggregation (per protein or pooled).
+- The Brier aggregation (per-protein mean or pooled).
+- Whether the original scored all eligible pairs or only some.
+- The bin edges.
+
 Original vs reconstruction (md universe, all proteins):
 
 | | MarinFold | AF2 | Exp | Climatology |

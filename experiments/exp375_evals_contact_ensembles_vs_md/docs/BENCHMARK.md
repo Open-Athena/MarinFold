@@ -157,11 +157,11 @@ Error bars: +-30% (two measured lengths; 8-12% truncated rollouts at 238 aa; the
 ## Restart commands
 ```
 cd experiments/exp375_evals_contact_ensembles_vs_md && source checkpoints/ENV.sh
-# via zmx (do not quote the command):
-zmx run ai.exp375.run.T1 -d scripts/run_bg.sh logs/run_T1.00.log uv run python -m exp375.runner --proteins data/proteins.parquet --split table80 --n-samples 1000 --batch-size 50 --temperature 1.0
-zmx run ai.exp375.run.T07 -d scripts/run_bg.sh logs/run_T0.70.log uv run python -m exp375.runner --proteins data/proteins.parquet --split pilot30 --n-samples 1000 --batch-size 50 --temperature 0.7
+mkdir -p logs
+uv run python -m exp375.runner --proteins data/proteins.parquet --split table80 --n-samples 1000 --batch-size 50 --temperature 1.0 > logs/run_T1.00.log 2>&1
+uv run python -m exp375.runner --proteins data/proteins.parquet --split pilot30 --n-samples 1000 --batch-size 50 --temperature 0.7 > logs/run_T0.70.log 2>&1
 # ad hoc
 uv run python -m exp375.runner --sequence MQIFVKTLTGKTITLEVEPSDTIENVKAKIQDKEGIPPDQQRLIFAGKQLEDGRTLSDYNLQKESTLHLVLRLRGG --protein-id 1UBQ --n-samples 100 --batch-size 50
 ```
 Re-running the same command resumes (skips verified batches, regenerates missing/corrupt ones). `--split X` uses the cumulative `in_X` flag column when present. Only one process should write at a time.
-Benchmark itself: `zmx run ai.exp375.bench.sweep -d scripts/run_bg.sh logs/bench_all.log scripts/bench_all.sh` (+ `bench_big.sh`).
+Benchmark itself: `source checkpoints/ENV.sh && scripts/bench_all.sh > logs/bench_all.log 2>&1` (+ `bench_big.sh`).

@@ -3,7 +3,7 @@
 # bf16, bs32, base_seed 375 (same seeds/prompts as raw_samples/T1.00, so sorted contact sets are identical).
 # Writes raw_samples_steps/T1.00/ ; re-run to resume. Expected ~4 h (see docs/CONTRACT.md REVISION 2).
 # Launch (from the experiment dir):
-#   zmx run ai.exp375.steps scripts/run_bg.sh logs/phaseB_steps.log scripts/phaseB_steps.sh
+#   scripts/phaseB_steps.sh > logs/phaseB_steps.log 2>&1
 set -u
 cd "$(dirname "$0")/.."; source checkpoints/ENV.sh
 caffeinate -i -s -m -w $$ &   # keep the Mac awake while this script runs (lid must stay open)

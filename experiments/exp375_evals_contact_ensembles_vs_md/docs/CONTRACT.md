@@ -32,7 +32,7 @@ p_ij = (#samples containing (i,j)) / N over ALL eligible pairs (zeros included),
 data/pairs/{protein_id}.parquet: i, j, count, n_samples, p, y.
 
 ## REVISION 1 (user pivot): reproduce the #375 comment results first; no export zips
-Targets (see docs/TARGETS_375.md and docs/original_issue375_calibration.png):
+Targets (see docs/BRIER_DIAG.md ("Targets from the first run") and docs/original_issue375_calibration.png):
 (1) Calibration plot: 30 proteins, 1000 rollouts each, T in {0.7, 1.0, 1.3}, y = how often contact is real
     (most likely mean MD-frame frequency f_ij per bin; also compute vs experimental-structure label).
 (2) Brier table, 80 proteins, outcomes = each MD frame (ATLAS, "600 frames per protein") per residue pair;

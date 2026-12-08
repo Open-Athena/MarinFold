@@ -5,7 +5,7 @@
 
 Everything that the original did not specify is a *reconstruction* and is reported as such:
 universe of scored pairs, confidence-split definition/threshold, climatology variant, aggregation,
-bin edges, protein lists. See docs/TARGETS_375.md.
+bin edges, protein lists. See docs/BRIER_DIAG.md.
 
 CLI: uv run python -m exp375.repro375 --split pilot30|table80 [--temperatures 0.7 1.0 1.3]
 """
