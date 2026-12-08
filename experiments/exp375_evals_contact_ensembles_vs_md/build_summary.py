@@ -19,11 +19,12 @@ Contract (see ``experiments/AGENTS.md`` for the full story):
   sidecar ``plots/<plot>.<ext>.meta.json`` written by the plotting
   script via :func:`save_plot_with_meta` below.
 
-This copy differs from ``scripts/templates/build_summary.py`` in one way:
+This copy differs from ``scripts/templates/build_summary.py`` in the plot discovery:
 the analysis modules of this experiment write one folder of plots each
 (``plots/mdvar/``, ``plots/steps/``, ...), so plot discovery is recursive and
 each slide title is the path below ``plots/``. The sidecars come from
-``scripts/write_plot_meta.py``.
+``scripts/write_plot_meta.py``. The per-temperature folders ``plots/T*/`` are
+not in git and get no slide.
 - Plots without a sidecar still appear, with a placeholder caption
   nudging you to wire ``save_plot_with_meta`` in.
 
@@ -96,6 +97,10 @@ SLIDE_W, SLIDE_H = 13.33, 7.5
 
 PLOT_EXTENSIONS = (".png", ".jpg", ".jpeg")
 
+# `python -m exp375.analyze` writes its figures to plots/T<temperature>/. Git ignores those folders,
+# so the slides leave them out: the PDF must not change with the local state.
+PER_TEMPERATURE_DIR = re.compile(r"T\d+\.\d\d")
+
 
 # ---------------------------------------------------------------------------
 # Narrative parsing.
@@ -163,6 +168,7 @@ def load_plots(plots_dir: Path) -> list[PlotEntry]:
     paths: list[Path] = [
         p for p in plots_dir.rglob("*")
         if p.suffix.lower() in PLOT_EXTENSIONS
+        and not any(PER_TEMPERATURE_DIR.fullmatch(part) for part in p.relative_to(plots_dir).parts[:-1])
     ]
     paths.sort(key=lambda p: p.relative_to(plots_dir).as_posix())
 

@@ -560,7 +560,8 @@ def make_figures(df, Js, Hs, pairs_df, outdir, split, summ_dir):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="exp375.mdvar")
-    ap.add_argument("--split", default="pilot30")
+    # `full` is not a choice: its proteins above 400 residues have no stratum, and the rigidity groups need one
+    ap.add_argument("--split", default="pilot30", choices=["benchmark", "pilot", "pilot30", "intermediate", "table80"])
     ap.add_argument("--boot", type=int, default=2000)
     ap.add_argument("--no-figs", action="store_true")
     a = ap.parse_args(argv)

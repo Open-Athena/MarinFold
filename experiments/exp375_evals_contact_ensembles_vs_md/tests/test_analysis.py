@@ -72,6 +72,14 @@ def test_sha_verification_flags_incomplete(synth_root):
     assert ag.load_raw(d, verify=False).n == 64
 
 
+def test_load_raw_rejects_samples_of_two_run_configs(synth_root):
+    d = Paths(synth_root).raw / "syn0_A"
+    side = d / "batch_00001.json"
+    side.write_text(side.read_text().replace('"abc"', '"other"'))
+    with pytest.raises(ValueError, match="2 run configs"):
+        ag.load_raw(d)
+
+
 # ---------------------------------------------------------------- binning / Brier
 def test_bin_edges():
     sp = mt.BinSpec("fixed10", 10)
@@ -255,3 +263,8 @@ def test_full_pipeline_synthetic(synth_root):
     assert b.estimate > 0.3 and b.lo <= b.estimate <= b.hi  # synthetic sampler is informative and calibrated
     assert (p.summaries / "pairs" / "syn1_A.parquet").exists()
     prov = (p.summaries / "provenance.json").read_text(); assert "rev0" in prov
+
+
+def test_pipeline_with_fewer_samples_than_available(synth_root):
+    r = run_analysis(Paths(synth_root), "pilot", n=32, B=50, rollout_reps=5, make_plots=False)
+    assert r["N"] == 32 and len(r["ids"]) == 3 and not r["excluded"]

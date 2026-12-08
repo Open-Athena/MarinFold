@@ -203,7 +203,7 @@ Intervals in this section are two-level bootstrap intervals. The analysis covers
 
 ### Status of the success criteria
 
-- **Tables of model and MD contact frequencies, with calibration curves:** done per protein (`data/mdvar/per_protein.parquet`) and for the MD-variable pairs (`data/mdvar/pairs_variable.parquet`). Calibration curves are in `data/calibration_ci/`. The per-pair tables for all pairs are not committed; `python -m exp375.analyze` rebuilds them from the rollouts.
+- **Tables of model and MD contact frequencies, with calibration curves:** done per protein (`data/mdvar/per_protein.parquet`) and for the MD-variable pairs (`data/mdvar/pairs_variable.parquet`). Calibration curves are in `data/calibration_ci/`. The per-pair tables for all pairs are not committed; `python -m exp375.analyze --split pilot30 --temperature 1.0` rebuilds them from the rollouts.
 - **Does model spread follow MD flexibility with difficulty held fixed:** answered in section 5. No.
 - **Decision to scale to about 300 proteins and run Phase 4, or to go to MD-document fine-tuning (#376):** open. This pilot does not decide it.
 
@@ -258,7 +258,7 @@ uv run python scripts/collect_timings.py
 uv run python scripts/write_plot_meta.py
 uv run python build_summary.py                  # writes plots/summary.pdf
 
-uv run pytest                                   # 75 tests, no model needed; 1 test is skipped when the ATLAS data is absent
+uv run pytest                                   # 78 tests, no model needed; 1 test is skipped when the ATLAS data is absent
 ```
 
 The analysis commands above reproduce the committed tables and figures byte for byte from the local rollouts, except for the run-time fields in `data/calibration_ci/`.

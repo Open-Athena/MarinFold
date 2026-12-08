@@ -1,11 +1,11 @@
 # Copyright The MarinFold Authors
 # SPDX-License-Identifier: Apache-2.0
 
-import numpy as np, torch
+import numpy as np, pytest, torch
 from exp375 import runner
 from exp375.schema import BatchResult
 from exp375.stepparse import parse_steps, F_KEPT, F_DUP, F_NEAR, F_INVALID, F_RETRACT
-from exp375.inference import StepObserver
+from exp375.inference import RolloutEngine, Sampling, StepObserver
 from exp375.steps import Boot
 
 # positions 100..119 -> seq idx 0..19 (identity ring offset)
@@ -65,6 +65,12 @@ def fake_result(idx):
              st_flag=np.full(soff[-1], 64, np.uint8))
     return BatchResult(np.array(idx, np.int64), np.zeros(n + 1, np.int64), np.zeros((0, 2), np.int32), ntok.astype(np.int32),
                        np.ones(n, bool), z, z, z, z, [f"e{i}" for i in idx], {}, steps=s)
+
+
+def test_step_recording_refuses_warped_sampling():
+    # generate() applies the temperature after StepObserver, so the record would be of the T=1 distribution
+    with pytest.raises(ValueError, match="record_steps"):
+        RolloutEngine(None, sampling=Sampling(temperature=0.7), record_steps=True)
 
 
 CFG = dict(batch_size=4, base_seed=7, temperature=1.0, top_p=1.0, top_k=0, repetition_penalty=1.0,

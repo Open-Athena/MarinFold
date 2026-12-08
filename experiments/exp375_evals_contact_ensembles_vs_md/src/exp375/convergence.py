@@ -50,7 +50,8 @@ def sample_bootstrap_brier(sid, idx, y, U, N, R=100, seed=0, chunk=8) -> np.ndar
     """Within-protein rollout bootstrap: resample the N samples with replacement R times and return
     the per-protein plug-in Brier of each replicate [R]. (Exposes Monte-Carlo variance only.)"""
     rng = np.random.default_rng(seed)
-    M = sample_matrix(sid, idx, N, U).T.tocsr()  # [U, N]
+    first = sid < N  # a protein can have more than N samples; the analysis uses the first N
+    M = sample_matrix(sid[first], idx[first], N, U).T.tocsr()  # [U, N]
     y = np.asarray(y, float); out = []
     for a in range(0, R, chunk):
         r = min(chunk, R - a)

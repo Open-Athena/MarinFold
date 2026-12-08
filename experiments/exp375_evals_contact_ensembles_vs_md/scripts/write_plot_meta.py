@@ -11,9 +11,11 @@ with an error when a figure has no entry here, or an entry has no figure.
 Usage (from the experiment dir): uv run python scripts/write_plot_meta.py
 """
 import json
+import re
 from pathlib import Path
 
 PLOTS = Path(__file__).resolve().parents[1] / "plots"
+PER_TEMPERATURE = re.compile(r"T\d+\.\d\d")  # exp375.config.Paths.tag
 
 # analysis folder -> (generating command, arguments)
 COMMANDS = {
@@ -73,7 +75,9 @@ CAPTIONS = {
 
 
 def write_sidecars() -> int:
-    pngs = {str(p.relative_to(PLOTS).with_suffix("")): p for p in PLOTS.glob("*/*.png")}
+    # plots/T<temperature>/ holds the figures of `python -m exp375.analyze`. Git ignores them, and they get no sidecar.
+    pngs = {str(p.relative_to(PLOTS).with_suffix("")): p for p in PLOTS.glob("*/*.png")
+            if not PER_TEMPERATURE.fullmatch(p.parent.name)}
     missing, stale = sorted(set(pngs) - set(CAPTIONS)), sorted(set(CAPTIONS) - set(pngs))
     if missing or stale:
         raise SystemExit(f"figures with no caption: {missing}; captions with no figure: {stale}")

@@ -67,11 +67,15 @@ def max_new_tokens_for(seq_len: int, prefix_len: int) -> int:
 
 
 class StepObserver(LogitsProcessor):
-    """Observe-only: records, per generation step, the entropy of the (processed) next-token
-    distribution and the log-prob of the token that was then sampled.  Returns `scores` unchanged
-    (same object) and consumes no RNG, so sampling is untouched.  The sampled token of step t is
-    only known at call t+1 (it is input_ids[:, -1]); `finalize(last_tokens)` closes the last step.
-    Everything stays on device (no per-step sync)."""
+    """Observe-only: records, per generation step, the entropy of the next-token distribution and
+    the log-prob of the token that was then sampled.  Returns `scores` unchanged (same object) and
+    consumes no RNG, so sampling is untouched.  The sampled token of step t is only known at call
+    t+1 (it is input_ids[:, -1]); `finalize(last_tokens)` closes the last step.
+    Everything stays on device (no per-step sync).
+
+    generate() runs a caller's processor before the temperature, top-k and top-p warpers.  The
+    scores seen here are thus the sampled distribution only when those warpers are off (T=1,
+    top_k=0, top_p=1).  RolloutEngine refuses step recording with other settings."""
 
     def __init__(self):
         self.ent, self.lps = [], []
@@ -96,6 +100,10 @@ class StepObserver(LogitsProcessor):
 class RolloutEngine:
     def __init__(self, model: str | None = None, dtype: str = "bfloat16",
                  device: str | None = None, sampling: Sampling = Sampling(), record_steps: bool = False):
+        if record_steps and (sampling.temperature, sampling.top_p, sampling.top_k) != (1.0, 1.0, 0):
+            raise ValueError("record_steps needs temperature=1, top_p=1 and top_k=0: generate() applies those "
+                             "warpers after StepObserver, so the recorded log-probs would not be those of the "
+                             f"sampled distribution (got {sampling})")
         t0 = time.perf_counter()
         self.entry = None if (model and Path(model).is_dir()) else resolve_model_entry(model)
         self.model_path = resolve_model(model)

@@ -178,18 +178,23 @@ def load_index() -> pd.DataFrame:
 
 
 def fetch_plddt(pids, workers=8):
-    """ATLAS-shipped AF2 pLDDT per residue (mean) for each id; downloads small members via HTTP range."""
+    """ATLAS-shipped AF2 pLDDT per residue (mean) for each id; downloads small members via HTTP range.
+
+    A download gets three attempts, and the third failure propagates. A missing value would remove
+    the protein from the stratification in `select_splits`, and the seeded splits would then change
+    with the state of the network."""
 
     def one(pid):
-        for _ in range(3):
+        for attempt in range(3):
             try:
                 fetch_entry(pid)
-                rows = (RAW / "entries" / pid / f"{pid}_pLDDT.tsv").read_text().split("\n")[1:]
-                v = [float(r.split("\t")[1]) for r in rows if r.strip()]
-                return pid, float(np.mean(v))
-            except Exception:  # noqa: BLE001
+                break
+            except Exception:  # noqa: BLE001  a download can fail for a moment: wait, then try again
+                if attempt == 2:
+                    raise
                 time.sleep(2)
-        return pid, float("nan")
+        rows = (RAW / "entries" / pid / f"{pid}_pLDDT.tsv").read_text().split("\n")[1:]
+        return pid, float(np.mean([float(r.split("\t")[1]) for r in rows if r.strip()]))
     with ThreadPoolExecutor(workers) as ex:
         return dict(ex.map(one, pids))
 

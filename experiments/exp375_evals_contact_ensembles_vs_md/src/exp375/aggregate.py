@@ -72,15 +72,21 @@ class RawSamples:
 def load_raw(protein_dir, verify: bool = True) -> RawSamples | None:
     """Load all valid batches of a protein. A batch is valid only if its sidecar exists and the
     sidecar's ``sha256`` equals the sha256 of the npz (when verify). Invalid ones are skipped and
-    listed in ``flags['incomplete_batches']``. Duplicate sample_index across batches: first wins."""
+    listed in ``flags['incomplete_batches']``. Duplicate sample_index across batches: first wins.
+    The runner changes ``config_hash`` when a sampling setting changes. Batches of an earlier
+    setting can stay on disk, so the samples that are kept must all have one ``config_hash`` (when
+    verify); if not, this function raises ValueError."""
     d = Path(protein_dir)
     flags = {"incomplete_batches": [], "duplicate_samples": 0, "gaps": False}
-    seen, parts = set(), []
+    seen, parts, hashes = set(), [], set()
     for f in sorted(d.glob("batch_*.npz")):
         side = f.with_suffix(".json")
+        chash = None
         if verify:
             try:
-                ok = side.exists() and json.loads(side.read_text()).get("sha256") == sha256_file(f)
+                meta = json.loads(side.read_text()) if side.exists() else {}
+                ok = "sha256" in meta and meta["sha256"] == sha256_file(f)
+                chash = meta.get("config_hash")
             except Exception:  # an unreadable sidecar marks the batch incomplete; it is reported in flags
                 ok = False
             if not ok:
@@ -95,10 +101,13 @@ def load_raw(protein_dir, verify: bool = True) -> RawSamples | None:
         for k, s in enumerate(si):
             if int(s) in seen:
                 flags["duplicate_samples"] += 1; continue
-            seen.add(int(s))
+            seen.add(int(s)); hashes.add(chash)
             parts.append((int(s), con[off[k]:off[k + 1]], bool(fin[k]), int(ntok[k])))
     if not parts:
         return None
+    if len(hashes) > 1:
+        raise ValueError(f"{d}: the samples come from {len(hashes)} run configs "
+                         f"(config_hash {sorted(map(str, hashes))}); delete the batches of the old config")
     parts.sort(key=lambda t: t[0])
     si = np.array([p[0] for p in parts], np.int64)
     lens = np.array([len(p[1]) for p in parts], np.int64)

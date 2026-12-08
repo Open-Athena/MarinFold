@@ -156,15 +156,16 @@ def load_pb(paths: Paths, pid, T=1.0, ns=NS_MF, Nmain=512, jmax=200):
     if plddt is not None and len(plddt) != L:
         plddt = None
     raw = ag.load_raw(paths.with_temperature(T).raw / pid, verify=True)
+    if raw is None or raw.n < Nmain:
+        # PB.p(Nmain) divides the counts by Nmain, so fewer rollouts would give frequencies that are too low
+        raise RuntimeError(f"{pid} T={T}: need {Nmain} rollouts, have {0 if raw is None else raw.n}")
     sid, idx, _ = ag.sample_pair_index(raw, L, iu, ju)
     counts = {}
-    for n in ns:
+    for n in (*ns, Nmain):
         if n <= raw.n:
             counts[n] = ag.counts_upto(sid, idx, n, len(iu)).astype(np.int32)
-    nmain = min(Nmain, raw.n)
-    counts[Nmain] = ag.counts_upto(sid, idx, nmain, len(iu)).astype(np.int32)
-    J = rp.mean_pairwise_jaccard(sid, idx, nmain, len(iu), jmax)
-    H = rp.mean_entropy_bits(counts[Nmain] / nmain)
+    J = rp.mean_pairwise_jaccard(sid, idx, Nmain, len(iu), jmax)
+    H = rp.mean_entropy_bits(counts[Nmain] / Nmain)
     return PB(pid, L, iu, ju, f, counts, exp.astype(float), expd, None if af2 is None else af2.astype(float), af2d,
               plddt, J, H, raw.n)
 

@@ -1,7 +1,7 @@
 # Copyright The MarinFold Authors
 # SPDX-License-Identifier: Apache-2.0
 
-"""CLI: uv run python -m exp375.analyze --split pilot"""
+"""CLI: uv run python -m exp375.analyze --split pilot --temperature 1.0"""
 import argparse
 from pathlib import Path
 

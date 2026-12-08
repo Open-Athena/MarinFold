@@ -1,6 +1,6 @@
 # Analysis methods (exp375)
 
-All code is in `src/exp375/`; run `uv run python -m exp375.analyze --split pilot`.
+All code is in `src/exp375/`; run `uv run python -m exp375.analyze --split pilot --temperature 1.0` (the runner writes `raw_samples/T{t:.2f}/`, so `--temperature` is necessary).
 
 ## Definitions
 - Universe: all pairs i<j with j-i >= 6 (`config.MIN_SEP`) and both residues resolved (reference `resolved` mask), including pairs never sampled. Contacts in samples or reference that fall outside the universe are dropped and counted (`n_sampled_contacts_dropped`, `n_ref_dropped_outside_universe` in protein_metrics). Verify the upstream `>=6` vs `>6` convention separately.
