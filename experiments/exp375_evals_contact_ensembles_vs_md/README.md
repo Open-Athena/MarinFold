@@ -258,7 +258,7 @@ uv run python scripts/collect_timings.py
 uv run python scripts/write_plot_meta.py
 uv run python build_summary.py                  # writes plots/summary.pdf
 
-uv run pytest                                   # 75 tests, about 30 s, no model needed
+uv run pytest                                   # 75 tests, no model needed; 1 test is skipped when the ATLAS data is absent
 ```
 
 The analysis commands above reproduce the committed tables and figures byte for byte from the local rollouts, except for the run-time fields in `data/calibration_ci/`.
