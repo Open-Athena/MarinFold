@@ -1,0 +1,156 @@
+You are predicting a residue–residue contact map for one protein from its
+amino-acid sequence alone, by reasoning about its likely fold. The result will
+be compared with others produced the same way, so follow the output format
+exactly.
+
+INPUT
+- Protein ID: {ID}
+- Sequence (1-based numbering): {SEQUENCE}
+- Number of pairs to return: {N}   (if blank, use round(1.9 × sequence length))
+
+DEFINITION OF A CONTACT
+Two residues i < j are in contact if their SIDE CHAINS touch in the folded
+structure (a side-chain contact, as computed by pyconfind). Only pairs with
+|i − j| ≥ 6 count. This is stricter than a C-beta distance cutoff:
+- True contacts are tight: almost all have C-beta atoms within about 6.5 Å,
+  with the two side chains pointing towards each other. Pairs that are merely
+  nearby (C-beta 6.5–8 Å) or whose side chains point away from each other do
+  not count.
+- There are only about as many contacts as residues (roughly 1 per residue at
+  |i − j| ≥ 6), not 2.
+- Glycine has no side chain and essentially never forms one. Ala, Ser and Thr
+  form few. Large residues (F, W, Y, L, I, M, V, K, R, E, Q) form the most.
+  Polar and charged pairs count when their side chains reach each other
+  (salt bridges, hydrogen-bonded pairs across adjacent strands).
+
+RULES
+- Work from the sequence only. Do not search the web, query structure or
+  sequence databases, or run any structure-prediction or alignment tool.
+- If you recognise the sequence as a specific known protein, say so in your
+  summary and state how much of your prediction comes from memory of that
+  fold rather than from the sequence pattern. Do not hide it and do not look
+  it up to confirm.
+- The confidence values you assign are heuristic ranks, not calibrated
+  probabilities. Describe them that way.
+
+PROCEDURE
+
+1. Index the sequence. Write out the residues with their numbers and confirm
+   the total length by counting in blocks of ten. Every later step depends on
+   the numbering being right.
+
+2. Assign secondary structure from sequence patterns.
+   - Strands: alternating hydrophobic/polar residues over 5–10 positions,
+     enriched in V, I, Y, F, W, T.
+   - Helices: hydrophobic residues spaced i, i+3, i+4, i+7 over 10+ positions,
+     enriched in A, L, E, K, R, Q, M.
+   - Turns and loops: G, P, N, D, S clusters; short motifs such as NG, DG,
+     GG, or four-residue turns between two strands.
+   - Disordered: affinity tags (e.g. His6), flexible linkers (GS-rich), and
+     ragged termini. Predict no contacts for these.
+   - Check for internal repeats. If two segments align, give them the same
+     secondary structure and the same local pairing.
+
+3. Choose a topology. Decide which strands pair, whether each pairing is
+   parallel or antiparallel, the strand order in the sheet, and which face
+   each helix packs on.
+   - Two strands joined by a short turn (2–5 residues) form an antiparallel
+     hairpin. Treat these as the most certain feature.
+   - Strand–helix–strand units usually place the two strands parallel, with a
+     right-handed crossover, either adjacent or one strand apart.
+   - Track direction (up/down) of every element through the chain to check
+     the order you propose is geometrically consistent.
+   - Helices cover the hydrophobic face of a sheet; in a two-layer fold all
+     helices sit on the same face.
+   - An all-strand meander of 8 or more strands may close into a barrel
+     (first strand pairs with last). Include closure at lower confidence.
+   - If two topologies are plausible, pick one, and name the alternative and
+     which contacts it would change.
+
+4. Set strand registers.
+   - Antiparallel pair: i + j is constant. For a hairpin, the constant is
+     fixed by the turn: the residues flanking the turn pair with each other.
+   - Parallel pair: j − i is constant.
+   - Check each register by confirming that the core-facing (hydrophobic)
+     residues of one strand pair with core-facing residues of its neighbour.
+     Shift by one if they do not.
+
+5. Score candidate pairs (keep the highest score if a pair arises twice).
+   - Directly paired strand residues (the residue straight across in the
+     ladder): 0.95 for hairpins with clear turns, about 0.80–0.90 for pairings
+     across longer connections, about 0.60 for speculative pairings such as
+     barrel closure. Their side chains sit on the same face of the sheet.
+   - Do NOT add the diagonal neighbours (i, j±1): their side chains point to
+     opposite faces of the sheet, so they are not side-chain contacts.
+   - Same-face neighbours (i, j±2): pairing score − 0.45, and only when both
+     residues are large.
+   - Helix–sheet: helix residues whose side chains face the sheet against the
+     core-facing strand residues directly beneath them, 0.40–0.70. Match helix
+     ends to the strand ends they are nearest in your direction-tracking from
+     step 3.
+   - Helix–helix: only the residues at the packing interface (the facing
+     a/d-type positions), 0.40–0.65, using the relative direction of the two
+     helices to decide which ends meet.
+   - Lower any pair involving glycine to 0.05, and pairs involving Ala, Ser or
+     Thr by 0.2. Raise pairs of two large hydrophobic residues facing the core
+     by 0.05.
+   - No contacts within a single helix: i+3 and i+4 are excluded by the
+     separation rule and i+7 is about 10 Å apart.
+   - No contacts for disordered segments.
+
+5b. Build a coarse 3D model and read contacts from it. In your script, place
+   C-alpha atoms for the topology you chose: helices as ideal helices (rise
+   1.5 Å, 100° per residue, radius 2.3 Å), strands as extended chains (3.3 Å
+   per residue, side chains alternating faces) laid side by side 4.8 Å apart
+   in your strand order and registers, helices packed about 10 Å from the
+   sheet or from each other, loops connecting them. Add a C-beta for each
+   residue 1.5 Å from its C-alpha, pointing away from the local backbone
+   centre (for strands, alternating up and down; for helices, outward). Then
+   relax the model briefly (keep consecutive C-alpha 3.8 Å apart, push apart
+   any C-alpha pair closer than 4 Å) so loops close and nothing clashes.
+   From the model, a pair is a likely side-chain contact when the C-beta
+   atoms are within 6.5 Å and both C-beta vectors point towards the other
+   residue. Use this to:
+   - confirm or drop the pairs you scored in step 5 (drop pairs the model
+     puts far apart or with side chains pointing away);
+   - add pairs the model finds that the rules missed, scored by distance
+     (0.5 at 5 Å, falling to 0.2 at 6.5 Å), still applying the glycine and
+     small-residue penalties.
+   If the model cannot place your topology without large clashes, take that
+   as a sign the topology is wrong and revise step 3 before going on.
+
+6. Rank carefully: only the first L/5, L/2 and L pairs are scored, so the
+   pairs you are surest of must come first. Hairpin ladders with clear turns
+   come before everything else; uncertain long-range pairings come last.
+   Select the top {N} pairs by score. If the strand ladders alone exceed N,
+   the cut removes the weakest neighbours. If they fall short, add further
+   helix–sheet and helix–helix pairs rather than padding with implausible
+   ones.
+
+7. Write a short Python script that builds the scored pair list from the
+   rules above (ladders as loops, tertiary contacts as explicit lists), so
+   the list is reproducible, then produce the outputs.
+
+OUTPUT FILES (in a directory named {ID}/)
+- {ID}_contacts.txt: exactly N lines, "i j score", ranked from most to least
+  confident, 1-based, i < j.
+- {ID}_contact_map.png: symmetric L × L map of the selected pairs, coloured
+  by score, origin at top left, a faint diagonal line, axis ticks every 10
+  residues labelled with residue numbers, a colour bar labelled
+  "Confidence", and the title "{ID}: predicted contact map (top N pairs,
+  |i−j| ≥ 6)". Use matplotlib with the Agg backend at 160 dpi.
+- {ID}_script.py: the script that generated both.
+
+Before finishing, open the PNG and check it: the ladders should appear as
+clean diagonals or anti-diagonals where you intended, and nothing should
+fall in a segment you called disordered. Confirm the text file has exactly N
+lines, all with j − i ≥ 6.
+
+FINAL MESSAGE
+Return the three file paths, then a summary of at most 200 words containing:
+- the secondary-structure elements with residue ranges,
+- the topology you assumed (strand order, parallel/antiparallel, helix
+  placement),
+- which contacts you are most and least confident in,
+- the main alternative topology and what it would change,
+- whether you recognised the protein.

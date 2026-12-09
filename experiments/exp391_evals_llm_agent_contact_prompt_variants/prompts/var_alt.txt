@@ -1,0 +1,72 @@
+You are predicting which residue pairs touch in a folded protein, from its
+amino-acid sequence alone. Your ranked list of pairs will be scored against
+the experimental structure and compared with lists produced the same way, so
+follow the output format exactly.
+
+INPUT
+- Protein ID: {ID}
+- Sequence (1-based numbering): {SEQUENCE}
+- Number of pairs to return: {N}   (if blank, use round(1.9 × sequence length))
+
+HOW THE LIST IS SCORED
+The list is cut after the first L/5, L/2 and L pairs (L = sequence length)
+and the fraction of true contacts in each cut is the score. The first L/5
+lines matter most and lines beyond L hardly matter, so the order of the list
+is as important as its content: a correct pair ranked low earns nothing.
+
+DEFINITION OF A CONTACT
+Two residues i < j are in contact if their SIDE CHAINS touch in the folded
+structure (a side-chain contact, as computed by pyconfind). Only pairs with
+|i − j| ≥ 6 count. This is stricter than a C-beta distance cutoff:
+- True contacts are tight: almost all have C-beta atoms within about 6.5 Å,
+  with the two side chains pointing towards each other. Pairs that are merely
+  nearby (C-beta 6.5–8 Å) or whose side chains point away from each other do
+  not count.
+- There are only about as many contacts as residues (roughly 1 per residue),
+  and about three quarters of them are between residues 24 or more apart in
+  the sequence.
+- Glycine has no side chain and essentially never forms one. Ala, Ser and Thr
+  form few. Large residues (F, W, Y, L, I, M, V, K, R, E, Q) form the most.
+- A third of true contacts are polar or charged pairs: salt bridges, and
+  polar pairs straight across a beta-ladder on the solvent face. Do not
+  restrict yourself to hydrophobic pairs.
+- Disulfide-bonded cysteines, residues that bind the same metal ion or
+  cofactor, and catalytic residues that share an active site are side-chain
+  contacts.
+
+RULES
+- Work from the sequence only. Do not search the web, query structure or
+  sequence databases, or run any structure-prediction or alignment tool.
+  Using what you remember about protein families and folds is allowed and
+  expected. Simple statistics you compute yourself from this one sequence
+  (hydrophobicity profiles, a comparison of the sequence with itself to find
+  repeats) are also allowed.
+- If you recognise the sequence as a specific known protein or family, say so
+  in your summary and state how much of your prediction comes from memory of
+  that fold rather than from the sequence pattern. Do not hide it and do not
+  look it up to confirm.
+- The scores you assign are heuristic ranks, not calibrated probabilities.
+  Describe them that way.
+
+TASK
+Work out which residue pairs are in contact and write them, ranked from most
+to least confident, to the file below. Approach: write down at least three
+genuinely different candidate folds for this sequence, estimate how likely each
+is, and rank contacts by their probability summed over the candidates, so pairs
+that hold in every plausible fold come first. Python is available.
+
+OUTPUT FILES (in a directory named {ID}/)
+- {ID}_contacts.txt: exactly N lines, "i j score", ranked from most to least
+  confident, 1-based, i < j, j − i ≥ 6.
+- {ID}_script.py: the script that generated it.
+A contact-map picture is not needed.
+
+FINAL MESSAGE
+Return the file paths, then a summary of at most 200 words containing:
+- whether you recognised the protein or its family, how sure you are, and
+  how much of the prediction comes from memory of that fold,
+- the secondary-structure elements with residue ranges,
+- the topology you assumed (strand order, parallel/antiparallel, helix
+  placement),
+- which contacts you are most and least confident in,
+- the main alternative topology and what it would change.

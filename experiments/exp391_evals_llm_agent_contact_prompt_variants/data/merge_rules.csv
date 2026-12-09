@@ -1,0 +1,9 @@
+rule,prompt,model,k,proteins,full_all_L5,full_all_L2,full_all_L
+"vote, rank tiebreak",simple,claude-fable-5-2,5,20,0.5227,0.4411,0.3756
+agreement-weighted sessions,simple,claude-fable-5-2,5,20,0.5242,0.4404,0.3759
+Borda (sum of 1 - rank/n),simple,claude-fable-5-2,5,20,0.5248,0.4448,0.3781
+Borda over top L,simple,claude-fable-5-2,5,20,0.5198,0.4431,0.3693
+vote over top L,simple,claude-fable-5-2,5,20,0.5231,0.4445,0.3759
+vote over top L/2,simple,claude-fable-5-2,5,20,0.5176,0.4371,0.3494
+reciprocal rank 1/(r+10),simple,claude-fable-5-2,5,20,0.5022,0.4372,0.373
+reciprocal rank 1/(r+L/5),simple,claude-fable-5-2,5,20,0.5115,0.4442,0.3763

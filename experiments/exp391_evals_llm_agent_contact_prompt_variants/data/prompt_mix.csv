@@ -1,0 +1,4 @@
+arm,proteins,full_all_L5,full_all_L2,full_all_L,native_all_L5,native_all_L2,native_all_L,top_L_jaccard
+4 simple,20,0.5207,0.4362,0.37,0.3239,0.2515,0.2029,0.28
+"4 prompts (var_core, var_alt, var_topo, var_3d)",20,0.4954,0.4303,0.3601,0.3076,0.2482,0.1977,0.261
+2 auto1 + 2 simple,20,0.533,0.4515,0.375,0.3316,0.258,0.2045,
