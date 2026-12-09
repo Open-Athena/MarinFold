@@ -1,0 +1,5 @@
+{
+  "script": "plot.py",
+  "args": [],
+  "caption": "Means over each model's archived sessions. Mochi /60 rows use three attempts per protein; available files averages nonempty predictions, with zero for any uncovered protein. MarinFold single is the archived mean of 100 individual rollouts. No baselines were rerun."
+}

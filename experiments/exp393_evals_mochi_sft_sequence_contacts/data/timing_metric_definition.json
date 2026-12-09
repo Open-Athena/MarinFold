@@ -1,0 +1,14 @@
+{
+  "server_version": "vllm-0.0.0.dev20261113+marin.0ac9dcb157ee.cu132",
+  "source_file": "vllm/entrypoints/generate/base/serving.py",
+  "function": "build_per_request_timing_metrics",
+  "verified_from": "installed package in the serving task",
+  "timestamp_utc": "2026-12-05T22:57:14.482260+00:00",
+  "time_to_first_token_ms": "1000 * (first_token_ts - scheduled_ts)",
+  "generation_time_ms": "1000 * (last_token_ts - first_token_ts)",
+  "queue_time_ms": "1000 * (scheduled_ts - queued_ts)",
+  "inference_seconds": "(time_to_first_token_ms + generation_time_ms) / 1000",
+  "queue_time_already_excluded": true,
+  "responses_where_queue_exceeds_ttft": 6,
+  "note": "The initial audit incorrectly assumed TTFT included queue time; the installed implementation establishes that these are disjoint intervals. Raw response metrics are preserved unchanged."
+}

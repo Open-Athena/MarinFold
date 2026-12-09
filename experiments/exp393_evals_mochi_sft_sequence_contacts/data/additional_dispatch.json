@@ -1,0 +1,187 @@
+{
+  "timestamp_utc": "2026-12-05T21:02:25.807477+00:00",
+  "initial_dispatcher_workers": 10,
+  "additional_workers": 6,
+  "additional_dispatch_order": "reverse manifest/run order",
+  "source_sha256": "e5c6471088ce0bd81be8a63c7d6cddf6aea1dd2eb92fbf580e5d9d2008a78fb6",
+  "candidate_sessions": [
+    "8qpj_A_run2",
+    "8qpj_A_run1",
+    "8qpj_A_run0",
+    "8xf9_A_run2",
+    "8xf9_A_run1",
+    "8xf9_A_run0",
+    "8sv7_A_run2",
+    "8sv7_A_run1",
+    "8sv7_A_run0",
+    "8ew1_A_run2",
+    "8ew1_A_run1",
+    "8ew1_A_run0",
+    "8h5s_A_run2",
+    "8h5s_A_run1",
+    "8h5s_A_run0",
+    "8ew9_A_run2",
+    "8ew9_A_run1",
+    "8ew9_A_run0",
+    "9fce_A_run2",
+    "9fce_A_run1",
+    "9fce_A_run0",
+    "8qq1_A_run2",
+    "8qq1_A_run1",
+    "8qq1_A_run0",
+    "8rom_A_run2",
+    "8rom_A_run1",
+    "8rom_A_run0",
+    "8u0x_A_run2",
+    "8u0x_A_run1",
+    "8u0x_A_run0",
+    "8v6t_A_run2",
+    "8v6t_A_run1",
+    "8v6t_A_run0"
+  ],
+  "reason": "Increase throughput on the existing server; no prompt, seed, budget or score change.",
+  "outcomes": [
+    {
+      "session": "8xf9_A_run1",
+      "dispatch_status": "ran",
+      "status": "completed"
+    },
+    {
+      "session": "8qpj_A_run2",
+      "dispatch_status": "ran",
+      "status": "infrastructure_error"
+    },
+    {
+      "session": "8qpj_A_run0",
+      "dispatch_status": "ran",
+      "status": "missing_contacts"
+    },
+    {
+      "session": "8xf9_A_run0",
+      "dispatch_status": "ran",
+      "status": "completed"
+    },
+    {
+      "session": "8sv7_A_run0",
+      "dispatch_status": "ran",
+      "status": "missing_contacts"
+    },
+    {
+      "session": "8ew1_A_run1",
+      "dispatch_status": "already_claimed"
+    },
+    {
+      "session": "8ew1_A_run0",
+      "dispatch_status": "already_claimed"
+    },
+    {
+      "session": "8h5s_A_run2",
+      "dispatch_status": "already_claimed"
+    },
+    {
+      "session": "8h5s_A_run1",
+      "dispatch_status": "already_claimed"
+    },
+    {
+      "session": "8h5s_A_run0",
+      "dispatch_status": "already_claimed"
+    },
+    {
+      "session": "8ew9_A_run2",
+      "dispatch_status": "already_claimed"
+    },
+    {
+      "session": "8ew9_A_run1",
+      "dispatch_status": "already_claimed"
+    },
+    {
+      "session": "8ew9_A_run0",
+      "dispatch_status": "already_claimed"
+    },
+    {
+      "session": "9fce_A_run2",
+      "dispatch_status": "already_claimed"
+    },
+    {
+      "session": "9fce_A_run1",
+      "dispatch_status": "already_claimed"
+    },
+    {
+      "session": "9fce_A_run0",
+      "dispatch_status": "already_claimed"
+    },
+    {
+      "session": "8qq1_A_run2",
+      "dispatch_status": "already_claimed"
+    },
+    {
+      "session": "8qq1_A_run1",
+      "dispatch_status": "already_claimed"
+    },
+    {
+      "session": "8qq1_A_run0",
+      "dispatch_status": "already_claimed"
+    },
+    {
+      "session": "8rom_A_run2",
+      "dispatch_status": "already_claimed"
+    },
+    {
+      "session": "8rom_A_run1",
+      "dispatch_status": "already_claimed"
+    },
+    {
+      "session": "8rom_A_run0",
+      "dispatch_status": "already_claimed"
+    },
+    {
+      "session": "8u0x_A_run2",
+      "dispatch_status": "already_claimed"
+    },
+    {
+      "session": "8u0x_A_run1",
+      "dispatch_status": "already_claimed"
+    },
+    {
+      "session": "8u0x_A_run0",
+      "dispatch_status": "already_claimed"
+    },
+    {
+      "session": "8v6t_A_run2",
+      "dispatch_status": "already_claimed"
+    },
+    {
+      "session": "8v6t_A_run1",
+      "dispatch_status": "already_claimed"
+    },
+    {
+      "session": "8v6t_A_run0",
+      "dispatch_status": "already_claimed"
+    },
+    {
+      "session": "8xf9_A_run2",
+      "dispatch_status": "ran",
+      "status": "turn_budget"
+    },
+    {
+      "session": "8qpj_A_run1",
+      "dispatch_status": "ran",
+      "status": "http_error"
+    },
+    {
+      "session": "8sv7_A_run2",
+      "dispatch_status": "ran",
+      "status": "completed"
+    },
+    {
+      "session": "8ew1_A_run2",
+      "dispatch_status": "ran",
+      "status": "completed"
+    },
+    {
+      "session": "8sv7_A_run1",
+      "dispatch_status": "ran",
+      "status": "turn_budget"
+    }
+  ]
+}

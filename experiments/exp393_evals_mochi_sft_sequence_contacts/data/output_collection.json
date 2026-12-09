@@ -1,0 +1,1359 @@
+[
+  {
+    "stem": "8ew1_A",
+    "run": 0,
+    "original_status": "http_error",
+    "status": "http_error",
+    "contacts_present": false,
+    "script_present": false,
+    "contacts.txt_candidates": [],
+    "script.py_candidates": []
+  },
+  {
+    "stem": "8ew1_A",
+    "run": 1,
+    "original_status": "completed",
+    "status": "completed",
+    "contacts_present": true,
+    "script_present": true,
+    "contacts.txt_candidates": [
+      {
+        "path": "work/protein_4da4f5/protein_4da4f5_contacts.txt",
+        "sha256": "75eab9ca3a71023554c55228937164b3dfc0ed9cce89a73af5b9248e59c14670"
+      },
+      {
+        "path": "work/protein_4da4f5_contacts.txt",
+        "sha256": "45f877562788da7f1b9419950963995e94f61d4f5e993ade692f977ecf641f8f"
+      }
+    ],
+    "contacts.txt_source": "work/protein_4da4f5/protein_4da4f5_contacts.txt",
+    "contacts.txt_sha256": "75eab9ca3a71023554c55228937164b3dfc0ed9cce89a73af5b9248e59c14670",
+    "script.py_candidates": [
+      {
+        "path": "work/protein_4da4f5/protein_4da4f5_script.py",
+        "sha256": "28992a4e5bcf117c1af04fa888d5df936f606d935630c9ec6dab65bb662ba3d9"
+      },
+      {
+        "path": "work/protein_4da4f5_script.py",
+        "sha256": "2e8b986d6baa0f899d7841f1554f58fa2ea41cd46ad2c72d995175ea5224b77a"
+      }
+    ],
+    "script.py_source": "work/protein_4da4f5/protein_4da4f5_script.py",
+    "script.py_sha256": "28992a4e5bcf117c1af04fa888d5df936f606d935630c9ec6dab65bb662ba3d9"
+  },
+  {
+    "stem": "8ew1_A",
+    "run": 2,
+    "original_status": "completed",
+    "status": "completed",
+    "contacts_present": true,
+    "script_present": true,
+    "contacts.txt_candidates": [
+      {
+        "path": "work/protein_4da4f5/protein_4da4f5_contacts.txt",
+        "sha256": "d29a69dba924589163c2ed79d488b35240482468fcf71b84ad66df5ae5b1e819"
+      },
+      {
+        "path": "work/protein_4da4f5_contacts.txt",
+        "sha256": "896bd3ce628cd7023f3d06d35270f5703b926ab80745257e15605d09ce8f6435"
+      }
+    ],
+    "contacts.txt_source": "work/protein_4da4f5/protein_4da4f5_contacts.txt",
+    "contacts.txt_sha256": "d29a69dba924589163c2ed79d488b35240482468fcf71b84ad66df5ae5b1e819",
+    "script.py_candidates": [
+      {
+        "path": "work/protein_4da4f5/protein_4da4f5_script.py",
+        "sha256": "2a2a48e7b9cb4df7c5c8db99b3678dc6841c9fdf951e00ef07985e66e8cd7f30"
+      }
+    ],
+    "script.py_source": "work/protein_4da4f5/protein_4da4f5_script.py",
+    "script.py_sha256": "2a2a48e7b9cb4df7c5c8db99b3678dc6841c9fdf951e00ef07985e66e8cd7f30"
+  },
+  {
+    "stem": "8ew9_A",
+    "run": 0,
+    "original_status": "completed",
+    "status": "completed",
+    "contacts_present": true,
+    "script_present": true,
+    "contacts.txt_candidates": [
+      {
+        "path": "work/protein_116a9d/protein_116a9d_contacts.txt",
+        "sha256": "96f791c90838c602751b2c432e561ecf7ccdbbb3364700ffed2408be15e00e59"
+      }
+    ],
+    "contacts.txt_source": "work/protein_116a9d/protein_116a9d_contacts.txt",
+    "contacts.txt_sha256": "96f791c90838c602751b2c432e561ecf7ccdbbb3364700ffed2408be15e00e59",
+    "script.py_candidates": [
+      {
+        "path": "work/protein_116a9d_script.py",
+        "sha256": "d0456832b315b518264d72adc00c3c41d73122f1d86a255489d809dca1c368e9"
+      }
+    ],
+    "script.py_source": "work/protein_116a9d_script.py",
+    "script.py_sha256": "d0456832b315b518264d72adc00c3c41d73122f1d86a255489d809dca1c368e9"
+  },
+  {
+    "stem": "8ew9_A",
+    "run": 1,
+    "original_status": "truncated",
+    "status": "truncated",
+    "contacts_present": true,
+    "script_present": true,
+    "contacts.txt_candidates": [
+      {
+        "path": "work/protein_116a9d_contacts.txt",
+        "sha256": "dfe4dac5419d8307641b791c711c83ac0c6c92e96a1955c018e2e3b359169279"
+      }
+    ],
+    "contacts.txt_source": "work/protein_116a9d_contacts.txt",
+    "contacts.txt_sha256": "dfe4dac5419d8307641b791c711c83ac0c6c92e96a1955c018e2e3b359169279",
+    "script.py_candidates": [
+      {
+        "path": "work/protein_116a9d/protein_116a9d_script.py",
+        "sha256": "797a4cea841cf725edff8c4491b5868ca3f4559c6542c17c0dff1122ea5593d3"
+      }
+    ],
+    "script.py_source": "work/protein_116a9d/protein_116a9d_script.py",
+    "script.py_sha256": "797a4cea841cf725edff8c4491b5868ca3f4559c6542c17c0dff1122ea5593d3"
+  },
+  {
+    "stem": "8ew9_A",
+    "run": 2,
+    "original_status": "completed",
+    "status": "completed",
+    "contacts_present": true,
+    "script_present": true,
+    "contacts.txt_candidates": [
+      {
+        "path": "work/protein_116a9d/protein_116a9d_contacts.txt",
+        "sha256": "f43aa07287a3dab79d3e5f24f7ba2519d1e1e715c3bbd074279c716d4cee3435"
+      }
+    ],
+    "contacts.txt_source": "work/protein_116a9d/protein_116a9d_contacts.txt",
+    "contacts.txt_sha256": "f43aa07287a3dab79d3e5f24f7ba2519d1e1e715c3bbd074279c716d4cee3435",
+    "script.py_candidates": [
+      {
+        "path": "work/protein_116a9d/protein_116a9d_script.py",
+        "sha256": "f298821cd8a8a65e3d235e061ba7176ee0c2969f585b11b826a1316a55483437"
+      }
+    ],
+    "script.py_source": "work/protein_116a9d/protein_116a9d_script.py",
+    "script.py_sha256": "f298821cd8a8a65e3d235e061ba7176ee0c2969f585b11b826a1316a55483437"
+  },
+  {
+    "stem": "8gm7_A",
+    "run": 0,
+    "original_status": "completed",
+    "status": "completed",
+    "contacts_present": true,
+    "script_present": true,
+    "contacts.txt_candidates": [
+      {
+        "path": "work/protein_bc2093/protein_bc2093_contacts.txt",
+        "sha256": "7bcb8db7074644b1957b637de5e8b096390cf9d6b1600862013ad2436510c73a"
+      }
+    ],
+    "contacts.txt_source": "work/protein_bc2093/protein_bc2093_contacts.txt",
+    "contacts.txt_sha256": "7bcb8db7074644b1957b637de5e8b096390cf9d6b1600862013ad2436510c73a",
+    "script.py_candidates": [
+      {
+        "path": "work/protein_bc2093/protein_bc2093_script.py",
+        "sha256": "cec8b4c75cb9e262ef2c69c8415423d8fb05a2d3bee54c3dcceb7e0b97235c47"
+      }
+    ],
+    "script.py_source": "work/protein_bc2093/protein_bc2093_script.py",
+    "script.py_sha256": "cec8b4c75cb9e262ef2c69c8415423d8fb05a2d3bee54c3dcceb7e0b97235c47"
+  },
+  {
+    "stem": "8gm7_A",
+    "run": 1,
+    "original_status": "completed",
+    "status": "completed",
+    "contacts_present": true,
+    "script_present": true,
+    "contacts.txt_candidates": [
+      {
+        "path": "work/protein_bc2093/protein_bc2093_contacts.txt",
+        "sha256": "39c0e70f33f9fea9e65aa8aad66fdb4dde8af35658b1713bd84abb26d923801c"
+      },
+      {
+        "path": "work/protein_bc2093_contacts.txt",
+        "sha256": "39c0e70f33f9fea9e65aa8aad66fdb4dde8af35658b1713bd84abb26d923801c"
+      }
+    ],
+    "contacts.txt_source": "work/protein_bc2093/protein_bc2093_contacts.txt",
+    "contacts.txt_sha256": "39c0e70f33f9fea9e65aa8aad66fdb4dde8af35658b1713bd84abb26d923801c",
+    "script.py_candidates": [
+      {
+        "path": "work/protein_bc2093/protein_bc2093_script.py",
+        "sha256": "1be2e6636f1158ed8f315c0aa07232b8720552c77d3c38ba781e7f2fea8b73c8"
+      }
+    ],
+    "script.py_source": "work/protein_bc2093/protein_bc2093_script.py",
+    "script.py_sha256": "1be2e6636f1158ed8f315c0aa07232b8720552c77d3c38ba781e7f2fea8b73c8"
+  },
+  {
+    "stem": "8gm7_A",
+    "run": 2,
+    "original_status": "missing_contacts",
+    "status": "completed",
+    "contacts_present": true,
+    "script_present": true,
+    "contacts.txt_candidates": [
+      {
+        "path": "work/protein_bc2093_contacts.txt",
+        "sha256": "ec64fdafab4116c59e11d7833f7dcb23335ee6e21874054668279f2c2d3a9a7a"
+      }
+    ],
+    "contacts.txt_source": "work/protein_bc2093_contacts.txt",
+    "contacts.txt_sha256": "ec64fdafab4116c59e11d7833f7dcb23335ee6e21874054668279f2c2d3a9a7a",
+    "script.py_candidates": [
+      {
+        "path": "work/protein_bc2093_script.py",
+        "sha256": "f287a71fcffd2c7c3f2333622e259c440c1728ab9100db2f61c1c53398e32f79"
+      }
+    ],
+    "script.py_source": "work/protein_bc2093_script.py",
+    "script.py_sha256": "f287a71fcffd2c7c3f2333622e259c440c1728ab9100db2f61c1c53398e32f79"
+  },
+  {
+    "stem": "8h5s_A",
+    "run": 0,
+    "original_status": "completed",
+    "status": "completed",
+    "contacts_present": true,
+    "script_present": true,
+    "contacts.txt_candidates": [
+      {
+        "path": "work/protein_4c435d/protein_4c435d_contacts.txt",
+        "sha256": "e9bc2e7a3459a16e8136ee13a2b4b2e472ca784bdc97df3191fbada86ba2d543"
+      }
+    ],
+    "contacts.txt_source": "work/protein_4c435d/protein_4c435d_contacts.txt",
+    "contacts.txt_sha256": "e9bc2e7a3459a16e8136ee13a2b4b2e472ca784bdc97df3191fbada86ba2d543",
+    "script.py_candidates": [
+      {
+        "path": "work/protein_4c435d/protein_4c435d_script.py",
+        "sha256": "7473a3fc3c7491b19571951449c88685830282a32310c17ac25ed0f8662040a0"
+      }
+    ],
+    "script.py_source": "work/protein_4c435d/protein_4c435d_script.py",
+    "script.py_sha256": "7473a3fc3c7491b19571951449c88685830282a32310c17ac25ed0f8662040a0"
+  },
+  {
+    "stem": "8h5s_A",
+    "run": 1,
+    "original_status": "turn_budget",
+    "status": "turn_budget",
+    "contacts_present": true,
+    "script_present": true,
+    "contacts.txt_candidates": [
+      {
+        "path": "work/protein_4c435d/protein_4c435d_contacts.txt",
+        "sha256": "a0e991021f1d567066f66fbb6a736ad5acf35604e2a9dc6b53ed43fd696f7fbe"
+      },
+      {
+        "path": "work/protein_4c435d_contacts.txt",
+        "sha256": "a0e991021f1d567066f66fbb6a736ad5acf35604e2a9dc6b53ed43fd696f7fbe"
+      }
+    ],
+    "contacts.txt_source": "work/protein_4c435d/protein_4c435d_contacts.txt",
+    "contacts.txt_sha256": "a0e991021f1d567066f66fbb6a736ad5acf35604e2a9dc6b53ed43fd696f7fbe",
+    "script.py_candidates": [
+      {
+        "path": "work/protein_4c435d/protein_4c435d_script.py",
+        "sha256": "cf0b94ca16e30597aef3fa7c559ab7e14c5c10a4e815e818046dc402c6676d72"
+      }
+    ],
+    "script.py_source": "work/protein_4c435d/protein_4c435d_script.py",
+    "script.py_sha256": "cf0b94ca16e30597aef3fa7c559ab7e14c5c10a4e815e818046dc402c6676d72"
+  },
+  {
+    "stem": "8h5s_A",
+    "run": 2,
+    "original_status": "completed",
+    "status": "completed",
+    "contacts_present": true,
+    "script_present": true,
+    "contacts.txt_candidates": [
+      {
+        "path": "work/protein_4c435d/protein_4c435d_contacts.txt",
+        "sha256": "1aea6bba7bec5fedb5817e5b63b3eca6b3518c1260f9c51eba7c9dbe2ad15efd"
+      }
+    ],
+    "contacts.txt_source": "work/protein_4c435d/protein_4c435d_contacts.txt",
+    "contacts.txt_sha256": "1aea6bba7bec5fedb5817e5b63b3eca6b3518c1260f9c51eba7c9dbe2ad15efd",
+    "script.py_candidates": [
+      {
+        "path": "work/protein_4c435d/protein_4c435d_script.py",
+        "sha256": "19e76a163bf86553f7662fa750659cbf7620ae28feee7e3dcf1a596c1ff3ff6b"
+      }
+    ],
+    "script.py_source": "work/protein_4c435d/protein_4c435d_script.py",
+    "script.py_sha256": "19e76a163bf86553f7662fa750659cbf7620ae28feee7e3dcf1a596c1ff3ff6b"
+  },
+  {
+    "stem": "8hxs_A",
+    "run": 0,
+    "original_status": "completed",
+    "status": "completed",
+    "contacts_present": true,
+    "script_present": true,
+    "contacts.txt_candidates": [
+      {
+        "path": "work/protein_b7fb7f/protein_b7fb7f_contacts.txt",
+        "sha256": "5492a4df68f5a295b0a7352fee7041454e8cc7838df2d308614eba5a97e19183"
+      }
+    ],
+    "contacts.txt_source": "work/protein_b7fb7f/protein_b7fb7f_contacts.txt",
+    "contacts.txt_sha256": "5492a4df68f5a295b0a7352fee7041454e8cc7838df2d308614eba5a97e19183",
+    "script.py_candidates": [
+      {
+        "path": "work/protein_b7fb7f/protein_b7fb7f_script.py",
+        "sha256": "13b59ea43912220d510da49628dab58a01e090428d3f25a280b2789557f1bd3a"
+      }
+    ],
+    "script.py_source": "work/protein_b7fb7f/protein_b7fb7f_script.py",
+    "script.py_sha256": "13b59ea43912220d510da49628dab58a01e090428d3f25a280b2789557f1bd3a"
+  },
+  {
+    "stem": "8hxs_A",
+    "run": 1,
+    "original_status": "missing_contacts",
+    "status": "completed",
+    "contacts_present": true,
+    "script_present": true,
+    "contacts.txt_candidates": [
+      {
+        "path": "work/protein_b7fb7f_contacts.txt",
+        "sha256": "6cba0235feb13d2748c2733608a4b062886cf6b78f9716ded6fcfcbd82c67f0a"
+      }
+    ],
+    "contacts.txt_source": "work/protein_b7fb7f_contacts.txt",
+    "contacts.txt_sha256": "6cba0235feb13d2748c2733608a4b062886cf6b78f9716ded6fcfcbd82c67f0a",
+    "script.py_candidates": [
+      {
+        "path": "work/protein_b7fb7f_script.py",
+        "sha256": "8fbb7fbfd219ee78469054ea04d278194190b3581d380df8f4b4fbd91d043712"
+      }
+    ],
+    "script.py_source": "work/protein_b7fb7f_script.py",
+    "script.py_sha256": "8fbb7fbfd219ee78469054ea04d278194190b3581d380df8f4b4fbd91d043712"
+  },
+  {
+    "stem": "8hxs_A",
+    "run": 2,
+    "original_status": "infrastructure_error",
+    "status": "invalid_tool_call",
+    "contacts_present": true,
+    "script_present": true,
+    "contacts.txt_candidates": [
+      {
+        "path": "work/protein_b7fb7f/protein_b7fb7f_contacts.txt",
+        "sha256": "fb5f8c256e9cf4ad23dd0c44f30697f21fd0130c7aafb422c38c98291db68528"
+      }
+    ],
+    "contacts.txt_source": "work/protein_b7fb7f/protein_b7fb7f_contacts.txt",
+    "contacts.txt_sha256": "fb5f8c256e9cf4ad23dd0c44f30697f21fd0130c7aafb422c38c98291db68528",
+    "script.py_candidates": [
+      {
+        "path": "work/protein_b7fb7f/protein_b7fb7f_script.py",
+        "sha256": "244df4c51ac661581839f39d36ece4f1bad343fc92753a603feb7b58622b3f9f"
+      }
+    ],
+    "script.py_source": "work/protein_b7fb7f/protein_b7fb7f_script.py",
+    "script.py_sha256": "244df4c51ac661581839f39d36ece4f1bad343fc92753a603feb7b58622b3f9f"
+  },
+  {
+    "stem": "8qpj_A",
+    "run": 0,
+    "original_status": "missing_contacts",
+    "status": "completed",
+    "contacts_present": true,
+    "script_present": true,
+    "contacts.txt_candidates": [
+      {
+        "path": "work/protein_025123_contacts.txt",
+        "sha256": "11f2c003d7b06ad0018cccd6a3224007cbc6d26c0a67943ecd14298c72172098"
+      }
+    ],
+    "contacts.txt_source": "work/protein_025123_contacts.txt",
+    "contacts.txt_sha256": "11f2c003d7b06ad0018cccd6a3224007cbc6d26c0a67943ecd14298c72172098",
+    "script.py_candidates": [
+      {
+        "path": "work/protein_025123_script.py",
+        "sha256": "9f77b10dccf3565b01311bb2a0553db4f5b2d7eafc5b4dcccf165eb13ebfc8eb"
+      }
+    ],
+    "script.py_source": "work/protein_025123_script.py",
+    "script.py_sha256": "9f77b10dccf3565b01311bb2a0553db4f5b2d7eafc5b4dcccf165eb13ebfc8eb"
+  },
+  {
+    "stem": "8qpj_A",
+    "run": 1,
+    "original_status": "http_error",
+    "status": "http_error",
+    "contacts_present": false,
+    "script_present": false,
+    "contacts.txt_candidates": [],
+    "script.py_candidates": []
+  },
+  {
+    "stem": "8qpj_A",
+    "run": 2,
+    "original_status": "infrastructure_error",
+    "status": "invalid_tool_call",
+    "contacts_present": true,
+    "script_present": false,
+    "contacts.txt_candidates": [
+      {
+        "path": "work/protein_025123/protein_025123_contacts.txt",
+        "sha256": "737dc22a7e9ff862f2f0b16f87c5b92bb5719d24a440618e3bea92cfeb34db24"
+      }
+    ],
+    "contacts.txt_source": "work/protein_025123/protein_025123_contacts.txt",
+    "contacts.txt_sha256": "737dc22a7e9ff862f2f0b16f87c5b92bb5719d24a440618e3bea92cfeb34db24",
+    "script.py_candidates": []
+  },
+  {
+    "stem": "8qq1_A",
+    "run": 0,
+    "original_status": "completed",
+    "status": "completed",
+    "contacts_present": true,
+    "script_present": true,
+    "contacts.txt_candidates": [
+      {
+        "path": "work/protein_7469ad/protein_7469ad_contacts.txt",
+        "sha256": "92f5813c60f5fc88fcc1a1c099719e6ca67faf0010b2813cf50d174e2b6c9323"
+      },
+      {
+        "path": "work/protein_7469ad_contacts.txt",
+        "sha256": "84b67bc5524eeb96f3496116b453c71a0f5d19b9eeb3fd0d347e6f1a11be120e"
+      }
+    ],
+    "contacts.txt_source": "work/protein_7469ad/protein_7469ad_contacts.txt",
+    "contacts.txt_sha256": "92f5813c60f5fc88fcc1a1c099719e6ca67faf0010b2813cf50d174e2b6c9323",
+    "script.py_candidates": [
+      {
+        "path": "work/protein_7469ad/protein_7469ad_script.py",
+        "sha256": "bd2a7543ce9c4dcbd22bb3a42e9a6637a804338e69c238f939e8699778246a3c"
+      },
+      {
+        "path": "work/protein_7469ad_script.py",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "script.py_source": "work/protein_7469ad/protein_7469ad_script.py",
+    "script.py_sha256": "bd2a7543ce9c4dcbd22bb3a42e9a6637a804338e69c238f939e8699778246a3c"
+  },
+  {
+    "stem": "8qq1_A",
+    "run": 1,
+    "original_status": "completed",
+    "status": "completed",
+    "contacts_present": true,
+    "script_present": true,
+    "contacts.txt_candidates": [
+      {
+        "path": "work/protein_7469ad/protein_7469ad_contacts.txt",
+        "sha256": "55c1c7c92ec1ae32aea2ab8ca0c082d21020d8854510828195b0e4b6ee274071"
+      }
+    ],
+    "contacts.txt_source": "work/protein_7469ad/protein_7469ad_contacts.txt",
+    "contacts.txt_sha256": "55c1c7c92ec1ae32aea2ab8ca0c082d21020d8854510828195b0e4b6ee274071",
+    "script.py_candidates": [
+      {
+        "path": "work/protein_7469ad/protein_7469ad_script.py",
+        "sha256": "eaf6bae624428729fe2210c1238aa2e373f5c97e400bf5aee86b7a4cb31b053a"
+      }
+    ],
+    "script.py_source": "work/protein_7469ad/protein_7469ad_script.py",
+    "script.py_sha256": "eaf6bae624428729fe2210c1238aa2e373f5c97e400bf5aee86b7a4cb31b053a"
+  },
+  {
+    "stem": "8qq1_A",
+    "run": 2,
+    "original_status": "completed",
+    "status": "completed",
+    "contacts_present": true,
+    "script_present": true,
+    "contacts.txt_candidates": [
+      {
+        "path": "work/protein_7469ad/protein_7469ad_contacts.txt",
+        "sha256": "b96202edaa74c8861b3c9ce87b25122e5b06180e76d494a3e193059889594349"
+      }
+    ],
+    "contacts.txt_source": "work/protein_7469ad/protein_7469ad_contacts.txt",
+    "contacts.txt_sha256": "b96202edaa74c8861b3c9ce87b25122e5b06180e76d494a3e193059889594349",
+    "script.py_candidates": [
+      {
+        "path": "work/protein_7469ad/protein_7469ad_script.py",
+        "sha256": "fdb311e7ffd72e43368f6a8e570f14fd600ecb4e0fd1d6e56db641e2ba365a1e"
+      }
+    ],
+    "script.py_source": "work/protein_7469ad/protein_7469ad_script.py",
+    "script.py_sha256": "fdb311e7ffd72e43368f6a8e570f14fd600ecb4e0fd1d6e56db641e2ba365a1e"
+  },
+  {
+    "stem": "8qx6_A",
+    "run": 0,
+    "original_status": "completed",
+    "status": "completed",
+    "contacts_present": true,
+    "script_present": true,
+    "contacts.txt_candidates": [
+      {
+        "path": "work/protein_d37529/protein_d37529_contacts.txt",
+        "sha256": "9292b077b9dbbf8135d3d6c1d64cda3d2fabf3978c79ef9efc854147cfe90b6a"
+      }
+    ],
+    "contacts.txt_source": "work/protein_d37529/protein_d37529_contacts.txt",
+    "contacts.txt_sha256": "9292b077b9dbbf8135d3d6c1d64cda3d2fabf3978c79ef9efc854147cfe90b6a",
+    "script.py_candidates": [
+      {
+        "path": "work/protein_d37529/protein_d37529_script.py",
+        "sha256": "b484ecc02dd453239d62fdacd75a6500ae2a8981e622085694429c872c1562b0"
+      }
+    ],
+    "script.py_source": "work/protein_d37529/protein_d37529_script.py",
+    "script.py_sha256": "b484ecc02dd453239d62fdacd75a6500ae2a8981e622085694429c872c1562b0"
+  },
+  {
+    "stem": "8qx6_A",
+    "run": 1,
+    "original_status": "completed",
+    "status": "completed",
+    "contacts_present": true,
+    "script_present": true,
+    "contacts.txt_candidates": [
+      {
+        "path": "work/protein_d37529/protein_d37529_contacts.txt",
+        "sha256": "d6b8275c2a6c78e5a1d0061d25cb3e6dde8c67c7f25c805df273d37b05bbd0cd"
+      }
+    ],
+    "contacts.txt_source": "work/protein_d37529/protein_d37529_contacts.txt",
+    "contacts.txt_sha256": "d6b8275c2a6c78e5a1d0061d25cb3e6dde8c67c7f25c805df273d37b05bbd0cd",
+    "script.py_candidates": [
+      {
+        "path": "work/protein_d37529/protein_d37529_script.py",
+        "sha256": "a8406ac3606d527192d7a9c6a78b911cd36f77194d614a0d79da1f214985490b"
+      }
+    ],
+    "script.py_source": "work/protein_d37529/protein_d37529_script.py",
+    "script.py_sha256": "a8406ac3606d527192d7a9c6a78b911cd36f77194d614a0d79da1f214985490b"
+  },
+  {
+    "stem": "8qx6_A",
+    "run": 2,
+    "original_status": "infrastructure_error",
+    "status": "invalid_tool_call",
+    "contacts_present": true,
+    "script_present": true,
+    "contacts.txt_candidates": [
+      {
+        "path": "work/protein_d37529/protein_d37529_contacts.txt",
+        "sha256": "8f3fbc7fa4d89dcffd143bb9fa68d9a46a37cc02ceee19a9efbb3812c5e33218"
+      }
+    ],
+    "contacts.txt_source": "work/protein_d37529/protein_d37529_contacts.txt",
+    "contacts.txt_sha256": "8f3fbc7fa4d89dcffd143bb9fa68d9a46a37cc02ceee19a9efbb3812c5e33218",
+    "script.py_candidates": [
+      {
+        "path": "work/protein_d37529/protein_d37529_script.py",
+        "sha256": "5369ec1a5befb0a63f916f2fdf41523d494c9d3b5c36f91652eeb962c8e9ff10"
+      },
+      {
+        "path": "work/protein_d37529_script.py",
+        "sha256": "1ecf56b6a954b11da112c5c636e0ebdddd73657dad2d35b42ea5b42d669ddf2c"
+      }
+    ],
+    "script.py_source": "work/protein_d37529/protein_d37529_script.py",
+    "script.py_sha256": "5369ec1a5befb0a63f916f2fdf41523d494c9d3b5c36f91652eeb962c8e9ff10"
+  },
+  {
+    "stem": "8rom_A",
+    "run": 0,
+    "original_status": "completed",
+    "status": "completed",
+    "contacts_present": true,
+    "script_present": true,
+    "contacts.txt_candidates": [
+      {
+        "path": "work/protein_fef4d8/protein_fef4d8_contacts.txt",
+        "sha256": "5b5fa6ca2efb49834a63f98fde06b11508f82866f796099b1f1aa85105a79b9c"
+      },
+      {
+        "path": "work/protein_fef4d8_contacts.txt",
+        "sha256": "5b5fa6ca2efb49834a63f98fde06b11508f82866f796099b1f1aa85105a79b9c"
+      }
+    ],
+    "contacts.txt_source": "work/protein_fef4d8/protein_fef4d8_contacts.txt",
+    "contacts.txt_sha256": "5b5fa6ca2efb49834a63f98fde06b11508f82866f796099b1f1aa85105a79b9c",
+    "script.py_candidates": [
+      {
+        "path": "work/protein_fef4d8/protein_fef4d8_script.py",
+        "sha256": "da8203a1c109e1e62196f7aa26127aa39cb43e68acc1c82a65366b7f91671f67"
+      },
+      {
+        "path": "work/protein_fef4d8_script.py",
+        "sha256": "da8203a1c109e1e62196f7aa26127aa39cb43e68acc1c82a65366b7f91671f67"
+      }
+    ],
+    "script.py_source": "work/protein_fef4d8/protein_fef4d8_script.py",
+    "script.py_sha256": "da8203a1c109e1e62196f7aa26127aa39cb43e68acc1c82a65366b7f91671f67"
+  },
+  {
+    "stem": "8rom_A",
+    "run": 1,
+    "original_status": "infrastructure_error",
+    "status": "invalid_tool_call",
+    "contacts_present": false,
+    "script_present": false,
+    "contacts.txt_candidates": [],
+    "script.py_candidates": []
+  },
+  {
+    "stem": "8rom_A",
+    "run": 2,
+    "original_status": "completed",
+    "status": "completed",
+    "contacts_present": true,
+    "script_present": true,
+    "contacts.txt_candidates": [
+      {
+        "path": "work/protein_fef4d8/protein_fef4d8_contacts.txt",
+        "sha256": "72fb8b853e434b338b38afd5ddeaf29c4c27f11f80e11ad554a30e9da0cd84c4"
+      },
+      {
+        "path": "work/protein_fef4d8_contacts.txt",
+        "sha256": "61aa287bf6df94ee6e579d4e81e2794cf39e1a6af2e63de609cfc108d846f9b2"
+      }
+    ],
+    "contacts.txt_source": "work/protein_fef4d8/protein_fef4d8_contacts.txt",
+    "contacts.txt_sha256": "72fb8b853e434b338b38afd5ddeaf29c4c27f11f80e11ad554a30e9da0cd84c4",
+    "script.py_candidates": [
+      {
+        "path": "work/protein_fef4d8/protein_fef4d8_script.py",
+        "sha256": "5be9344439f7c78e3e8cdf7d6adab12d08a6cf5ba02c075d92296d6802da49f2"
+      }
+    ],
+    "script.py_source": "work/protein_fef4d8/protein_fef4d8_script.py",
+    "script.py_sha256": "5be9344439f7c78e3e8cdf7d6adab12d08a6cf5ba02c075d92296d6802da49f2"
+  },
+  {
+    "stem": "8sv7_A",
+    "run": 0,
+    "original_status": "missing_contacts",
+    "status": "completed",
+    "contacts_present": true,
+    "script_present": true,
+    "contacts.txt_candidates": [
+      {
+        "path": "work/protein_000550_contacts.txt",
+        "sha256": "b66e144f7fabe91533c4e3f652786c694763b6e9a19236bc270a19ea96600a76"
+      }
+    ],
+    "contacts.txt_source": "work/protein_000550_contacts.txt",
+    "contacts.txt_sha256": "b66e144f7fabe91533c4e3f652786c694763b6e9a19236bc270a19ea96600a76",
+    "script.py_candidates": [
+      {
+        "path": "work/protein_000550_script.py",
+        "sha256": "7239fcbe6a9bd6a0a9ca2ee97289dbc349dd4e6f7109401b5f9f1c537bf98002"
+      }
+    ],
+    "script.py_source": "work/protein_000550_script.py",
+    "script.py_sha256": "7239fcbe6a9bd6a0a9ca2ee97289dbc349dd4e6f7109401b5f9f1c537bf98002"
+  },
+  {
+    "stem": "8sv7_A",
+    "run": 1,
+    "original_status": "turn_budget",
+    "status": "turn_budget",
+    "contacts_present": true,
+    "script_present": true,
+    "contacts.txt_candidates": [
+      {
+        "path": "work/protein_000550/protein_000550_contacts.txt",
+        "sha256": "b60c89569bd505f100566982fd882828966c691635b9b45e34713a0b063b873d"
+      }
+    ],
+    "contacts.txt_source": "work/protein_000550/protein_000550_contacts.txt",
+    "contacts.txt_sha256": "b60c89569bd505f100566982fd882828966c691635b9b45e34713a0b063b873d",
+    "script.py_candidates": [
+      {
+        "path": "work/protein_000550/protein_000550_script.py",
+        "sha256": "8db072a9ed77538dcd8282ee36ad3c347608ba338f64654f2eaa18e9e81fd603"
+      }
+    ],
+    "script.py_source": "work/protein_000550/protein_000550_script.py",
+    "script.py_sha256": "8db072a9ed77538dcd8282ee36ad3c347608ba338f64654f2eaa18e9e81fd603"
+  },
+  {
+    "stem": "8sv7_A",
+    "run": 2,
+    "original_status": "completed",
+    "status": "completed",
+    "contacts_present": true,
+    "script_present": true,
+    "contacts.txt_candidates": [
+      {
+        "path": "work/protein_000550/protein_000550_contacts.txt",
+        "sha256": "b627b9de07f6658c7c6f6e3e6601c763c013c99e614ae83c12954ad62fea137c"
+      }
+    ],
+    "contacts.txt_source": "work/protein_000550/protein_000550_contacts.txt",
+    "contacts.txt_sha256": "b627b9de07f6658c7c6f6e3e6601c763c013c99e614ae83c12954ad62fea137c",
+    "script.py_candidates": [
+      {
+        "path": "work/protein_000550/protein_000550_script.py",
+        "sha256": "7d12d03393cb9e933ad581775deadf0f029015943cc58456f5f72fb5cc6960a3"
+      }
+    ],
+    "script.py_source": "work/protein_000550/protein_000550_script.py",
+    "script.py_sha256": "7d12d03393cb9e933ad581775deadf0f029015943cc58456f5f72fb5cc6960a3"
+  },
+  {
+    "stem": "8sxs_A",
+    "run": 0,
+    "original_status": "completed",
+    "status": "completed",
+    "contacts_present": true,
+    "script_present": true,
+    "contacts.txt_candidates": [
+      {
+        "path": "work/protein_417273/protein_417273_contacts.txt",
+        "sha256": "2ce5ab24c9d8f8c617c107fd3f9677b538c028088a53edd135c1796ae9c18d2c"
+      }
+    ],
+    "contacts.txt_source": "work/protein_417273/protein_417273_contacts.txt",
+    "contacts.txt_sha256": "2ce5ab24c9d8f8c617c107fd3f9677b538c028088a53edd135c1796ae9c18d2c",
+    "script.py_candidates": [
+      {
+        "path": "work/protein_417273/protein_417273_script.py",
+        "sha256": "5afc3430709d8c98cb2544f2463d846b0978488b13ff780c8e889a720a600b30"
+      }
+    ],
+    "script.py_source": "work/protein_417273/protein_417273_script.py",
+    "script.py_sha256": "5afc3430709d8c98cb2544f2463d846b0978488b13ff780c8e889a720a600b30"
+  },
+  {
+    "stem": "8sxs_A",
+    "run": 1,
+    "original_status": "turn_budget",
+    "status": "turn_budget",
+    "contacts_present": false,
+    "script_present": false,
+    "contacts.txt_candidates": [],
+    "script.py_candidates": []
+  },
+  {
+    "stem": "8sxs_A",
+    "run": 2,
+    "original_status": "completed",
+    "status": "completed",
+    "contacts_present": true,
+    "script_present": true,
+    "contacts.txt_candidates": [
+      {
+        "path": "work/protein_417273/protein_417273_contacts.txt",
+        "sha256": "327be489968850442e2b291c5442bc6f9c41a6fa1ef8840b0e872ce864fd07f7"
+      }
+    ],
+    "contacts.txt_source": "work/protein_417273/protein_417273_contacts.txt",
+    "contacts.txt_sha256": "327be489968850442e2b291c5442bc6f9c41a6fa1ef8840b0e872ce864fd07f7",
+    "script.py_candidates": [
+      {
+        "path": "work/protein_417273/protein_417273_script.py",
+        "sha256": "20f6af1aeb48427e45906cedf5b72bc20e62f40099c6500372f78ace444efce9"
+      },
+      {
+        "path": "work/protein_417273_script.py",
+        "sha256": "20f6af1aeb48427e45906cedf5b72bc20e62f40099c6500372f78ace444efce9"
+      }
+    ],
+    "script.py_source": "work/protein_417273/protein_417273_script.py",
+    "script.py_sha256": "20f6af1aeb48427e45906cedf5b72bc20e62f40099c6500372f78ace444efce9"
+  },
+  {
+    "stem": "8t4c_A",
+    "run": 0,
+    "original_status": "completed",
+    "status": "completed",
+    "contacts_present": true,
+    "script_present": true,
+    "contacts.txt_candidates": [
+      {
+        "path": "work/protein_fccd57/protein_fccd57_contacts.txt",
+        "sha256": "c939bdc5adc44407f943659c3b31d96e5d4e0d74b9400032606e5bab714fb67e"
+      }
+    ],
+    "contacts.txt_source": "work/protein_fccd57/protein_fccd57_contacts.txt",
+    "contacts.txt_sha256": "c939bdc5adc44407f943659c3b31d96e5d4e0d74b9400032606e5bab714fb67e",
+    "script.py_candidates": [
+      {
+        "path": "work/protein_fccd57/protein_fccd57_script.py",
+        "sha256": "ecd89b2249c2e74a359771dcccc38a9ceb84c5a37b328504e72074d0883773bf"
+      }
+    ],
+    "script.py_source": "work/protein_fccd57/protein_fccd57_script.py",
+    "script.py_sha256": "ecd89b2249c2e74a359771dcccc38a9ceb84c5a37b328504e72074d0883773bf"
+  },
+  {
+    "stem": "8t4c_A",
+    "run": 1,
+    "original_status": "completed",
+    "status": "completed",
+    "contacts_present": true,
+    "script_present": true,
+    "contacts.txt_candidates": [
+      {
+        "path": "work/protein_fccd57/protein_fccd57_contacts.txt",
+        "sha256": "521f356f9c838e58d46cfea2ea07aead8360ac6f62ea54d0174ddee7da3ec3ac"
+      }
+    ],
+    "contacts.txt_source": "work/protein_fccd57/protein_fccd57_contacts.txt",
+    "contacts.txt_sha256": "521f356f9c838e58d46cfea2ea07aead8360ac6f62ea54d0174ddee7da3ec3ac",
+    "script.py_candidates": [
+      {
+        "path": "work/protein_fccd57/protein_fccd57_script.py",
+        "sha256": "70b788a82b55b2ae156d4891ee1306b79bdd4b77c6e7b8b33089dcd0c7279d19"
+      }
+    ],
+    "script.py_source": "work/protein_fccd57/protein_fccd57_script.py",
+    "script.py_sha256": "70b788a82b55b2ae156d4891ee1306b79bdd4b77c6e7b8b33089dcd0c7279d19"
+  },
+  {
+    "stem": "8t4c_A",
+    "run": 2,
+    "original_status": "missing_contacts",
+    "status": "completed",
+    "contacts_present": true,
+    "script_present": true,
+    "contacts.txt_candidates": [
+      {
+        "path": "work/protein_fccd57_contacts.txt",
+        "sha256": "2495e0a847065525e6e89fc03110b06ae1331854a85bc815c5f55f5793b50d45"
+      }
+    ],
+    "contacts.txt_source": "work/protein_fccd57_contacts.txt",
+    "contacts.txt_sha256": "2495e0a847065525e6e89fc03110b06ae1331854a85bc815c5f55f5793b50d45",
+    "script.py_candidates": [
+      {
+        "path": "work/protein_fccd57_script.py",
+        "sha256": "ccc6d2d5fa15d9107f191fb9947bed10dba631a0daa6c0d49762d180ef902bd5"
+      }
+    ],
+    "script.py_source": "work/protein_fccd57_script.py",
+    "script.py_sha256": "ccc6d2d5fa15d9107f191fb9947bed10dba631a0daa6c0d49762d180ef902bd5"
+  },
+  {
+    "stem": "8ti5_A",
+    "run": 0,
+    "original_status": "turn_budget",
+    "status": "turn_budget",
+    "contacts_present": true,
+    "script_present": true,
+    "contacts.txt_candidates": [
+      {
+        "path": "work/protein_3e3875/protein_3e3875_contacts.txt",
+        "sha256": "6acf1c56ac714ed0c9604133fa1257966d1523d39bfde4d39b7265682caceef9"
+      }
+    ],
+    "contacts.txt_source": "work/protein_3e3875/protein_3e3875_contacts.txt",
+    "contacts.txt_sha256": "6acf1c56ac714ed0c9604133fa1257966d1523d39bfde4d39b7265682caceef9",
+    "script.py_candidates": [
+      {
+        "path": "work/protein_3e3875/protein_3e3875_script.py",
+        "sha256": "5009a68b7fdc4134250c549ba7e6e740f8711d197948a648a992341b9cca68b7"
+      }
+    ],
+    "script.py_source": "work/protein_3e3875/protein_3e3875_script.py",
+    "script.py_sha256": "5009a68b7fdc4134250c549ba7e6e740f8711d197948a648a992341b9cca68b7"
+  },
+  {
+    "stem": "8ti5_A",
+    "run": 1,
+    "original_status": "completed",
+    "status": "completed",
+    "contacts_present": true,
+    "script_present": true,
+    "contacts.txt_candidates": [
+      {
+        "path": "work/protein_3e3875/protein_3e3875_contacts.txt",
+        "sha256": "49b35059f559aa816456b455e697b722063d05f084b71f47138d42cc3ddac794"
+      }
+    ],
+    "contacts.txt_source": "work/protein_3e3875/protein_3e3875_contacts.txt",
+    "contacts.txt_sha256": "49b35059f559aa816456b455e697b722063d05f084b71f47138d42cc3ddac794",
+    "script.py_candidates": [
+      {
+        "path": "work/protein_3e3875/protein_3e3875_script.py",
+        "sha256": "b49258b0305d67c13c05d8cff239f75dc60843a6294d33d5278f78e836053764"
+      }
+    ],
+    "script.py_source": "work/protein_3e3875/protein_3e3875_script.py",
+    "script.py_sha256": "b49258b0305d67c13c05d8cff239f75dc60843a6294d33d5278f78e836053764"
+  },
+  {
+    "stem": "8ti5_A",
+    "run": 2,
+    "original_status": "turn_budget",
+    "status": "turn_budget",
+    "contacts_present": false,
+    "script_present": false,
+    "contacts.txt_candidates": [],
+    "script.py_candidates": []
+  },
+  {
+    "stem": "8tls_A",
+    "run": 0,
+    "original_status": "missing_contacts",
+    "status": "empty_contacts",
+    "contacts_present": true,
+    "script_present": true,
+    "contacts.txt_candidates": [
+      {
+        "path": "work/protein_fba9bc_contacts.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "contacts.txt_source": "work/protein_fba9bc_contacts.txt",
+    "contacts.txt_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "script.py_candidates": [
+      {
+        "path": "work/protein_fba9bc_script.py",
+        "sha256": "0819ae4e02918532e83b07bc95f84b8888b13f2d322af565388b29928b81d798"
+      }
+    ],
+    "script.py_source": "work/protein_fba9bc_script.py",
+    "script.py_sha256": "0819ae4e02918532e83b07bc95f84b8888b13f2d322af565388b29928b81d798"
+  },
+  {
+    "stem": "8tls_A",
+    "run": 1,
+    "original_status": "completed",
+    "status": "completed",
+    "contacts_present": true,
+    "script_present": true,
+    "contacts.txt_candidates": [
+      {
+        "path": "work/protein_fba9bc/protein_fba9bc_contacts.txt",
+        "sha256": "2069eda1ae1d6f2994567bf0896123116933ca57d4d533d072026077928b7574"
+      }
+    ],
+    "contacts.txt_source": "work/protein_fba9bc/protein_fba9bc_contacts.txt",
+    "contacts.txt_sha256": "2069eda1ae1d6f2994567bf0896123116933ca57d4d533d072026077928b7574",
+    "script.py_candidates": [
+      {
+        "path": "work/protein_fba9bc/protein_fba9bc_script.py",
+        "sha256": "bcf4f88e52f085502974bf8ad27a3d03d632800787e31722fe744651d3e36377"
+      }
+    ],
+    "script.py_source": "work/protein_fba9bc/protein_fba9bc_script.py",
+    "script.py_sha256": "bcf4f88e52f085502974bf8ad27a3d03d632800787e31722fe744651d3e36377"
+  },
+  {
+    "stem": "8tls_A",
+    "run": 2,
+    "original_status": "completed",
+    "status": "completed",
+    "contacts_present": true,
+    "script_present": true,
+    "contacts.txt_candidates": [
+      {
+        "path": "work/protein_fba9bc/protein_fba9bc_contacts.txt",
+        "sha256": "7beb77a7ba051885ce3528eb41453816775949af64f6ed81a14fbcaec41e424d"
+      }
+    ],
+    "contacts.txt_source": "work/protein_fba9bc/protein_fba9bc_contacts.txt",
+    "contacts.txt_sha256": "7beb77a7ba051885ce3528eb41453816775949af64f6ed81a14fbcaec41e424d",
+    "script.py_candidates": [
+      {
+        "path": "work/protein_fba9bc/protein_fba9bc_script.py",
+        "sha256": "3888055a49d9cd8723421cbe60b9bec34da45d19d389f9bda4f01661b9f43bf9"
+      }
+    ],
+    "script.py_source": "work/protein_fba9bc/protein_fba9bc_script.py",
+    "script.py_sha256": "3888055a49d9cd8723421cbe60b9bec34da45d19d389f9bda4f01661b9f43bf9"
+  },
+  {
+    "stem": "8u0x_A",
+    "run": 0,
+    "original_status": "http_error",
+    "status": "http_error",
+    "contacts_present": false,
+    "script_present": false,
+    "contacts.txt_candidates": [],
+    "script.py_candidates": []
+  },
+  {
+    "stem": "8u0x_A",
+    "run": 1,
+    "original_status": "missing_contacts",
+    "status": "completed",
+    "contacts_present": true,
+    "script_present": true,
+    "contacts.txt_candidates": [
+      {
+        "path": "work/protein_731470_contacts.txt",
+        "sha256": "cb38a508d84787b05845ddd7d3c912ac6c87ee4ee509fb52ee3a876abd96b1b2"
+      }
+    ],
+    "contacts.txt_source": "work/protein_731470_contacts.txt",
+    "contacts.txt_sha256": "cb38a508d84787b05845ddd7d3c912ac6c87ee4ee509fb52ee3a876abd96b1b2",
+    "script.py_candidates": [
+      {
+        "path": "work/protein_731470_script.py",
+        "sha256": "33cf52d9f53d8840735ac2c177b6badd17e4e33169fb400fe7104c08cb35ae04"
+      }
+    ],
+    "script.py_source": "work/protein_731470_script.py",
+    "script.py_sha256": "33cf52d9f53d8840735ac2c177b6badd17e4e33169fb400fe7104c08cb35ae04"
+  },
+  {
+    "stem": "8u0x_A",
+    "run": 2,
+    "original_status": "turn_budget",
+    "status": "turn_budget",
+    "contacts_present": false,
+    "script_present": false,
+    "contacts.txt_candidates": [],
+    "script.py_candidates": []
+  },
+  {
+    "stem": "8v6t_A",
+    "run": 0,
+    "original_status": "http_error",
+    "status": "http_error",
+    "contacts_present": false,
+    "script_present": false,
+    "contacts.txt_candidates": [],
+    "script.py_candidates": []
+  },
+  {
+    "stem": "8v6t_A",
+    "run": 1,
+    "original_status": "completed",
+    "status": "completed",
+    "contacts_present": true,
+    "script_present": true,
+    "contacts.txt_candidates": [
+      {
+        "path": "work/protein_2afe93/protein_2afe93_contacts.txt",
+        "sha256": "c8866a0c2192ffc86c43f3f0af5a03e8ee3c1f5cb89fe9ceb992d5da0bf79ee1"
+      }
+    ],
+    "contacts.txt_source": "work/protein_2afe93/protein_2afe93_contacts.txt",
+    "contacts.txt_sha256": "c8866a0c2192ffc86c43f3f0af5a03e8ee3c1f5cb89fe9ceb992d5da0bf79ee1",
+    "script.py_candidates": [
+      {
+        "path": "work/protein_2afe93/protein_2afe93_script.py",
+        "sha256": "2972033194b6802a210356cd0b79bd60f1a7012b97a21313b6395baf98e056f2"
+      },
+      {
+        "path": "work/protein_2afe93_script.py",
+        "sha256": "2972033194b6802a210356cd0b79bd60f1a7012b97a21313b6395baf98e056f2"
+      }
+    ],
+    "script.py_source": "work/protein_2afe93/protein_2afe93_script.py",
+    "script.py_sha256": "2972033194b6802a210356cd0b79bd60f1a7012b97a21313b6395baf98e056f2"
+  },
+  {
+    "stem": "8v6t_A",
+    "run": 2,
+    "original_status": "completed",
+    "status": "completed",
+    "contacts_present": true,
+    "script_present": true,
+    "contacts.txt_candidates": [
+      {
+        "path": "work/protein_2afe93/protein_2afe93_contacts.txt",
+        "sha256": "f701ce0c40b4e3b0b62e47eb470de4e408902640dcaf835a1a6c9a1bd60f8d55"
+      }
+    ],
+    "contacts.txt_source": "work/protein_2afe93/protein_2afe93_contacts.txt",
+    "contacts.txt_sha256": "f701ce0c40b4e3b0b62e47eb470de4e408902640dcaf835a1a6c9a1bd60f8d55",
+    "script.py_candidates": [
+      {
+        "path": "work/protein_2afe93/protein_2afe93_script.py",
+        "sha256": "664ce7bb99b29bea83958a935d4eaf2e1116d18de4f3e8d69912fc8cf9c93144"
+      }
+    ],
+    "script.py_source": "work/protein_2afe93/protein_2afe93_script.py",
+    "script.py_sha256": "664ce7bb99b29bea83958a935d4eaf2e1116d18de4f3e8d69912fc8cf9c93144"
+  },
+  {
+    "stem": "8wj5_A",
+    "run": 0,
+    "original_status": "completed",
+    "status": "completed",
+    "contacts_present": true,
+    "script_present": true,
+    "contacts.txt_candidates": [
+      {
+        "path": "work/protein_8dd5eb/protein_8dd5eb_contacts.txt",
+        "sha256": "c0667205329776d4ec8140ac747e87e506991b56e89c13c4d8885eb88f9d255b"
+      }
+    ],
+    "contacts.txt_source": "work/protein_8dd5eb/protein_8dd5eb_contacts.txt",
+    "contacts.txt_sha256": "c0667205329776d4ec8140ac747e87e506991b56e89c13c4d8885eb88f9d255b",
+    "script.py_candidates": [
+      {
+        "path": "work/protein_8dd5eb/protein_8dd5eb_script.py",
+        "sha256": "881c4a872bc0312c3b843df6292f168a0046e35d84015c1f6f40abedc96b3096"
+      }
+    ],
+    "script.py_source": "work/protein_8dd5eb/protein_8dd5eb_script.py",
+    "script.py_sha256": "881c4a872bc0312c3b843df6292f168a0046e35d84015c1f6f40abedc96b3096"
+  },
+  {
+    "stem": "8wj5_A",
+    "run": 1,
+    "original_status": "completed",
+    "status": "completed",
+    "contacts_present": true,
+    "script_present": true,
+    "contacts.txt_candidates": [
+      {
+        "path": "work/protein_8dd5eb/protein_8dd5eb_contacts.txt",
+        "sha256": "d0aa89f031b9dfa31ca677659cfbfe1b9e16e018b444005c492169d69a35e0b1"
+      }
+    ],
+    "contacts.txt_source": "work/protein_8dd5eb/protein_8dd5eb_contacts.txt",
+    "contacts.txt_sha256": "d0aa89f031b9dfa31ca677659cfbfe1b9e16e018b444005c492169d69a35e0b1",
+    "script.py_candidates": [
+      {
+        "path": "work/protein_8dd5eb/protein_8dd5eb_script.py",
+        "sha256": "165f0175ec590b1951cab633940290e588d98c439e35d56a45608f16ebc26f98"
+      }
+    ],
+    "script.py_source": "work/protein_8dd5eb/protein_8dd5eb_script.py",
+    "script.py_sha256": "165f0175ec590b1951cab633940290e588d98c439e35d56a45608f16ebc26f98"
+  },
+  {
+    "stem": "8wj5_A",
+    "run": 2,
+    "original_status": "missing_contacts",
+    "status": "completed",
+    "contacts_present": true,
+    "script_present": true,
+    "contacts.txt_candidates": [
+      {
+        "path": "work/protein_8dd5eb_contacts.txt",
+        "sha256": "1eb13a2244d5980f32b5ffc4031c0c73a0dc1ae93026e7a117a63969390b128f"
+      }
+    ],
+    "contacts.txt_source": "work/protein_8dd5eb_contacts.txt",
+    "contacts.txt_sha256": "1eb13a2244d5980f32b5ffc4031c0c73a0dc1ae93026e7a117a63969390b128f",
+    "script.py_candidates": [
+      {
+        "path": "work/protein_8dd5eb_script.py",
+        "sha256": "58689d95bf768dd70c92f8a5d8918d26e2bdc6835eb440d93a701703ca655134"
+      }
+    ],
+    "script.py_source": "work/protein_8dd5eb_script.py",
+    "script.py_sha256": "58689d95bf768dd70c92f8a5d8918d26e2bdc6835eb440d93a701703ca655134"
+  },
+  {
+    "stem": "8xf9_A",
+    "run": 0,
+    "original_status": "completed",
+    "status": "completed",
+    "contacts_present": true,
+    "script_present": true,
+    "contacts.txt_candidates": [
+      {
+        "path": "work/protein_a1a09b/protein_a1a09b_contacts.txt",
+        "sha256": "84fa1e2ac953e0591d5efcfd3cd0ec03b3f79bfbc5b1761a575bce78b1570e46"
+      }
+    ],
+    "contacts.txt_source": "work/protein_a1a09b/protein_a1a09b_contacts.txt",
+    "contacts.txt_sha256": "84fa1e2ac953e0591d5efcfd3cd0ec03b3f79bfbc5b1761a575bce78b1570e46",
+    "script.py_candidates": [
+      {
+        "path": "work/protein_a1a09b/protein_a1a09b_script.py",
+        "sha256": "9ef705f8cbc01c5adec821260c4724847fd18d0c68e49c9ddeadcf1e9347ec17"
+      }
+    ],
+    "script.py_source": "work/protein_a1a09b/protein_a1a09b_script.py",
+    "script.py_sha256": "9ef705f8cbc01c5adec821260c4724847fd18d0c68e49c9ddeadcf1e9347ec17"
+  },
+  {
+    "stem": "8xf9_A",
+    "run": 1,
+    "original_status": "completed",
+    "status": "completed",
+    "contacts_present": true,
+    "script_present": true,
+    "contacts.txt_candidates": [
+      {
+        "path": "work/protein_a1a09b/protein_a1a09b_contacts.txt",
+        "sha256": "066ea54a2e8efbd35c5204a3f25f54cbdc8483991c45107a0f01b478d7cdb98b"
+      }
+    ],
+    "contacts.txt_source": "work/protein_a1a09b/protein_a1a09b_contacts.txt",
+    "contacts.txt_sha256": "066ea54a2e8efbd35c5204a3f25f54cbdc8483991c45107a0f01b478d7cdb98b",
+    "script.py_candidates": [
+      {
+        "path": "work/protein_a1a09b/protein_a1a09b_script.py",
+        "sha256": "6eb4ed76f5d2b805ef6909677c4d5277a3826a7a303583a974b7dccc8c1cb1c8"
+      }
+    ],
+    "script.py_source": "work/protein_a1a09b/protein_a1a09b_script.py",
+    "script.py_sha256": "6eb4ed76f5d2b805ef6909677c4d5277a3826a7a303583a974b7dccc8c1cb1c8"
+  },
+  {
+    "stem": "8xf9_A",
+    "run": 2,
+    "original_status": "turn_budget",
+    "status": "turn_budget",
+    "contacts_present": false,
+    "script_present": false,
+    "contacts.txt_candidates": [],
+    "script.py_candidates": []
+  },
+  {
+    "stem": "8xjg_A",
+    "run": 0,
+    "original_status": "infrastructure_error",
+    "status": "invalid_tool_call",
+    "contacts_present": false,
+    "script_present": false,
+    "contacts.txt_candidates": [],
+    "script.py_candidates": []
+  },
+  {
+    "stem": "8xjg_A",
+    "run": 1,
+    "original_status": "completed",
+    "status": "completed",
+    "contacts_present": true,
+    "script_present": true,
+    "contacts.txt_candidates": [
+      {
+        "path": "work/protein_21209f/protein_21209f_contacts.txt",
+        "sha256": "7d6ff0e9edd949834bb3b0250bd8f96c1ad09648be9288cf51d8fa6a29518972"
+      },
+      {
+        "path": "work/protein_21209f_contacts.txt",
+        "sha256": "667b956a6f461489e9a372ec038d0b2af5ed24da14dfe4c74720a0668a962002"
+      }
+    ],
+    "contacts.txt_source": "work/protein_21209f/protein_21209f_contacts.txt",
+    "contacts.txt_sha256": "7d6ff0e9edd949834bb3b0250bd8f96c1ad09648be9288cf51d8fa6a29518972",
+    "script.py_candidates": [
+      {
+        "path": "work/protein_21209f/protein_21209f_script.py",
+        "sha256": "5a4ab934a4f5de33cd56bddd012be0a9c3c2df7061f4d96ee17897620c83cbc8"
+      }
+    ],
+    "script.py_source": "work/protein_21209f/protein_21209f_script.py",
+    "script.py_sha256": "5a4ab934a4f5de33cd56bddd012be0a9c3c2df7061f4d96ee17897620c83cbc8"
+  },
+  {
+    "stem": "8xjg_A",
+    "run": 2,
+    "original_status": "completed",
+    "status": "completed",
+    "contacts_present": true,
+    "script_present": true,
+    "contacts.txt_candidates": [
+      {
+        "path": "work/protein_21209f/protein_21209f_contacts.txt",
+        "sha256": "2a85c7b83edbdc3d867ded2c4dde06211ffddc3913869582592d4eb0cecfcaa4"
+      }
+    ],
+    "contacts.txt_source": "work/protein_21209f/protein_21209f_contacts.txt",
+    "contacts.txt_sha256": "2a85c7b83edbdc3d867ded2c4dde06211ffddc3913869582592d4eb0cecfcaa4",
+    "script.py_candidates": [
+      {
+        "path": "work/protein_21209f/protein_21209f_script.py",
+        "sha256": "00be69dacfec5bb07a207a28e8530cedbaa863ec4c991b8bdddf6fba91ca1449"
+      }
+    ],
+    "script.py_source": "work/protein_21209f/protein_21209f_script.py",
+    "script.py_sha256": "00be69dacfec5bb07a207a28e8530cedbaa863ec4c991b8bdddf6fba91ca1449"
+  },
+  {
+    "stem": "9fce_A",
+    "run": 0,
+    "original_status": "completed",
+    "status": "completed",
+    "contacts_present": true,
+    "script_present": true,
+    "contacts.txt_candidates": [
+      {
+        "path": "work/protein_3c5cb5/protein_3c5cb5_contacts.txt",
+        "sha256": "955a394888412f4b39e4132c855861ced1699e369013c51cf881dde99a2a34cf"
+      },
+      {
+        "path": "work/protein_3c5cb5_contacts.txt",
+        "sha256": "955a394888412f4b39e4132c855861ced1699e369013c51cf881dde99a2a34cf"
+      }
+    ],
+    "contacts.txt_source": "work/protein_3c5cb5/protein_3c5cb5_contacts.txt",
+    "contacts.txt_sha256": "955a394888412f4b39e4132c855861ced1699e369013c51cf881dde99a2a34cf",
+    "script.py_candidates": [
+      {
+        "path": "work/protein_3c5cb5/protein_3c5cb5_script.py",
+        "sha256": "01b8dcf42371adc64769c3b53cdfc74a34602396eb153d3e8b50c6a1714c6099"
+      }
+    ],
+    "script.py_source": "work/protein_3c5cb5/protein_3c5cb5_script.py",
+    "script.py_sha256": "01b8dcf42371adc64769c3b53cdfc74a34602396eb153d3e8b50c6a1714c6099"
+  },
+  {
+    "stem": "9fce_A",
+    "run": 1,
+    "original_status": "completed",
+    "status": "completed",
+    "contacts_present": true,
+    "script_present": true,
+    "contacts.txt_candidates": [
+      {
+        "path": "work/protein_3c5cb5/protein_3c5cb5_contacts.txt",
+        "sha256": "5bd8d777624a61d40fbb4a363569984be78c48cae4dcd83aa207af6f97bc3e77"
+      }
+    ],
+    "contacts.txt_source": "work/protein_3c5cb5/protein_3c5cb5_contacts.txt",
+    "contacts.txt_sha256": "5bd8d777624a61d40fbb4a363569984be78c48cae4dcd83aa207af6f97bc3e77",
+    "script.py_candidates": [
+      {
+        "path": "work/protein_3c5cb5/protein_3c5cb5_script.py",
+        "sha256": "f181a26a52de9dfe4326e1fd5fbc0dbdd5b3fbaf83de89c0519016d81dba4a0a"
+      },
+      {
+        "path": "work/protein_3c5cb5_script.py",
+        "sha256": "20b255eee7a20c0514dfd62c8c43508180234e2f7f0115332e93811aca67bb5a"
+      }
+    ],
+    "script.py_source": "work/protein_3c5cb5/protein_3c5cb5_script.py",
+    "script.py_sha256": "f181a26a52de9dfe4326e1fd5fbc0dbdd5b3fbaf83de89c0519016d81dba4a0a"
+  },
+  {
+    "stem": "9fce_A",
+    "run": 2,
+    "original_status": "completed",
+    "status": "completed",
+    "contacts_present": true,
+    "script_present": true,
+    "contacts.txt_candidates": [
+      {
+        "path": "work/protein_3c5cb5/protein_3c5cb5_contacts.txt",
+        "sha256": "85b354ecafdedd145833aeab9b9a006f23351899710d3d13255c38f912e033c2"
+      }
+    ],
+    "contacts.txt_source": "work/protein_3c5cb5/protein_3c5cb5_contacts.txt",
+    "contacts.txt_sha256": "85b354ecafdedd145833aeab9b9a006f23351899710d3d13255c38f912e033c2",
+    "script.py_candidates": [
+      {
+        "path": "work/protein_3c5cb5/protein_3c5cb5_script.py",
+        "sha256": "09eaabb23fb650b99d830150c0cbb020bd6921242e4735a1ef6a88c48bca41b0"
+      }
+    ],
+    "script.py_source": "work/protein_3c5cb5/protein_3c5cb5_script.py",
+    "script.py_sha256": "09eaabb23fb650b99d830150c0cbb020bd6921242e4735a1ef6a88c48bca41b0"
+  }
+]
