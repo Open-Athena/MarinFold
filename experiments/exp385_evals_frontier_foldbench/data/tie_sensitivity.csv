@@ -1,0 +1,65 @@
+stem,model,range,tie_expected_r,positive_r_coverage,eval_set,stage,L,is_viral
+7t9r_A,Claude Fable 5.2,all,0.20833333333333334,1.0,eval-val,pilot,38,0
+7t9r_A,Claude Fable 5.2,long,0.14285714285714285,1.0,eval-val,pilot,38,0
+7t9r_A,GPT-6.2 Astra,all,0.25,1.0,eval-val,pilot,38,0
+7t9r_A,GPT-6.2 Astra,long,0.14285714285714285,1.0,eval-val,pilot,38,0
+7znz_A,Claude Fable 5.2,all,0.07742835499852047,0.9420600858369099,eval-val,pilot,761,0
+7znz_A,Claude Fable 5.2,long,0.010559366443901434,0.3214814814814815,eval-val,pilot,761,0
+7znz_A,GPT-6.2 Astra,all,0.06974248927038626,1.0,eval-val,pilot,761,0
+7znz_A,GPT-6.2 Astra,long,0.01243085495112393,0.16148148148148148,eval-val,pilot,761,0
+8add_A,Claude Fable 5.2,all,0.06666666666666667,1.0,eval-val,pilot,213,0
+8add_A,Claude Fable 5.2,long,0.013888888888888888,1.0,eval-val,pilot,213,0
+8add_A,GPT-6.2 Astra,all,0.09523809523809523,1.0,eval-val,pilot,213,0
+8add_A,GPT-6.2 Astra,long,0.041666666666666664,1.0,eval-val,pilot,213,0
+8ak2_A,Claude Fable 5.2,all,0.0,0.0,eval-val,pilot,297,0
+8ak2_A,Claude Fable 5.2,long,0.0,0.0,eval-val,pilot,297,0
+8ak2_A,GPT-6.2 Astra,all,0.03503184713375796,1.0,eval-val,pilot,297,0
+8ak2_A,GPT-6.2 Astra,long,0.018119758227864595,0.2183406113537118,eval-val,pilot,297,0
+8akh_A,Claude Fable 5.2,all,0.0,0.0,eval-val,pilot,374,0
+8akh_A,Claude Fable 5.2,long,0.0,0.0,eval-val,pilot,374,0
+8akh_A,GPT-6.2 Astra,all,0.04984423676012461,1.0,eval-val,pilot,374,0
+8akh_A,GPT-6.2 Astra,long,0.015270134957370604,0.5764192139737991,eval-val,pilot,374,0
+8b2e_A,Claude Fable 5.2,all,0.1,1.0,eval-val,pilot,143,0
+8b2e_A,Claude Fable 5.2,long,0.12,1.0,eval-val,pilot,143,0
+8b2e_A,GPT-6.2 Astra,all,0.038461538461538464,1.0,eval-val,pilot,143,0
+8b2e_A,GPT-6.2 Astra,long,0.0,1.0,eval-val,pilot,143,0
+8ka7_A,Claude Fable 5.2,all,0.04597701149425287,1.0,eval-denovo,pilot,124,0
+8ka7_A,Claude Fable 5.2,long,0.0392156862745098,1.0,eval-denovo,pilot,124,0
+8ka7_A,GPT-6.2 Astra,all,0.14942528735632185,1.0,eval-denovo,pilot,124,0
+8ka7_A,GPT-6.2 Astra,long,0.19607843137254902,1.0,eval-denovo,pilot,124,0
+8oys_A,Claude Fable 5.2,all,0.21621621621621623,1.0,eval-denovo,pilot,190,0
+8oys_A,Claude Fable 5.2,long,0.23595505617977527,1.0,eval-denovo,pilot,190,0
+8oys_A,GPT-6.2 Astra,all,0.21621621621621623,1.0,eval-denovo,pilot,190,0
+8oys_A,GPT-6.2 Astra,long,0.20224719101123595,1.0,eval-denovo,pilot,190,0
+7wz5_A,Claude Fable 5.2,all,0.22123893805309736,1.0,eval-val,round2,161,0
+7wz5_A,Claude Fable 5.2,long,0.24271844660194175,1.0,eval-val,round2,161,0
+7wz5_A,GPT-6.2 Astra,all,0.18584070796460178,1.0,eval-val,round2,161,0
+7wz5_A,GPT-6.2 Astra,long,0.21359223300970873,1.0,eval-val,round2,161,0
+7x8l_A,Claude Fable 5.2,all,0.13620689655172413,1.0,eval-val,round2,514,0
+7x8l_A,Claude Fable 5.2,long,0.125,1.0,eval-val,round2,514,0
+7x8l_A,GPT-6.2 Astra,all,0.06206896551724138,1.0,eval-val,round2,514,0
+7x8l_A,GPT-6.2 Astra,long,0.06136363636363636,1.0,eval-val,round2,514,0
+7y5m_A,Claude Fable 5.2,all,0.10135135135135136,1.0,eval-val,round2,170,1
+7y5m_A,Claude Fable 5.2,long,0.11474134280862729,0.7663551401869159,eval-val,round2,170,1
+7y5m_A,GPT-6.2 Astra,all,0.07432432432432433,1.0,eval-val,round2,170,1
+7y5m_A,GPT-6.2 Astra,long,0.03515591896689968,0.411214953271028,eval-val,round2,170,1
+7yd4_A,Claude Fable 5.2,all,0.04929577464788732,1.0,eval-val,round2,185,0
+7yd4_A,Claude Fable 5.2,long,0.05060752160227208,0.8613861386138614,eval-val,round2,185,0
+7yd4_A,GPT-6.2 Astra,all,0.09154929577464789,1.0,eval-val,round2,185,0
+7yd4_A,GPT-6.2 Astra,long,0.04950495049504951,1.0,eval-val,round2,185,0
+8dge_A,Claude Fable 5.2,all,0.12144420131291028,1.0,eval-val,round2,738,0
+8dge_A,Claude Fable 5.2,long,0.11662589530858322,0.7848297213622291,eval-val,round2,738,0
+8dge_A,GPT-6.2 Astra,all,0.08971553610503283,1.0,eval-val,round2,738,0
+8dge_A,GPT-6.2 Astra,long,0.05212470306409066,0.6037151702786377,eval-val,round2,738,0
+8e0r_A,Claude Fable 5.2,all,0.10080645161290322,1.0,eval-val,round2,468,0
+8e0r_A,Claude Fable 5.2,long,0.03441825551038718,0.1393188854489164,eval-val,round2,468,0
+8e0r_A,GPT-6.2 Astra,all,0.1028225806451613,1.0,eval-val,round2,468,0
+8e0r_A,GPT-6.2 Astra,long,0.056663416022847385,0.7616099071207431,eval-val,round2,468,0
+8k7z_A,Claude Fable 5.2,all,0.04395604395604396,1.0,eval-denovo,round2,180,0
+8k7z_A,Claude Fable 5.2,long,0.013333333333333334,1.0,eval-denovo,round2,180,0
+8k7z_A,GPT-6.2 Astra,all,0.03296703296703297,1.0,eval-denovo,round2,180,0
+8k7z_A,GPT-6.2 Astra,long,0.02666666666666667,1.0,eval-denovo,round2,180,0
+8qup_A,Claude Fable 5.2,all,0.25806451612903225,1.0,eval-denovo,round2,124,0
+8qup_A,Claude Fable 5.2,long,0.3055555555555556,1.0,eval-denovo,round2,124,0
+8qup_A,GPT-6.2 Astra,all,0.27956989247311825,1.0,eval-denovo,round2,124,0
+8qup_A,GPT-6.2 Astra,long,0.3194444444444444,1.0,eval-denovo,round2,124,0

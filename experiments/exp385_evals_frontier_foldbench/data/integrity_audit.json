@@ -1,0 +1,71 @@
+{
+  "all_current_attempts_complete_and_paired": true,
+  "all_known_charges_within_original_reservations": true,
+  "all_request_hashes_and_regenerated_payloads_match": true,
+  "all_requests_disable_tools_plugins_and_fallbacks": true,
+  "all_returned_models_and_providers_match": true,
+  "all_targets_in_allowed_splits": true,
+  "budget_stop_confirmed": true,
+  "cohorts": {
+    "cb8": {
+      "n_targets": 8,
+      "status_counts": {
+        "valid": 16
+      },
+      "subsets": {
+        "eval-denovo": 2,
+        "eval-val": 6
+      }
+    },
+    "cb8_round2": {
+      "n_targets": 47,
+      "status_counts": {
+        "invalid_output": 3,
+        "valid": 91
+      },
+      "subsets": {
+        "eval-denovo": 7,
+        "eval-val": 40
+      }
+    },
+    "pilot": {
+      "n_targets": 8,
+      "status_counts": {
+        "invalid_output": 2,
+        "valid": 14
+      },
+      "subsets": {
+        "eval-denovo": 2,
+        "eval-val": 6
+      }
+    },
+    "round2": {
+      "n_targets": 8,
+      "status_counts": {
+        "valid": 16
+      },
+      "subsets": {
+        "eval-denovo": 2,
+        "eval-val": 6
+      }
+    },
+    "structure": {
+      "n_targets": 8,
+      "status_counts": {
+        "invalid_output": 2,
+        "valid": 14
+      },
+      "subsets": {
+        "eval-denovo": 2,
+        "eval-val": 6
+      }
+    }
+  },
+  "credential_not_in_serialized_records": true,
+  "followup_committed_upper_bound_usd": 95.36594,
+  "n_canonical_requests": 158,
+  "next_cb8_pair_reservation_usd": 5.30456,
+  "no_returned_tool_calls_or_retrieval_annotations": true,
+  "timestamp_utc": "2026-12-02T14:47:40.645712+00:00",
+  "timing_rows_match_attempts": true
+}

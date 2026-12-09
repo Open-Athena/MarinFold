@@ -1,0 +1,576 @@
+{
+  "cb8_round2_cap_usd": 100,
+  "definition": "CB distance <=8 angstrom; CA for glycine; sequence separation >=6",
+  "excluded_before_inference": {
+    "7pv5_A": "No verified exp311 reference bundle"
+  },
+  "git_revision": "30ee2ecf05e7785746f14014ba38a0a91b18b4c6",
+  "max_tokens": 65536,
+  "models": {
+    "anthropic/claude-fable-5.2": {
+      "provider": "Anthropic",
+      "route": "anthropic"
+    },
+    "openai/gpt-6.2-astra": {
+      "provider": "OpenAI",
+      "route": "openai"
+    }
+  },
+  "n_completions": 1,
+  "python_execution": false,
+  "reasoning_effort": "high",
+  "request_sha256": {
+    "5sbj_A": {
+      "anthropic/claude-fable-5.2": "4332bb48510115fc1078ac17c63905ff73e3a094db9b0d02e86bd93fbaee6d25",
+      "openai/gpt-6.2-astra": "69753babaa67419265d418c3749522dd74bfc2acbd39322e9115a16abe1bdf2a"
+    },
+    "7qp5_A": {
+      "anthropic/claude-fable-5.2": "b1c117287102f7a77665532fa16ca05f39200b0ea2a7ac3f9e0a550ce04c60c7",
+      "openai/gpt-6.2-astra": "f8c28569cce15f20eeac64f4406d34ebd930f1dcffb054a11479adb3a0f96377"
+    },
+    "7qsj_A": {
+      "anthropic/claude-fable-5.2": "afdddcddca21c3661548721cdd611094755616fd0e37f5f2c6e6b55236add6d1",
+      "openai/gpt-6.2-astra": "82c04865820e92aca7d69d8b732b5b6f9395746478112447967b41af6abf59b4"
+    },
+    "7tjb_A": {
+      "anthropic/claude-fable-5.2": "1d5a92fe7d547b77daa85354097ad9d2a156fc696939e5fffaf0aa9668493a8c",
+      "openai/gpt-6.2-astra": "006ec054bc4963ef692cf15b2d58aee748f3db450b5980999024b4b29f206eda"
+    },
+    "7tlh_A": {
+      "anthropic/claude-fable-5.2": "7442500f8556cedf7502b40c3446c61b455b1c88e0c75274106fae6d7d6b5880",
+      "openai/gpt-6.2-astra": "3705f159a37ae8c2f6a147a6d3e3bd5e0f987e6e836dfe2b6878c5f288177924"
+    },
+    "7uba_A": {
+      "anthropic/claude-fable-5.2": "c14155fb6248109f295ba81b894b353460841a9ff02e27b0bd537920ecad34e8",
+      "openai/gpt-6.2-astra": "89860d018a7cb32b52a279755662d9be62eb378eea4303730f625269d27171c1"
+    },
+    "7uk8_A": {
+      "anthropic/claude-fable-5.2": "8609029d217164624c616c271124b5e38889f93befeca07e43016a52291bbaf0",
+      "openai/gpt-6.2-astra": "4798c1d592186102bec577550ae438e0483d4ad7b43c4dc4f1c043c0ceb90715"
+    },
+    "7ur2_A": {
+      "anthropic/claude-fable-5.2": "1aff12b41b0b5047e9eaf339a028c4d288250ec7878153c63f8c842160a9aab7",
+      "openai/gpt-6.2-astra": "c0a9d09133a17c407debed9a66b901d0e0eeb77aefd33182fc2ff0c0f463acdb"
+    },
+    "7ur7_A": {
+      "anthropic/claude-fable-5.2": "d0eed861c7e68ec6e96cd00168cfff7052996d24acb21367dec4383a6f667788",
+      "openai/gpt-6.2-astra": "4f43d583f72bf3313848f77f1ce39d5d60eef6c6e26671bbb7dda07f4e020ed3"
+    },
+    "7urp_A": {
+      "anthropic/claude-fable-5.2": "43b74aa84f04bb1f4cd60f4c41e5879d831bcc061f3185b996b18e6325107758",
+      "openai/gpt-6.2-astra": "321e280567ed6da81be7af91870ed66b383685dfb2b8129b422ac8927986308b"
+    },
+    "7uvg_A": {
+      "anthropic/claude-fable-5.2": "8796da134b430854ab3ac2bc5ca9630ede2fa09d936e6cc474b706c2c64f448f",
+      "openai/gpt-6.2-astra": "9d5f48eb2d5a5f6b648dd887904f3c1ba4be27a651cfea329f362b445eb164cc"
+    },
+    "7uww_A": {
+      "anthropic/claude-fable-5.2": "dc124a57abfcdc8afaaec5b15df06cf84a3871244e469bb905558866ca814564",
+      "openai/gpt-6.2-astra": "7a05b8b002a99f83530527fb8a9cc67a7fa84ac974bf5abe0b3374925d82afde"
+    },
+    "7v3o_A": {
+      "anthropic/claude-fable-5.2": "3be3e674fe322787774278461eb290450be797443f3d3ee4b143149470ba424c",
+      "openai/gpt-6.2-astra": "3b8ab77b111415e0650e9d71a410d35a55d87e38fcd3be13cd19b3342d8331e4"
+    },
+    "7w15_A": {
+      "anthropic/claude-fable-5.2": "133bfc527c9bca204e2aac7138ab1c0b2592b4b0ead6c4782360b6e483da12cc",
+      "openai/gpt-6.2-astra": "398c1487786639f816eb1ed5240bb770bfcd6fe2c6de786400126c38383a0696"
+    },
+    "7wz5_A": {
+      "anthropic/claude-fable-5.2": "d1fae2d7edce13b37657b0363e7f94bb8f81cc88b01b129da13a918170eaa800",
+      "openai/gpt-6.2-astra": "2838c6519e8e85488116295fd94507e426b311ab35eeb681db6b75dfb4ba86c1"
+    },
+    "7wzm_A": {
+      "anthropic/claude-fable-5.2": "518e6893c9c7d2c12a854cf11f50d59638d04e297f8673eb6117997ec5ad8bac",
+      "openai/gpt-6.2-astra": "ec87afc8049aa9628941b49dc992fdaf22bfc07c14537724c5e3dcca28b0f364"
+    },
+    "7x3h_A": {
+      "anthropic/claude-fable-5.2": "485d74cd779296719e864f43bab165d78fb214cf2fe8c85702f6b5b575c781ad",
+      "openai/gpt-6.2-astra": "a1e69bd80af7225b1de3f5aef9bf61990d9721ac39e62753ff408dcd0a8a3d04"
+    },
+    "7x4p_A": {
+      "anthropic/claude-fable-5.2": "aaf85b69ff2feacf6dc167c5fef8729dc383ce96e7380980743d01ac4aadc17d",
+      "openai/gpt-6.2-astra": "e982866951f79f0c630bc400a67452c2dbc6210ca5b771d1e956c803fd708c9d"
+    },
+    "7x8l_A": {
+      "anthropic/claude-fable-5.2": "442b2f716798cff89a2e24d9ada27b6595681301431a99409f07b09a42c52148",
+      "openai/gpt-6.2-astra": "d14c714564367c64127b4b388bb6440850d2a5989908feabcb1dc483d24f8abf"
+    },
+    "7xcd_A": {
+      "anthropic/claude-fable-5.2": "3ef27c69add3a40a23309140b9981266c4ceefb59fce58e4817dcc110dee5d05",
+      "openai/gpt-6.2-astra": "e434b4914959415ae7dd9374b911b5e7e16f7204a645628ebd201e87705cf7b4"
+    },
+    "7xg9_A": {
+      "anthropic/claude-fable-5.2": "bc1058e10d4c1754e12ec8717d0f5c6bce6c9442f4ca3756571de134f3c22499",
+      "openai/gpt-6.2-astra": "4d4b1c311d209ca1c272fb1447a368b4a8dbfe2b91cab8c8a608911e12f66d5e"
+    },
+    "7xi5_A": {
+      "anthropic/claude-fable-5.2": "81afc0f7c923743f36e9a2fd0c4f2c36c0d2351ba3193d061a9fd0b89e602889",
+      "openai/gpt-6.2-astra": "9352147a8adef69ce09ff7d2c4432c9bfe4cc85ddb84f15190497f4661531825"
+    },
+    "7xjr_A": {
+      "anthropic/claude-fable-5.2": "38d0a7cf1d51e75a3801c1d89be859d25d3cba6775105448b17df883ede3a60b",
+      "openai/gpt-6.2-astra": "4251a21bddc867dc344b530b4720e84ba299e24f55fbdffe79bfda4920663a05"
+    },
+    "7xlz_A": {
+      "anthropic/claude-fable-5.2": "7e19b4c86b1e1e49dd7993f9ffbccc6a1ba155d80de16c89481cd69e326bf5b6",
+      "openai/gpt-6.2-astra": "5861b59f1cb6ed5777aa5b9a2e8660e4284353c5761d36207b47e3d291af9866"
+    },
+    "7xp9_A": {
+      "anthropic/claude-fable-5.2": "ce01c42418d2fed974127316efd5b5bc85fac548d20a5e379c7a2e6b5310ffe8",
+      "openai/gpt-6.2-astra": "9ed74f566df6d1e3c8d81ab65a86c011431cae0ae0ce2248cd0b7c345bc3dbca"
+    },
+    "7xq4_A": {
+      "anthropic/claude-fable-5.2": "8a854205f656a1c1089a9333aa4c598edd9fddd6a4e8aca9e7d92f11218cb259",
+      "openai/gpt-6.2-astra": "c20756523f424ec8f984372ab4135c22e2a2867b5454c8ecff31d3babed9e21e"
+    },
+    "7xrx_A": {
+      "anthropic/claude-fable-5.2": "0eb1dcd6bf70fcaf5990dcd79468300ea6538b1d42c82da1000a29a2d54050ab",
+      "openai/gpt-6.2-astra": "2427c42185920f3cf7cf7b81d7e79dd9bcf4abd83d9230e22432352c23547c9d"
+    },
+    "7xyr_A": {
+      "anthropic/claude-fable-5.2": "b508cdc7a0948407548283e6162f0a66e7cbb70d744cfe37d208b39c31a6f8ce",
+      "openai/gpt-6.2-astra": "c2c03fddaeba2288f932c7769bc4b4a98a13e39274d7f9ba86ad05bc8dc1798a"
+    },
+    "7xz3_A": {
+      "anthropic/claude-fable-5.2": "332be43d2a57c57bc274f7e094336c248ff0efb6ad22ad6e46ed976465381b57",
+      "openai/gpt-6.2-astra": "6caed1c9d8d7c474127a38538e4a6e0a001dc3065ca7417c109a6fc04fe38fe2"
+    },
+    "7y3h_A": {
+      "anthropic/claude-fable-5.2": "f31f109aede4f09ac2fc0c8ccd74c8e4a02a97ad844b6ff4ff2b783e957df89e",
+      "openai/gpt-6.2-astra": "bae37ffdac1d86ec4f11b6a5e614be0a84ad9177c6220e08eaeb6652cf3cde05"
+    },
+    "7y4h_A": {
+      "anthropic/claude-fable-5.2": "6aa60984b8bfc3a5fe4b01deb6c632b1531551aa178d22003b30c953063912a6",
+      "openai/gpt-6.2-astra": "f1ae999b533b03bcdcd660c75d2caf48c60d07e1d7e9585847c932de2f500dc9"
+    },
+    "7y54_A": {
+      "anthropic/claude-fable-5.2": "047d828e281b174018217a0b49fbc122218827210f239d39fe1893963d1961be",
+      "openai/gpt-6.2-astra": "a3be608173fc2ab42dc3e81f1ac77803050d99231ee5a9cc70eb33cee26b9e45"
+    },
+    "7y5j_A": {
+      "anthropic/claude-fable-5.2": "24b4b1ed2829017ab5a1f039e9a4153f1fdb9b66ec9bc40c0c1e0520bb6b61b4",
+      "openai/gpt-6.2-astra": "e9603513f6cc8392f88b8336dd2046aa529fe7df6de5695fe3cb3e8988417371"
+    },
+    "7y5m_A": {
+      "anthropic/claude-fable-5.2": "aec39f555fb9549290d07372f060404a20fa2f863e236f4e561a75ab77c7c503",
+      "openai/gpt-6.2-astra": "edb66ab1e4942fd9c6b9325b5a0f372e16c1987784cce66c21f5985125a748d8"
+    },
+    "7y5r_A": {
+      "anthropic/claude-fable-5.2": "d741b439c73f82fb9825d2443102646f59b81c2a5f73aa2dbd40f12d2a94c755",
+      "openai/gpt-6.2-astra": "403451767c467cedd60dcdd58885229bccdd98d8829190ceed550ceb7d4b6b64"
+    },
+    "7y8h_A": {
+      "anthropic/claude-fable-5.2": "2bcd7b7eee242ab67b819f9fcdac478089c816e575a17e7b2d704303261d05e7",
+      "openai/gpt-6.2-astra": "58f1c16539bc987976ccc1eade142983c18c0c629cd51d344209abe8f692a2b1"
+    },
+    "7y8i_A": {
+      "anthropic/claude-fable-5.2": "9babe42d6d95b5edb2f98a45ca01162bc7f23331237428ee3936c73d32bc1040",
+      "openai/gpt-6.2-astra": "93b24c5113f7c8d1e9ed439d71cbe4df2cc696cd0a4331b705623115cd517326"
+    },
+    "7yd4_A": {
+      "anthropic/claude-fable-5.2": "c2a92d9b7c5bc273e5ad16d8c1efa40b1210270b35deb325e7efb416f0941196",
+      "openai/gpt-6.2-astra": "f612d083399f869c2b1e836652b0d35f58d432d97ac2b4aded80ff53da58173c"
+    },
+    "7yhr_A": {
+      "anthropic/claude-fable-5.2": "a8c3654556319b156731c6613926b170fdd4773e1bed2c273b1335f31dd649d1",
+      "openai/gpt-6.2-astra": "341582d3f305a0ad943f15f68d07a39be423b8836b32d020a09e6d370eb0e652"
+    },
+    "7ykm_A": {
+      "anthropic/claude-fable-5.2": "170070f139fd5e6762604b2a7f137df4443c056bb8735231d5f27ce6b466092e",
+      "openai/gpt-6.2-astra": "2a47532f46dcf560583a391f7fdf33a94cc677fec4c2fcc16118feeaa53adbc9"
+    },
+    "7ylr_A": {
+      "anthropic/claude-fable-5.2": "938ba3dc7546d581a4f94617afc1623e51d48a1166cccae2bf03e465dd09c843",
+      "openai/gpt-6.2-astra": "c56acd84634763c5325bc503bbdd24efc8adea022cd167e0ca5b916ada53be41"
+    },
+    "7yug_A": {
+      "anthropic/claude-fable-5.2": "549a5fd3926865b5e2af319bac62856e35f239668f5f70031b4c81acc5245075",
+      "openai/gpt-6.2-astra": "259e14822174fa6a02f15b56fe6287e3b559691a57f321524ce82e513397a1c9"
+    },
+    "7yyg_A": {
+      "anthropic/claude-fable-5.2": "97f4d276a95cb4bf28b582e813189d3dc964ce5a7f717203f93675fc12359e5f",
+      "openai/gpt-6.2-astra": "cef565457ae52cc749ed0508705b2c01c8324744d073313847e79fa675dc9d46"
+    },
+    "7z65_A": {
+      "anthropic/claude-fable-5.2": "d0288ad683d47739200aeed68eec6415a3b7ee1633b18d96fe82dabcb3e5a922",
+      "openai/gpt-6.2-astra": "13697cc7dd958eac4c18719939a8c5fd930ab5df7ad5cd4b4dc7b21861ffa9ac"
+    },
+    "7zoi_A": {
+      "anthropic/claude-fable-5.2": "4e37932b3d61d36a88968df164e3b0ae127936686bf92dfc861e7ed1e0187f87",
+      "openai/gpt-6.2-astra": "a8b47605aec66cea3b1bc517a57ed09c91e3eea669f384a043d2f4f382579b7f"
+    },
+    "7zs2_A": {
+      "anthropic/claude-fable-5.2": "ce092e2d9d676f24ce6a881de79cdeff6b25fa609361a2e8edc1a1f9f56b4d6a",
+      "openai/gpt-6.2-astra": "1f72fa5ee951a3992b11b6e2e4472ec3401399e7352bf88e127a64e56fb078af"
+    },
+    "7zu3_A": {
+      "anthropic/claude-fable-5.2": "fcc9d5921b8e483c5c74eb45299b597169a4570073457830a05c5dc7a52fd2a2",
+      "openai/gpt-6.2-astra": "0c66a528b8c1073fc3baaf66a3a944ab5bb4157a8aca326b17895b8bd5d6e5dc"
+    },
+    "7zv1_A": {
+      "anthropic/claude-fable-5.2": "63f70fb5ead21aab01e11a56c6b85d5be43fd61b54aa4ca03c2e41ab236d1297",
+      "openai/gpt-6.2-astra": "7be346e03113a1656bd1c78040357b7fca4792918f053e75f2388d05812c15de"
+    },
+    "8adc_A": {
+      "anthropic/claude-fable-5.2": "0621780acd46d367237e76236c4f74a7ed68722c77ac4f20886babdd5d029223",
+      "openai/gpt-6.2-astra": "0f3049c9b46202139fdb5402ee2be28cfd64d041efc2888e1ae63271bc8c3dbc"
+    },
+    "8ah9_A": {
+      "anthropic/claude-fable-5.2": "4b3b6a3c026fe208c25a2dddf3a148873719fa7ededcd90732e9d928b7c1cb76",
+      "openai/gpt-6.2-astra": "706b5518502bad508ce97c19f1f91fcd6a2e308b32abb57452e6712d16c4f0a6"
+    },
+    "8amo_A": {
+      "anthropic/claude-fable-5.2": "cd236427c2bbb626300b70e2f1f98584887ad068e494a4acddf0470eff604137",
+      "openai/gpt-6.2-astra": "d440d264ce3238ea81b7884b3f239fdf2e41181d008efc76e96e2146b49539ff"
+    },
+    "8arl_A": {
+      "anthropic/claude-fable-5.2": "f2f50d9123ac184d3585de84207bd28f04bb24123fc1408c666d6b12750aeca0",
+      "openai/gpt-6.2-astra": "c1b28b76bbce37c294c7e914b4b42484d2e25b6816d551ed74be263d4aea65d5"
+    },
+    "8au6_A": {
+      "anthropic/claude-fable-5.2": "79408f0d86e8acf50978af3ed9600b7bfecf06d872667c042459514c5a98bca2",
+      "openai/gpt-6.2-astra": "f5870499f46e8ba2867e28b2813d5fa6a41d5e9ffd90b866ae4fc435c0b7efe5"
+    },
+    "8axj_A": {
+      "anthropic/claude-fable-5.2": "f71e16f22b545e3af171fa0404a32eb856e18ab6592ffded769bb16100fab4d5",
+      "openai/gpt-6.2-astra": "3130b4535ae41799817a5981dc6a0efa17c7210a9a21937162136527f57779b1"
+    },
+    "8azb_A": {
+      "anthropic/claude-fable-5.2": "f9a6c669d66f4fb409462516f0997a2d749120cdbdcd48cabff903352df32bde",
+      "openai/gpt-6.2-astra": "7be3e8b987d98f5b6a593effb984ffffa78d5e35048b63c29784ac2801bb44ed"
+    },
+    "8b2g_A": {
+      "anthropic/claude-fable-5.2": "95eaa1697bb4c3c185fb15ba824a670c80f0e508e97a42692851c529f13057a8",
+      "openai/gpt-6.2-astra": "b58170cdf124b6212412b9ab1067041228de4b05100a46a2beac231ef18efb5e"
+    },
+    "8b2s_A": {
+      "anthropic/claude-fable-5.2": "19cd34e4933fc1b3353d78d27a11ac919353069a1e0a43fac61a8d143ba6d1d6",
+      "openai/gpt-6.2-astra": "9b7308129531f9eda22c511c8e4b87f9a53408be530f29ea42073869deaea64d"
+    },
+    "8b4u_A": {
+      "anthropic/claude-fable-5.2": "7b50f4b1b26cf4b2f39497cb6f4c572f8f9d15e21683e1c93b7b1f418757dd7a",
+      "openai/gpt-6.2-astra": "542d7e14721ae9fd37209084149906da6ea9141af2fd8f59e18fd89a931c26c2"
+    },
+    "8b5w_A": {
+      "anthropic/claude-fable-5.2": "3c4589e11b3cb836efb3c96e44b34c911615d2d58c15f02fdb1ba519e557ff13",
+      "openai/gpt-6.2-astra": "622fcc8cb1116be2cd38d197a3c5894c6ca2356077cabe8b06481213fdd8a3be"
+    },
+    "8b61_A": {
+      "anthropic/claude-fable-5.2": "d44fefbc4868c018f3784f254ddf3969dde104373323fd97cf975081134c5d64",
+      "openai/gpt-6.2-astra": "74d6b7f97d0639abd2318b038cf8364d15881449bb2bc3bc29ad481b2ae35fcd"
+    },
+    "8b6a_A": {
+      "anthropic/claude-fable-5.2": "2cf9313fd0bd7b3eee2bcecad741358e156fb523358a6fb2e6d81d72b591c41b",
+      "openai/gpt-6.2-astra": "33dcdfb9430e12ba76b2ec6568305585199f54afe10d61b3c3c4e484cb20f30d"
+    },
+    "8b6e_A": {
+      "anthropic/claude-fable-5.2": "190b9b785993ed5f52f3438c8b466fa9fa1fede44c1b46dc230929362fd8a499",
+      "openai/gpt-6.2-astra": "3a001ecf9de59a3134a3b60141bea8c2f0166a936d6b78570bb067a07d165ff0"
+    },
+    "8baq_A": {
+      "anthropic/claude-fable-5.2": "6e1893c06219fd8a2bc1b02efec3d0f3a879065d6981a906b858afe3675ef57e",
+      "openai/gpt-6.2-astra": "a0673ebb8e33149a0d55e93fe6630ce68a8c7f395722884a6e048bc4f148a86e"
+    },
+    "8bau_A": {
+      "anthropic/claude-fable-5.2": "36ffdadaeb2f82d2992421c749b006115237c1cb7406047e77b6fe45c2b9a10e",
+      "openai/gpt-6.2-astra": "718ceee2a337511772278ca3f9b2fe02792cf6eae54ea8b63610a703012c1b3e"
+    },
+    "8bfy_A": {
+      "anthropic/claude-fable-5.2": "e4a8aa6597e647bed51995c862c857e5569003877aa054ea64f377069b3bd73a",
+      "openai/gpt-6.2-astra": "9ce81f7ae319b204bccec89b27b00fbf717a4f8a3fb3e88ae97643d8a848a717"
+    },
+    "8bgb_A": {
+      "anthropic/claude-fable-5.2": "574d4c5c575675ce8593d07f648d9a73711f1a1ff583b6c552511c4b2cb7b0b6",
+      "openai/gpt-6.2-astra": "ecb3f33dda6ee04868f60a8e6b14f64d521bfd1de7d5b5410478538fb20608df"
+    },
+    "8bke_A": {
+      "anthropic/claude-fable-5.2": "fbc70be060034c684a1c9681a916d03c0c7c634d7a3898e522ec2ad3c223b6cb",
+      "openai/gpt-6.2-astra": "9d7a7ffc57a024f29fa5200b002b8fcec92204a1a45e22e60790610167fd597f"
+    },
+    "8bsb_A": {
+      "anthropic/claude-fable-5.2": "74fd4aa84bc61067e631dcd5714acaaa8e07e5755fc2653d0d472555fa6ad79c",
+      "openai/gpt-6.2-astra": "083df1eeeffb30190c08b037fd5e6d166d7f646e1d84d27f9de2cb2b3a11da80"
+    },
+    "8bux_A": {
+      "anthropic/claude-fable-5.2": "1a288e7a28df4d1c035e578747cc48734973f8942f0fb3dfe1b4dca3ba0190a5",
+      "openai/gpt-6.2-astra": "4badb9cc175bfca078429237583d30391fafa995b05e4181965ffd2fa9e212b4"
+    },
+    "8c4d_A": {
+      "anthropic/claude-fable-5.2": "595c10cce9271cd0b9416992c5467dc32e7a016678948edb2158d7117c232996",
+      "openai/gpt-6.2-astra": "28900a1e019f8200d00207a1df7b8da1c99ade0e3360c6cc7dd0b95caaa7c346"
+    },
+    "8c4y_A": {
+      "anthropic/claude-fable-5.2": "a822b7ca1399710b14ac93e2c9806a9f6155bf69006a06dddfa0a17500c31d10",
+      "openai/gpt-6.2-astra": "5e423c9a50839b16cd5ba00bacee7fef5f5e7a3ae14f3d0066c55c0e59545897"
+    },
+    "8cba_A": {
+      "anthropic/claude-fable-5.2": "a3e9647cd020b75f1bec441c0af729cc7505a6f8b5c70709ba45b658870a16d3",
+      "openai/gpt-6.2-astra": "3a93d4cd4a9b5e6fa0bf13342f9ab828675e74abfd144f8dba0b2a6761e25c4f"
+    },
+    "8ci9_A": {
+      "anthropic/claude-fable-5.2": "15f61a1bbc308dbb4632ffb8c2b1ed2ceb7a5af92630549204653525935d3ab5",
+      "openai/gpt-6.2-astra": "de4c265362d24adf756129d117687382e569f1a2c80e1428efa8e42f2dae1fd4"
+    },
+    "8cih_A": {
+      "anthropic/claude-fable-5.2": "662340b04fd6fa64dcc93370b9c069da82bf7b616ab713808dff607d9141adb4",
+      "openai/gpt-6.2-astra": "6e659f6b1b8d24686fb37f554676cd4feab8aba0b87a040df34e7f860355897c"
+    },
+    "8cpk_A": {
+      "anthropic/claude-fable-5.2": "ab4a2491c6a4282e3a458b4c202efefab6493b3c739221ff9c995e46c08160bd",
+      "openai/gpt-6.2-astra": "8478aff2d11adb7ae822d09ddb9a7eb01278ba80328a0d9369f1388e00a56291"
+    },
+    "8cpn_A": {
+      "anthropic/claude-fable-5.2": "518549e9ee86cc974dcc4ea4b405b799977bfd47f57bfcbc08b6802a795cf1a3",
+      "openai/gpt-6.2-astra": "f7f515bcecff0327ef8c5e62cd0287c2517965cf2b401d35ede52a228545551a"
+    },
+    "8d2z_A": {
+      "anthropic/claude-fable-5.2": "7071a9f553124ba31cb81345c3d544a08dcc74fa5d22aacc91447356e408dd23",
+      "openai/gpt-6.2-astra": "75e2c35fd7a8920bf3751c7aaf2c67513db9780d3532733676c24a1e4d28d46a"
+    },
+    "8daj_A": {
+      "anthropic/claude-fable-5.2": "8b8fd42ba300000bb5063fca9e6e54048b1e58fdb38e8c4b7cb3807695dc1709",
+      "openai/gpt-6.2-astra": "a85c173a2b8350d73b5217b981323cf50e0c46eeb800a778c705e139664d6f6a"
+    },
+    "8dez_A": {
+      "anthropic/claude-fable-5.2": "9e0b748b97a22aa48b4b412eeeffb0e9a58fde5ec085ac264b762fc7fea42c90",
+      "openai/gpt-6.2-astra": "eb3df4218b751f93cd91860e479b6b59655aa34b0730f546bdef184448377fff"
+    },
+    "8dge_A": {
+      "anthropic/claude-fable-5.2": "9b7167a1530fc3636eb2b9cf26703088a0229880a002cc5ce42ffd51a2f16f15",
+      "openai/gpt-6.2-astra": "49c6318a18c4aa7a0c665754b265d01a2481b6e116a0b14d86014256450e83d7"
+    },
+    "8dhj_A": {
+      "anthropic/claude-fable-5.2": "31a62dc894c14cbd553a15ea9fde32a87cb093203affa15da56d8901ee8937b5",
+      "openai/gpt-6.2-astra": "a8bbe0375137c892034b88ab4b0eb249e82068ad6526702dc2cf977bbfbbb594"
+    },
+    "8dmu_A": {
+      "anthropic/claude-fable-5.2": "d5f37e357e853412bc6bc951a637d2780bdb3f69525c1b17f45d931700d77ad8",
+      "openai/gpt-6.2-astra": "3ced789ba9cc540a3b03982e2d7f4652f92bdb2ae5dc359891eafd78048ae2af"
+    },
+    "8dp9_A": {
+      "anthropic/claude-fable-5.2": "c0ef44404b2a2dd84b43b12600b65781ba20ec2d47fb842c99d9297ab81ab9f6",
+      "openai/gpt-6.2-astra": "23b94e50c99a43707707d94f64dd092aa5a8e8439cd62029fbef1ee8084c4483"
+    },
+    "8dqd_A": {
+      "anthropic/claude-fable-5.2": "1d496511c4f0ec4f25b1c670b48380b0d8b4fbfc47c24ce5057a71bd044094b2",
+      "openai/gpt-6.2-astra": "01b10f169456c4ac33e14a4808a4130c6fbaf4ee5889f8cc61d58bd0be1d1de5"
+    },
+    "8dx0_A": {
+      "anthropic/claude-fable-5.2": "7b28fd233a625f34dc6785f510dc7f248fb0a7064cc324531e28f54fb608d751",
+      "openai/gpt-6.2-astra": "8632e898411f268b243f19e6e7b1697cc799b0cc01a18948153d7cce24c18cc9"
+    },
+    "8e0r_A": {
+      "anthropic/claude-fable-5.2": "d2e47d688032b7fdbe83f5a2ef6a9d2951d347cf4e7b4ba3905e9894aab6ab47",
+      "openai/gpt-6.2-astra": "944c9867a3e422e31de1c506cca5a98cab66700f4da6dc798a75d8a7fc7f7e58"
+    },
+    "8e5h_A": {
+      "anthropic/claude-fable-5.2": "5dd52dfc26e7f1e345b61eea1cc4c85d1234ca60d1363216a6832eb4e0af10b2",
+      "openai/gpt-6.2-astra": "2932663bce693cb42c9c3e2013659e804bb13f2977d360ae67e2f2c41418236e"
+    },
+    "8eb9_A": {
+      "anthropic/claude-fable-5.2": "14e70e6f3a5e68f8f3effda3b9d0c38513e95b5799a9b79b3767fcce11e23305",
+      "openai/gpt-6.2-astra": "f55a64e395b7643f269e3ed522fdf7e28ebd38e5807dd114df24f08765092479"
+    },
+    "8ec3_A": {
+      "anthropic/claude-fable-5.2": "888e4fec951cd9eb3b6740abd8648489866463232fd18d259fd5ef11bd847017",
+      "openai/gpt-6.2-astra": "8733434b7cc776f5c85da923a8dec2b41311ebc0adcc75ebc42b8d70df8b91cc"
+    },
+    "8eo5_A": {
+      "anthropic/claude-fable-5.2": "9a07c638be71ee36a51944fb3775cf370272e0455ff231124747e2f3632e7884",
+      "openai/gpt-6.2-astra": "8f0bc85e539c5e9223f8c7cc59122fbda8485cb3efa2eaa272ac9efad1bf3494"
+    },
+    "8eov_A": {
+      "anthropic/claude-fable-5.2": "67ce0f879084b7cabfa051ad984ae5ffd0d53f26654b80b9af6b77f7fa4c55dc",
+      "openai/gpt-6.2-astra": "ae4b0c505b1af57e2fd45fe33578c2c6abba776adb2e7dacb1dc0eeff2171152"
+    },
+    "8fjf_A": {
+      "anthropic/claude-fable-5.2": "0e2cc898971579fcb4317d9e3452ab63a8f206bb2702a59caf0ecf4283974916",
+      "openai/gpt-6.2-astra": "7ad700f8a307a6b703cb27d9e6d77942c6bfbcbe5b985cd476fdf350c61ac8ea"
+    },
+    "8gac_A": {
+      "anthropic/claude-fable-5.2": "87059f6d51a3325115fdfbc0dbc581ac84956afe7cd933ccf3643445dd41e056",
+      "openai/gpt-6.2-astra": "81d588d53fb4d618baafad90819c561d3876aa5910d32fe2b4793720b61bf79b"
+    },
+    "8gmy_A": {
+      "anthropic/claude-fable-5.2": "0d81fd04d8e0a1c9baef49fe5fb59c27d0e90fc3b0e108ad8452882e840d89b3",
+      "openai/gpt-6.2-astra": "e77c6ed8b823bde5b9c92687033496f38d4d55251c7f5ce0ff92adde3d1bad70"
+    },
+    "8ju8_A": {
+      "anthropic/claude-fable-5.2": "7cfa0ace99cfe0e9940834383104eaf17c92d49895edbc8e6eea610fc3e739e2",
+      "openai/gpt-6.2-astra": "04ec711257f0eb6e753044d7b4f31414b08ddf922421efafca1541641232e4cb"
+    },
+    "8k7o_A": {
+      "anthropic/claude-fable-5.2": "cc512185276325566c3f4eccc9f26589305c9619da02fb0cf444c9f0cc214cf2",
+      "openai/gpt-6.2-astra": "233aa6ac446ecaf8f1452805053d2dcd8f85e4688463d2e269bc1a95eaf2984a"
+    },
+    "8k7z_A": {
+      "anthropic/claude-fable-5.2": "795a972ded40570d6d5516f3be97050c176853ab4cf538f1dec845e8a2771fc3",
+      "openai/gpt-6.2-astra": "bcc933c5dbbede4faf1b56371942fd57d24db9a63e275601a3998dee8723bf33"
+    },
+    "8k83_A": {
+      "anthropic/claude-fable-5.2": "0a4541f7ab76ca905b33f8cc995edaf567ac56e6782ac090a9a845f99693e39e",
+      "openai/gpt-6.2-astra": "b3ed290ea8a73d7c1eacdb54b43ac6d2a3f7369576c07995996b6cefb795e1ab"
+    },
+    "8k84_A": {
+      "anthropic/claude-fable-5.2": "31c1a008d154d570a659bd5f1f55f6e4b3457cd5fb2e7d383f7fa65ea1fa4658",
+      "openai/gpt-6.2-astra": "848181718d638956f1d28981537a013cf134cb0384b6a941235693e5f51350ae"
+    },
+    "8kac_A": {
+      "anthropic/claude-fable-5.2": "f4a2675c1ffef859cc92098e5eb3be8cb634c29282f6e8f38d88b1aaea8399c2",
+      "openai/gpt-6.2-astra": "b8a7ae3a6e994d6374874452e47d94db68ac17ad620d487df1df0e338b9c0d5b"
+    },
+    "8kcj_A": {
+      "anthropic/claude-fable-5.2": "e9f75a6f8277206492af494b784206b1911dcaaee84aa84132eb5427057ab4ac",
+      "openai/gpt-6.2-astra": "55ed76ce0bdb7d61070259b2c5c7b8d49cbc922e4be54c5f559f21ed08b43bdd"
+    },
+    "8oyy_A": {
+      "anthropic/claude-fable-5.2": "50473d0ee2e8428b04b109c0f8d240c978ed5c544876d2862cc0661bdd564db0",
+      "openai/gpt-6.2-astra": "fbcccc27a06de2de0f4fa7e438fe1a09091a1240bc14f49f2c56f7cb5508e148"
+    },
+    "8q8i_A": {
+      "anthropic/claude-fable-5.2": "7cfc0f8c482f7c8002c1be2d5feba950df93fdab88a28acabc4a6af71dee59b1",
+      "openai/gpt-6.2-astra": "91de89cf7a40971632fc34c8d99e3f9214841a0217f0468c22664879454e6d3d"
+    },
+    "8qkd_A": {
+      "anthropic/claude-fable-5.2": "7047e3930480a13ce220c7e0750fc31c62cbab9cb6b5e85141016fe0d679d733",
+      "openai/gpt-6.2-astra": "828695c40be3f5152c138403816fc2ba36f487a5edddf4b4e5dfa6dbe6daf9be"
+    },
+    "8qup_A": {
+      "anthropic/claude-fable-5.2": "dd5de370fcb75d7e25888e92f78b330ce76dbe60903dc842b5543ea5ab422ba6",
+      "openai/gpt-6.2-astra": "9f241f2a29cdfda6f2f186cd803c656b0e650472c010776511f9cda9474a15ec"
+    },
+    "8vc8_A": {
+      "anthropic/claude-fable-5.2": "7961b5e635942c80163eecc166ceb70768752d1fba2b23db47eaae751625770d",
+      "openai/gpt-6.2-astra": "e132d2bdfa8ce0a198090e2c7ef31576f3b8b35a09286c6dbea7c79c878dae61"
+    },
+    "8ycm_A": {
+      "anthropic/claude-fable-5.2": "ce2d64ec261e3d91e7c67c3de632e9c80919873a5f262b9a60698823712056fe",
+      "openai/gpt-6.2-astra": "813791fbdccba6648299c27a0231d47fa4e3c1a0000d86e55d1256e6d2b78bea"
+    }
+  },
+  "selection": "Exploratory selection of the conventional-contact setting after the original eight-target pilots; remaining targets retain their previously frozen hash order",
+  "shared_budget": {
+    "cap_usd": 100,
+    "stages": [
+      "round2",
+      "cb8",
+      "structure",
+      "cb8_round2"
+    ]
+  },
+  "stage": "cb8_round2",
+  "system_prompt_sha256": "27b67a6985ffbb925f3b248c005467d171975c35c5e165b1245ed2ec3e7894d8",
+  "target_stems": [
+    "8k7z_A",
+    "7yd4_A",
+    "7y5m_A",
+    "7x8l_A",
+    "8qup_A",
+    "8e0r_A",
+    "8dge_A",
+    "7wz5_A",
+    "8daj_A",
+    "7y4h_A",
+    "8dqd_A",
+    "7ur2_A",
+    "7w15_A",
+    "8cih_A",
+    "8b6e_A",
+    "8dez_A",
+    "8b2s_A",
+    "8c4y_A",
+    "8bgb_A",
+    "7z65_A",
+    "7xrx_A",
+    "8oyy_A",
+    "8ci9_A",
+    "8fjf_A",
+    "8b5w_A",
+    "8cpn_A",
+    "8eo5_A",
+    "7x3h_A",
+    "7ur7_A",
+    "8cba_A",
+    "8bfy_A",
+    "5sbj_A",
+    "7urp_A",
+    "7ykm_A",
+    "7wzm_A",
+    "7y3h_A",
+    "8bke_A",
+    "8c4d_A",
+    "8ycm_A",
+    "7xp9_A",
+    "8b4u_A",
+    "8ec3_A",
+    "7yug_A",
+    "8eb9_A",
+    "7y8i_A",
+    "8baq_A",
+    "8k7o_A",
+    "8eov_A",
+    "8gmy_A",
+    "7uww_A",
+    "8qkd_A",
+    "8b6a_A",
+    "8kac_A",
+    "7qsj_A",
+    "8gac_A",
+    "7yhr_A",
+    "7qp5_A",
+    "8axj_A",
+    "7xjr_A",
+    "8ah9_A",
+    "8amo_A",
+    "7ylr_A",
+    "8k83_A",
+    "7xlz_A",
+    "7y5j_A",
+    "7xi5_A",
+    "8arl_A",
+    "7uvg_A",
+    "7v3o_A",
+    "8dhj_A",
+    "7xz3_A",
+    "8kcj_A",
+    "8d2z_A",
+    "8b61_A",
+    "7uba_A",
+    "7y8h_A",
+    "7y5r_A",
+    "7x4p_A",
+    "8bsb_A",
+    "8azb_A",
+    "7tjb_A",
+    "7xyr_A",
+    "8k84_A",
+    "8dp9_A",
+    "7y54_A",
+    "8b2g_A",
+    "8dmu_A",
+    "7tlh_A",
+    "8vc8_A",
+    "8bau_A",
+    "7yyg_A",
+    "8q8i_A",
+    "7zoi_A",
+    "8adc_A",
+    "8ju8_A",
+    "7zv1_A",
+    "7xg9_A",
+    "8dx0_A",
+    "8cpk_A",
+    "7zs2_A",
+    "7zu3_A",
+    "8au6_A",
+    "8e5h_A",
+    "8bux_A",
+    "7uk8_A",
+    "7xq4_A",
+    "7xcd_A"
+  ],
+  "targets_sha256": "e252ce80a73bf9311a87ac4d2de441f7302b95b9b76b741460fc248f6ba55739",
+  "tools": false,
+  "version": 1
+}
