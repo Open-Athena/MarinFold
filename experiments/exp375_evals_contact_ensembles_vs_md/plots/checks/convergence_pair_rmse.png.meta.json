@@ -1,0 +1,7 @@
+{
+  "script": "python -m exp375.checks",
+  "args": [
+    "samplecount"
+  ],
+  "caption": "Deviation of the per-pair contact frequency at n rollouts from the frequency at the largest n."
+}

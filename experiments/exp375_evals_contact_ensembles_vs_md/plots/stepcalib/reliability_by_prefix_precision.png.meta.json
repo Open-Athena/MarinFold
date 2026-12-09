@@ -1,0 +1,10 @@
+{
+  "script": "python -m exp375.stepcalib",
+  "args": [
+    "--split",
+    "pilot30",
+    "--B",
+    "1000"
+  ],
+  "caption": "Calibration of one rollout step, grouped by the share of the earlier contacts in the same rollout that are correct. 95% two-level bootstrap CI."
+}

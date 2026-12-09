@@ -1,0 +1,29 @@
+{
+ "mps_bfloat16": {
+  "max_abs_logit_diff": 0.7964439392089844,
+  "max_abs_logprob_diff": 0.8226127624511719,
+  "kl_mean": 0.002044866792857647,
+  "kl_max": 0.005467087030410767,
+  "tv_mean": 0.020949354395270348,
+  "argmax_agree": 0.6721311211585999,
+  "n_positions": 61
+ },
+ "mps_float32": {
+  "max_abs_logit_diff": 0.00016021728515625,
+  "max_abs_logprob_diff": 0.00016021728515625,
+  "kl_mean": 4.755774885012443e-09,
+  "kl_max": 2.953485420675861e-07,
+  "tv_mean": 3.0422775125771295e-06,
+  "argmax_agree": 1.0,
+  "n_positions": 61
+ },
+ "cpu_bfloat16": {
+  "max_abs_logit_diff": 0.8227081298828125,
+  "max_abs_logprob_diff": 0.8307456970214844,
+  "kl_mean": 0.002068858128041029,
+  "kl_max": 0.00543343648314476,
+  "tv_mean": 0.020732950419187546,
+  "argmax_agree": 0.7213114500045776,
+  "n_positions": 61
+ }
+}

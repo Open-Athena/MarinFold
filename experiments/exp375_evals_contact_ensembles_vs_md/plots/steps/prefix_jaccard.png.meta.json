@@ -1,0 +1,8 @@
+{
+  "script": "python -m exp375.steps",
+  "args": [
+    "--split",
+    "pilot30"
+  ],
+  "caption": "Jaccard overlap between the first k contacts of two rollouts of the same protein, against k."
+}

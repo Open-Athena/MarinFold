@@ -1,0 +1,13 @@
+{
+ "base_seed": 375,
+ "batch_size": 32,
+ "device": "mps",
+ "dtype": "float32",
+ "min_seq_separation": 6,
+ "model": null,
+ "model_revision": "step-266344@index-sha256:ab300748eea95473",
+ "repetition_penalty": 1.0,
+ "temperature": 1.0,
+ "top_k": 0,
+ "top_p": 1.0
+}

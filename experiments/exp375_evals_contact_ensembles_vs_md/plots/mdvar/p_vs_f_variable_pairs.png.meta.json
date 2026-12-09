@@ -1,0 +1,8 @@
+{
+  "script": "python -m exp375.mdvar",
+  "args": [
+    "--split",
+    "pilot30"
+  ],
+  "caption": "MarinFold rollout frequency p against MD frequency f for the pairs that vary in MD (0.1 <= f < 0.9)."
+}

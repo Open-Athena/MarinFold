@@ -1,0 +1,5 @@
+{
+  "script": "python -m exp375.brier_diag",
+  "args": [],
+  "caption": "Brier score against MD frames for variants of the AlphaFold2 forecaster and for the experimental structure. 25 proteins with an AFDB model."
+}

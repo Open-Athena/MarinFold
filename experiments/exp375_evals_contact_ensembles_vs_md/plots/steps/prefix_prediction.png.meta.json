@@ -1,0 +1,8 @@
+{
+  "script": "python -m exp375.steps",
+  "args": [
+    "--split",
+    "pilot30"
+  ],
+  "caption": "Spearman correlation within a protein between a feature of the first m% of a rollout and the final accuracy of the rollout."
+}

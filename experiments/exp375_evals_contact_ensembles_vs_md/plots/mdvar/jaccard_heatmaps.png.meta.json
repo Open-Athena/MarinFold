@@ -1,0 +1,8 @@
+{
+  "script": "python -m exp375.mdvar",
+  "args": [
+    "--split",
+    "pilot30"
+  ],
+  "caption": "Jaccard overlap between every two MD frames of each protein. 600 frames: 3 replicate runs of 200 frames."
+}

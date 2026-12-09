@@ -1,0 +1,8 @@
+{
+  "script": "python -m exp375.steps",
+  "args": [
+    "--split",
+    "pilot30"
+  ],
+  "caption": "Precision against the experimental structure, mean MD frequency and rollout frequency of a contact, by the position of the contact in the rollout (tenths). T=1, 256 rollouts for each of 30 proteins."
+}

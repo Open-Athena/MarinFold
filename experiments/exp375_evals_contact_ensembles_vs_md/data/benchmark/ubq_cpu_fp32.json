@@ -1,0 +1,51 @@
+{
+ "engine": {
+  "model_path": "checkpoints/hf_cache/buckets/open-athena/MarinFold/checkpoints/contacts-v1-exp277-m2-p06-full-epoch-1.5B/hf/step-266344",
+  "dtype": "float32",
+  "device": "cpu",
+  "sampling": {
+   "temperature": 1.0,
+   "top_p": 1.0,
+   "top_k": 0,
+   "repetition_penalty": 1.0,
+   "min_seq_separation": 6
+  },
+  "logits_processors": [
+   "SuppressTokensAtBeginLogitsProcessor"
+  ],
+  "stop_id": 10,
+  "load_timings": {
+   "resolve_s": 3.3513326251413673,
+   "load_s": 0.2874458748847246
+  }
+ },
+ "rows": [
+  {
+   "protein": "1UBQ",
+   "L": 76,
+   "batch_size": 4,
+   "n": 8,
+   "wall_s": 128.97125341696665,
+   "s_per_sample": 16.12140667712083,
+   "samples_per_hour": 223.30557575407153,
+   "gen_tokens": 1808,
+   "agg_tok_per_s": 14.018627811227823,
+   "decode_steps": 479,
+   "steps_per_s": 3.7142103999691214,
+   "mean_tokens": 226.0,
+   "mean_contacts": 75.0,
+   "frac_finished": 1.0,
+   "dropped_near": 0,
+   "dropped_invalid": 0,
+   "dups": 0,
+   "cpu_pct_mean": 107.82627450980392,
+   "rss_peak_gb": 6.0789947509765625,
+   "temperature": 1.0,
+   "per_seq_tok_per_s": 3.5046569528069558,
+   "load_s": 4.804279804229736,
+   "dtype": "float32",
+   "device": "cpu",
+   "jaccard_mean_first_batch": 0.669203754972962
+  }
+ ]
+}
