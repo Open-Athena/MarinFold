@@ -1,0 +1,20 @@
+{
+  "name": "exp397-knn-smoke-a02",
+  "cluster": "cw-us-east-02a",
+  "output": "s3://marin-us-east-02a/MarinFold/exp397_exact_identity_knn_refill/smoke-a02",
+  "cpu": 8,
+  "ram": "24g",
+  "disk": "80g",
+  "image": "python:3.12-slim",
+  "priority": 3,
+  "input_payload_sha256": "97b68c89999d4c77d66a1e23667b472444d0b6c90cbb314d8b4f9429d90d048d",
+  "mmseqs_binary_sha256": "6220c0adec5bb994ed480cbe0689c42fd8481689ae2b5b3404143bb5d68e8fe8",
+  "source_sha256": {
+    "worker.py": "ee38d047d2c493dc9abe3b98da2247156ff76366cd915379640a8e6ee32d6b10",
+    "core.py": "3ae377e5da76a8f1a1959b597da5745127f374a83fb197213a0da8b190503f93",
+    "prepare.py": "32008f70dcdff38f103169d12804c0e13bd1018a7aae9959a24c24780fc8da5d"
+  },
+  "revision": "1132524c98252c814d929229b65683d74cccf251",
+  "timestamp_utc": "2026-12-08T02:13:19.096526+00:00",
+  "job": "/bizon/exp397-knn-smoke-a02"
+}
