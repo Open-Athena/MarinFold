@@ -1,0 +1,8 @@
+{
+  "actor_isolation": true,
+  "all_tasks": 100,
+  "live_shell_staging_submission": true,
+  "new_paid_calls": 0,
+  "positive_negative_controls": true,
+  "text_adapter_unchanged_and_previously_qualified": true
+}

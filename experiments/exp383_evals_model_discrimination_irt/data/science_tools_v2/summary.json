@@ -1,0 +1,26 @@
+{
+  "carry_in_intents": 174,
+  "carry_in_known_cost_usd": "0.415236085",
+  "carry_in_unknown_reservations_usd": "0.582466380",
+  "conservative_dispatch_accounting_usd": "1.426272532",
+  "conservative_local_cost_usd": "0.425009803",
+  "conservative_total_study_cost_usd": "1.422712268",
+  "items": 31,
+  "known_cost_usd": "0.289432203",
+  "logical_cells": 496,
+  "models": 16,
+  "observed_shared_key_usage_floor_usd": "0.708228552",
+  "physical_intents": 84,
+  "physical_receipts": 84,
+  "protocol_sha256": "3256df4ddd1dd8a4b24488a08249cbe898d1b2b6afc0dd14e6e760a7deb71675",
+  "status_counts": {
+    "campaign_stopped": 1,
+    "format_failure": 2,
+    "graded": 5,
+    "provider_error": 2,
+    "unattempted": 480,
+    "unscored_native_limit_or_failure": 6
+  },
+  "training_approved": false,
+  "unknown_reservations_usd": "0.13557760"
+}

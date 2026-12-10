@@ -1,0 +1,29 @@
+{
+  "code_sha256": "a859f0bf4a42646d8b878d50b9698720545d7f78f13879cbd14ead60d8262440",
+  "cohort_sha256": "5225b22274c569f77be4ad7335387cced029ce9a4508cbd11499234f3baf3208",
+  "dispatch_ceiling_usd": "45",
+  "episode_input_tokens": 32768,
+  "episode_output_tokens": 16384,
+  "exclusion_audit_sha256": "f169b2e9879daae6aba87b308efbb5ac3816a1200fb99ea9ff597c82510e4b58",
+  "hard_ceiling_usd": "50",
+  "helper_sha256": {
+    "collect.py": "f67ac376f4fd550dbc24b54247c932c06a8d4acec492937332261ea2933be9e7",
+    "prepare.py": "7e7fc22b38a01b245a124bf859396be751bcae5d6f32ffe9a7b093cc3c7e7c4d"
+  },
+  "independent_scientific_validation": false,
+  "items": 33,
+  "logical_cells": 528,
+  "max_turns": 8,
+  "models": 16,
+  "native_commit": "c3288dc50222ea81d94d730bce1cf14e62d15004",
+  "paid_retries": 0,
+  "panel_sha256": "55071094254e479e10dc9518e3cfc4386f98123e53736e69b7d11a20850322f6",
+  "profile": "science_mixed_glm_text_shell_v1",
+  "reasoning": "provider_default",
+  "seed": 3830202,
+  "temperature": 0,
+  "text_shell_instruction": "You have a credential-free Linux shell with Python. To execute a shell command,\nyour ENTIRE response must be exactly one fenced bash block:\n```bash\n<command>\n```\nThe command runs in the task's workspace and its output is returned to you.\nAny other response is your FINAL answer, graded exactly under the task's original\nanswer contract. Do not fence a final JSON answer unless the task allows that.\nYou have at most 8 responses and 16384 completion tokens TOTAL, including reasoning.\nUse commands to inspect the inputs and calculate, then give the requested answer.\nNo internet is available. Do not change the supplied input files.\n",
+  "top_p": 1,
+  "trace": "messages_evaluation_only",
+  "training_approved": false
+}

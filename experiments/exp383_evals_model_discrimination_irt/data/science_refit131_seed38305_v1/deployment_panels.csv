@@ -1,0 +1,3 @@
+fit,model_ordinals,evaluation
+1pl,"10,6,8,15,0,1,13,9,3,4",Full-bank deployment candidate only; use grouped CV for quality estimates.
+model_2pl,"10,6,8,15,1,0,3,9,13,4",Full-bank deployment candidate only; use grouped CV for quality estimates.

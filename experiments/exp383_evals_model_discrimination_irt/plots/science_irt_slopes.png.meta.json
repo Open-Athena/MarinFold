@@ -1,0 +1,12 @@
+{
+  "script": "science_irt_report.py",
+  "args": [
+    "--results",
+    "data/science_irt_anchors64_v1",
+    "--eight-draws",
+    "data/science_irt_v1",
+    "--plots",
+    "plots"
+  ],
+  "caption": "Full-bank regularized MAP model-discrimination slopes and joint local-Laplace marginal 90% intervals, not MCMC or evidence that true slopes equal1. Proper fixed Gaussian priors; all-zero response vectors are prior-regularized. Full-bank fits are evaluation/reference artifacts, never probe selectors."
+}

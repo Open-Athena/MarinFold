@@ -1,0 +1,16 @@
+{
+  "distinct_source_record_families": 100,
+  "eligible_candidates": 133,
+  "existing_source_families_excluded": 7,
+  "live_exclusions_sha256": "ecb86dbabe109b974505e911d624e9d626a9c8039639ad5125fe1593203ae8a9",
+  "native_bands_are_not_difficulty_truth": true,
+  "new_items": 100,
+  "new_paid_calls": 0,
+  "prior_submission_failures_are_not_science_failures_or_calibration_labels": true,
+  "provisional_pool": 358,
+  "scientific_rights_training_clearance": false,
+  "seed": 3830319,
+  "selection": "hash-ordered source-balanced one per new record family, no new respondent outcomes used",
+  "separate_private_verifier_required": true,
+  "study_level_independence": "not established beyond explicit source-record grouping"
+}

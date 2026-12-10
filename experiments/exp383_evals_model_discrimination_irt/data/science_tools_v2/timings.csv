@@ -1,0 +1,17 @@
+stem,item,model,n_residues,n_pairs,mode,elapsed_seconds,model_load_seconds,total_seconds,model_nickname,runner_tag,gpu_name,gpu_total_memory_gb,gpu_compute_capability,hostname,platform,torch_version,timestamp_utc,api_wall_seconds_observed
+item-000,0,0,,,science_text_shell_v1,22.855278357863426,,38.70472456421703,panel-00,iris_sandbox_api_host,,,,api-client-0,linux,,2026-12-02T19:03:46.398198+00:00,22.855278357863426
+item-000,0,1,,,science_text_shell_v1,24.987798900343478,,39.974295613355935,panel-01,iris_sandbox_api_host,,,,api-client-0,linux,,2026-12-02T19:03:47.674898+00:00,24.987798900343478
+item-000,0,2,,,science_text_shell_v1,5.439936903305352,,11.312051434069872,panel-02,iris_sandbox_api_host,,,,api-client-0,linux,,2026-12-02T19:03:19.018592+00:00,5.439936903305352
+item-000,0,3,,,science_text_shell_v1,10.691954670473933,,29.91277782805264,panel-03,iris_sandbox_api_host,,,,api-client-0,linux,,2026-12-02T19:03:37.624959+00:00,10.691954670473933
+item-000,0,4,,,science_text_shell_v1,49.07097699958831,,64.95215635374188,panel-04,iris_sandbox_api_host,,,,api-client-0,linux,,2026-12-02T19:04:23.980704+00:00,49.07097699958831
+item-000,0,5,,,science_text_shell_v1,0.23093714751303196,,5.3145660646259785,panel-05,iris_sandbox_api_host,,,,api-client-0,linux,,2026-12-02T19:03:42.950081+00:00,0.23093714751303196
+item-000,0,6,,,science_text_shell_v1,52.66936932597309,,69.13145732786506,panel-06,iris_sandbox_api_host,,,,api-client-0,linux,,2026-12-02T19:04:52.091967+00:00,52.66936932597309
+item-000,0,7,,,science_text_shell_v1,17.498360814526677,,34.256769062019885,panel-07,iris_sandbox_api_host,,,,api-client-0,linux,,2026-12-02T19:04:20.664183+00:00,17.498360814526677
+item-000,0,8,,,science_text_shell_v1,189.76383753400296,,201.98028427176178,panel-08,iris_sandbox_api_host,,,,api-client-0,linux,,2026-12-02T19:07:09.664077+00:00,189.76383753400296
+item-000,0,9,,,science_text_shell_v1,3.9048953177407384,,11.707283071242273,panel-09,iris_sandbox_api_host,,,,api-client-0,linux,,2026-12-02T19:04:32.383040+00:00,3.9048953177407384
+item-000,0,10,,,science_text_shell_v1,2.68894190620631,,6.891786752268672,panel-10,iris_sandbox_api_host,,,,api-client-0,linux,,2026-12-02T19:04:30.881781+00:00,2.68894190620631
+item-000,0,11,,,science_text_shell_v1,68.12887797877192,,80.32007186394185,panel-11,iris_sandbox_api_host,,,,api-client-0,linux,,2026-12-02T19:05:51.211056+00:00,68.12887797877192
+item-000,0,12,,,science_text_shell_v1,35.55562963336706,,45.42713228799403,panel-12,iris_sandbox_api_host,,,,api-client-0,linux,,2026-12-02T19:05:17.821102+00:00,35.55562963336706
+item-000,0,13,,,science_text_shell_v1,97.25892185233533,,115.80625822488219,panel-13,iris_sandbox_api_host,,,,api-client-0,linux,,2026-12-02T19:06:47.908333+00:00,97.25892185233533
+item-000,0,14,,,science_text_shell_v1,9.302525763399899,,18.48560442496091,panel-14,iris_sandbox_api_host,,,,api-client-0,linux,,2026-12-02T19:05:36.316942+00:00,9.302525763399899
+item-000,0,15,,,science_text_shell_v1,60.861753137782216,,103.92708025872707,panel-15,iris_sandbox_api_host,,,,api-client-0,linux,,2026-12-02T19:07:20.253100+00:00,60.861753137782216

@@ -1,0 +1,11 @@
+{
+  "base_tests_passed": 103,
+  "optional_native_skips": 15,
+  "ruff": "passed",
+  "pyrefly_errors": 0,
+  "input_implementation_hash_check": "passed",
+  "public_privacy_scan": "passed",
+  "new_paid_calls": 0,
+  "full_science_map_hessians_positive_definite": true,
+  "prior_collection_and_unrelated_history": "unchanged"
+}

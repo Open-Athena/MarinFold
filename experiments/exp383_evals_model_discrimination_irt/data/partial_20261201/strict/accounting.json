@@ -1,0 +1,12 @@
+{
+  "dispatch_stop": "cost_missing_stop",
+  "known_cost_usd": "0.096913038",
+  "physical_intents": 366,
+  "status_counts": {
+    "format_failure": 132,
+    "graded": 232,
+    "provider_error": 2
+  },
+  "unresolved_reserve_usd": "0.03145728",
+  "upper_accounted_usd": "0.128370318"
+}

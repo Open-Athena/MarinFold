@@ -1,0 +1,19 @@
+{
+  "all_logical_cells_attempted": true,
+  "http_status_counts": {
+    "200": 4783,
+    "429": 247,
+    "502": 1,
+    "521": 1
+  },
+  "max_attempts_observed": 8,
+  "nonretryable_answer_resampling": 0,
+  "physical_status_counts": {
+    "format_failure": 1730,
+    "graded": 3042,
+    "nonterminal_response": 1,
+    "provider_error": 249,
+    "response_invalid": 1,
+    "truncation": 9
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "19b55d19c14794d3e7f6e169e18b6ce451c37cac01137164b8a48a43924ac7cd": {
+    "authorization": "user-authorized bounded retries; explicit 429 and 5xx errors without completions; maximum backoff 8 seconds",
+    "collection_protocol_sha256": "e1f35d7a27f83f12a4a2dcacbae4d8a3d75a93342914b0a7da5b495d632d2335",
+    "dispatch_ceiling_usd": "80",
+    "global_cooldown_on_429": true,
+    "max_attempts_per_pair": 8,
+    "max_backoff_seconds": 8.0,
+    "original_ledger_sha256": "9b232b3a505f2531485045dfb9fb9de13b366751e32fcbb6ec6f35160a7d7749",
+    "retryable_http_status": "429 or 500..599; no completion choices",
+    "runner_code_sha256": "fccf2b606aa0db4f1bce8d7d231545ed6a521f97bec2751c86931c5a709f5372",
+    "sdk_retries": 0,
+    "timeout_retries": false
+  },
+  "3bf46fa1c89daedb7eba1ce8890fe86e749d7be4f84ffb0cdcce9e2fdedca5e4": {
+    "authorization": "user-authorized explicit-429 retries; maximum backoff 8 seconds",
+    "collection_protocol_sha256": "e1f35d7a27f83f12a4a2dcacbae4d8a3d75a93342914b0a7da5b495d632d2335",
+    "dispatch_ceiling_usd": "80",
+    "global_cooldown_on_429": true,
+    "max_attempts_per_pair": 8,
+    "max_backoff_seconds": 8.0,
+    "original_ledger_sha256": "9b232b3a505f2531485045dfb9fb9de13b366751e32fcbb6ec6f35160a7d7749",
+    "runner_code_sha256": "e527f97192d714075d3f6de3db489354f97fd9e02bf97096ff184dca79bdec24",
+    "sdk_retries": 0,
+    "timeout_retries": false
+  },
+  "8dbb7bde6b272fdddcf121e2058f1cd115521cd4c4357df9b8841c087739a590": {
+    "authorization": "user-authorized bounded retries; explicit 429 and 5xx errors without completions; maximum backoff 8 seconds",
+    "collection_protocol_sha256": "e1f35d7a27f83f12a4a2dcacbae4d8a3d75a93342914b0a7da5b495d632d2335",
+    "critical_stops": "identity mismatch, invalid request/config, authorization, funding, budget",
+    "dispatch_ceiling_usd": "80",
+    "global_cooldown_on_429": true,
+    "isolated_ambiguous_outcomes": "never retry; retain missingness/reservation and continue other cells",
+    "max_attempts_per_pair": 8,
+    "max_backoff_seconds": 8.0,
+    "original_ledger_sha256": "9b232b3a505f2531485045dfb9fb9de13b366751e32fcbb6ec6f35160a7d7749",
+    "retryable_http_status": "429 or 500..599; no completion choices",
+    "runner_code_sha256": "e3b1373de6c78a9b42b24dd05e3fca013488501ec1002723d0c1f9b18e5ff48d",
+    "sdk_retries": 0,
+    "timeout_retries": false
+  }
+}
