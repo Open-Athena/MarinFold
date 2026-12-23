@@ -1,0 +1,63 @@
+{
+  "protected_unique_sequences": 1844,
+  "protected_source_records": 3375,
+  "scored_proteins": 95,
+  "scored_split": "eval-val",
+  "prior_root": "/home/bizon/git/marinfold-low-msa-four/experiments/exp325_evals_writeup_analysis",
+  "references": {
+    "legacy225": {
+      "path": "/home/bizon/.codex/worktrees/3a22/MarinFold/experiments/exp225_data_decontaminate_training_corpora/data/reference/eval_queries.fasta",
+      "sha256": "17336c8bcfdcc024ddda5d7c1383181620658aa02c2ca78bd3d1da1509a3566a"
+    },
+    "foldbench225": {
+      "path": "/home/bizon/.codex/worktrees/3a22/MarinFold/experiments/exp225_data_decontaminate_training_corpora/data/reference/foldbench_all_queries.fasta",
+      "sha256": "0e6bd31f3f9d34eec73ed83ed5e7a8942529ff68a402ea632bd7f845a132551f"
+    },
+    "queries325": {
+      "path": "/home/bizon/git/marinfold-low-msa-four/experiments/exp325_evals_writeup_analysis/data/full_corpus_knn/queries.fasta",
+      "sha256": "995be3cd8a3e819b6c5370414f82a26d384c36d083d9fa270186278db28b6048"
+    }
+  },
+  "files": {
+    "cohort.csv": {
+      "bytes": 30434,
+      "sha256": "938848161cfc2ae61ff091b2ed832a592ddf3bfed4018eea4ddb158e199e52da"
+    },
+    "full_truth.jsonl": {
+      "bytes": 9483484,
+      "sha256": "eb231cea0f4153ad135af13623870890745fdc4509f26a576bbd10663c44ad70"
+    },
+    "native_truth.jsonl": {
+      "bytes": 1936120,
+      "sha256": "de6f3879a6486e48449fb7a4d3b0247f892852e12601ea093df447de81fdb6d0"
+    },
+    "original_corpus_manifest.json": {
+      "bytes": 5434034,
+      "sha256": "cefa79aa123235a9b29ef11c5a50c77f7b68932bc23a73e359201aeee7661282"
+    },
+    "original_documents.jsonl": {
+      "bytes": 4172395,
+      "sha256": "9d43e631a3a3f58a0a2a948aac2fc6463ca0cbe6441a556f6d5f86a781d81461"
+    },
+    "original_neighbors.csv": {
+      "bytes": 1132910,
+      "sha256": "cb0e1cf2b2c10629118c34a66f0a38c6236d314bda6ed6a977cce877e76df329"
+    },
+    "original_scores.csv": {
+      "bytes": 38315,
+      "sha256": "199db5935d76e57c3f3d2e7775a0a7b5eb1c4e85fd87b6739c550baf4429c2c6"
+    },
+    "original_timings.json": {
+      "bytes": 1319,
+      "sha256": "8d06cfc60bdcd263a16d025508bc43ee44c1e4b68342b9417326990227006d25"
+    },
+    "protected.fasta": {
+      "bytes": 460922,
+      "sha256": "278e9c9b6f0ba08769ef25cbba80f00a1f7569820a49ac21f987607a35feae27"
+    },
+    "queries.fasta": {
+      "bytes": 27062,
+      "sha256": "9f3af23e0d8634e5023437a3fe69eaf389a6556e196629601fef4c8451a77caa"
+    }
+  }
+}

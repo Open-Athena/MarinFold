@@ -1,0 +1,45 @@
+From this experiment directory:
+
+1. Restore the frozen input payload (6.7 MB):
+   hf buckets cp hf://buckets/open-athena/MarinFold/data/exp397-exact-knn-refill/inputs.tar.gz scratch/inputs.tar.gz
+   mkdir -p scratch/inputs
+   tar -xzf scratch/inputs.tar.gz -C scratch/inputs
+   sha256sum scratch/inputs.tar.gz
+   Expected: 97b68c89999d4c77d66a1e23667b472444d0b6c90cbb314d8b4f9429d90d048d
+
+2. Run the local scorer and pipeline checks:
+   uv run pytest -q
+
+3. Provide a working CoreWeave object-storage profile in ~/.aws/credentials.
+   The launcher checks access before submitting and forwards only the two
+   storage credentials through Iris's secret-file mechanism.
+   uv run --project runtime python launch.py --profile cw --smoke --suffix a04
+   uv run --project runtime iris --cluster cw-us-east-02a job describe /bizon/exp397-knn-smoke-a04
+   uv run --project runtime iris --cluster cw-us-east-02a job logs /bizon/exp397-knn-smoke-a04 --max-lines 30
+
+4. Once the four-source smoke check succeeds, submit the full run:
+   uv run --project runtime python launch.py --profile cw --suffix a01
+   uv run --project runtime iris --cluster cw-us-east-02a job describe /bizon/exp397-knn-full-a01
+   uv run python fetch.py --profile cw --run full-a01
+
+5. After DONE, fetch compact evidence, score, and build the report:
+   uv run python fetch.py --profile cw --run full-a01 --download
+   uv run python score.py --run full-a01
+   uv run python report.py --run full-a01
+   uv run python publish_to_hf.py --run full-a01 --upload
+
+The 232M-document index stays beside the corpus in cw-us-east-02a. Downloads
+are bounded to 2 GiB. Full screening alignment strings are preserved under
+s3://marin-us-east-02a/MarinFold/exp397_exact_identity_knn_refill/<run>/global_hits.tsv.gz;
+the public bundle includes compact exact-count exclusion evidence, final
+neighbor alignment strings, actual serialized contacts, score matrices,
+timings, source fingerprints, commands, and per-protein metrics.
+
+The global exclusion search is heuristic, with an explicit prefilter cap and
+a fail-loud truncation check. It does not prove absence of all possible local
+alignments. All selected replacements are additionally checked by MMseqs's
+unfiltered all-pairs mode (--prefilter-mode 2) against every protection sequence.
+The similarly named --exhaustive-search option is a profile-search workflow,
+and is deliberately not used. Filtering is at the
+document/sequence level; it does not propagate to every redesign sharing a
+backbone, and it is not a structural-homology filter.

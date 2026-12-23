@@ -1,0 +1,20 @@
+{
+  "status": "waiting_for_storage_credentials",
+  "full_corpus_launched": false,
+  "active_jobs": [],
+  "scientific_results_available": false,
+  "scored_test_proteins": 0,
+  "local_validation": {
+    "tests": 5,
+    "archived_validation_scores_reproduced": 570,
+    "end_to_end_fixture": "160 archived training sequences and contacts repackaged locally; all four arms; 1844 protection references; no scientific score reported"
+  },
+  "attempts": [
+    {"job": "/bizon/exp397-knn-smoke-a01", "state": "failed", "reason": "Standalone prepare module assumed repository depth; corrected before subsequent attempts"},
+    {"job": "/bizon/exp397-knn-smoke-a02", "state": "failed", "reason": "Nested fsspec environment option parsed as string; replaced with explicit filesystem config"},
+    {"job": "/bizon/exp397-knn-smoke-a03", "state": "failed", "reason": "No forwarded storage credentials; current launcher explicitly forwards only storage secrets after a local access preflight"}
+  ],
+  "blocker": "Saved CoreWeave storage credentials return HTTP 403 for the existing full-corpus source artifacts. A working local object-storage profile is required.",
+  "next_smoke_run": "smoke-a04",
+  "planned_full_run": "full-a01"
+}
