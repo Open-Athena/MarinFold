@@ -6,11 +6,11 @@ Can a vanilla LLM predict protein structures without MSAs or PLMs?
 
 MarinFold aims to answer this question. Our models are trained from scratch (without natural language data) on [Marin](https://github.com/marin-community/marin) infrastructure.
 
-This is a research codebase for an ongoing project. It is an experiment in open development.
+MarinFold was an experiment and is no longer actively developed. You can read more about our results below or in our [blog post](https://openathena.ai/blog/marinfold/).
 
-We welcome collaborators! If you would like to discuss or contribute, join the [Marin Discord](https://discord.gg/J9CTk7pqcM) and look for the `#marinfold` channel.
+You can also point your agent at this repo and ask questions about what we did. All of the experiments we ran, including unsuccessful ones, are documented in this repo.
 
-See [Latest results](LATEST_RESULTS.md) for major result updates and the current default model. The figures below use the exp232 checkpoint.
+If you are interested in working on follow-up ideas, join the [Marin Discord](https://discord.gg/J9CTk7pqcM) and look for the `#marin-for-science` channel.
 
 ## Background
 
