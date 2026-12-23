@@ -1,0 +1,12 @@
+{
+  "baseline_sha256": "3c2304af93055b69fbb15d0a36cbd3c116ee2622e9f70c1d9d14078f0d669c07",
+  "ca_lddt": "CA-only diagnostic; not compared to exp311's all-atom lDDT",
+  "failure_policy": "invalid outputs zero bounded accuracy; prefix traces keep fixed indices, missing reference residues contribute zero GDT/lDDT and TM normalizes to full reference; no coordinate repair",
+  "gdt_ts": "exp311: single global Kabsch fit, fractions below 1/2/4/8 A; not iterative maximum-subset GDT",
+  "helico_sha": "b10385d736673c81b10e70d1099962af6f2573c0",
+  "metric_source_sha256": "8ffe460d58a1399c06fde47f01ee3a1c911486eccf4ae362f7674ff8e4728d2d",
+  "n_paired_targets": 8,
+  "reference_atoms": "exact Helico parser: first model, alt A, including zero-occupancy coordinates",
+  "rmsd": "exp311 coordinate-component RMSD multiplied by sqrt(3) to conventional CA RMSD",
+  "tm_score": "exp311: tmtools structural alignment, normalized to resolved reference length"
+}

@@ -1,0 +1,635 @@
+{
+  "failure_policy": "Malformed/truncated outputs zero; no quality retries; invalid pairs removed within first L/2 entries",
+  "job_order": [
+    [
+      "7t9r_A",
+      "cb8"
+    ],
+    [
+      "7t9r_A",
+      "native"
+    ],
+    [
+      "8ka7_A",
+      "cb8"
+    ],
+    [
+      "8ka7_A",
+      "native"
+    ],
+    [
+      "8b2e_A",
+      "cb8"
+    ],
+    [
+      "8b2e_A",
+      "native"
+    ],
+    [
+      "8oys_A",
+      "cb8"
+    ],
+    [
+      "8oys_A",
+      "native"
+    ],
+    [
+      "8add_A",
+      "cb8"
+    ],
+    [
+      "8add_A",
+      "native"
+    ],
+    [
+      "8ak2_A",
+      "cb8"
+    ],
+    [
+      "8ak2_A",
+      "native"
+    ],
+    [
+      "8akh_A",
+      "cb8"
+    ],
+    [
+      "8akh_A",
+      "native"
+    ],
+    [
+      "7znz_A",
+      "cb8"
+    ],
+    [
+      "7znz_A",
+      "native"
+    ],
+    [
+      "5sbj_A",
+      "cb8"
+    ],
+    [
+      "5sbj_A",
+      "native"
+    ],
+    [
+      "8b6e_A",
+      "cb8"
+    ],
+    [
+      "8b6e_A",
+      "native"
+    ],
+    [
+      "7ur7_A",
+      "cb8"
+    ],
+    [
+      "7ur7_A",
+      "native"
+    ],
+    [
+      "7xp9_A",
+      "cb8"
+    ],
+    [
+      "7xp9_A",
+      "native"
+    ],
+    [
+      "8eb9_A",
+      "cb8"
+    ],
+    [
+      "8eb9_A",
+      "native"
+    ],
+    [
+      "7y8i_A",
+      "cb8"
+    ],
+    [
+      "7y8i_A",
+      "native"
+    ],
+    [
+      "7ykm_A",
+      "cb8"
+    ],
+    [
+      "7ykm_A",
+      "native"
+    ],
+    [
+      "7yug_A",
+      "cb8"
+    ],
+    [
+      "7yug_A",
+      "native"
+    ],
+    [
+      "8qup_A",
+      "cb8"
+    ],
+    [
+      "8qup_A",
+      "native"
+    ],
+    [
+      "8bgb_A",
+      "cb8"
+    ],
+    [
+      "8bgb_A",
+      "native"
+    ],
+    [
+      "8fjf_A",
+      "cb8"
+    ],
+    [
+      "8fjf_A",
+      "native"
+    ],
+    [
+      "7urp_A",
+      "cb8"
+    ],
+    [
+      "7urp_A",
+      "native"
+    ],
+    [
+      "7wz5_A",
+      "cb8"
+    ],
+    [
+      "7wz5_A",
+      "native"
+    ],
+    [
+      "8ec3_A",
+      "cb8"
+    ],
+    [
+      "8ec3_A",
+      "native"
+    ],
+    [
+      "7y5m_A",
+      "cb8"
+    ],
+    [
+      "7y5m_A",
+      "native"
+    ],
+    [
+      "8dez_A",
+      "cb8"
+    ],
+    [
+      "8dez_A",
+      "native"
+    ],
+    [
+      "8k7z_A",
+      "cb8"
+    ],
+    [
+      "8k7z_A",
+      "native"
+    ],
+    [
+      "7yd4_A",
+      "cb8"
+    ],
+    [
+      "7yd4_A",
+      "native"
+    ],
+    [
+      "7ur2_A",
+      "cb8"
+    ],
+    [
+      "7ur2_A",
+      "native"
+    ],
+    [
+      "8cpn_A",
+      "cb8"
+    ],
+    [
+      "8cpn_A",
+      "native"
+    ],
+    [
+      "8baq_A",
+      "cb8"
+    ],
+    [
+      "8baq_A",
+      "native"
+    ],
+    [
+      "8cba_A",
+      "cb8"
+    ],
+    [
+      "8cba_A",
+      "native"
+    ],
+    [
+      "8cih_A",
+      "cb8"
+    ],
+    [
+      "8cih_A",
+      "native"
+    ],
+    [
+      "8ycm_A",
+      "cb8"
+    ],
+    [
+      "8ycm_A",
+      "native"
+    ],
+    [
+      "8k7o_A",
+      "cb8"
+    ],
+    [
+      "8k7o_A",
+      "native"
+    ],
+    [
+      "8oyy_A",
+      "cb8"
+    ],
+    [
+      "8oyy_A",
+      "native"
+    ],
+    [
+      "8b2s_A",
+      "cb8"
+    ],
+    [
+      "8b2s_A",
+      "native"
+    ],
+    [
+      "8b4u_A",
+      "cb8"
+    ],
+    [
+      "8b4u_A",
+      "native"
+    ],
+    [
+      "7z65_A",
+      "cb8"
+    ],
+    [
+      "7z65_A",
+      "native"
+    ],
+    [
+      "7x3h_A",
+      "cb8"
+    ],
+    [
+      "7x3h_A",
+      "native"
+    ],
+    [
+      "8eo5_A",
+      "cb8"
+    ],
+    [
+      "8eo5_A",
+      "native"
+    ],
+    [
+      "7w15_A",
+      "cb8"
+    ],
+    [
+      "7w15_A",
+      "native"
+    ],
+    [
+      "8daj_A",
+      "cb8"
+    ],
+    [
+      "8daj_A",
+      "native"
+    ],
+    [
+      "8ci9_A",
+      "cb8"
+    ],
+    [
+      "8ci9_A",
+      "native"
+    ],
+    [
+      "8c4y_A",
+      "cb8"
+    ],
+    [
+      "8c4y_A",
+      "native"
+    ],
+    [
+      "8c4d_A",
+      "cb8"
+    ],
+    [
+      "8c4d_A",
+      "native"
+    ],
+    [
+      "7y4h_A",
+      "cb8"
+    ],
+    [
+      "7y4h_A",
+      "native"
+    ],
+    [
+      "8dqd_A",
+      "cb8"
+    ],
+    [
+      "8dqd_A",
+      "native"
+    ],
+    [
+      "7xrx_A",
+      "cb8"
+    ],
+    [
+      "7xrx_A",
+      "native"
+    ],
+    [
+      "7y3h_A",
+      "cb8"
+    ],
+    [
+      "7y3h_A",
+      "native"
+    ],
+    [
+      "8bfy_A",
+      "cb8"
+    ],
+    [
+      "8bfy_A",
+      "native"
+    ],
+    [
+      "8b5w_A",
+      "cb8"
+    ],
+    [
+      "8b5w_A",
+      "native"
+    ],
+    [
+      "8e0r_A",
+      "cb8"
+    ],
+    [
+      "8e0r_A",
+      "native"
+    ],
+    [
+      "7wzm_A",
+      "cb8"
+    ],
+    [
+      "7wzm_A",
+      "native"
+    ],
+    [
+      "7x8l_A",
+      "cb8"
+    ],
+    [
+      "7x8l_A",
+      "native"
+    ],
+    [
+      "8bke_A",
+      "cb8"
+    ],
+    [
+      "8bke_A",
+      "native"
+    ],
+    [
+      "8dge_A",
+      "cb8"
+    ],
+    [
+      "8dge_A",
+      "native"
+    ]
+  ],
+  "model": "Recension/Coatl-1",
+  "no_coordinates_given": true,
+  "no_lookup": true,
+  "no_tools": true,
+  "output_cap": "16*L+1024 final tokens; reasoning budget separate",
+  "output_format": "JSON contacts + recognition, optional Markdown fence; no contact/JSON grammar",
+  "pilot_stems": [
+    "7t9r_A",
+    "8ka7_A",
+    "8b2e_A",
+    "8oys_A",
+    "8add_A",
+    "8ak2_A",
+    "8akh_A",
+    "7znz_A"
+  ],
+  "primary_metric": "precision at floor(L/2), sequence separation >=6; separate cb8/native truth",
+  "reasoning": "Native analysis channel; author ReasoningCap at 4096 tokens forces final channel if needed",
+  "request_sha256": {
+    "5sbj_A/cb8": "8e13c1eb29968717a0a3fec8dfeda1dc8437680ca1b7079280fbc4dc3019d74d",
+    "5sbj_A/native": "cfc9d29b0a6476579de137c7ea79d1f20919b3984f824be9150657d21f2af2c3",
+    "7t9r_A/cb8": "14fd72e27ca2cab398441e30f014ce93078450ed545159c98cdf60f2245a70d4",
+    "7t9r_A/native": "46904329c8570d99869dac186789042879bc485612accc7eddb57b0792d99077",
+    "7ur2_A/cb8": "8e1731916e34e67d95ca2771e1ce34472875b72f18b253881c9bc7e5e639b891",
+    "7ur2_A/native": "59badab38e32d2b104d58a38a50e89aabfd9a1c9715ab812bed7268f9b0a691e",
+    "7ur7_A/cb8": "f7541314edac9afe451e51298ec03c15380ab7f9603e5ad5111935c9ceae57dd",
+    "7ur7_A/native": "b5e64ca519e05f80d0b4368ee8338fc804278eeac5bcf2bc1259312d6d279e01",
+    "7urp_A/cb8": "72b8e1ddf0396c7df146588cad3523130ed17ca048037cf2f7ac8244b7eebb30",
+    "7urp_A/native": "7e5302c4bf0dea96c9ad2addd4b77226f055ec0fd2038c392f9ecc42c2b87b10",
+    "7w15_A/cb8": "87cf557a8ea6e38d8aaae1fc8cf2cc230b7701e941e10fb16ccc9319ec99cd04",
+    "7w15_A/native": "d1b00785a0137cdb6ab61d8f092051e41cc568862c5557db6b3a1b9ef9edf2cf",
+    "7wz5_A/cb8": "83f223f5496c833e284059ce4bd8efa8b1f94cde46d7fbbddfdd8910d1285387",
+    "7wz5_A/native": "8a21c530224d93b92f7667f146d5a9852075184e5a581ea53e6f447926d3ba16",
+    "7wzm_A/cb8": "e19375934596326afad797d5d6d6bd7b4f89c2aa8089e3036daedf4c4ddf5377",
+    "7wzm_A/native": "e9da5dc36a2e0a4fd1f0530aa16a139705673a97bfb16b69174dbc4fc50f4dbc",
+    "7x3h_A/cb8": "04b0f866311ba07f050a189b18b6dadb27e0f78787674f1dad6d94e0b33dab03",
+    "7x3h_A/native": "105d13ec72c059fda34597728462011c14ff8c97025b77e4d9e4173b021a6df6",
+    "7x8l_A/cb8": "058ba4fe99366c290eb147fd617e419d6aba4df666e70d6ff9905b37fe4387e0",
+    "7x8l_A/native": "982ee179d16f93049c573e96f6efe5e323b39817448cf6d5afb5bc4dad942a74",
+    "7xp9_A/cb8": "ab5a5a1e2c4f81e05e5d8cac6dd639d04857959b43d1042c2bc4831223780434",
+    "7xp9_A/native": "a280e89647c646c1605e165e915c5228751b54a5857de19272f8ab5315972316",
+    "7xrx_A/cb8": "d496facd3421dcfcdba6fdb47497e7ec9232b3bdbd27a06a95c437919a969118",
+    "7xrx_A/native": "95c03ac653c9998345a1422490c243b673c6dad3bcbe37650e498594734e0e2b",
+    "7y3h_A/cb8": "9de49417d4e40220ec0de65177e30b842bd716bd79b75096129ba813b36143f3",
+    "7y3h_A/native": "765d62ac82f23084d36fd7f8ea7caff6783683a2c4a5137ca71f5c704c179ebb",
+    "7y4h_A/cb8": "e1e43c2a367621baabc156cb5a6b52ecd3b123ab2c9c6226274b5cdbe5bc5a48",
+    "7y4h_A/native": "878c0f8d5e6c585d260b76f15afce8c8d37fab452df1d2729b8dac9d709b7141",
+    "7y5m_A/cb8": "5b5cff7017c3a7977e9c0c2ee377200b441de63f21ebcde6922fad4b7593d2f2",
+    "7y5m_A/native": "a39a25ac466b78af32bd9bb4b8ec9df1d1c88f081592957029d11f1e203ed8a2",
+    "7y8i_A/cb8": "34327e6886c4dba2414a7f55ba9b6a27ef23927033ecead72e1d6056c2e4c5f4",
+    "7y8i_A/native": "19be6b12da099ac32ab571504a37387d8b42fbe8c428f79ff117631bee204fd3",
+    "7yd4_A/cb8": "cc9e08e308da896f2129e769224f963515cfe194bbe2859080358d8cd1d1f435",
+    "7yd4_A/native": "5e9258fddbeb3c7dea3e0ba487d988b84dc3d38dd55621db6e6d9dabeb34beb3",
+    "7ykm_A/cb8": "63f21986223213f474713e5f75bcfc5f705aea29f5c26b720a504abc3f113677",
+    "7ykm_A/native": "4a56d1734a09c75f651105a5f15465e3568a5d566fc53651e61f6e841ff97e88",
+    "7yug_A/cb8": "78ba7dd87fd0ac5c1e154da0f884460b1802b9109f71911851222421d0e2a8fb",
+    "7yug_A/native": "b7482a311697570d469f57945d0db8539dd693f2b34e5613b74b1ccf1fb6d533",
+    "7z65_A/cb8": "2361875f98eab00b6ca1bf356ee73b7d708d77ef48eb541b252e6ca017968a44",
+    "7z65_A/native": "9cd1dcae132722785271e74bc81611ea5f0f08169177d3ba7f4d180087fc2a71",
+    "7znz_A/cb8": "006dfda4ffec7d720661b4d5c38989b146c31060b10b62dbbd88f035828975dc",
+    "7znz_A/native": "36b467aaf88424386706f357fbfe164a38a412eb543fff1b4237e2f6d4332c6c",
+    "8add_A/cb8": "76c770aa789a45cc64eef9523d2611b84b70a0ce1fbe812b8e95fb5b26294be7",
+    "8add_A/native": "3dba2adfb0de91195c96f2557bf880a392509cb393fcabfd8c7b4ca5b7e09f53",
+    "8ak2_A/cb8": "60b1152a0184732571ce4983b2c8a385dc98d598c13576d61612be14ab536e94",
+    "8ak2_A/native": "982b376b6a1eb041f12440d6c8709bf490c95307fe929cde910821522858badc",
+    "8akh_A/cb8": "dddcea5555938beec5a41b98ddaa503645162faefe6ceadaeb2592b7c43801bf",
+    "8akh_A/native": "3ae6fcc4458c65ab801c08e97bc895a569d875aec05707712c6131157e23dcc0",
+    "8b2e_A/cb8": "4c03b10263e4e5d11b7c01c05aa415e949e28c19ed0d017b33d2987974769c49",
+    "8b2e_A/native": "13e55dcf7517cc0bbfd427c47421a3c3a23b2eb541b8d95cfad2fe7692e0a2e2",
+    "8b2s_A/cb8": "2fc7fc0f7c323048b7eb210facb93d7dca973e9a07cefed830071c49b4e1f33c",
+    "8b2s_A/native": "a33e8318994c11b51875bf0be912b013b929f8df6bcc3eb1558287298e8cbe89",
+    "8b4u_A/cb8": "774744081d74a2c334cb932395f8b7ea057fa58e02c255513f9137afb817ea19",
+    "8b4u_A/native": "505c3e5bdb6f9eda2c2de28d6374f60c6b2e263d2f7860ef771e210d30a3b1c1",
+    "8b5w_A/cb8": "02ef5ec9077049b892d158bd972570618953be29ae209ba1b2d8d21e4e22e438",
+    "8b5w_A/native": "9bada853a3a026baeba68eb8f336a6509ae5f7584601ffd22af4198092710c4b",
+    "8b6e_A/cb8": "b772228f2d061df50658bc1799a831c6b4c6c30b402b252ce439ee2e6c35bf1a",
+    "8b6e_A/native": "c2e83703ee976356d929747465667af0bda1a6c61b49aa9be150bcf2cb5add95",
+    "8baq_A/cb8": "fa30cb5854e263f164312ddc1c0e8e0057833902290c25de531f241032a3225a",
+    "8baq_A/native": "41fd47816256dea061d38a34c786405d43ef5940c33386bacf34667aeaeeb542",
+    "8bfy_A/cb8": "392366f91afbedda064a7b33ab5556fb7a29ca82543ebabf99c114acb6f3307a",
+    "8bfy_A/native": "1fb99a93d893130a00111d0ad02bb450ba461b5e8239eb03ae96518ed0bae599",
+    "8bgb_A/cb8": "a744cc94891ea371d43f13e8a3f32becfb2b1b1e76a8174b6efab163654b83cb",
+    "8bgb_A/native": "b9cd888b850a2cb7841692ff74699c9654888b41a996fa0c4f3f13bd4a4adab8",
+    "8bke_A/cb8": "046d362a421557dc835c2684384a646f90577ade76b76487279c5c69659e3c27",
+    "8bke_A/native": "013aa8a2f4bc964ef10f191286fd3c46c530ab4115a5a92a8764f5e54735a973",
+    "8c4d_A/cb8": "4831d21ea2e6f521bc5fe6c6c66e5e3a97e3a443e4677189b556e3e26ee8e97c",
+    "8c4d_A/native": "5114dded40d90569f458feca697a48db34b5222005353e5ca43fdb1012be3934",
+    "8c4y_A/cb8": "628a23814820f93c114d811b8acfe1816cd19f8aab67de797d23fe0c52ca5a8e",
+    "8c4y_A/native": "d67f78e0e8d9f3bede9a12a191e6e25ed11abd429e1c01703ed64e0ccda637d5",
+    "8cba_A/cb8": "62faf77ac77ca46f3aa6c6aa93638bc2d2fa4b4820958ecbfb4cf13079b23785",
+    "8cba_A/native": "6a926dc8e5968e7c9107dc00b1a72fb2fb8e96dea06aba71c92cb0f3fa507405",
+    "8ci9_A/cb8": "d1f2645db26164af6dfd3cf43cc2ede3efbfc2d499d754be23a1ba640867dc20",
+    "8ci9_A/native": "ea33f6724b79e6d6e2b87541d50240c37b6d560128f1a2dcc65f2f0787dfff0d",
+    "8cih_A/cb8": "9184d55a88691c5e7717c86873c95141815ae047fe1ba2dde8a3af90b4b6fd3f",
+    "8cih_A/native": "f3fbb76031f713e15c7114e0e9cc1713d55fe0d512648fce60188998686adbf6",
+    "8cpn_A/cb8": "7cf7f570f16baf6273a9e2bec33e53ab498f7b5eb8250652548ae4aaeef86e46",
+    "8cpn_A/native": "d2561cb40d5223d9fe42686edb9aee184750137d3fecc2057ebf37c843ae0da1",
+    "8daj_A/cb8": "b8168f429cc1092c882b98871cf5cca12d3d699abe99e9b6f94641568a713a4b",
+    "8daj_A/native": "8fc6e055eb95c27d29662dd6044dd7917cf11628243b4fc6ed2d50bf4bd557bc",
+    "8dez_A/cb8": "966e65ca95ebb52200c2a29bd478c5982af9213c2a4555ee45601ddded1ade46",
+    "8dez_A/native": "3a31c5a9dcbcaf55c4e003b3cea3217a0c77a521210a6472d804d23d36558689",
+    "8dge_A/cb8": "9d0b6ed39c7dee6a105858cef4e1aa60ee9a2feda180b447d1ce0cc6a22158fb",
+    "8dge_A/native": "f2d97eb4e209043dfdafcdb79b7ff7c6f3dd112dcd2c508dbd1df930018fa402",
+    "8dqd_A/cb8": "d3a788687ba66265a5fcc0794bf098891d5cf69a24f9f46331e09df655212bf5",
+    "8dqd_A/native": "36f39ae926d3d03e0d720426568d926b9c9b467c8d4707d2588c33dde1e0476b",
+    "8e0r_A/cb8": "2443291a54aa9c7ca8fa3986be2e313166e4039c49c587aeefe0c7cda779548f",
+    "8e0r_A/native": "aaf2ebc8c50f2caaa6524ac3df2ddd6ac9c4da30f78673e744de26f46440177b",
+    "8eb9_A/cb8": "293fedbf602268d5a0ccef9b875deb6b40040d93092150c8e45945f71f32acbc",
+    "8eb9_A/native": "1b65118e516c386e48efa74e58fce1f5af85ce696072676d70f5a8ef8a217221",
+    "8ec3_A/cb8": "aa09d301c7d48ddc1944fc3bacb38ef75812b1bcc05eee4c2eb44a9e7da47ff4",
+    "8ec3_A/native": "f3d55d7ac73d7e61e00bf0dc33edd1b3cf347437a3f8bd71d8f893e8e285ade3",
+    "8eo5_A/cb8": "669195077c2d88cb18d63431d1b11cdd0e44a667f739d09a7138b473881e486b",
+    "8eo5_A/native": "e1b3d644c29e973dbc718b7b0938b5cf500477d6f9fa7eb16970f99d4a79b3bc",
+    "8fjf_A/cb8": "308921b3006ef78a860ba95d70e9da70bbeafa4245ac460a0a48c3b921811c4f",
+    "8fjf_A/native": "38f3511972bd967578d3283bb9ad571672eee8ad72b3cf40522f2a8940b4f8a8",
+    "8k7o_A/cb8": "837c92e6589a9420ab4730408c4ca6231da1ed39df6c462888b9af7a59bedc79",
+    "8k7o_A/native": "2e27620cdd50399b966b079535d4353cdefdc5d555e7c1c0b8614ff760e2f140",
+    "8k7z_A/cb8": "dfd8f894d86825e8971bc777c8cd9a43af8763a86ec812c2dce9d4ced29444ba",
+    "8k7z_A/native": "ac2b6c307476f223676af7108b8036ee9a36791c23aa02db56afccdd59ce8883",
+    "8ka7_A/cb8": "cafef1401f098f40846a43c8b4b2593450a2c3224918692c7e036d8aa2768c03",
+    "8ka7_A/native": "6e47a79a79e91c3605f51b588bd616dc7e5a8c842d9e63911b5bbdcf3f306711",
+    "8oys_A/cb8": "83b749ad728cd55d6030e55cc198835701bde877cbe9e84c00c2bd2c50abcfd2",
+    "8oys_A/native": "c0b23a3440f656187f3fd00ec1f9a665e6b22807c1032106ba96a783b7c0e898",
+    "8oyy_A/cb8": "365ef308d62cfc9fc35b36a8f14ffad78ea8eed5bb688095444975c40a9d4318",
+    "8oyy_A/native": "1c81770add4587ec0173ef8a3e5164fc952ce1efafec325f816d6307e0ddd649",
+    "8qup_A/cb8": "bd538c17dbde7463da9b624d58b0168c8b7fb6823e5496d973be62e83141fa9b",
+    "8qup_A/native": "777c308fde2efc4c07c0e7d69aeb55eb84827a1b9cfdf00f8ed05aaec4b5d67e",
+    "8ycm_A/cb8": "6479f6944b9d1ce51ead483976f861e944bdbc398414e213aedd8af815698deb",
+    "8ycm_A/native": "24c16f5850da03a148e9eb34aa9f7a7ac009a2d6d7fa158aa6fd9ba403ec4f19"
+  },
+  "revision": "f479fd5eee0bde941bcf6ba5b76d3cc308556dd4",
+  "sampling": "temperature 0.6, top_k 50, top_p 1, seed 42, one sample per definition/target",
+  "secondary_metric": "returned-only precision with unfilled slots zero, to expose canonical zero-score tie credit",
+  "target_stems": [
+    "7t9r_A",
+    "8ka7_A",
+    "8b2e_A",
+    "8oys_A",
+    "8add_A",
+    "8ak2_A",
+    "8akh_A",
+    "7znz_A",
+    "5sbj_A",
+    "8b6e_A",
+    "7ur7_A",
+    "7xp9_A",
+    "8eb9_A",
+    "7y8i_A",
+    "7ykm_A",
+    "7yug_A",
+    "8qup_A",
+    "8bgb_A",
+    "8fjf_A",
+    "7urp_A",
+    "7wz5_A",
+    "8ec3_A",
+    "7y5m_A",
+    "8dez_A",
+    "8k7z_A",
+    "7yd4_A",
+    "7ur2_A",
+    "8cpn_A",
+    "8baq_A",
+    "8cba_A",
+    "8cih_A",
+    "8ycm_A",
+    "8k7o_A",
+    "8oyy_A",
+    "8b2s_A",
+    "8b4u_A",
+    "7z65_A",
+    "7x3h_A",
+    "8eo5_A",
+    "7w15_A",
+    "8daj_A",
+    "8ci9_A",
+    "8c4y_A",
+    "8c4d_A",
+    "7y4h_A",
+    "8dqd_A",
+    "7xrx_A",
+    "7y3h_A",
+    "8bfy_A",
+    "8b5w_A",
+    "8e0r_A",
+    "7wzm_A",
+    "7x8l_A",
+    "8bke_A",
+    "8dge_A"
+  ]
+}

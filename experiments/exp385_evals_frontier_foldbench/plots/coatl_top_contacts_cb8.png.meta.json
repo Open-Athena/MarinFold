@@ -1,0 +1,5 @@
+{
+  "script": "analyze_coatl.py",
+  "args": [],
+  "caption": "Coatl ranks shortest pseudo-CB distances from its native structure output. MarinFold retains its frozen exp277 contact scores. Same proteins and resolved candidate pairs, separation \u22656, invalid outputs zero. This arm does not require Coatl to emit contact JSON; distance ranking is evaluated on the named truth definition without native side-chain packing reconstruction."
+}

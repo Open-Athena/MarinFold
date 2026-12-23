@@ -1,0 +1,11 @@
+{
+  "no_prediction_retries": true,
+  "policy": "Native final-channel chat without structure constraint; same sequence/prompt/sampling; no residue substitution",
+  "reason": "Released constraint rejects X; discovered during request setup before generation for this target",
+  "request_sha256": {
+    "5sbj_A": "dcd7e18d9130240e68410a5ecbe7f37f84d56ccfa05fad852e054ae8c49f57d6"
+  },
+  "targets": [
+    "5sbj_A"
+  ]
+}

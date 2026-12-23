@@ -1,0 +1,1513 @@
+stem,model,status,range,cut,precision,n_candidate,n_true,n_top,eval_set,stage,L,is_viral
+7t9r_A,Claude Fable 5.2,valid,all,L,0.15789473684210525,528.0,24.0,38.0,eval-val,pilot,38,0
+7t9r_A,Claude Fable 5.2,valid,all,L/2,0.2631578947368421,528.0,24.0,19.0,eval-val,pilot,38,0
+7t9r_A,Claude Fable 5.2,valid,all,L/5,0.7142857142857143,528.0,24.0,7.0,eval-val,pilot,38,0
+7t9r_A,Claude Fable 5.2,valid,all,R,0.20833333333333334,528.0,24.0,24.0,eval-val,pilot,38,0
+7t9r_A,Claude Fable 5.2,valid,all,AUC,0.6116898148148149,528.0,24.0,528.0,eval-val,pilot,38,0
+7t9r_A,Claude Fable 5.2,valid,short,L,0.07894736842105263,177.0,7.0,38.0,eval-val,pilot,38,0
+7t9r_A,Claude Fable 5.2,valid,short,L/2,0.10526315789473684,177.0,7.0,19.0,eval-val,pilot,38,0
+7t9r_A,Claude Fable 5.2,valid,short,L/5,0.14285714285714285,177.0,7.0,7.0,eval-val,pilot,38,0
+7t9r_A,Claude Fable 5.2,valid,short,R,0.14285714285714285,177.0,7.0,7.0,eval-val,pilot,38,0
+7t9r_A,Claude Fable 5.2,valid,short,AUC,0.6521008403361345,177.0,7.0,177.0,eval-val,pilot,38,0
+7t9r_A,Claude Fable 5.2,valid,medium,L,0.10526315789473684,246.0,10.0,38.0,eval-val,pilot,38,0
+7t9r_A,Claude Fable 5.2,valid,medium,L/2,0.21052631578947367,246.0,10.0,19.0,eval-val,pilot,38,0
+7t9r_A,Claude Fable 5.2,valid,medium,L/5,0.42857142857142855,246.0,10.0,7.0,eval-val,pilot,38,0
+7t9r_A,Claude Fable 5.2,valid,medium,R,0.3,246.0,10.0,10.0,eval-val,pilot,38,0
+7t9r_A,Claude Fable 5.2,valid,medium,AUC,0.6529661016949152,246.0,10.0,246.0,eval-val,pilot,38,0
+7t9r_A,Claude Fable 5.2,valid,long,L,0.02631578947368421,105.0,7.0,38.0,eval-val,pilot,38,0
+7t9r_A,Claude Fable 5.2,valid,long,L/2,0.05263157894736842,105.0,7.0,19.0,eval-val,pilot,38,0
+7t9r_A,Claude Fable 5.2,valid,long,L/5,0.14285714285714285,105.0,7.0,7.0,eval-val,pilot,38,0
+7t9r_A,Claude Fable 5.2,valid,long,R,0.14285714285714285,105.0,7.0,7.0,eval-val,pilot,38,0
+7t9r_A,Claude Fable 5.2,valid,long,AUC,0.5189504373177842,105.0,7.0,105.0,eval-val,pilot,38,0
+7t9r_A,GPT-6.2 Astra,valid,all,L,0.18421052631578946,528.0,24.0,38.0,eval-val,pilot,38,0
+7t9r_A,GPT-6.2 Astra,valid,all,L/2,0.3157894736842105,528.0,24.0,19.0,eval-val,pilot,38,0
+7t9r_A,GPT-6.2 Astra,valid,all,L/5,0.7142857142857143,528.0,24.0,7.0,eval-val,pilot,38,0
+7t9r_A,GPT-6.2 Astra,valid,all,R,0.25,528.0,24.0,24.0,eval-val,pilot,38,0
+7t9r_A,GPT-6.2 Astra,valid,all,AUC,0.6135912698412699,528.0,24.0,528.0,eval-val,pilot,38,0
+7t9r_A,GPT-6.2 Astra,valid,short,L,0.10526315789473684,177.0,7.0,38.0,eval-val,pilot,38,0
+7t9r_A,GPT-6.2 Astra,valid,short,L/2,0.21052631578947367,177.0,7.0,19.0,eval-val,pilot,38,0
+7t9r_A,GPT-6.2 Astra,valid,short,L/5,0.42857142857142855,177.0,7.0,7.0,eval-val,pilot,38,0
+7t9r_A,GPT-6.2 Astra,valid,short,R,0.42857142857142855,177.0,7.0,7.0,eval-val,pilot,38,0
+7t9r_A,GPT-6.2 Astra,valid,short,AUC,0.7504201680672268,177.0,7.0,177.0,eval-val,pilot,38,0
+7t9r_A,GPT-6.2 Astra,valid,medium,L,0.07894736842105263,246.0,10.0,38.0,eval-val,pilot,38,0
+7t9r_A,GPT-6.2 Astra,valid,medium,L/2,0.10526315789473684,246.0,10.0,19.0,eval-val,pilot,38,0
+7t9r_A,GPT-6.2 Astra,valid,medium,L/5,0.2857142857142857,246.0,10.0,7.0,eval-val,pilot,38,0
+7t9r_A,GPT-6.2 Astra,valid,medium,R,0.2,246.0,10.0,10.0,eval-val,pilot,38,0
+7t9r_A,GPT-6.2 Astra,valid,medium,AUC,0.5826271186440678,246.0,10.0,246.0,eval-val,pilot,38,0
+7t9r_A,GPT-6.2 Astra,valid,long,L,0.02631578947368421,105.0,7.0,38.0,eval-val,pilot,38,0
+7t9r_A,GPT-6.2 Astra,valid,long,L/2,0.05263157894736842,105.0,7.0,19.0,eval-val,pilot,38,0
+7t9r_A,GPT-6.2 Astra,valid,long,L/5,0.14285714285714285,105.0,7.0,7.0,eval-val,pilot,38,0
+7t9r_A,GPT-6.2 Astra,valid,long,R,0.14285714285714285,105.0,7.0,7.0,eval-val,pilot,38,0
+7t9r_A,GPT-6.2 Astra,valid,long,AUC,0.5189504373177842,105.0,7.0,105.0,eval-val,pilot,38,0
+7znz_A,Claude Fable 5.2,valid,all,L,0.08935611038107753,285390.0,932.0,761.0,eval-val,pilot,761,0
+7znz_A,Claude Fable 5.2,valid,all,L/2,0.12105263157894737,285390.0,932.0,380.0,eval-val,pilot,761,0
+7znz_A,Claude Fable 5.2,valid,all,L/5,0.21052631578947367,285390.0,932.0,152.0,eval-val,pilot,761,0
+7znz_A,Claude Fable 5.2,valid,all,R,0.07725321888412018,285390.0,932.0,932.0,eval-val,pilot,761,0
+7znz_A,Claude Fable 5.2,valid,all,AUC,0.5372546531304152,285390.0,932.0,285390.0,eval-val,pilot,761,0
+7znz_A,Claude Fable 5.2,valid,short,L,0.05781865965834428,4515.0,112.0,761.0,eval-val,pilot,761,0
+7znz_A,Claude Fable 5.2,valid,short,L/2,0.10263157894736842,4515.0,112.0,380.0,eval-val,pilot,761,0
+7znz_A,Claude Fable 5.2,valid,short,L/5,0.20394736842105263,4515.0,112.0,152.0,eval-val,pilot,761,0
+7znz_A,Claude Fable 5.2,valid,short,R,0.23214285714285715,4515.0,112.0,112.0,eval-val,pilot,761,0
+7znz_A,Claude Fable 5.2,valid,short,AUC,0.6440292333149475,4515.0,112.0,4515.0,eval-val,pilot,761,0
+7znz_A,Claude Fable 5.2,valid,medium,L,0.045992115637319315,8922.0,145.0,761.0,eval-val,pilot,761,0
+7znz_A,Claude Fable 5.2,valid,medium,L/2,0.07105263157894737,8922.0,145.0,380.0,eval-val,pilot,761,0
+7znz_A,Claude Fable 5.2,valid,medium,L/5,0.09210526315789473,8922.0,145.0,152.0,eval-val,pilot,761,0
+7znz_A,Claude Fable 5.2,valid,medium,R,0.09655172413793103,8922.0,145.0,145.0,eval-val,pilot,761,0
+7znz_A,Claude Fable 5.2,valid,medium,AUC,0.5782157912726444,8922.0,145.0,8922.0,eval-val,pilot,761,0
+7znz_A,Claude Fable 5.2,valid,long,L,0.010512483574244415,271953.0,675.0,761.0,eval-val,pilot,761,0
+7znz_A,Claude Fable 5.2,valid,long,L/2,0.015789473684210527,271953.0,675.0,380.0,eval-val,pilot,761,0
+7znz_A,Claude Fable 5.2,valid,long,L/5,0.039473684210526314,271953.0,675.0,152.0,eval-val,pilot,761,0
+7znz_A,Claude Fable 5.2,valid,long,R,0.011851851851851851,271953.0,675.0,675.0,eval-val,pilot,761,0
+7znz_A,Claude Fable 5.2,valid,long,AUC,0.5040579200836207,271953.0,675.0,271953.0,eval-val,pilot,761,0
+7znz_A,GPT-6.2 Astra,valid,all,L,0.0683311432325887,285390.0,932.0,761.0,eval-val,pilot,761,0
+7znz_A,GPT-6.2 Astra,valid,all,L/2,0.09210526315789473,285390.0,932.0,380.0,eval-val,pilot,761,0
+7znz_A,GPT-6.2 Astra,valid,all,L/5,0.13157894736842105,285390.0,932.0,152.0,eval-val,pilot,761,0
+7znz_A,GPT-6.2 Astra,valid,all,R,0.06974248927038626,285390.0,932.0,932.0,eval-val,pilot,761,0
+7znz_A,GPT-6.2 Astra,valid,all,AUC,0.5398641824885135,285390.0,932.0,285390.0,eval-val,pilot,761,0
+7znz_A,GPT-6.2 Astra,valid,short,L,0.051248357424441525,4515.0,112.0,761.0,eval-val,pilot,761,0
+7znz_A,GPT-6.2 Astra,valid,short,L/2,0.06315789473684211,4515.0,112.0,380.0,eval-val,pilot,761,0
+7znz_A,GPT-6.2 Astra,valid,short,L/5,0.09868421052631579,4515.0,112.0,152.0,eval-val,pilot,761,0
+7znz_A,GPT-6.2 Astra,valid,short,R,0.11607142857142858,4515.0,112.0,112.0,eval-val,pilot,761,0
+7znz_A,GPT-6.2 Astra,valid,short,AUC,0.6022983517731416,4515.0,112.0,4515.0,eval-val,pilot,761,0
+7znz_A,GPT-6.2 Astra,valid,medium,L,0.04862023653088042,8922.0,145.0,761.0,eval-val,pilot,761,0
+7znz_A,GPT-6.2 Astra,valid,medium,L/2,0.08421052631578947,8922.0,145.0,380.0,eval-val,pilot,761,0
+7znz_A,GPT-6.2 Astra,valid,medium,L/5,0.09868421052631579,8922.0,145.0,152.0,eval-val,pilot,761,0
+7znz_A,GPT-6.2 Astra,valid,medium,R,0.10344827586206896,8922.0,145.0,145.0,eval-val,pilot,761,0
+7znz_A,GPT-6.2 Astra,valid,medium,AUC,0.5909221986932932,8922.0,145.0,8922.0,eval-val,pilot,761,0
+7znz_A,GPT-6.2 Astra,valid,long,L,0.011826544021024968,271953.0,675.0,761.0,eval-val,pilot,761,0
+7znz_A,GPT-6.2 Astra,valid,long,L/2,0.021052631578947368,271953.0,675.0,380.0,eval-val,pilot,761,0
+7znz_A,GPT-6.2 Astra,valid,long,L/5,0.046052631578947366,271953.0,675.0,152.0,eval-val,pilot,761,0
+7znz_A,GPT-6.2 Astra,valid,long,R,0.013333333333333334,271953.0,675.0,675.0,eval-val,pilot,761,0
+7znz_A,GPT-6.2 Astra,valid,long,AUC,0.5049972462306672,271953.0,675.0,271953.0,eval-val,pilot,761,0
+8add_A,Claude Fable 5.2,valid,all,L,0.07042253521126761,21120.0,210.0,213.0,eval-val,pilot,213,0
+8add_A,Claude Fable 5.2,valid,all,L/2,0.12264150943396226,21120.0,210.0,106.0,eval-val,pilot,213,0
+8add_A,Claude Fable 5.2,valid,all,L/5,0.19047619047619047,21120.0,210.0,42.0,eval-val,pilot,213,0
+8add_A,Claude Fable 5.2,valid,all,R,0.06666666666666667,21120.0,210.0,210.0,eval-val,pilot,213,0
+8add_A,Claude Fable 5.2,valid,all,AUC,0.544047732914304,21120.0,210.0,21120.0,eval-val,pilot,213,0
+8add_A,Claude Fable 5.2,valid,short,L,0.07511737089201878,1209.0,32.0,213.0,eval-val,pilot,213,0
+8add_A,Claude Fable 5.2,valid,short,L/2,0.10377358490566038,1209.0,32.0,106.0,eval-val,pilot,213,0
+8add_A,Claude Fable 5.2,valid,short,L/5,0.16666666666666666,1209.0,32.0,42.0,eval-val,pilot,213,0
+8add_A,Claude Fable 5.2,valid,short,R,0.15625,1209.0,32.0,32.0,eval-val,pilot,213,0
+8add_A,Claude Fable 5.2,valid,short,AUC,0.6482051826677995,1209.0,32.0,1209.0,eval-val,pilot,213,0
+8add_A,Claude Fable 5.2,valid,medium,L,0.03755868544600939,2310.0,34.0,213.0,eval-val,pilot,213,0
+8add_A,Claude Fable 5.2,valid,medium,L/2,0.0660377358490566,2310.0,34.0,106.0,eval-val,pilot,213,0
+8add_A,Claude Fable 5.2,valid,medium,L/5,0.09523809523809523,2310.0,34.0,42.0,eval-val,pilot,213,0
+8add_A,Claude Fable 5.2,valid,medium,R,0.11764705882352941,2310.0,34.0,34.0,eval-val,pilot,213,0
+8add_A,Claude Fable 5.2,valid,medium,AUC,0.5926935800682313,2310.0,34.0,2310.0,eval-val,pilot,213,0
+8add_A,Claude Fable 5.2,valid,long,L,0.009389671361502348,17601.0,144.0,213.0,eval-val,pilot,213,0
+8add_A,Claude Fable 5.2,valid,long,L/2,0.018867924528301886,17601.0,144.0,106.0,eval-val,pilot,213,0
+8add_A,Claude Fable 5.2,valid,long,L/5,0.047619047619047616,17601.0,144.0,42.0,eval-val,pilot,213,0
+8add_A,Claude Fable 5.2,valid,long,R,0.013888888888888888,17601.0,144.0,144.0,eval-val,pilot,213,0
+8add_A,Claude Fable 5.2,valid,long,AUC,0.5028419035980473,17601.0,144.0,17601.0,eval-val,pilot,213,0
+8add_A,GPT-6.2 Astra,valid,all,L,0.09389671361502347,21120.0,210.0,213.0,eval-val,pilot,213,0
+8add_A,GPT-6.2 Astra,valid,all,L/2,0.14150943396226415,21120.0,210.0,106.0,eval-val,pilot,213,0
+8add_A,GPT-6.2 Astra,valid,all,L/5,0.19047619047619047,21120.0,210.0,42.0,eval-val,pilot,213,0
+8add_A,GPT-6.2 Astra,valid,all,R,0.09523809523809523,21120.0,210.0,210.0,eval-val,pilot,213,0
+8add_A,GPT-6.2 Astra,valid,all,AUC,0.5577392908382865,21120.0,210.0,21120.0,eval-val,pilot,213,0
+8add_A,GPT-6.2 Astra,valid,short,L,0.07981220657276995,1209.0,32.0,213.0,eval-val,pilot,213,0
+8add_A,GPT-6.2 Astra,valid,short,L/2,0.09433962264150944,1209.0,32.0,106.0,eval-val,pilot,213,0
+8add_A,GPT-6.2 Astra,valid,short,L/5,0.14285714285714285,1209.0,32.0,42.0,eval-val,pilot,213,0
+8add_A,GPT-6.2 Astra,valid,short,R,0.15625,1209.0,32.0,32.0,eval-val,pilot,213,0
+8add_A,GPT-6.2 Astra,valid,short,AUC,0.6425764655904843,1209.0,32.0,1209.0,eval-val,pilot,213,0
+8add_A,GPT-6.2 Astra,valid,medium,L,0.046948356807511735,2310.0,34.0,213.0,eval-val,pilot,213,0
+8add_A,GPT-6.2 Astra,valid,medium,L/2,0.08490566037735849,2310.0,34.0,106.0,eval-val,pilot,213,0
+8add_A,GPT-6.2 Astra,valid,medium,L/5,0.14285714285714285,2310.0,34.0,42.0,eval-val,pilot,213,0
+8add_A,GPT-6.2 Astra,valid,medium,R,0.14705882352941177,2310.0,34.0,34.0,eval-val,pilot,213,0
+8add_A,GPT-6.2 Astra,valid,medium,AUC,0.6229840793962577,2310.0,34.0,2310.0,eval-val,pilot,213,0
+8add_A,GPT-6.2 Astra,valid,long,L,0.028169014084507043,17601.0,144.0,213.0,eval-val,pilot,213,0
+8add_A,GPT-6.2 Astra,valid,long,L/2,0.05660377358490566,17601.0,144.0,106.0,eval-val,pilot,213,0
+8add_A,GPT-6.2 Astra,valid,long,L/5,0.09523809523809523,17601.0,144.0,42.0,eval-val,pilot,213,0
+8add_A,GPT-6.2 Astra,valid,long,R,0.041666666666666664,17601.0,144.0,144.0,eval-val,pilot,213,0
+8add_A,GPT-6.2 Astra,valid,long,AUC,0.5164049919484702,17601.0,144.0,17601.0,eval-val,pilot,213,0
+8ak2_A,Claude Fable 5.2,invalid_output,all,L,0.0,40186.0,314.0,297.0,eval-val,pilot,297,0
+8ak2_A,Claude Fable 5.2,invalid_output,all,L/2,0.0,40186.0,314.0,148.0,eval-val,pilot,297,0
+8ak2_A,Claude Fable 5.2,invalid_output,all,L/5,0.0,40186.0,314.0,59.0,eval-val,pilot,297,0
+8ak2_A,Claude Fable 5.2,invalid_output,all,R,0.0,40186.0,314.0,314.0,eval-val,pilot,297,0
+8ak2_A,Claude Fable 5.2,invalid_output,all,AUC,,40186.0,314.0,40186.0,eval-val,pilot,297,0
+8ak2_A,Claude Fable 5.2,invalid_output,short,L,0.0,1683.0,40.0,297.0,eval-val,pilot,297,0
+8ak2_A,Claude Fable 5.2,invalid_output,short,L/2,0.0,1683.0,40.0,148.0,eval-val,pilot,297,0
+8ak2_A,Claude Fable 5.2,invalid_output,short,L/5,0.0,1683.0,40.0,59.0,eval-val,pilot,297,0
+8ak2_A,Claude Fable 5.2,invalid_output,short,R,0.0,1683.0,40.0,40.0,eval-val,pilot,297,0
+8ak2_A,Claude Fable 5.2,invalid_output,short,AUC,,1683.0,40.0,1683.0,eval-val,pilot,297,0
+8ak2_A,Claude Fable 5.2,invalid_output,medium,L,0.0,3258.0,45.0,297.0,eval-val,pilot,297,0
+8ak2_A,Claude Fable 5.2,invalid_output,medium,L/2,0.0,3258.0,45.0,148.0,eval-val,pilot,297,0
+8ak2_A,Claude Fable 5.2,invalid_output,medium,L/5,0.0,3258.0,45.0,59.0,eval-val,pilot,297,0
+8ak2_A,Claude Fable 5.2,invalid_output,medium,R,0.0,3258.0,45.0,45.0,eval-val,pilot,297,0
+8ak2_A,Claude Fable 5.2,invalid_output,medium,AUC,,3258.0,45.0,3258.0,eval-val,pilot,297,0
+8ak2_A,Claude Fable 5.2,invalid_output,long,L,0.0,35245.0,229.0,297.0,eval-val,pilot,297,0
+8ak2_A,Claude Fable 5.2,invalid_output,long,L/2,0.0,35245.0,229.0,148.0,eval-val,pilot,297,0
+8ak2_A,Claude Fable 5.2,invalid_output,long,L/5,0.0,35245.0,229.0,59.0,eval-val,pilot,297,0
+8ak2_A,Claude Fable 5.2,invalid_output,long,R,0.0,35245.0,229.0,229.0,eval-val,pilot,297,0
+8ak2_A,Claude Fable 5.2,invalid_output,long,AUC,,35245.0,229.0,35245.0,eval-val,pilot,297,0
+8ak2_A,GPT-6.2 Astra,valid,all,L,0.037037037037037035,40186.0,314.0,297.0,eval-val,pilot,297,0
+8ak2_A,GPT-6.2 Astra,valid,all,L/2,0.04054054054054054,40186.0,314.0,148.0,eval-val,pilot,297,0
+8ak2_A,GPT-6.2 Astra,valid,all,L/5,0.01694915254237288,40186.0,314.0,59.0,eval-val,pilot,297,0
+8ak2_A,GPT-6.2 Astra,valid,all,R,0.03503184713375796,40186.0,314.0,314.0,eval-val,pilot,297,0
+8ak2_A,GPT-6.2 Astra,valid,all,AUC,0.5298399544146365,40186.0,314.0,40186.0,eval-val,pilot,297,0
+8ak2_A,GPT-6.2 Astra,valid,short,L,0.03367003367003367,1683.0,40.0,297.0,eval-val,pilot,297,0
+8ak2_A,GPT-6.2 Astra,valid,short,L/2,0.04054054054054054,1683.0,40.0,148.0,eval-val,pilot,297,0
+8ak2_A,GPT-6.2 Astra,valid,short,L/5,0.05084745762711865,1683.0,40.0,59.0,eval-val,pilot,297,0
+8ak2_A,GPT-6.2 Astra,valid,short,R,0.025,1683.0,40.0,40.0,eval-val,pilot,297,0
+8ak2_A,GPT-6.2 Astra,valid,short,AUC,0.5195298234936093,1683.0,40.0,1683.0,eval-val,pilot,297,0
+8ak2_A,GPT-6.2 Astra,valid,medium,L,0.04377104377104377,3258.0,45.0,297.0,eval-val,pilot,297,0
+8ak2_A,GPT-6.2 Astra,valid,medium,L/2,0.02702702702702703,3258.0,45.0,148.0,eval-val,pilot,297,0
+8ak2_A,GPT-6.2 Astra,valid,medium,L/5,0.03389830508474576,3258.0,45.0,59.0,eval-val,pilot,297,0
+8ak2_A,GPT-6.2 Astra,valid,medium,R,0.044444444444444446,3258.0,45.0,45.0,eval-val,pilot,297,0
+8ak2_A,GPT-6.2 Astra,valid,medium,AUC,0.6022754780924715,3258.0,45.0,3258.0,eval-val,pilot,297,0
+8ak2_A,GPT-6.2 Astra,valid,long,L,0.010101010101010102,35245.0,229.0,297.0,eval-val,pilot,297,0
+8ak2_A,GPT-6.2 Astra,valid,long,L/2,0.02027027027027027,35245.0,229.0,148.0,eval-val,pilot,297,0
+8ak2_A,GPT-6.2 Astra,valid,long,L/5,0.05084745762711865,35245.0,229.0,59.0,eval-val,pilot,297,0
+8ak2_A,GPT-6.2 Astra,valid,long,R,0.013100436681222707,35245.0,229.0,229.0,eval-val,pilot,297,0
+8ak2_A,GPT-6.2 Astra,valid,long,AUC,0.5058815283942562,35245.0,229.0,35245.0,eval-val,pilot,297,0
+8akh_A,Claude Fable 5.2,invalid_output,all,L,0.0,49770.0,321.0,374.0,eval-val,pilot,374,0
+8akh_A,Claude Fable 5.2,invalid_output,all,L/2,0.0,49770.0,321.0,187.0,eval-val,pilot,374,0
+8akh_A,Claude Fable 5.2,invalid_output,all,L/5,0.0,49770.0,321.0,74.0,eval-val,pilot,374,0
+8akh_A,Claude Fable 5.2,invalid_output,all,R,0.0,49770.0,321.0,321.0,eval-val,pilot,374,0
+8akh_A,Claude Fable 5.2,invalid_output,all,AUC,,49770.0,321.0,49770.0,eval-val,pilot,374,0
+8akh_A,Claude Fable 5.2,invalid_output,short,L,0.0,1875.0,42.0,374.0,eval-val,pilot,374,0
+8akh_A,Claude Fable 5.2,invalid_output,short,L/2,0.0,1875.0,42.0,187.0,eval-val,pilot,374,0
+8akh_A,Claude Fable 5.2,invalid_output,short,L/5,0.0,1875.0,42.0,74.0,eval-val,pilot,374,0
+8akh_A,Claude Fable 5.2,invalid_output,short,R,0.0,1875.0,42.0,42.0,eval-val,pilot,374,0
+8akh_A,Claude Fable 5.2,invalid_output,short,AUC,,1875.0,42.0,1875.0,eval-val,pilot,374,0
+8akh_A,Claude Fable 5.2,invalid_output,medium,L,0.0,3642.0,50.0,374.0,eval-val,pilot,374,0
+8akh_A,Claude Fable 5.2,invalid_output,medium,L/2,0.0,3642.0,50.0,187.0,eval-val,pilot,374,0
+8akh_A,Claude Fable 5.2,invalid_output,medium,L/5,0.0,3642.0,50.0,74.0,eval-val,pilot,374,0
+8akh_A,Claude Fable 5.2,invalid_output,medium,R,0.0,3642.0,50.0,50.0,eval-val,pilot,374,0
+8akh_A,Claude Fable 5.2,invalid_output,medium,AUC,,3642.0,50.0,3642.0,eval-val,pilot,374,0
+8akh_A,Claude Fable 5.2,invalid_output,long,L,0.0,44253.0,229.0,374.0,eval-val,pilot,374,0
+8akh_A,Claude Fable 5.2,invalid_output,long,L/2,0.0,44253.0,229.0,187.0,eval-val,pilot,374,0
+8akh_A,Claude Fable 5.2,invalid_output,long,L/5,0.0,44253.0,229.0,74.0,eval-val,pilot,374,0
+8akh_A,Claude Fable 5.2,invalid_output,long,R,0.0,44253.0,229.0,229.0,eval-val,pilot,374,0
+8akh_A,Claude Fable 5.2,invalid_output,long,AUC,,44253.0,229.0,44253.0,eval-val,pilot,374,0
+8akh_A,GPT-6.2 Astra,valid,all,L,0.0481283422459893,49770.0,321.0,374.0,eval-val,pilot,374,0
+8akh_A,GPT-6.2 Astra,valid,all,L/2,0.053475935828877004,49770.0,321.0,187.0,eval-val,pilot,374,0
+8akh_A,GPT-6.2 Astra,valid,all,L/5,0.08108108108108109,49770.0,321.0,74.0,eval-val,pilot,374,0
+8akh_A,GPT-6.2 Astra,valid,all,R,0.04984423676012461,49770.0,321.0,321.0,eval-val,pilot,374,0
+8akh_A,GPT-6.2 Astra,valid,all,AUC,0.5399500312761271,49770.0,321.0,49770.0,eval-val,pilot,374,0
+8akh_A,GPT-6.2 Astra,valid,short,L,0.0481283422459893,1875.0,42.0,374.0,eval-val,pilot,374,0
+8akh_A,GPT-6.2 Astra,valid,short,L/2,0.06417112299465241,1875.0,42.0,187.0,eval-val,pilot,374,0
+8akh_A,GPT-6.2 Astra,valid,short,L/5,0.10810810810810811,1875.0,42.0,74.0,eval-val,pilot,374,0
+8akh_A,GPT-6.2 Astra,valid,short,R,0.14285714285714285,1875.0,42.0,42.0,eval-val,pilot,374,0
+8akh_A,GPT-6.2 Astra,valid,short,AUC,0.6365053386329982,1875.0,42.0,1875.0,eval-val,pilot,374,0
+8akh_A,GPT-6.2 Astra,valid,medium,L,0.034759358288770054,3642.0,50.0,374.0,eval-val,pilot,374,0
+8akh_A,GPT-6.2 Astra,valid,medium,L/2,0.026737967914438502,3642.0,50.0,187.0,eval-val,pilot,374,0
+8akh_A,GPT-6.2 Astra,valid,medium,L/5,0.02702702702702703,3642.0,50.0,74.0,eval-val,pilot,374,0
+8akh_A,GPT-6.2 Astra,valid,medium,R,0.02,3642.0,50.0,50.0,eval-val,pilot,374,0
+8akh_A,GPT-6.2 Astra,valid,medium,AUC,0.5568903118040088,3642.0,50.0,3642.0,eval-val,pilot,374,0
+8akh_A,GPT-6.2 Astra,valid,long,L,0.008021390374331552,44253.0,229.0,374.0,eval-val,pilot,374,0
+8akh_A,GPT-6.2 Astra,valid,long,L/2,0.016042780748663103,44253.0,229.0,187.0,eval-val,pilot,374,0
+8akh_A,GPT-6.2 Astra,valid,long,L/5,0.013513513513513514,44253.0,229.0,74.0,eval-val,pilot,374,0
+8akh_A,GPT-6.2 Astra,valid,long,R,0.013100436681222707,44253.0,229.0,229.0,eval-val,pilot,374,0
+8akh_A,GPT-6.2 Astra,valid,long,AUC,0.5050746436838341,44253.0,229.0,44253.0,eval-val,pilot,374,0
+8b2e_A,Claude Fable 5.2,valid,all,L,0.09090909090909091,9180.0,130.0,143.0,eval-val,pilot,143,0
+8b2e_A,Claude Fable 5.2,valid,all,L/2,0.11267605633802817,9180.0,130.0,71.0,eval-val,pilot,143,0
+8b2e_A,Claude Fable 5.2,valid,all,L/5,0.10714285714285714,9180.0,130.0,28.0,eval-val,pilot,143,0
+8b2e_A,Claude Fable 5.2,valid,all,R,0.1,9180.0,130.0,130.0,eval-val,pilot,143,0
+8b2e_A,Claude Fable 5.2,valid,all,AUC,0.5559609009774755,9180.0,130.0,9180.0,eval-val,pilot,143,0
+8b2e_A,Claude Fable 5.2,valid,short,L,0.04195804195804196,795.0,22.0,143.0,eval-val,pilot,143,0
+8b2e_A,Claude Fable 5.2,valid,short,L/2,0.08450704225352113,795.0,22.0,71.0,eval-val,pilot,143,0
+8b2e_A,Claude Fable 5.2,valid,short,L/5,0.10714285714285714,795.0,22.0,28.0,eval-val,pilot,143,0
+8b2e_A,Claude Fable 5.2,valid,short,R,0.13636363636363635,795.0,22.0,22.0,eval-val,pilot,143,0
+8b2e_A,Claude Fable 5.2,valid,short,AUC,0.6039045042926027,795.0,22.0,795.0,eval-val,pilot,143,0
+8b2e_A,Claude Fable 5.2,valid,medium,L,0.013986013986013986,1482.0,33.0,143.0,eval-val,pilot,143,0
+8b2e_A,Claude Fable 5.2,valid,medium,L/2,0.028169014084507043,1482.0,33.0,71.0,eval-val,pilot,143,0
+8b2e_A,Claude Fable 5.2,valid,medium,L/5,0.03571428571428571,1482.0,33.0,28.0,eval-val,pilot,143,0
+8b2e_A,Claude Fable 5.2,valid,medium,R,0.030303030303030304,1482.0,33.0,33.0,eval-val,pilot,143,0
+8b2e_A,Claude Fable 5.2,valid,medium,AUC,0.5048100048100048,1482.0,33.0,1482.0,eval-val,pilot,143,0
+8b2e_A,Claude Fable 5.2,valid,long,L,0.06993006993006994,6903.0,75.0,143.0,eval-val,pilot,143,0
+8b2e_A,Claude Fable 5.2,valid,long,L/2,0.11267605633802817,6903.0,75.0,71.0,eval-val,pilot,143,0
+8b2e_A,Claude Fable 5.2,valid,long,L/5,0.17857142857142858,6903.0,75.0,28.0,eval-val,pilot,143,0
+8b2e_A,Claude Fable 5.2,valid,long,R,0.12,6903.0,75.0,75.0,eval-val,pilot,143,0
+8b2e_A,Claude Fable 5.2,valid,long,AUC,0.558273774653388,6903.0,75.0,6903.0,eval-val,pilot,143,0
+8b2e_A,GPT-6.2 Astra,valid,all,L,0.04895104895104895,9180.0,130.0,143.0,eval-val,pilot,143,0
+8b2e_A,GPT-6.2 Astra,valid,all,L/2,0.056338028169014086,9180.0,130.0,71.0,eval-val,pilot,143,0
+8b2e_A,GPT-6.2 Astra,valid,all,L/5,0.03571428571428571,9180.0,130.0,28.0,eval-val,pilot,143,0
+8b2e_A,GPT-6.2 Astra,valid,all,R,0.038461538461538464,9180.0,130.0,130.0,eval-val,pilot,143,0
+8b2e_A,GPT-6.2 Astra,valid,all,AUC,0.5120216744581385,9180.0,130.0,9180.0,eval-val,pilot,143,0
+8b2e_A,GPT-6.2 Astra,valid,short,L,0.027972027972027972,795.0,22.0,143.0,eval-val,pilot,143,0
+8b2e_A,GPT-6.2 Astra,valid,short,L/2,0.056338028169014086,795.0,22.0,71.0,eval-val,pilot,143,0
+8b2e_A,GPT-6.2 Astra,valid,short,L/5,0.07142857142857142,795.0,22.0,28.0,eval-val,pilot,143,0
+8b2e_A,GPT-6.2 Astra,valid,short,R,0.09090909090909091,795.0,22.0,22.0,eval-val,pilot,143,0
+8b2e_A,GPT-6.2 Astra,valid,short,AUC,0.554745383982124,795.0,22.0,795.0,eval-val,pilot,143,0
+8b2e_A,GPT-6.2 Astra,valid,medium,L,0.02097902097902098,1482.0,33.0,143.0,eval-val,pilot,143,0
+8b2e_A,GPT-6.2 Astra,valid,medium,L/2,0.04225352112676056,1482.0,33.0,71.0,eval-val,pilot,143,0
+8b2e_A,GPT-6.2 Astra,valid,medium,L/5,0.07142857142857142,1482.0,33.0,28.0,eval-val,pilot,143,0
+8b2e_A,GPT-6.2 Astra,valid,medium,R,0.09090909090909091,1482.0,33.0,33.0,eval-val,pilot,143,0
+8b2e_A,GPT-6.2 Astra,valid,medium,AUC,0.5194596064161281,1482.0,33.0,1482.0,eval-val,pilot,143,0
+8b2e_A,GPT-6.2 Astra,valid,long,L,0.0,6903.0,75.0,143.0,eval-val,pilot,143,0
+8b2e_A,GPT-6.2 Astra,valid,long,L/2,0.0,6903.0,75.0,71.0,eval-val,pilot,143,0
+8b2e_A,GPT-6.2 Astra,valid,long,L/5,0.0,6903.0,75.0,28.0,eval-val,pilot,143,0
+8b2e_A,GPT-6.2 Astra,valid,long,R,0.0,6903.0,75.0,75.0,eval-val,pilot,143,0
+8b2e_A,GPT-6.2 Astra,valid,long,AUC,0.48982132396016403,6903.0,75.0,6903.0,eval-val,pilot,143,0
+8ka7_A,Claude Fable 5.2,valid,all,L,0.07258064516129033,5995.0,87.0,124.0,eval-denovo,pilot,124,0
+8ka7_A,Claude Fable 5.2,valid,all,L/2,0.06451612903225806,5995.0,87.0,62.0,eval-denovo,pilot,124,0
+8ka7_A,Claude Fable 5.2,valid,all,L/5,0.08333333333333333,5995.0,87.0,24.0,eval-denovo,pilot,124,0
+8ka7_A,Claude Fable 5.2,valid,all,R,0.04597701149425287,5995.0,87.0,87.0,eval-denovo,pilot,124,0
+8ka7_A,Claude Fable 5.2,valid,all,AUC,0.5637816247597257,5995.0,87.0,5995.0,eval-denovo,pilot,124,0
+8ka7_A,Claude Fable 5.2,valid,short,L,0.04838709677419355,639.0,15.0,124.0,eval-denovo,pilot,124,0
+8ka7_A,Claude Fable 5.2,valid,short,L/2,0.0967741935483871,639.0,15.0,62.0,eval-denovo,pilot,124,0
+8ka7_A,Claude Fable 5.2,valid,short,L/5,0.125,639.0,15.0,24.0,eval-denovo,pilot,124,0
+8ka7_A,Claude Fable 5.2,valid,short,R,0.13333333333333333,639.0,15.0,15.0,eval-denovo,pilot,124,0
+8ka7_A,Claude Fable 5.2,valid,short,AUC,0.6645833333333333,639.0,15.0,639.0,eval-denovo,pilot,124,0
+8ka7_A,Claude Fable 5.2,valid,medium,L,0.04032258064516129,1170.0,21.0,124.0,eval-denovo,pilot,124,0
+8ka7_A,Claude Fable 5.2,valid,medium,L/2,0.04838709677419355,1170.0,21.0,62.0,eval-denovo,pilot,124,0
+8ka7_A,Claude Fable 5.2,valid,medium,L/5,0.041666666666666664,1170.0,21.0,24.0,eval-denovo,pilot,124,0
+8ka7_A,Claude Fable 5.2,valid,medium,R,0.047619047619047616,1170.0,21.0,21.0,eval-denovo,pilot,124,0
+8ka7_A,Claude Fable 5.2,valid,medium,AUC,0.5904098802271126,1170.0,21.0,1170.0,eval-denovo,pilot,124,0
+8ka7_A,Claude Fable 5.2,valid,long,L,0.024193548387096774,4186.0,51.0,124.0,eval-denovo,pilot,124,0
+8ka7_A,Claude Fable 5.2,valid,long,L/2,0.04838709677419355,4186.0,51.0,62.0,eval-denovo,pilot,124,0
+8ka7_A,Claude Fable 5.2,valid,long,L/5,0.0,4186.0,51.0,24.0,eval-denovo,pilot,124,0
+8ka7_A,Claude Fable 5.2,valid,long,R,0.0392156862745098,4186.0,51.0,51.0,eval-denovo,pilot,124,0
+8ka7_A,Claude Fable 5.2,valid,long,AUC,0.5188704744291912,4186.0,51.0,4186.0,eval-denovo,pilot,124,0
+8ka7_A,GPT-6.2 Astra,valid,all,L,0.12096774193548387,5995.0,87.0,124.0,eval-denovo,pilot,124,0
+8ka7_A,GPT-6.2 Astra,valid,all,L/2,0.1935483870967742,5995.0,87.0,62.0,eval-denovo,pilot,124,0
+8ka7_A,GPT-6.2 Astra,valid,all,L/5,0.125,5995.0,87.0,24.0,eval-denovo,pilot,124,0
+8ka7_A,GPT-6.2 Astra,valid,all,R,0.14942528735632185,5995.0,87.0,87.0,eval-denovo,pilot,124,0
+8ka7_A,GPT-6.2 Astra,valid,all,AUC,0.6269893150919462,5995.0,87.0,5995.0,eval-denovo,pilot,124,0
+8ka7_A,GPT-6.2 Astra,valid,short,L,0.07258064516129033,639.0,15.0,124.0,eval-denovo,pilot,124,0
+8ka7_A,GPT-6.2 Astra,valid,short,L/2,0.11290322580645161,639.0,15.0,62.0,eval-denovo,pilot,124,0
+8ka7_A,GPT-6.2 Astra,valid,short,L/5,0.25,639.0,15.0,24.0,eval-denovo,pilot,124,0
+8ka7_A,GPT-6.2 Astra,valid,short,R,0.13333333333333333,639.0,15.0,15.0,eval-denovo,pilot,124,0
+8ka7_A,GPT-6.2 Astra,valid,short,AUC,0.7496794871794872,639.0,15.0,639.0,eval-denovo,pilot,124,0
+8ka7_A,GPT-6.2 Astra,valid,medium,L,0.04838709677419355,1170.0,21.0,124.0,eval-denovo,pilot,124,0
+8ka7_A,GPT-6.2 Astra,valid,medium,L/2,0.08064516129032258,1170.0,21.0,62.0,eval-denovo,pilot,124,0
+8ka7_A,GPT-6.2 Astra,valid,medium,L/5,0.08333333333333333,1170.0,21.0,24.0,eval-denovo,pilot,124,0
+8ka7_A,GPT-6.2 Astra,valid,medium,R,0.09523809523809523,1170.0,21.0,21.0,eval-denovo,pilot,124,0
+8ka7_A,GPT-6.2 Astra,valid,medium,AUC,0.5930208462845539,1170.0,21.0,1170.0,eval-denovo,pilot,124,0
+8ka7_A,GPT-6.2 Astra,valid,long,L,0.08870967741935484,4186.0,51.0,124.0,eval-denovo,pilot,124,0
+8ka7_A,GPT-6.2 Astra,valid,long,L/2,0.16129032258064516,4186.0,51.0,62.0,eval-denovo,pilot,124,0
+8ka7_A,GPT-6.2 Astra,valid,long,L/5,0.16666666666666666,4186.0,51.0,24.0,eval-denovo,pilot,124,0
+8ka7_A,GPT-6.2 Astra,valid,long,R,0.19607843137254902,4186.0,51.0,51.0,eval-denovo,pilot,124,0
+8ka7_A,GPT-6.2 Astra,valid,long,AUC,0.5997107428219172,4186.0,51.0,4186.0,eval-denovo,pilot,124,0
+8oys_A,Claude Fable 5.2,valid,all,L,0.18947368421052632,17020.0,148.0,190.0,eval-denovo,pilot,190,0
+8oys_A,Claude Fable 5.2,valid,all,L/2,0.2,17020.0,148.0,95.0,eval-denovo,pilot,190,0
+8oys_A,Claude Fable 5.2,valid,all,L/5,0.2894736842105263,17020.0,148.0,38.0,eval-denovo,pilot,190,0
+8oys_A,Claude Fable 5.2,valid,all,R,0.21621621621621623,17020.0,148.0,148.0,eval-denovo,pilot,190,0
+8oys_A,Claude Fable 5.2,valid,all,AUC,0.6767583506337062,17020.0,148.0,17020.0,eval-denovo,pilot,190,0
+8oys_A,Claude Fable 5.2,valid,short,L,0.1,1089.0,24.0,190.0,eval-denovo,pilot,190,0
+8oys_A,Claude Fable 5.2,valid,short,L/2,0.2,1089.0,24.0,95.0,eval-denovo,pilot,190,0
+8oys_A,Claude Fable 5.2,valid,short,L/5,0.2894736842105263,1089.0,24.0,38.0,eval-denovo,pilot,190,0
+8oys_A,Claude Fable 5.2,valid,short,R,0.2916666666666667,1089.0,24.0,24.0,eval-denovo,pilot,190,0
+8oys_A,Claude Fable 5.2,valid,short,AUC,0.8760758998435054,1089.0,24.0,1089.0,eval-denovo,pilot,190,0
+8oys_A,Claude Fable 5.2,valid,medium,L,0.05789473684210526,2070.0,35.0,190.0,eval-denovo,pilot,190,0
+8oys_A,Claude Fable 5.2,valid,medium,L/2,0.10526315789473684,2070.0,35.0,95.0,eval-denovo,pilot,190,0
+8oys_A,Claude Fable 5.2,valid,medium,L/5,0.13157894736842105,2070.0,35.0,38.0,eval-denovo,pilot,190,0
+8oys_A,Claude Fable 5.2,valid,medium,R,0.14285714285714285,2070.0,35.0,35.0,eval-denovo,pilot,190,0
+8oys_A,Claude Fable 5.2,valid,medium,AUC,0.62004914004914,2070.0,35.0,2070.0,eval-denovo,pilot,190,0
+8oys_A,Claude Fable 5.2,valid,long,L,0.13157894736842105,13861.0,89.0,190.0,eval-denovo,pilot,190,0
+8oys_A,Claude Fable 5.2,valid,long,L/2,0.22105263157894736,13861.0,89.0,95.0,eval-denovo,pilot,190,0
+8oys_A,Claude Fable 5.2,valid,long,L/5,0.34210526315789475,13861.0,89.0,38.0,eval-denovo,pilot,190,0
+8oys_A,Claude Fable 5.2,valid,long,R,0.23595505617977527,13861.0,89.0,89.0,eval-denovo,pilot,190,0
+8oys_A,Claude Fable 5.2,valid,long,AUC,0.637032637463409,13861.0,89.0,13861.0,eval-denovo,pilot,190,0
+8oys_A,GPT-6.2 Astra,valid,all,L,0.1736842105263158,17020.0,148.0,190.0,eval-denovo,pilot,190,0
+8oys_A,GPT-6.2 Astra,valid,all,L/2,0.25263157894736843,17020.0,148.0,95.0,eval-denovo,pilot,190,0
+8oys_A,GPT-6.2 Astra,valid,all,L/5,0.2894736842105263,17020.0,148.0,38.0,eval-denovo,pilot,190,0
+8oys_A,GPT-6.2 Astra,valid,all,R,0.21621621621621623,17020.0,148.0,148.0,eval-denovo,pilot,190,0
+8oys_A,GPT-6.2 Astra,valid,all,AUC,0.6606387682134481,17020.0,148.0,17020.0,eval-denovo,pilot,190,0
+8oys_A,GPT-6.2 Astra,valid,short,L,0.08421052631578947,1089.0,24.0,190.0,eval-denovo,pilot,190,0
+8oys_A,GPT-6.2 Astra,valid,short,L/2,0.15789473684210525,1089.0,24.0,95.0,eval-denovo,pilot,190,0
+8oys_A,GPT-6.2 Astra,valid,short,L/5,0.21052631578947367,1089.0,24.0,38.0,eval-denovo,pilot,190,0
+8oys_A,GPT-6.2 Astra,valid,short,R,0.2916666666666667,1089.0,24.0,24.0,eval-denovo,pilot,190,0
+8oys_A,GPT-6.2 Astra,valid,short,AUC,0.7774256651017214,1089.0,24.0,1089.0,eval-denovo,pilot,190,0
+8oys_A,GPT-6.2 Astra,valid,medium,L,0.07894736842105263,2070.0,35.0,190.0,eval-denovo,pilot,190,0
+8oys_A,GPT-6.2 Astra,valid,medium,L/2,0.1368421052631579,2070.0,35.0,95.0,eval-denovo,pilot,190,0
+8oys_A,GPT-6.2 Astra,valid,medium,L/5,0.23684210526315788,2070.0,35.0,38.0,eval-denovo,pilot,190,0
+8oys_A,GPT-6.2 Astra,valid,medium,R,0.2571428571428571,2070.0,35.0,35.0,eval-denovo,pilot,190,0
+8oys_A,GPT-6.2 Astra,valid,medium,AUC,0.69002457002457,2070.0,35.0,2070.0,eval-denovo,pilot,190,0
+8oys_A,GPT-6.2 Astra,valid,long,L,0.10526315789473684,13861.0,89.0,190.0,eval-denovo,pilot,190,0
+8oys_A,GPT-6.2 Astra,valid,long,L/2,0.2,13861.0,89.0,95.0,eval-denovo,pilot,190,0
+8oys_A,GPT-6.2 Astra,valid,long,L/5,0.2894736842105263,13861.0,89.0,38.0,eval-denovo,pilot,190,0
+8oys_A,GPT-6.2 Astra,valid,long,R,0.20224719101123595,13861.0,89.0,89.0,eval-denovo,pilot,190,0
+8oys_A,GPT-6.2 Astra,valid,long,AUC,0.6086584243555563,13861.0,89.0,13861.0,eval-denovo,pilot,190,0
+7wz5_A,Claude Fable 5.2,valid,all,L,0.18012422360248448,12090.0,113.0,161.0,eval-val,round2,161,0
+7wz5_A,Claude Fable 5.2,valid,all,L/2,0.2375,12090.0,113.0,80.0,eval-val,round2,161,0
+7wz5_A,Claude Fable 5.2,valid,all,L/5,0.3125,12090.0,113.0,32.0,eval-val,round2,161,0
+7wz5_A,Claude Fable 5.2,valid,all,R,0.22123893805309736,12090.0,113.0,113.0,eval-val,round2,161,0
+7wz5_A,Claude Fable 5.2,valid,all,AUC,0.6470181417037523,12090.0,113.0,12090.0,eval-val,round2,161,0
+7wz5_A,Claude Fable 5.2,valid,short,L,0.006211180124223602,915.0,5.0,161.0,eval-val,round2,161,0
+7wz5_A,Claude Fable 5.2,valid,short,L/2,0.0125,915.0,5.0,80.0,eval-val,round2,161,0
+7wz5_A,Claude Fable 5.2,valid,short,L/5,0.03125,915.0,5.0,32.0,eval-val,round2,161,0
+7wz5_A,Claude Fable 5.2,valid,short,R,0.0,915.0,5.0,5.0,eval-val,round2,161,0
+7wz5_A,Claude Fable 5.2,valid,short,AUC,0.5934065934065934,915.0,5.0,915.0,eval-val,round2,161,0
+7wz5_A,Claude Fable 5.2,valid,medium,L,0.0,1722.0,5.0,161.0,eval-val,round2,161,0
+7wz5_A,Claude Fable 5.2,valid,medium,L/2,0.0,1722.0,5.0,80.0,eval-val,round2,161,0
+7wz5_A,Claude Fable 5.2,valid,medium,L/5,0.0,1722.0,5.0,32.0,eval-val,round2,161,0
+7wz5_A,Claude Fable 5.2,valid,medium,R,0.0,1722.0,5.0,5.0,eval-val,round2,161,0
+7wz5_A,Claude Fable 5.2,valid,medium,AUC,0.4938846825859057,1722.0,5.0,1722.0,eval-val,round2,161,0
+7wz5_A,Claude Fable 5.2,valid,long,L,0.19254658385093168,9453.0,103.0,161.0,eval-val,round2,161,0
+7wz5_A,Claude Fable 5.2,valid,long,L/2,0.25,9453.0,103.0,80.0,eval-val,round2,161,0
+7wz5_A,Claude Fable 5.2,valid,long,L/5,0.3125,9453.0,103.0,32.0,eval-val,round2,161,0
+7wz5_A,Claude Fable 5.2,valid,long,R,0.24271844660194175,9453.0,103.0,103.0,eval-val,round2,161,0
+7wz5_A,Claude Fable 5.2,valid,long,AUC,0.6566471107419137,9453.0,103.0,9453.0,eval-val,round2,161,0
+7wz5_A,GPT-6.2 Astra,valid,all,L,0.16149068322981366,12090.0,113.0,161.0,eval-val,round2,161,0
+7wz5_A,GPT-6.2 Astra,valid,all,L/2,0.2,12090.0,113.0,80.0,eval-val,round2,161,0
+7wz5_A,GPT-6.2 Astra,valid,all,L/5,0.1875,12090.0,113.0,32.0,eval-val,round2,161,0
+7wz5_A,GPT-6.2 Astra,valid,all,R,0.18584070796460178,12090.0,113.0,113.0,eval-val,round2,161,0
+7wz5_A,GPT-6.2 Astra,valid,all,AUC,0.6353711871056693,12090.0,113.0,12090.0,eval-val,round2,161,0
+7wz5_A,GPT-6.2 Astra,valid,short,L,0.012422360248447204,915.0,5.0,161.0,eval-val,round2,161,0
+7wz5_A,GPT-6.2 Astra,valid,short,L/2,0.025,915.0,5.0,80.0,eval-val,round2,161,0
+7wz5_A,GPT-6.2 Astra,valid,short,L/5,0.0625,915.0,5.0,32.0,eval-val,round2,161,0
+7wz5_A,GPT-6.2 Astra,valid,short,R,0.4,915.0,5.0,5.0,eval-val,round2,161,0
+7wz5_A,GPT-6.2 Astra,valid,short,AUC,0.6914285714285714,915.0,5.0,915.0,eval-val,round2,161,0
+7wz5_A,GPT-6.2 Astra,valid,medium,L,0.006211180124223602,1722.0,5.0,161.0,eval-val,round2,161,0
+7wz5_A,GPT-6.2 Astra,valid,medium,L/2,0.0125,1722.0,5.0,80.0,eval-val,round2,161,0
+7wz5_A,GPT-6.2 Astra,valid,medium,L/5,0.03125,1722.0,5.0,32.0,eval-val,round2,161,0
+7wz5_A,GPT-6.2 Astra,valid,medium,R,0.0,1722.0,5.0,5.0,eval-val,round2,161,0
+7wz5_A,GPT-6.2 Astra,valid,medium,AUC,0.586371578334304,1722.0,5.0,1722.0,eval-val,round2,161,0
+7wz5_A,GPT-6.2 Astra,valid,long,L,0.15527950310559005,9453.0,103.0,161.0,eval-val,round2,161,0
+7wz5_A,GPT-6.2 Astra,valid,long,L/2,0.225,9453.0,103.0,80.0,eval-val,round2,161,0
+7wz5_A,GPT-6.2 Astra,valid,long,L/5,0.1875,9453.0,103.0,32.0,eval-val,round2,161,0
+7wz5_A,GPT-6.2 Astra,valid,long,R,0.21359223300970873,9453.0,103.0,103.0,eval-val,round2,161,0
+7wz5_A,GPT-6.2 Astra,valid,long,AUC,0.6354493536161154,9453.0,103.0,9453.0,eval-val,round2,161,0
+7x8l_A,Claude Fable 5.2,valid,all,L,0.13229571984435798,127777.0,580.0,514.0,eval-val,round2,514,0
+7x8l_A,Claude Fable 5.2,valid,all,L/2,0.17509727626459143,127777.0,580.0,257.0,eval-val,round2,514,0
+7x8l_A,Claude Fable 5.2,valid,all,L/5,0.21568627450980393,127777.0,580.0,102.0,eval-val,round2,514,0
+7x8l_A,Claude Fable 5.2,valid,all,R,0.13620689655172413,127777.0,580.0,580.0,eval-val,round2,514,0
+7x8l_A,Claude Fable 5.2,valid,all,AUC,0.5750432129037959,127777.0,580.0,127777.0,eval-val,round2,514,0
+7x8l_A,Claude Fable 5.2,valid,short,L,0.0311284046692607,2997.0,61.0,514.0,eval-val,round2,514,0
+7x8l_A,Claude Fable 5.2,valid,short,L/2,0.0622568093385214,2997.0,61.0,257.0,eval-val,round2,514,0
+7x8l_A,Claude Fable 5.2,valid,short,L/5,0.12745098039215685,2997.0,61.0,102.0,eval-val,round2,514,0
+7x8l_A,Claude Fable 5.2,valid,short,R,0.13114754098360656,2997.0,61.0,61.0,eval-val,round2,514,0
+7x8l_A,Claude Fable 5.2,valid,short,AUC,0.5891086344753651,2997.0,61.0,2997.0,eval-val,round2,514,0
+7x8l_A,Claude Fable 5.2,valid,medium,L,0.042801556420233464,5886.0,79.0,514.0,eval-val,round2,514,0
+7x8l_A,Claude Fable 5.2,valid,medium,L/2,0.08171206225680934,5886.0,79.0,257.0,eval-val,round2,514,0
+7x8l_A,Claude Fable 5.2,valid,medium,L/5,0.11764705882352941,5886.0,79.0,102.0,eval-val,round2,514,0
+7x8l_A,Claude Fable 5.2,valid,medium,R,0.11392405063291139,5886.0,79.0,79.0,eval-val,round2,514,0
+7x8l_A,Claude Fable 5.2,valid,medium,AUC,0.6107295211148482,5886.0,79.0,5886.0,eval-val,round2,514,0
+7x8l_A,Claude Fable 5.2,valid,long,L,0.11089494163424124,118894.0,440.0,514.0,eval-val,round2,514,0
+7x8l_A,Claude Fable 5.2,valid,long,L/2,0.16342412451361868,118894.0,440.0,257.0,eval-val,round2,514,0
+7x8l_A,Claude Fable 5.2,valid,long,L/5,0.21568627450980393,118894.0,440.0,102.0,eval-val,round2,514,0
+7x8l_A,Claude Fable 5.2,valid,long,R,0.125,118894.0,440.0,440.0,eval-val,round2,514,0
+7x8l_A,Claude Fable 5.2,valid,long,AUC,0.5625405700256486,118894.0,440.0,118894.0,eval-val,round2,514,0
+7x8l_A,GPT-6.2 Astra,valid,all,L,0.06420233463035019,127777.0,580.0,514.0,eval-val,round2,514,0
+7x8l_A,GPT-6.2 Astra,valid,all,L/2,0.042801556420233464,127777.0,580.0,257.0,eval-val,round2,514,0
+7x8l_A,GPT-6.2 Astra,valid,all,L/5,0.049019607843137254,127777.0,580.0,102.0,eval-val,round2,514,0
+7x8l_A,GPT-6.2 Astra,valid,all,R,0.06206896551724138,127777.0,580.0,580.0,eval-val,round2,514,0
+7x8l_A,GPT-6.2 Astra,valid,all,AUC,0.54193815024373,127777.0,580.0,127777.0,eval-val,round2,514,0
+7x8l_A,GPT-6.2 Astra,valid,short,L,0.0311284046692607,2997.0,61.0,514.0,eval-val,round2,514,0
+7x8l_A,GPT-6.2 Astra,valid,short,L/2,0.042801556420233464,2997.0,61.0,257.0,eval-val,round2,514,0
+7x8l_A,GPT-6.2 Astra,valid,short,L/5,0.0392156862745098,2997.0,61.0,102.0,eval-val,round2,514,0
+7x8l_A,GPT-6.2 Astra,valid,short,R,0.04918032786885246,2997.0,61.0,61.0,eval-val,round2,514,0
+7x8l_A,GPT-6.2 Astra,valid,short,AUC,0.5588678697458346,2997.0,61.0,2997.0,eval-val,round2,514,0
+7x8l_A,GPT-6.2 Astra,valid,medium,L,0.027237354085603113,5886.0,79.0,514.0,eval-val,round2,514,0
+7x8l_A,GPT-6.2 Astra,valid,medium,L/2,0.05058365758754864,5886.0,79.0,257.0,eval-val,round2,514,0
+7x8l_A,GPT-6.2 Astra,valid,medium,L/5,0.058823529411764705,5886.0,79.0,102.0,eval-val,round2,514,0
+7x8l_A,GPT-6.2 Astra,valid,medium,R,0.02531645569620253,5886.0,79.0,79.0,eval-val,round2,514,0
+7x8l_A,GPT-6.2 Astra,valid,medium,AUC,0.5595843514919794,5886.0,79.0,5886.0,eval-val,round2,514,0
+7x8l_A,GPT-6.2 Astra,valid,long,L,0.05252918287937743,118894.0,440.0,514.0,eval-val,round2,514,0
+7x8l_A,GPT-6.2 Astra,valid,long,L/2,0.06614785992217899,118894.0,440.0,257.0,eval-val,round2,514,0
+7x8l_A,GPT-6.2 Astra,valid,long,L/5,0.0784313725490196,118894.0,440.0,102.0,eval-val,round2,514,0
+7x8l_A,GPT-6.2 Astra,valid,long,R,0.06136363636363636,118894.0,440.0,440.0,eval-val,round2,514,0
+7x8l_A,GPT-6.2 Astra,valid,long,AUC,0.5289464015183492,118894.0,440.0,118894.0,eval-val,round2,514,0
+7y5m_A,Claude Fable 5.2,valid,all,L,0.10588235294117647,11175.0,148.0,170.0,eval-val,round2,170,1
+7y5m_A,Claude Fable 5.2,valid,all,L/2,0.07058823529411765,11175.0,148.0,85.0,eval-val,round2,170,1
+7y5m_A,Claude Fable 5.2,valid,all,L/5,0.058823529411764705,11175.0,148.0,34.0,eval-val,round2,170,1
+7y5m_A,Claude Fable 5.2,valid,all,R,0.10135135135135136,11175.0,148.0,148.0,eval-val,round2,170,1
+7y5m_A,Claude Fable 5.2,valid,all,AUC,0.552093264934473,11175.0,148.0,11175.0,eval-val,round2,170,1
+7y5m_A,Claude Fable 5.2,valid,short,L,0.047058823529411764,879.0,23.0,170.0,eval-val,round2,170,1
+7y5m_A,Claude Fable 5.2,valid,short,L/2,0.058823529411764705,879.0,23.0,85.0,eval-val,round2,170,1
+7y5m_A,Claude Fable 5.2,valid,short,L/5,0.11764705882352941,879.0,23.0,34.0,eval-val,round2,170,1
+7y5m_A,Claude Fable 5.2,valid,short,R,0.043478260869565216,879.0,23.0,23.0,eval-val,round2,170,1
+7y5m_A,Claude Fable 5.2,valid,short,AUC,0.5748171475010159,879.0,23.0,879.0,eval-val,round2,170,1
+7y5m_A,Claude Fable 5.2,valid,medium,L,0.01764705882352941,1650.0,18.0,170.0,eval-val,round2,170,1
+7y5m_A,Claude Fable 5.2,valid,medium,L/2,0.011764705882352941,1650.0,18.0,85.0,eval-val,round2,170,1
+7y5m_A,Claude Fable 5.2,valid,medium,L/5,0.029411764705882353,1650.0,18.0,34.0,eval-val,round2,170,1
+7y5m_A,Claude Fable 5.2,valid,medium,R,0.0,1650.0,18.0,18.0,eval-val,round2,170,1
+7y5m_A,Claude Fable 5.2,valid,medium,AUC,0.507676334422658,1650.0,18.0,1650.0,eval-val,round2,170,1
+7y5m_A,Claude Fable 5.2,valid,long,L,0.08235294117647059,8646.0,107.0,170.0,eval-val,round2,170,1
+7y5m_A,Claude Fable 5.2,valid,long,L/2,0.1411764705882353,8646.0,107.0,85.0,eval-val,round2,170,1
+7y5m_A,Claude Fable 5.2,valid,long,L/5,0.20588235294117646,8646.0,107.0,34.0,eval-val,round2,170,1
+7y5m_A,Claude Fable 5.2,valid,long,R,0.1308411214953271,8646.0,107.0,107.0,eval-val,round2,170,1
+7y5m_A,Claude Fable 5.2,valid,long,AUC,0.5521521375809507,8646.0,107.0,8646.0,eval-val,round2,170,1
+7y5m_A,GPT-6.2 Astra,valid,all,L,0.07058823529411765,11175.0,148.0,170.0,eval-val,round2,170,1
+7y5m_A,GPT-6.2 Astra,valid,all,L/2,0.08235294117647059,11175.0,148.0,85.0,eval-val,round2,170,1
+7y5m_A,GPT-6.2 Astra,valid,all,L/5,0.08823529411764706,11175.0,148.0,34.0,eval-val,round2,170,1
+7y5m_A,GPT-6.2 Astra,valid,all,R,0.07432432432432433,11175.0,148.0,148.0,eval-val,round2,170,1
+7y5m_A,GPT-6.2 Astra,valid,all,AUC,0.5501750617035827,11175.0,148.0,11175.0,eval-val,round2,170,1
+7y5m_A,GPT-6.2 Astra,valid,short,L,0.06470588235294118,879.0,23.0,170.0,eval-val,round2,170,1
+7y5m_A,GPT-6.2 Astra,valid,short,L/2,0.08235294117647059,879.0,23.0,85.0,eval-val,round2,170,1
+7y5m_A,GPT-6.2 Astra,valid,short,L/5,0.08823529411764706,879.0,23.0,34.0,eval-val,round2,170,1
+7y5m_A,GPT-6.2 Astra,valid,short,R,0.08695652173913043,879.0,23.0,23.0,eval-val,round2,170,1
+7y5m_A,GPT-6.2 Astra,valid,short,AUC,0.662687931735067,879.0,23.0,879.0,eval-val,round2,170,1
+7y5m_A,GPT-6.2 Astra,valid,medium,L,0.029411764705882353,1650.0,18.0,170.0,eval-val,round2,170,1
+7y5m_A,GPT-6.2 Astra,valid,medium,L/2,0.058823529411764705,1650.0,18.0,85.0,eval-val,round2,170,1
+7y5m_A,GPT-6.2 Astra,valid,medium,L/5,0.08823529411764706,1650.0,18.0,34.0,eval-val,round2,170,1
+7y5m_A,GPT-6.2 Astra,valid,medium,R,0.05555555555555555,1650.0,18.0,18.0,eval-val,round2,170,1
+7y5m_A,GPT-6.2 Astra,valid,medium,AUC,0.6043028322440087,1650.0,18.0,1650.0,eval-val,round2,170,1
+7y5m_A,GPT-6.2 Astra,valid,long,L,0.03529411764705882,8646.0,107.0,170.0,eval-val,round2,170,1
+7y5m_A,GPT-6.2 Astra,valid,long,L/2,0.058823529411764705,8646.0,107.0,85.0,eval-val,round2,170,1
+7y5m_A,GPT-6.2 Astra,valid,long,L/5,0.08823529411764706,8646.0,107.0,34.0,eval-val,round2,170,1
+7y5m_A,GPT-6.2 Astra,valid,long,R,0.04672897196261682,8646.0,107.0,107.0,eval-val,round2,170,1
+7y5m_A,GPT-6.2 Astra,valid,long,AUC,0.511632717613413,8646.0,107.0,8646.0,eval-val,round2,170,1
+7yd4_A,Claude Fable 5.2,valid,all,L,0.05405405405405406,15063.0,142.0,185.0,eval-val,round2,185,0
+7yd4_A,Claude Fable 5.2,valid,all,L/2,0.07608695652173914,15063.0,142.0,92.0,eval-val,round2,185,0
+7yd4_A,Claude Fable 5.2,valid,all,L/5,0.13513513513513514,15063.0,142.0,37.0,eval-val,round2,185,0
+7yd4_A,Claude Fable 5.2,valid,all,R,0.04929577464788732,15063.0,142.0,142.0,eval-val,round2,185,0
+7yd4_A,Claude Fable 5.2,valid,all,AUC,0.5414436218544428,15063.0,142.0,15063.0,eval-val,round2,185,0
+7yd4_A,Claude Fable 5.2,valid,short,L,0.032432432432432434,1005.0,18.0,185.0,eval-val,round2,185,0
+7yd4_A,Claude Fable 5.2,valid,short,L/2,0.03260869565217391,1005.0,18.0,92.0,eval-val,round2,185,0
+7yd4_A,Claude Fable 5.2,valid,short,L/5,0.05405405405405406,1005.0,18.0,37.0,eval-val,round2,185,0
+7yd4_A,Claude Fable 5.2,valid,short,R,0.05555555555555555,1005.0,18.0,18.0,eval-val,round2,185,0
+7yd4_A,Claude Fable 5.2,valid,short,AUC,0.5541202296521446,1005.0,18.0,1005.0,eval-val,round2,185,0
+7yd4_A,Claude Fable 5.2,valid,medium,L,0.032432432432432434,1902.0,23.0,185.0,eval-val,round2,185,0
+7yd4_A,Claude Fable 5.2,valid,medium,L/2,0.06521739130434782,1902.0,23.0,92.0,eval-val,round2,185,0
+7yd4_A,Claude Fable 5.2,valid,medium,L/5,0.10810810810810811,1902.0,23.0,37.0,eval-val,round2,185,0
+7yd4_A,Claude Fable 5.2,valid,medium,R,0.17391304347826086,1902.0,23.0,23.0,eval-val,round2,185,0
+7yd4_A,Claude Fable 5.2,valid,medium,AUC,0.6069255154221719,1902.0,23.0,1902.0,eval-val,round2,185,0
+7yd4_A,Claude Fable 5.2,valid,long,L,0.02702702702702703,12156.0,101.0,185.0,eval-val,round2,185,0
+7yd4_A,Claude Fable 5.2,valid,long,L/2,0.05434782608695652,12156.0,101.0,92.0,eval-val,round2,185,0
+7yd4_A,Claude Fable 5.2,valid,long,L/5,0.05405405405405406,12156.0,101.0,37.0,eval-val,round2,185,0
+7yd4_A,Claude Fable 5.2,valid,long,R,0.04950495049504951,12156.0,101.0,101.0,eval-val,round2,185,0
+7yd4_A,Claude Fable 5.2,valid,long,AUC,0.5213579674018833,12156.0,101.0,12156.0,eval-val,round2,185,0
+7yd4_A,GPT-6.2 Astra,valid,all,L,0.08108108108108109,15063.0,142.0,185.0,eval-val,round2,185,0
+7yd4_A,GPT-6.2 Astra,valid,all,L/2,0.11956521739130435,15063.0,142.0,92.0,eval-val,round2,185,0
+7yd4_A,GPT-6.2 Astra,valid,all,L/5,0.16216216216216217,15063.0,142.0,37.0,eval-val,round2,185,0
+7yd4_A,GPT-6.2 Astra,valid,all,R,0.09154929577464789,15063.0,142.0,142.0,eval-val,round2,185,0
+7yd4_A,GPT-6.2 Astra,valid,all,AUC,0.5770798977903343,15063.0,142.0,15063.0,eval-val,round2,185,0
+7yd4_A,GPT-6.2 Astra,valid,short,L,0.02702702702702703,1005.0,18.0,185.0,eval-val,round2,185,0
+7yd4_A,GPT-6.2 Astra,valid,short,L/2,0.05434782608695652,1005.0,18.0,92.0,eval-val,round2,185,0
+7yd4_A,GPT-6.2 Astra,valid,short,L/5,0.08108108108108109,1005.0,18.0,37.0,eval-val,round2,185,0
+7yd4_A,GPT-6.2 Astra,valid,short,R,0.1111111111111111,1005.0,18.0,18.0,eval-val,round2,185,0
+7yd4_A,GPT-6.2 Astra,valid,short,AUC,0.5885399076888439,1005.0,18.0,1005.0,eval-val,round2,185,0
+7yd4_A,GPT-6.2 Astra,valid,medium,L,0.06486486486486487,1902.0,23.0,185.0,eval-val,round2,185,0
+7yd4_A,GPT-6.2 Astra,valid,medium,L/2,0.11956521739130435,1902.0,23.0,92.0,eval-val,round2,185,0
+7yd4_A,GPT-6.2 Astra,valid,medium,L/5,0.16216216216216217,1902.0,23.0,37.0,eval-val,round2,185,0
+7yd4_A,GPT-6.2 Astra,valid,medium,R,0.17391304347826086,1902.0,23.0,23.0,eval-val,round2,185,0
+7yd4_A,GPT-6.2 Astra,valid,medium,AUC,0.73524307564153,1902.0,23.0,1902.0,eval-val,round2,185,0
+7yd4_A,GPT-6.2 Astra,valid,long,L,0.043243243243243246,12156.0,101.0,185.0,eval-val,round2,185,0
+7yd4_A,GPT-6.2 Astra,valid,long,L/2,0.05434782608695652,12156.0,101.0,92.0,eval-val,round2,185,0
+7yd4_A,GPT-6.2 Astra,valid,long,L/5,0.08108108108108109,12156.0,101.0,37.0,eval-val,round2,185,0
+7yd4_A,GPT-6.2 Astra,valid,long,R,0.04950495049504951,12156.0,101.0,101.0,eval-val,round2,185,0
+7yd4_A,GPT-6.2 Astra,valid,long,AUC,0.5348197822685629,12156.0,101.0,12156.0,eval-val,round2,185,0
+8dge_A,Claude Fable 5.2,valid,all,L,0.12872628726287264,246078.0,914.0,738.0,eval-val,round2,738,0
+8dge_A,Claude Fable 5.2,valid,all,L/2,0.15718157181571815,246078.0,914.0,369.0,eval-val,round2,738,0
+8dge_A,Claude Fable 5.2,valid,all,L/5,0.22448979591836735,246078.0,914.0,147.0,eval-val,round2,738,0
+8dge_A,Claude Fable 5.2,valid,all,R,0.12144420131291028,246078.0,914.0,914.0,eval-val,round2,738,0
+8dge_A,Claude Fable 5.2,valid,all,AUC,0.5687773190505229,246078.0,914.0,246078.0,eval-val,round2,738,0
+8dge_A,Claude Fable 5.2,valid,short,L,0.04742547425474255,4156.0,121.0,738.0,eval-val,round2,738,0
+8dge_A,Claude Fable 5.2,valid,short,L/2,0.06775067750677506,4156.0,121.0,369.0,eval-val,round2,738,0
+8dge_A,Claude Fable 5.2,valid,short,L/5,0.1360544217687075,4156.0,121.0,147.0,eval-val,round2,738,0
+8dge_A,Claude Fable 5.2,valid,short,R,0.15702479338842976,4156.0,121.0,121.0,eval-val,round2,738,0
+8dge_A,Claude Fable 5.2,valid,short,AUC,0.5732301043554846,4156.0,121.0,4156.0,eval-val,round2,738,0
+8dge_A,Claude Fable 5.2,valid,medium,L,0.05420054200542006,8202.0,147.0,738.0,eval-val,round2,738,0
+8dge_A,Claude Fable 5.2,valid,medium,L/2,0.1002710027100271,8202.0,147.0,369.0,eval-val,round2,738,0
+8dge_A,Claude Fable 5.2,valid,medium,L/5,0.09523809523809523,8202.0,147.0,147.0,eval-val,round2,738,0
+8dge_A,Claude Fable 5.2,valid,medium,R,0.09523809523809523,8202.0,147.0,147.0,eval-val,round2,738,0
+8dge_A,Claude Fable 5.2,valid,medium,AUC,0.5885540311717485,8202.0,147.0,8202.0,eval-val,round2,738,0
+8dge_A,Claude Fable 5.2,valid,long,L,0.1016260162601626,233720.0,646.0,738.0,eval-val,round2,738,0
+8dge_A,Claude Fable 5.2,valid,long,L/2,0.14905149051490515,233720.0,646.0,369.0,eval-val,round2,738,0
+8dge_A,Claude Fable 5.2,valid,long,L/5,0.19727891156462585,233720.0,646.0,147.0,eval-val,round2,738,0
+8dge_A,Claude Fable 5.2,valid,long,R,0.11609907120743033,233720.0,646.0,646.0,eval-val,round2,738,0
+8dge_A,Claude Fable 5.2,valid,long,AUC,0.5571326541051779,233720.0,646.0,233720.0,eval-val,round2,738,0
+8dge_A,GPT-6.2 Astra,valid,all,L,0.1043360433604336,246078.0,914.0,738.0,eval-val,round2,738,0
+8dge_A,GPT-6.2 Astra,valid,all,L/2,0.12737127371273713,246078.0,914.0,369.0,eval-val,round2,738,0
+8dge_A,GPT-6.2 Astra,valid,all,L/5,0.16326530612244897,246078.0,914.0,147.0,eval-val,round2,738,0
+8dge_A,GPT-6.2 Astra,valid,all,R,0.08971553610503283,246078.0,914.0,914.0,eval-val,round2,738,0
+8dge_A,GPT-6.2 Astra,valid,all,AUC,0.5472609510672033,246078.0,914.0,246078.0,eval-val,round2,738,0
+8dge_A,GPT-6.2 Astra,valid,short,L,0.04607046070460705,4156.0,121.0,738.0,eval-val,round2,738,0
+8dge_A,GPT-6.2 Astra,valid,short,L/2,0.07588075880758807,4156.0,121.0,369.0,eval-val,round2,738,0
+8dge_A,GPT-6.2 Astra,valid,short,L/5,0.08843537414965986,4156.0,121.0,147.0,eval-val,round2,738,0
+8dge_A,GPT-6.2 Astra,valid,short,R,0.09090909090909091,4156.0,121.0,121.0,eval-val,round2,738,0
+8dge_A,GPT-6.2 Astra,valid,short,AUC,0.5742234784478786,4156.0,121.0,4156.0,eval-val,round2,738,0
+8dge_A,GPT-6.2 Astra,valid,medium,L,0.052845528455284556,8202.0,147.0,738.0,eval-val,round2,738,0
+8dge_A,GPT-6.2 Astra,valid,medium,L/2,0.08130081300813008,8202.0,147.0,369.0,eval-val,round2,738,0
+8dge_A,GPT-6.2 Astra,valid,medium,L/5,0.10204081632653061,8202.0,147.0,147.0,eval-val,round2,738,0
+8dge_A,GPT-6.2 Astra,valid,medium,R,0.10204081632653061,8202.0,147.0,147.0,eval-val,round2,738,0
+8dge_A,GPT-6.2 Astra,valid,medium,AUC,0.5837173851539375,8202.0,147.0,8202.0,eval-val,round2,738,0
+8dge_A,GPT-6.2 Astra,valid,long,L,0.044715447154471545,233720.0,646.0,738.0,eval-val,round2,738,0
+8dge_A,GPT-6.2 Astra,valid,long,L/2,0.08943089430894309,233720.0,646.0,369.0,eval-val,round2,738,0
+8dge_A,GPT-6.2 Astra,valid,long,L/5,0.1564625850340136,233720.0,646.0,147.0,eval-val,round2,738,0
+8dge_A,GPT-6.2 Astra,valid,long,R,0.05108359133126935,233720.0,646.0,646.0,eval-val,round2,738,0
+8dge_A,GPT-6.2 Astra,valid,long,AUC,0.5247950756467916,233720.0,646.0,233720.0,eval-val,round2,738,0
+8e0r_A,Claude Fable 5.2,valid,all,L,0.10683760683760683,85102.0,496.0,468.0,eval-val,round2,468,0
+8e0r_A,Claude Fable 5.2,valid,all,L/2,0.10683760683760683,85102.0,496.0,234.0,eval-val,round2,468,0
+8e0r_A,Claude Fable 5.2,valid,all,L/5,0.15053763440860216,85102.0,496.0,93.0,eval-val,round2,468,0
+8e0r_A,Claude Fable 5.2,valid,all,R,0.10080645161290322,85102.0,496.0,496.0,eval-val,round2,468,0
+8e0r_A,Claude Fable 5.2,valid,all,AUC,0.5533215920017873,85102.0,496.0,85102.0,eval-val,round2,468,0
+8e0r_A,Claude Fable 5.2,valid,short,L,0.0405982905982906,2421.0,70.0,468.0,eval-val,round2,468,0
+8e0r_A,Claude Fable 5.2,valid,short,L/2,0.05982905982905983,2421.0,70.0,234.0,eval-val,round2,468,0
+8e0r_A,Claude Fable 5.2,valid,short,L/5,0.021505376344086023,2421.0,70.0,93.0,eval-val,round2,468,0
+8e0r_A,Claude Fable 5.2,valid,short,R,0.02857142857142857,2421.0,70.0,70.0,eval-val,round2,468,0
+8e0r_A,Claude Fable 5.2,valid,short,AUC,0.5557452755666281,2421.0,70.0,2421.0,eval-val,round2,468,0
+8e0r_A,Claude Fable 5.2,valid,medium,L,0.06837606837606838,4743.0,103.0,468.0,eval-val,round2,468,0
+8e0r_A,Claude Fable 5.2,valid,medium,L/2,0.11965811965811966,4743.0,103.0,234.0,eval-val,round2,468,0
+8e0r_A,Claude Fable 5.2,valid,medium,L/5,0.12903225806451613,4743.0,103.0,93.0,eval-val,round2,468,0
+8e0r_A,Claude Fable 5.2,valid,medium,R,0.1650485436893204,4743.0,103.0,103.0,eval-val,round2,468,0
+8e0r_A,Claude Fable 5.2,valid,medium,AUC,0.6253441998660864,4743.0,103.0,4743.0,eval-val,round2,468,0
+8e0r_A,Claude Fable 5.2,valid,long,L,0.021367521367521368,77938.0,323.0,468.0,eval-val,round2,468,0
+8e0r_A,Claude Fable 5.2,valid,long,L/2,0.042735042735042736,77938.0,323.0,234.0,eval-val,round2,468,0
+8e0r_A,Claude Fable 5.2,valid,long,L/5,0.10752688172043011,77938.0,323.0,93.0,eval-val,round2,468,0
+8e0r_A,Claude Fable 5.2,valid,long,R,0.030959752321981424,77938.0,323.0,323.0,eval-val,round2,468,0
+8e0r_A,Claude Fable 5.2,valid,long,AUC,0.5152599089456591,77938.0,323.0,77938.0,eval-val,round2,468,0
+8e0r_A,GPT-6.2 Astra,valid,all,L,0.10897435897435898,85102.0,496.0,468.0,eval-val,round2,468,0
+8e0r_A,GPT-6.2 Astra,valid,all,L/2,0.09401709401709402,85102.0,496.0,234.0,eval-val,round2,468,0
+8e0r_A,GPT-6.2 Astra,valid,all,L/5,0.12903225806451613,85102.0,496.0,93.0,eval-val,round2,468,0
+8e0r_A,GPT-6.2 Astra,valid,all,R,0.1028225806451613,85102.0,496.0,496.0,eval-val,round2,468,0
+8e0r_A,GPT-6.2 Astra,valid,all,AUC,0.5687783310380642,85102.0,496.0,85102.0,eval-val,round2,468,0
+8e0r_A,GPT-6.2 Astra,valid,short,L,0.05982905982905983,2421.0,70.0,468.0,eval-val,round2,468,0
+8e0r_A,GPT-6.2 Astra,valid,short,L/2,0.1111111111111111,2421.0,70.0,234.0,eval-val,round2,468,0
+8e0r_A,GPT-6.2 Astra,valid,short,L/5,0.10752688172043011,2421.0,70.0,93.0,eval-val,round2,468,0
+8e0r_A,GPT-6.2 Astra,valid,short,R,0.14285714285714285,2421.0,70.0,70.0,eval-val,round2,468,0
+8e0r_A,GPT-6.2 Astra,valid,short,AUC,0.6426626967247979,2421.0,70.0,2421.0,eval-val,round2,468,0
+8e0r_A,GPT-6.2 Astra,valid,medium,L,0.057692307692307696,4743.0,103.0,468.0,eval-val,round2,468,0
+8e0r_A,GPT-6.2 Astra,valid,medium,L/2,0.09829059829059829,4743.0,103.0,234.0,eval-val,round2,468,0
+8e0r_A,GPT-6.2 Astra,valid,medium,L/5,0.0967741935483871,4743.0,103.0,93.0,eval-val,round2,468,0
+8e0r_A,GPT-6.2 Astra,valid,medium,R,0.08737864077669903,4743.0,103.0,103.0,eval-val,round2,468,0
+8e0r_A,GPT-6.2 Astra,valid,medium,AUC,0.5997217107465684,4743.0,103.0,4743.0,eval-val,round2,468,0
+8e0r_A,GPT-6.2 Astra,valid,long,L,0.038461538461538464,77938.0,323.0,468.0,eval-val,round2,468,0
+8e0r_A,GPT-6.2 Astra,valid,long,L/2,0.06837606837606838,77938.0,323.0,234.0,eval-val,round2,468,0
+8e0r_A,GPT-6.2 Astra,valid,long,L/5,0.053763440860215055,77938.0,323.0,93.0,eval-val,round2,468,0
+8e0r_A,GPT-6.2 Astra,valid,long,R,0.05572755417956656,77938.0,323.0,323.0,eval-val,round2,468,0
+8e0r_A,GPT-6.2 Astra,valid,long,AUC,0.5263910797300879,77938.0,323.0,77938.0,eval-val,round2,468,0
+8k7z_A,Claude Fable 5.2,valid,all,L,0.044444444444444446,13861.0,91.0,180.0,eval-denovo,round2,180,0
+8k7z_A,Claude Fable 5.2,valid,all,L/2,0.044444444444444446,13861.0,91.0,90.0,eval-denovo,round2,180,0
+8k7z_A,Claude Fable 5.2,valid,all,L/5,0.0,13861.0,91.0,36.0,eval-denovo,round2,180,0
+8k7z_A,Claude Fable 5.2,valid,all,R,0.04395604395604396,13861.0,91.0,91.0,eval-denovo,round2,180,0
+8k7z_A,Claude Fable 5.2,valid,all,AUC,0.5451519069166127,13861.0,91.0,13861.0,eval-denovo,round2,180,0
+8k7z_A,Claude Fable 5.2,valid,short,L,0.027777777777777776,981.0,8.0,180.0,eval-denovo,round2,180,0
+8k7z_A,Claude Fable 5.2,valid,short,L/2,0.05555555555555555,981.0,8.0,90.0,eval-denovo,round2,180,0
+8k7z_A,Claude Fable 5.2,valid,short,L/5,0.08333333333333333,981.0,8.0,36.0,eval-denovo,round2,180,0
+8k7z_A,Claude Fable 5.2,valid,short,R,0.0,981.0,8.0,8.0,eval-denovo,round2,180,0
+8k7z_A,Claude Fable 5.2,valid,short,AUC,0.71724049331963,981.0,8.0,981.0,eval-denovo,round2,180,0
+8k7z_A,Claude Fable 5.2,valid,medium,L,0.022222222222222223,1854.0,8.0,180.0,eval-denovo,round2,180,0
+8k7z_A,Claude Fable 5.2,valid,medium,L/2,0.044444444444444446,1854.0,8.0,90.0,eval-denovo,round2,180,0
+8k7z_A,Claude Fable 5.2,valid,medium,L/5,0.05555555555555555,1854.0,8.0,36.0,eval-denovo,round2,180,0
+8k7z_A,Claude Fable 5.2,valid,medium,R,0.0,1854.0,8.0,8.0,eval-denovo,round2,180,0
+8k7z_A,Claude Fable 5.2,valid,medium,AUC,0.7289409534127844,1854.0,8.0,1854.0,eval-denovo,round2,180,0
+8k7z_A,Claude Fable 5.2,valid,long,L,0.011111111111111112,11026.0,75.0,180.0,eval-denovo,round2,180,0
+8k7z_A,Claude Fable 5.2,valid,long,L/2,0.011111111111111112,11026.0,75.0,90.0,eval-denovo,round2,180,0
+8k7z_A,Claude Fable 5.2,valid,long,L/5,0.0,11026.0,75.0,36.0,eval-denovo,round2,180,0
+8k7z_A,Claude Fable 5.2,valid,long,R,0.013333333333333334,11026.0,75.0,75.0,eval-denovo,round2,180,0
+8k7z_A,Claude Fable 5.2,valid,long,AUC,0.5080023133351597,11026.0,75.0,11026.0,eval-denovo,round2,180,0
+8k7z_A,GPT-6.2 Astra,valid,all,L,0.022222222222222223,13861.0,91.0,180.0,eval-denovo,round2,180,0
+8k7z_A,GPT-6.2 Astra,valid,all,L/2,0.03333333333333333,13861.0,91.0,90.0,eval-denovo,round2,180,0
+8k7z_A,GPT-6.2 Astra,valid,all,L/5,0.08333333333333333,13861.0,91.0,36.0,eval-denovo,round2,180,0
+8k7z_A,GPT-6.2 Astra,valid,all,R,0.03296703296703297,13861.0,91.0,91.0,eval-denovo,round2,180,0
+8k7z_A,GPT-6.2 Astra,valid,all,AUC,0.5260448338879712,13861.0,91.0,13861.0,eval-denovo,round2,180,0
+8k7z_A,GPT-6.2 Astra,valid,short,L,0.011111111111111112,981.0,8.0,180.0,eval-denovo,round2,180,0
+8k7z_A,GPT-6.2 Astra,valid,short,L/2,0.011111111111111112,981.0,8.0,90.0,eval-denovo,round2,180,0
+8k7z_A,GPT-6.2 Astra,valid,short,L/5,0.027777777777777776,981.0,8.0,36.0,eval-denovo,round2,180,0
+8k7z_A,GPT-6.2 Astra,valid,short,R,0.125,981.0,8.0,8.0,eval-denovo,round2,180,0
+8k7z_A,GPT-6.2 Astra,valid,short,AUC,0.5150950668036999,981.0,8.0,981.0,eval-denovo,round2,180,0
+8k7z_A,GPT-6.2 Astra,valid,medium,L,0.011111111111111112,1854.0,8.0,180.0,eval-denovo,round2,180,0
+8k7z_A,GPT-6.2 Astra,valid,medium,L/2,0.022222222222222223,1854.0,8.0,90.0,eval-denovo,round2,180,0
+8k7z_A,GPT-6.2 Astra,valid,medium,L/5,0.05555555555555555,1854.0,8.0,36.0,eval-denovo,round2,180,0
+8k7z_A,GPT-6.2 Astra,valid,medium,R,0.125,1854.0,8.0,8.0,eval-denovo,round2,180,0
+8k7z_A,GPT-6.2 Astra,valid,medium,AUC,0.6013678223185266,1854.0,8.0,1854.0,eval-denovo,round2,180,0
+8k7z_A,GPT-6.2 Astra,valid,long,L,0.022222222222222223,11026.0,75.0,180.0,eval-denovo,round2,180,0
+8k7z_A,GPT-6.2 Astra,valid,long,L/2,0.022222222222222223,11026.0,75.0,90.0,eval-denovo,round2,180,0
+8k7z_A,GPT-6.2 Astra,valid,long,L/5,0.027777777777777776,11026.0,75.0,36.0,eval-denovo,round2,180,0
+8k7z_A,GPT-6.2 Astra,valid,long,R,0.02666666666666667,11026.0,75.0,75.0,eval-denovo,round2,180,0
+8k7z_A,GPT-6.2 Astra,valid,long,AUC,0.5206739110583507,11026.0,75.0,11026.0,eval-denovo,round2,180,0
+8qup_A,Claude Fable 5.2,valid,all,L,0.20967741935483872,5901.0,93.0,124.0,eval-denovo,round2,124,0
+8qup_A,Claude Fable 5.2,valid,all,L/2,0.22580645161290322,5901.0,93.0,62.0,eval-denovo,round2,124,0
+8qup_A,Claude Fable 5.2,valid,all,L/5,0.4583333333333333,5901.0,93.0,24.0,eval-denovo,round2,124,0
+8qup_A,Claude Fable 5.2,valid,all,R,0.25806451612903225,5901.0,93.0,93.0,eval-denovo,round2,124,0
+8qup_A,Claude Fable 5.2,valid,all,AUC,0.6734963269054178,5901.0,93.0,5901.0,eval-denovo,round2,124,0
+8qup_A,Claude Fable 5.2,valid,short,L,0.016129032258064516,592.0,5.0,124.0,eval-denovo,round2,124,0
+8qup_A,Claude Fable 5.2,valid,short,L/2,0.03225806451612903,592.0,5.0,62.0,eval-denovo,round2,124,0
+8qup_A,Claude Fable 5.2,valid,short,L/5,0.08333333333333333,592.0,5.0,24.0,eval-denovo,round2,124,0
+8qup_A,Claude Fable 5.2,valid,short,R,0.2,592.0,5.0,5.0,eval-denovo,round2,124,0
+8qup_A,Claude Fable 5.2,valid,short,AUC,0.6925042589437819,592.0,5.0,592.0,eval-denovo,round2,124,0
+8qup_A,Claude Fable 5.2,valid,medium,L,0.03225806451612903,1074.0,16.0,124.0,eval-denovo,round2,124,0
+8qup_A,Claude Fable 5.2,valid,medium,L/2,0.06451612903225806,1074.0,16.0,62.0,eval-denovo,round2,124,0
+8qup_A,Claude Fable 5.2,valid,medium,L/5,0.16666666666666666,1074.0,16.0,24.0,eval-denovo,round2,124,0
+8qup_A,Claude Fable 5.2,valid,medium,R,0.1875,1074.0,16.0,16.0,eval-denovo,round2,124,0
+8qup_A,Claude Fable 5.2,valid,medium,AUC,0.6130671077504726,1074.0,16.0,1074.0,eval-denovo,round2,124,0
+8qup_A,Claude Fable 5.2,valid,long,L,0.1935483870967742,4235.0,72.0,124.0,eval-denovo,round2,124,0
+8qup_A,Claude Fable 5.2,valid,long,L/2,0.3064516129032258,4235.0,72.0,62.0,eval-denovo,round2,124,0
+8qup_A,Claude Fable 5.2,valid,long,L/5,0.375,4235.0,72.0,24.0,eval-denovo,round2,124,0
+8qup_A,Claude Fable 5.2,valid,long,R,0.3055555555555556,4235.0,72.0,72.0,eval-denovo,round2,124,0
+8qup_A,Claude Fable 5.2,valid,long,AUC,0.6854832252382096,4235.0,72.0,4235.0,eval-denovo,round2,124,0
+8qup_A,GPT-6.2 Astra,valid,all,L,0.23387096774193547,5901.0,93.0,124.0,eval-denovo,round2,124,0
+8qup_A,GPT-6.2 Astra,valid,all,L/2,0.3064516129032258,5901.0,93.0,62.0,eval-denovo,round2,124,0
+8qup_A,GPT-6.2 Astra,valid,all,L/5,0.4583333333333333,5901.0,93.0,24.0,eval-denovo,round2,124,0
+8qup_A,GPT-6.2 Astra,valid,all,R,0.27956989247311825,5901.0,93.0,93.0,eval-denovo,round2,124,0
+8qup_A,GPT-6.2 Astra,valid,all,AUC,0.6960477206078379,5901.0,93.0,5901.0,eval-denovo,round2,124,0
+8qup_A,GPT-6.2 Astra,valid,short,L,0.008064516129032258,592.0,5.0,124.0,eval-denovo,round2,124,0
+8qup_A,GPT-6.2 Astra,valid,short,L/2,0.016129032258064516,592.0,5.0,62.0,eval-denovo,round2,124,0
+8qup_A,GPT-6.2 Astra,valid,short,L/5,0.041666666666666664,592.0,5.0,24.0,eval-denovo,round2,124,0
+8qup_A,GPT-6.2 Astra,valid,short,R,0.2,592.0,5.0,5.0,eval-denovo,round2,124,0
+8qup_A,GPT-6.2 Astra,valid,short,AUC,0.58603066439523,592.0,5.0,592.0,eval-denovo,round2,124,0
+8qup_A,GPT-6.2 Astra,valid,medium,L,0.04032258064516129,1074.0,16.0,124.0,eval-denovo,round2,124,0
+8qup_A,GPT-6.2 Astra,valid,medium,L/2,0.08064516129032258,1074.0,16.0,62.0,eval-denovo,round2,124,0
+8qup_A,GPT-6.2 Astra,valid,medium,L/5,0.125,1074.0,16.0,24.0,eval-denovo,round2,124,0
+8qup_A,GPT-6.2 Astra,valid,medium,R,0.125,1074.0,16.0,16.0,eval-denovo,round2,124,0
+8qup_A,GPT-6.2 Astra,valid,medium,AUC,0.6399751890359169,1074.0,16.0,1074.0,eval-denovo,round2,124,0
+8qup_A,GPT-6.2 Astra,valid,long,L,0.24193548387096775,4235.0,72.0,124.0,eval-denovo,round2,124,0
+8qup_A,GPT-6.2 Astra,valid,long,L/2,0.3387096774193548,4235.0,72.0,62.0,eval-denovo,round2,124,0
+8qup_A,GPT-6.2 Astra,valid,long,L/5,0.375,4235.0,72.0,24.0,eval-denovo,round2,124,0
+8qup_A,GPT-6.2 Astra,valid,long,R,0.3194444444444444,4235.0,72.0,72.0,eval-denovo,round2,124,0
+8qup_A,GPT-6.2 Astra,valid,long,AUC,0.7160317746283396,4235.0,72.0,4235.0,eval-denovo,round2,124,0
+8k7z_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,all,L,0.2833333333333333,13861.0,91.0,180.0,eval-denovo,round2,180,0
+8k7z_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,all,L/2,0.4555555555555555,13861.0,91.0,90.0,eval-denovo,round2,180,0
+8k7z_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,all,L/5,0.5833333333333334,13861.0,91.0,36.0,eval-denovo,round2,180,0
+8k7z_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,all,R,0.4505494505494505,13861.0,91.0,91.0,eval-denovo,round2,180,0
+8k7z_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,all,AUC,0.9805342079851884,13861.0,91.0,13861.0,eval-denovo,round2,180,0
+8k7z_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,short,L,0.0444444444444444,981.0,8.0,180.0,eval-denovo,round2,180,0
+8k7z_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,short,L/2,0.0888888888888888,981.0,8.0,90.0,eval-denovo,round2,180,0
+8k7z_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,short,L/5,0.2222222222222222,981.0,8.0,36.0,eval-denovo,round2,180,0
+8k7z_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,short,R,0.625,981.0,8.0,8.0,eval-denovo,round2,180,0
+8k7z_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,short,AUC,0.9980729701952724,981.0,8.0,981.0,eval-denovo,round2,180,0
+8k7z_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,medium,L,0.0444444444444444,1854.0,8.0,180.0,eval-denovo,round2,180,0
+8k7z_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,medium,L/2,0.0777777777777777,1854.0,8.0,90.0,eval-denovo,round2,180,0
+8k7z_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,medium,L/5,0.1666666666666666,1854.0,8.0,36.0,eval-denovo,round2,180,0
+8k7z_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,medium,R,0.75,1854.0,8.0,8.0,eval-denovo,round2,180,0
+8k7z_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,medium,AUC,0.9889964788732394,1854.0,8.0,1854.0,eval-denovo,round2,180,0
+8k7z_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,long,L,0.25,11026.0,75.0,180.0,eval-denovo,round2,180,0
+8k7z_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,long,L/2,0.3666666666666666,11026.0,75.0,90.0,eval-denovo,round2,180,0
+8k7z_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,long,L/5,0.5,11026.0,75.0,36.0,eval-denovo,round2,180,0
+8k7z_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,long,R,0.4133333333333333,11026.0,75.0,75.0,eval-denovo,round2,180,0
+8k7z_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,long,AUC,0.9784445864913404,11026.0,75.0,11026.0,eval-denovo,round2,180,0
+8ka7_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,all,L,0.4193548387096774,5995.0,87.0,124.0,eval-denovo,pilot,124,0
+8ka7_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,all,L/2,0.5161290322580645,5995.0,87.0,62.0,eval-denovo,pilot,124,0
+8ka7_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,all,L/5,0.7083333333333334,5995.0,87.0,24.0,eval-denovo,pilot,124,0
+8ka7_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,all,R,0.4597701149425287,5995.0,87.0,87.0,eval-denovo,pilot,124,0
+8ka7_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,all,AUC,0.9848957968544502,5995.0,87.0,5995.0,eval-denovo,pilot,124,0
+8ka7_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,short,L,0.1209677419354838,639.0,15.0,124.0,eval-denovo,pilot,124,0
+8ka7_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,short,L/2,0.2419354838709677,639.0,15.0,62.0,eval-denovo,pilot,124,0
+8ka7_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,short,L/5,0.5833333333333334,639.0,15.0,24.0,eval-denovo,pilot,124,0
+8ka7_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,short,R,0.6666666666666666,639.0,15.0,15.0,eval-denovo,pilot,124,0
+8ka7_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,short,AUC,0.99241452991453,639.0,15.0,639.0,eval-denovo,pilot,124,0
+8ka7_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,medium,L,0.1693548387096774,1170.0,21.0,124.0,eval-denovo,pilot,124,0
+8ka7_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,medium,L/2,0.2741935483870967,1170.0,21.0,62.0,eval-denovo,pilot,124,0
+8ka7_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,medium,L/5,0.4583333333333333,1170.0,21.0,24.0,eval-denovo,pilot,124,0
+8ka7_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,medium,R,0.4761904761904761,1170.0,21.0,21.0,eval-denovo,pilot,124,0
+8ka7_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,medium,AUC,0.9822205644659951,1170.0,21.0,1170.0,eval-denovo,pilot,124,0
+8ka7_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,long,L,0.3064516129032258,4186.0,51.0,124.0,eval-denovo,pilot,124,0
+8ka7_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,long,L/2,0.3709677419354839,4186.0,51.0,62.0,eval-denovo,pilot,124,0
+8ka7_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,long,L/5,0.5,4186.0,51.0,24.0,eval-denovo,pilot,124,0
+8ka7_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,long,R,0.392156862745098,4186.0,51.0,51.0,eval-denovo,pilot,124,0
+8ka7_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,long,AUC,0.9835218246911824,4186.0,51.0,4186.0,eval-denovo,pilot,124,0
+8oys_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,all,L,0.6631578947368421,17020.0,148.0,190.0,eval-denovo,pilot,190,0
+8oys_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,all,L/2,0.8736842105263158,17020.0,148.0,95.0,eval-denovo,pilot,190,0
+8oys_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,all,L/5,0.9736842105263158,17020.0,148.0,38.0,eval-denovo,pilot,190,0
+8oys_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,all,R,0.7567567567567568,17020.0,148.0,148.0,eval-denovo,pilot,190,0
+8oys_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,all,AUC,0.9878024361488088,17020.0,148.0,17020.0,eval-denovo,pilot,190,0
+8oys_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,short,L,0.1263157894736842,1089.0,24.0,190.0,eval-denovo,pilot,190,0
+8oys_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,short,L/2,0.2526315789473684,1089.0,24.0,95.0,eval-denovo,pilot,190,0
+8oys_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,short,L/5,0.6052631578947368,1089.0,24.0,38.0,eval-denovo,pilot,190,0
+8oys_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,short,R,0.8333333333333334,1089.0,24.0,24.0,eval-denovo,pilot,190,0
+8oys_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,short,AUC,0.9973982785602504,1089.0,24.0,1089.0,eval-denovo,pilot,190,0
+8oys_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,medium,L,0.1789473684210526,2070.0,35.0,190.0,eval-denovo,pilot,190,0
+8oys_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,medium,L/2,0.3578947368421052,2070.0,35.0,95.0,eval-denovo,pilot,190,0
+8oys_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,medium,L/5,0.7368421052631579,2070.0,35.0,38.0,eval-denovo,pilot,190,0
+8oys_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,medium,R,0.7714285714285715,2070.0,35.0,35.0,eval-denovo,pilot,190,0
+8oys_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,medium,AUC,0.9816707616707616,2070.0,35.0,2070.0,eval-denovo,pilot,190,0
+8oys_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,long,L,0.4368421052631579,13861.0,89.0,190.0,eval-denovo,pilot,190,0
+8oys_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,long,L/2,0.7263157894736842,13861.0,89.0,95.0,eval-denovo,pilot,190,0
+8oys_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,long,L/5,0.9736842105263158,13861.0,89.0,38.0,eval-denovo,pilot,190,0
+8oys_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,long,R,0.7415730337078652,13861.0,89.0,89.0,eval-denovo,pilot,190,0
+8oys_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,long,AUC,0.9870217865919124,13861.0,89.0,13861.0,eval-denovo,pilot,190,0
+8qup_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,all,L,0.6693548387096774,5901.0,93.0,124.0,eval-denovo,round2,124,0
+8qup_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,all,L/2,0.8709677419354839,5901.0,93.0,62.0,eval-denovo,round2,124,0
+8qup_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,all,L/5,0.9583333333333334,5901.0,93.0,24.0,eval-denovo,round2,124,0
+8qup_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,all,R,0.7526881720430108,5901.0,93.0,93.0,eval-denovo,round2,124,0
+8qup_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,all,AUC,0.9945829260345388,5901.0,93.0,5901.0,eval-denovo,round2,124,0
+8qup_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,short,L,0.0403225806451612,592.0,5.0,124.0,eval-denovo,round2,124,0
+8qup_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,short,L/2,0.0806451612903225,592.0,5.0,62.0,eval-denovo,round2,124,0
+8qup_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,short,L/5,0.2083333333333333,592.0,5.0,24.0,eval-denovo,round2,124,0
+8qup_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,short,R,0.6,592.0,5.0,5.0,eval-denovo,round2,124,0
+8qup_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,short,AUC,0.9943781942078366,592.0,5.0,592.0,eval-denovo,round2,124,0
+8qup_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,medium,L,0.1290322580645161,1074.0,16.0,124.0,eval-denovo,round2,124,0
+8qup_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,medium,L/2,0.2419354838709677,1074.0,16.0,62.0,eval-denovo,round2,124,0
+8qup_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,medium,L/5,0.625,1074.0,16.0,24.0,eval-denovo,round2,124,0
+8qup_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,medium,R,0.8125,1074.0,16.0,16.0,eval-denovo,round2,124,0
+8qup_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,medium,AUC,0.9952445652173912,1074.0,16.0,1074.0,eval-denovo,round2,124,0
+8qup_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,long,L,0.5403225806451613,4235.0,72.0,124.0,eval-denovo,round2,124,0
+8qup_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,long,L/2,0.8225806451612904,4235.0,72.0,62.0,eval-denovo,round2,124,0
+8qup_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,long,L/5,1.0,4235.0,72.0,24.0,eval-denovo,round2,124,0
+8qup_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,long,R,0.7916666666666666,4235.0,72.0,72.0,eval-denovo,round2,124,0
+8qup_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,long,AUC,0.9947754023540716,4235.0,72.0,4235.0,eval-denovo,round2,124,0
+7t9r_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,all,L,0.1578947368421052,528.0,24.0,38.0,eval-val,pilot,38,0
+7t9r_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,all,L/2,0.2105263157894736,528.0,24.0,19.0,eval-val,pilot,38,0
+7t9r_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,all,L/5,0.2857142857142857,528.0,24.0,7.0,eval-val,pilot,38,0
+7t9r_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,all,R,0.2083333333333333,528.0,24.0,24.0,eval-val,pilot,38,0
+7t9r_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,all,AUC,0.6870453042328042,528.0,24.0,528.0,eval-val,pilot,38,0
+7t9r_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,short,L,0.0789473684210526,177.0,7.0,38.0,eval-val,pilot,38,0
+7t9r_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,short,L/2,0.1052631578947368,177.0,7.0,19.0,eval-val,pilot,38,0
+7t9r_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,short,L/5,0.1428571428571428,177.0,7.0,7.0,eval-val,pilot,38,0
+7t9r_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,short,R,0.1428571428571428,177.0,7.0,7.0,eval-val,pilot,38,0
+7t9r_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,short,AUC,0.7567226890756302,177.0,7.0,177.0,eval-val,pilot,38,0
+7t9r_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,medium,L,0.0789473684210526,246.0,10.0,38.0,eval-val,pilot,38,0
+7t9r_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,medium,L/2,0.1578947368421052,246.0,10.0,19.0,eval-val,pilot,38,0
+7t9r_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,medium,L/5,0.4285714285714285,246.0,10.0,7.0,eval-val,pilot,38,0
+7t9r_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,medium,R,0.3,246.0,10.0,10.0,eval-val,pilot,38,0
+7t9r_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,medium,AUC,0.7906779661016949,246.0,10.0,246.0,eval-val,pilot,38,0
+7t9r_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,long,L,0.0526315789473684,105.0,7.0,38.0,eval-val,pilot,38,0
+7t9r_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,long,L/2,0.0526315789473684,105.0,7.0,19.0,eval-val,pilot,38,0
+7t9r_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,long,L/5,0.1428571428571428,105.0,7.0,7.0,eval-val,pilot,38,0
+7t9r_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,long,R,0.1428571428571428,105.0,7.0,7.0,eval-val,pilot,38,0
+7t9r_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,long,AUC,0.5051020408163265,105.0,7.0,105.0,eval-val,pilot,38,0
+7wz5_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,all,L,0.0434782608695652,12090.0,113.0,161.0,eval-val,round2,161,0
+7wz5_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,all,L/2,0.05,12090.0,113.0,80.0,eval-val,round2,161,0
+7wz5_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,all,L/5,0.09375,12090.0,113.0,32.0,eval-val,round2,161,0
+7wz5_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,all,R,0.0619469026548672,12090.0,113.0,113.0,eval-val,round2,161,0
+7wz5_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,all,AUC,0.676049079319433,12090.0,113.0,12090.0,eval-val,round2,161,0
+7wz5_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,short,L,0.0186335403726708,915.0,5.0,161.0,eval-val,round2,161,0
+7wz5_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,short,L/2,0.0375,915.0,5.0,80.0,eval-val,round2,161,0
+7wz5_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,short,L/5,0.09375,915.0,5.0,32.0,eval-val,round2,161,0
+7wz5_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,short,R,0.2,915.0,5.0,5.0,eval-val,round2,161,0
+7wz5_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,short,AUC,0.8999999999999999,915.0,5.0,915.0,eval-val,round2,161,0
+7wz5_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,medium,L,0.0186335403726708,1722.0,5.0,161.0,eval-val,round2,161,0
+7wz5_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,medium,L/2,0.0125,1722.0,5.0,80.0,eval-val,round2,161,0
+7wz5_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,medium,L/5,0.0,1722.0,5.0,32.0,eval-val,round2,161,0
+7wz5_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,medium,R,0.0,1722.0,5.0,5.0,eval-val,round2,161,0
+7wz5_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,medium,AUC,0.8799650553290623,1722.0,5.0,1722.0,eval-val,round2,161,0
+7wz5_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,long,L,0.0434782608695652,9453.0,103.0,161.0,eval-val,round2,161,0
+7wz5_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,long,L/2,0.0625,9453.0,103.0,80.0,eval-val,round2,161,0
+7wz5_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,long,L/5,0.125,9453.0,103.0,32.0,eval-val,round2,161,0
+7wz5_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,long,R,0.058252427184466,9453.0,103.0,103.0,eval-val,round2,161,0
+7wz5_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,long,AUC,0.6666393229842689,9453.0,103.0,9453.0,eval-val,round2,161,0
+7x8l_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,all,L,0.6984435797665369,127777.0,580.0,514.0,eval-val,round2,514,0
+7x8l_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,all,L/2,0.8638132295719845,127777.0,580.0,257.0,eval-val,round2,514,0
+7x8l_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,all,L/5,0.9705882352941176,127777.0,580.0,102.0,eval-val,round2,514,0
+7x8l_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,all,R,0.653448275862069,127777.0,580.0,580.0,eval-val,round2,514,0
+7x8l_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,all,AUC,0.987745868274382,127777.0,580.0,127777.0,eval-val,round2,514,0
+7x8l_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,short,L,0.1167315175097276,2997.0,61.0,514.0,eval-val,round2,514,0
+7x8l_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,short,L/2,0.2217898832684824,2997.0,61.0,257.0,eval-val,round2,514,0
+7x8l_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,short,L/5,0.4803921568627451,2997.0,61.0,102.0,eval-val,round2,514,0
+7x8l_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,short,R,0.6721311475409836,2997.0,61.0,61.0,eval-val,round2,514,0
+7x8l_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,short,AUC,0.979189931656765,2997.0,61.0,2997.0,eval-val,round2,514,0
+7x8l_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,medium,L,0.1517509727626459,5886.0,79.0,514.0,eval-val,round2,514,0
+7x8l_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,medium,L/2,0.2801556420233463,5886.0,79.0,257.0,eval-val,round2,514,0
+7x8l_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,medium,L/5,0.5686274509803921,5886.0,79.0,102.0,eval-val,round2,514,0
+7x8l_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,medium,R,0.6582278481012658,5886.0,79.0,79.0,eval-val,round2,514,0
+7x8l_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,medium,AUC,0.9848077287777954,5886.0,79.0,5886.0,eval-val,round2,514,0
+7x8l_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,long,L,0.6089494163424124,118894.0,440.0,514.0,eval-val,round2,514,0
+7x8l_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,long,L/2,0.8171206225680934,118894.0,440.0,257.0,eval-val,round2,514,0
+7x8l_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,long,L/5,0.9705882352941176,118894.0,440.0,102.0,eval-val,round2,514,0
+7x8l_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,long,R,0.65,118894.0,440.0,440.0,eval-val,round2,514,0
+7x8l_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,long,AUC,0.9877341242553688,118894.0,440.0,118894.0,eval-val,round2,514,0
+7y5m_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,all,L,0.5411764705882353,11175.0,148.0,170.0,eval-val,round2,170,1
+7y5m_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,all,L/2,0.8235294117647058,11175.0,148.0,85.0,eval-val,round2,170,1
+7y5m_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,all,L/5,0.9705882352941176,11175.0,148.0,34.0,eval-val,round2,170,1
+7y5m_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,all,R,0.581081081081081,11175.0,148.0,148.0,eval-val,round2,170,1
+7y5m_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,all,AUC,0.9179339287596292,11175.0,148.0,11175.0,eval-val,round2,170,1
+7y5m_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,short,L,0.1352941176470588,879.0,23.0,170.0,eval-val,round2,170,1
+7y5m_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,short,L/2,0.2470588235294117,879.0,23.0,85.0,eval-val,round2,170,1
+7y5m_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,short,L/5,0.5,879.0,23.0,34.0,eval-val,round2,170,1
+7y5m_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,short,R,0.6521739130434783,879.0,23.0,23.0,eval-val,round2,170,1
+7y5m_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,short,AUC,0.9769402681836652,879.0,23.0,879.0,eval-val,round2,170,1
+7y5m_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,medium,L,0.1058823529411764,1650.0,18.0,170.0,eval-val,round2,170,1
+7y5m_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,medium,L/2,0.188235294117647,1650.0,18.0,85.0,eval-val,round2,170,1
+7y5m_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,medium,L/5,0.3823529411764705,1650.0,18.0,34.0,eval-val,round2,170,1
+7y5m_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,medium,R,0.5555555555555556,1650.0,18.0,18.0,eval-val,round2,170,1
+7y5m_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,medium,AUC,0.9858047385620916,1650.0,18.0,1650.0,eval-val,round2,170,1
+7y5m_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,long,L,0.4117647058823529,8646.0,107.0,170.0,eval-val,round2,170,1
+7y5m_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,long,L/2,0.6588235294117647,8646.0,107.0,85.0,eval-val,round2,170,1
+7y5m_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,long,L/5,0.9117647058823528,8646.0,107.0,34.0,eval-val,round2,170,1
+7y5m_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,long,R,0.5794392523364486,8646.0,107.0,107.0,eval-val,round2,170,1
+7y5m_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,long,AUC,0.8933102981044642,8646.0,107.0,8646.0,eval-val,round2,170,1
+7yd4_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,all,L,0.2378378378378378,15063.0,142.0,185.0,eval-val,round2,185,0
+7yd4_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,all,L/2,0.3478260869565217,15063.0,142.0,92.0,eval-val,round2,185,0
+7yd4_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,all,L/5,0.2972972972972973,15063.0,142.0,37.0,eval-val,round2,185,0
+7yd4_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,all,R,0.2535211267605634,15063.0,142.0,142.0,eval-val,round2,185,0
+7yd4_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,all,AUC,0.8709853113722885,15063.0,142.0,15063.0,eval-val,round2,185,0
+7yd4_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,short,L,0.0702702702702702,1005.0,18.0,185.0,eval-val,round2,185,0
+7yd4_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,short,L/2,0.108695652173913,1005.0,18.0,92.0,eval-val,round2,185,0
+7yd4_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,short,L/5,0.1891891891891892,1005.0,18.0,37.0,eval-val,round2,185,0
+7yd4_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,short,R,0.2222222222222222,1005.0,18.0,18.0,eval-val,round2,185,0
+7yd4_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,short,AUC,0.8843296183721716,1005.0,18.0,1005.0,eval-val,round2,185,0
+7yd4_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,medium,L,0.0864864864864864,1902.0,23.0,185.0,eval-val,round2,185,0
+7yd4_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,medium,L/2,0.1521739130434782,1902.0,23.0,92.0,eval-val,round2,185,0
+7yd4_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,medium,L/5,0.2432432432432432,1902.0,23.0,37.0,eval-val,round2,185,0
+7yd4_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,medium,R,0.3043478260869565,1902.0,23.0,23.0,eval-val,round2,185,0
+7yd4_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,medium,AUC,0.8660712219728348,1902.0,23.0,1902.0,eval-val,round2,185,0
+7yd4_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,long,L,0.2,12156.0,101.0,185.0,eval-val,round2,185,0
+7yd4_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,long,L/2,0.2717391304347826,12156.0,101.0,92.0,eval-val,round2,185,0
+7yd4_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,long,L/5,0.4594594594594595,12156.0,101.0,37.0,eval-val,round2,185,0
+7yd4_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,long,R,0.2574257425742574,12156.0,101.0,101.0,eval-val,round2,185,0
+7yd4_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,long,AUC,0.8644833292951859,12156.0,101.0,12156.0,eval-val,round2,185,0
+7znz_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,all,L,0.5795006570302234,285390.0,932.0,761.0,eval-val,pilot,761,0
+7znz_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,all,L/2,0.7657894736842106,285390.0,932.0,380.0,eval-val,pilot,761,0
+7znz_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,all,L/5,0.9078947368421052,285390.0,932.0,152.0,eval-val,pilot,761,0
+7znz_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,all,R,0.5246781115879828,285390.0,932.0,932.0,eval-val,pilot,761,0
+7znz_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,all,AUC,0.9778837101456131,285390.0,932.0,285390.0,eval-val,pilot,761,0
+7znz_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,short,L,0.1379763469119579,4515.0,112.0,761.0,eval-val,pilot,761,0
+7znz_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,short,L/2,0.2447368421052631,4515.0,112.0,380.0,eval-val,pilot,761,0
+7znz_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,short,L/5,0.4934210526315789,4515.0,112.0,152.0,eval-val,pilot,761,0
+7znz_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,short,R,0.5803571428571429,4515.0,112.0,112.0,eval-val,pilot,761,0
+7znz_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,short,AUC,0.9648220774796404,4515.0,112.0,4515.0,eval-val,pilot,761,0
+7znz_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,medium,L,0.1773981603153745,8922.0,145.0,761.0,eval-val,pilot,761,0
+7znz_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,medium,L/2,0.3131578947368421,8922.0,145.0,380.0,eval-val,pilot,761,0
+7znz_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,medium,L/5,0.5855263157894737,8922.0,145.0,152.0,eval-val,pilot,761,0
+7znz_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,medium,R,0.6,8922.0,145.0,145.0,eval-val,pilot,761,0
+7znz_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,medium,AUC,0.9707971068584428,8922.0,145.0,8922.0,eval-val,pilot,761,0
+7znz_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,long,L,0.4664914586070959,271953.0,675.0,761.0,eval-val,pilot,761,0
+7znz_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,long,L/2,0.6631578947368421,271953.0,675.0,380.0,eval-val,pilot,761,0
+7znz_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,long,L/5,0.8289473684210527,271953.0,675.0,152.0,eval-val,pilot,761,0
+7znz_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,long,R,0.4977777777777777,271953.0,675.0,675.0,eval-val,pilot,761,0
+7znz_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,long,AUC,0.9753022415436616,271953.0,675.0,271953.0,eval-val,pilot,761,0
+8add_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,all,L,0.1690140845070422,21120.0,210.0,213.0,eval-val,pilot,213,0
+8add_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,all,L/2,0.2641509433962264,21120.0,210.0,106.0,eval-val,pilot,213,0
+8add_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,all,L/5,0.3571428571428571,21120.0,210.0,42.0,eval-val,pilot,213,0
+8add_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,all,R,0.1666666666666666,21120.0,210.0,210.0,eval-val,pilot,213,0
+8add_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,all,AUC,0.8117085696067046,21120.0,210.0,21120.0,eval-val,pilot,213,0
+8add_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,short,L,0.1267605633802817,1209.0,32.0,213.0,eval-val,pilot,213,0
+8add_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,short,L/2,0.1698113207547169,1209.0,32.0,106.0,eval-val,pilot,213,0
+8add_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,short,L/5,0.2857142857142857,1209.0,32.0,42.0,eval-val,pilot,213,0
+8add_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,short,R,0.34375,1209.0,32.0,32.0,eval-val,pilot,213,0
+8add_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,short,AUC,0.8922180331350892,1209.0,32.0,1209.0,eval-val,pilot,213,0
+8add_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,medium,L,0.0985915492957746,2310.0,34.0,213.0,eval-val,pilot,213,0
+8add_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,medium,L/2,0.1132075471698113,2310.0,34.0,106.0,eval-val,pilot,213,0
+8add_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,medium,L/5,0.238095238095238,2310.0,34.0,42.0,eval-val,pilot,213,0
+8add_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,medium,R,0.2941176470588235,2310.0,34.0,34.0,eval-val,pilot,213,0
+8add_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,medium,AUC,0.8791869120231571,2310.0,34.0,2310.0,eval-val,pilot,213,0
+8add_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,long,L,0.0798122065727699,17601.0,144.0,213.0,eval-val,pilot,213,0
+8add_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,long,L/2,0.1226415094339622,17601.0,144.0,106.0,eval-val,pilot,213,0
+8add_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,long,L/5,0.1904761904761904,17601.0,144.0,42.0,eval-val,pilot,213,0
+8add_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,long,R,0.0902777777777777,17601.0,144.0,144.0,eval-val,pilot,213,0
+8add_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,long,AUC,0.7741766674304481,17601.0,144.0,17601.0,eval-val,pilot,213,0
+8akh_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,all,L,0.5909090909090909,49770.0,321.0,374.0,eval-val,pilot,374,0
+8akh_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,all,L/2,0.786096256684492,49770.0,321.0,187.0,eval-val,pilot,374,0
+8akh_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,all,L/5,0.945945945945946,49770.0,321.0,74.0,eval-val,pilot,374,0
+8akh_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,all,R,0.6448598130841121,49770.0,321.0,321.0,eval-val,pilot,374,0
+8akh_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,all,AUC,0.9889982939091594,49770.0,321.0,49770.0,eval-val,pilot,374,0
+8akh_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,short,L,0.106951871657754,1875.0,42.0,374.0,eval-val,pilot,374,0
+8akh_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,short,L/2,0.2085561497326203,1875.0,42.0,187.0,eval-val,pilot,374,0
+8akh_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,short,L/5,0.5,1875.0,42.0,74.0,eval-val,pilot,374,0
+8akh_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,short,R,0.6428571428571429,1875.0,42.0,42.0,eval-val,pilot,374,0
+8akh_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,short,AUC,0.9650326033304756,1875.0,42.0,1875.0,eval-val,pilot,374,0
+8akh_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,medium,L,0.1310160427807486,3642.0,50.0,374.0,eval-val,pilot,374,0
+8akh_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,medium,L/2,0.2620320855614973,3642.0,50.0,187.0,eval-val,pilot,374,0
+8akh_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,medium,L/5,0.4729729729729729,3642.0,50.0,74.0,eval-val,pilot,374,0
+8akh_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,medium,R,0.62,3642.0,50.0,50.0,eval-val,pilot,374,0
+8akh_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,medium,AUC,0.9820044543429844,3642.0,50.0,3642.0,eval-val,pilot,374,0
+8akh_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,long,L,0.5,44253.0,229.0,374.0,eval-val,pilot,374,0
+8akh_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,long,L/2,0.6951871657754011,44253.0,229.0,187.0,eval-val,pilot,374,0
+8akh_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,long,L/5,0.8918918918918919,44253.0,229.0,74.0,eval-val,pilot,374,0
+8akh_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,long,R,0.6550218340611353,44253.0,229.0,229.0,eval-val,pilot,374,0
+8akh_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,long,AUC,0.9931627706840334,44253.0,229.0,44253.0,eval-val,pilot,374,0
+8ak2_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,all,L,0.7373737373737373,40186.0,314.0,297.0,eval-val,pilot,297,0
+8ak2_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,all,L/2,0.9594594594594594,40186.0,314.0,148.0,eval-val,pilot,297,0
+8ak2_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,all,L/5,1.0,40186.0,314.0,59.0,eval-val,pilot,297,0
+8ak2_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,all,R,0.7197452229299363,40186.0,314.0,314.0,eval-val,pilot,297,0
+8ak2_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,all,AUC,0.9755402399142225,40186.0,314.0,40186.0,eval-val,pilot,297,0
+8ak2_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,short,L,0.1346801346801346,1683.0,40.0,297.0,eval-val,pilot,297,0
+8ak2_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,short,L/2,0.2702702702702703,1683.0,40.0,148.0,eval-val,pilot,297,0
+8ak2_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,short,L/5,0.6779661016949152,1683.0,40.0,59.0,eval-val,pilot,297,0
+8ak2_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,short,R,0.8,1683.0,40.0,40.0,eval-val,pilot,297,0
+8ak2_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,short,AUC,0.9981284236153378,1683.0,40.0,1683.0,eval-val,pilot,297,0
+8ak2_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,medium,L,0.1515151515151515,3258.0,45.0,297.0,eval-val,pilot,297,0
+8ak2_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,medium,L/2,0.304054054054054,3258.0,45.0,148.0,eval-val,pilot,297,0
+8ak2_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,medium,L/5,0.6271186440677966,3258.0,45.0,59.0,eval-val,pilot,297,0
+8ak2_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,medium,R,0.7777777777777778,3258.0,45.0,45.0,eval-val,pilot,297,0
+8ak2_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,medium,AUC,0.997340664660926,3258.0,45.0,3258.0,eval-val,pilot,297,0
+8ak2_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,long,L,0.5521885521885522,35245.0,229.0,297.0,eval-val,pilot,297,0
+8ak2_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,long,L/2,0.8378378378378378,35245.0,229.0,148.0,eval-val,pilot,297,0
+8ak2_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,long,L/5,1.0,35245.0,229.0,59.0,eval-val,pilot,297,0
+8ak2_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,long,R,0.6724890829694323,35245.0,229.0,229.0,eval-val,pilot,297,0
+8ak2_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,long,AUC,0.9675952253392834,35245.0,229.0,35245.0,eval-val,pilot,297,0
+8b2e_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,all,L,0.4475524475524475,9180.0,130.0,143.0,eval-val,pilot,143,0
+8b2e_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,all,L/2,0.5633802816901409,9180.0,130.0,71.0,eval-val,pilot,143,0
+8b2e_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,all,L/5,0.8214285714285714,9180.0,130.0,28.0,eval-val,pilot,143,0
+8b2e_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,all,R,0.4615384615384615,9180.0,130.0,130.0,eval-val,pilot,143,0
+8b2e_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,all,AUC,0.9406073098172544,9180.0,130.0,9180.0,eval-val,pilot,143,0
+8b2e_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,short,L,0.1328671328671328,795.0,22.0,143.0,eval-val,pilot,143,0
+8b2e_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,short,L/2,0.2253521126760563,795.0,22.0,71.0,eval-val,pilot,143,0
+8b2e_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,short,L/5,0.5357142857142857,795.0,22.0,28.0,eval-val,pilot,143,0
+8b2e_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,short,R,0.6363636363636364,795.0,22.0,22.0,eval-val,pilot,143,0
+8b2e_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,short,AUC,0.937463248265318,795.0,22.0,795.0,eval-val,pilot,143,0
+8b2e_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,medium,L,0.1748251748251748,1482.0,33.0,143.0,eval-val,pilot,143,0
+8b2e_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,medium,L/2,0.2535211267605634,1482.0,33.0,71.0,eval-val,pilot,143,0
+8b2e_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,medium,L/5,0.5357142857142857,1482.0,33.0,28.0,eval-val,pilot,143,0
+8b2e_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,medium,R,0.4848484848484848,1482.0,33.0,33.0,eval-val,pilot,143,0
+8b2e_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,medium,AUC,0.9078152121630384,1482.0,33.0,1482.0,eval-val,pilot,143,0
+8b2e_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,long,L,0.3566433566433566,6903.0,75.0,143.0,eval-val,pilot,143,0
+8b2e_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,long,L/2,0.5774647887323944,6903.0,75.0,71.0,eval-val,pilot,143,0
+8b2e_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,long,L/5,0.6785714285714286,6903.0,75.0,28.0,eval-val,pilot,143,0
+8b2e_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,long,R,0.5466666666666666,6903.0,75.0,75.0,eval-val,pilot,143,0
+8b2e_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,long,AUC,0.948513962116774,6903.0,75.0,6903.0,eval-val,pilot,143,0
+8dge_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,all,L,0.6436314363143631,246078.0,914.0,738.0,eval-val,round2,738,0
+8dge_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,all,L/2,0.8075880758807588,246078.0,914.0,369.0,eval-val,round2,738,0
+8dge_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,all,L/5,0.9863945578231292,246078.0,914.0,147.0,eval-val,round2,738,0
+8dge_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,all,R,0.5733041575492341,246078.0,914.0,914.0,eval-val,round2,738,0
+8dge_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,all,AUC,0.9774154237379687,246078.0,914.0,246078.0,eval-val,round2,738,0
+8dge_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,short,L,0.1571815718157181,4156.0,121.0,738.0,eval-val,round2,738,0
+8dge_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,short,L/2,0.2628726287262872,4156.0,121.0,369.0,eval-val,round2,738,0
+8dge_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,short,L/5,0.5034013605442177,4156.0,121.0,147.0,eval-val,round2,738,0
+8dge_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,short,R,0.5702479338842975,4156.0,121.0,121.0,eval-val,round2,738,0
+8dge_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,short,AUC,0.9631519657541964,4156.0,121.0,4156.0,eval-val,round2,738,0
+8dge_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,medium,L,0.1869918699186991,8202.0,147.0,738.0,eval-val,round2,738,0
+8dge_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,medium,L/2,0.3062330623306233,8202.0,147.0,369.0,eval-val,round2,738,0
+8dge_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,medium,L/5,0.5238095238095238,8202.0,147.0,147.0,eval-val,round2,738,0
+8dge_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,medium,R,0.5238095238095238,8202.0,147.0,147.0,eval-val,round2,738,0
+8dge_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,medium,AUC,0.970451023364032,8202.0,147.0,8202.0,eval-val,round2,738,0
+8dge_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,long,L,0.5365853658536586,233720.0,646.0,738.0,eval-val,round2,738,0
+8dge_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,long,L/2,0.7506775067750677,233720.0,646.0,369.0,eval-val,round2,738,0
+8dge_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,long,L/5,0.9523809523809524,233720.0,646.0,147.0,eval-val,round2,738,0
+8dge_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,long,R,0.5851393188854489,233720.0,646.0,646.0,eval-val,round2,738,0
+8dge_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,long,AUC,0.973948543455458,233720.0,646.0,233720.0,eval-val,round2,738,0
+8e0r_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,all,L,0.1965811965811965,85102.0,496.0,468.0,eval-val,round2,468,0
+8e0r_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,all,L/2,0.2777777777777778,85102.0,496.0,234.0,eval-val,round2,468,0
+8e0r_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,all,L/5,0.3548387096774194,85102.0,496.0,93.0,eval-val,round2,468,0
+8e0r_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,all,R,0.1875,85102.0,496.0,496.0,eval-val,round2,468,0
+8e0r_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,all,AUC,0.8169241362047838,85102.0,496.0,85102.0,eval-val,round2,468,0
+8e0r_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,short,L,0.1089743589743589,2421.0,70.0,468.0,eval-val,round2,468,0
+8e0r_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,short,L/2,0.1666666666666666,2421.0,70.0,234.0,eval-val,round2,468,0
+8e0r_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,short,L/5,0.2795698924731182,2421.0,70.0,93.0,eval-val,round2,468,0
+8e0r_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,short,R,0.3,2421.0,70.0,70.0,eval-val,round2,468,0
+8e0r_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,short,AUC,0.8671355654128943,2421.0,70.0,2421.0,eval-val,round2,468,0
+8e0r_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,medium,L,0.1431623931623931,4743.0,103.0,468.0,eval-val,round2,468,0
+8e0r_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,medium,L/2,0.1923076923076923,4743.0,103.0,234.0,eval-val,round2,468,0
+8e0r_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,medium,L/5,0.2903225806451613,4743.0,103.0,93.0,eval-val,round2,468,0
+8e0r_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,medium,R,0.2815533980582524,4743.0,103.0,103.0,eval-val,round2,468,0
+8e0r_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,medium,AUC,0.8733783896886509,4743.0,103.0,4743.0,eval-val,round2,468,0
+8e0r_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,long,L,0.0918803418803418,77938.0,323.0,468.0,eval-val,round2,468,0
+8e0r_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,long,L/2,0.1196581196581196,77938.0,323.0,234.0,eval-val,round2,468,0
+8e0r_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,long,L/5,0.1612903225806451,77938.0,323.0,93.0,eval-val,round2,468,0
+8e0r_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,long,R,0.1021671826625387,77938.0,323.0,323.0,eval-val,round2,468,0
+8e0r_A,MarinFold exp277 step266344 (Helico contact source),frozen_baseline,long,AUC,0.7614501920549732,77938.0,323.0,77938.0,eval-val,round2,468,0
+8k7z_A,#232 m2-p06 (decontaminated),frozen_baseline,all,R,0.2087912087912088,,,,eval-denovo,round2,180,0
+8k7z_A,#232 m2-p06 (decontaminated),frozen_baseline,all,AUC,0.8588003862513666,,,,eval-denovo,round2,180,0
+8k7z_A,#232 m2-p06 (decontaminated),frozen_baseline,long,R,0.1733333333333333,,,,eval-denovo,round2,180,0
+8k7z_A,#232 m2-p06 (decontaminated),frozen_baseline,long,AUC,0.8326776854472955,,,,eval-denovo,round2,180,0
+8ka7_A,#232 m2-p06 (decontaminated),frozen_baseline,all,R,0.4137931034482758,,,,eval-denovo,pilot,124,0
+8ka7_A,#232 m2-p06 (decontaminated),frozen_baseline,all,AUC,0.9789074234040732,,,,eval-denovo,pilot,124,0
+8ka7_A,#232 m2-p06 (decontaminated),frozen_baseline,long,R,0.3529411764705882,,,,eval-denovo,pilot,124,0
+8ka7_A,#232 m2-p06 (decontaminated),frozen_baseline,long,AUC,0.971745264006449,,,,eval-denovo,pilot,124,0
+8oys_A,#232 m2-p06 (decontaminated),frozen_baseline,all,R,0.6621621621621622,,,,eval-denovo,pilot,190,0
+8oys_A,#232 m2-p06 (decontaminated),frozen_baseline,all,AUC,0.9898710721745928,,,,eval-denovo,pilot,190,0
+8oys_A,#232 m2-p06 (decontaminated),frozen_baseline,long,R,0.6404494382022472,,,,eval-denovo,pilot,190,0
+8oys_A,#232 m2-p06 (decontaminated),frozen_baseline,long,AUC,0.9914482078929076,,,,eval-denovo,pilot,190,0
+8qup_A,#232 m2-p06 (decontaminated),frozen_baseline,all,R,0.5698924731182796,,,,eval-denovo,round2,124,0
+8qup_A,#232 m2-p06 (decontaminated),frozen_baseline,all,AUC,0.9889575742764892,,,,eval-denovo,round2,124,0
+8qup_A,#232 m2-p06 (decontaminated),frozen_baseline,long,R,0.5416666666666666,,,,eval-denovo,round2,124,0
+8qup_A,#232 m2-p06 (decontaminated),frozen_baseline,long,AUC,0.9891270985133584,,,,eval-denovo,round2,124,0
+7t9r_A,#232 m2-p06 (decontaminated),frozen_baseline,all,R,0.1666666666666666,,,,eval-val,pilot,38,0
+7t9r_A,#232 m2-p06 (decontaminated),frozen_baseline,all,AUC,0.7262731481481481,,,,eval-val,pilot,38,0
+7t9r_A,#232 m2-p06 (decontaminated),frozen_baseline,long,R,0.1428571428571428,,,,eval-val,pilot,38,0
+7t9r_A,#232 m2-p06 (decontaminated),frozen_baseline,long,AUC,0.4256559766763848,,,,eval-val,pilot,38,0
+7wz5_A,#232 m2-p06 (decontaminated),frozen_baseline,all,R,0.0353982300884955,,,,eval-val,round2,161,0
+7wz5_A,#232 m2-p06 (decontaminated),frozen_baseline,all,AUC,0.6544956003431356,,,,eval-val,round2,161,0
+7wz5_A,#232 m2-p06 (decontaminated),frozen_baseline,long,R,0.0776699029126213,,,,eval-val,round2,161,0
+7wz5_A,#232 m2-p06 (decontaminated),frozen_baseline,long,AUC,0.6480951144800374,,,,eval-val,round2,161,0
+7x8l_A,#232 m2-p06 (decontaminated),frozen_baseline,all,R,0.5327586206896552,,,,eval-val,round2,514,0
+7x8l_A,#232 m2-p06 (decontaminated),frozen_baseline,all,AUC,0.9501026509788104,,,,eval-val,round2,514,0
+7x8l_A,#232 m2-p06 (decontaminated),frozen_baseline,long,R,0.5159090909090909,,,,eval-val,round2,514,0
+7x8l_A,#232 m2-p06 (decontaminated),frozen_baseline,long,AUC,0.941770702704694,,,,eval-val,round2,514,0
+7y5m_A,#232 m2-p06 (decontaminated),frozen_baseline,all,R,0.5405405405405406,,,,eval-val,round2,170,1
+7y5m_A,#232 m2-p06 (decontaminated),frozen_baseline,all,AUC,0.9271606670604584,,,,eval-val,round2,170,1
+7y5m_A,#232 m2-p06 (decontaminated),frozen_baseline,long,R,0.5420560747663551,,,,eval-val,round2,170,1
+7y5m_A,#232 m2-p06 (decontaminated),frozen_baseline,long,AUC,0.9137295290547056,,,,eval-val,round2,170,1
+7yd4_A,#232 m2-p06 (decontaminated),frozen_baseline,all,R,0.1830985915492957,,,,eval-val,round2,185,0
+7yd4_A,#232 m2-p06 (decontaminated),frozen_baseline,all,AUC,0.8713430640811561,,,,eval-val,round2,185,0
+7yd4_A,#232 m2-p06 (decontaminated),frozen_baseline,long,R,0.1683168316831683,,,,eval-val,round2,185,0
+7yd4_A,#232 m2-p06 (decontaminated),frozen_baseline,long,AUC,0.8725909712497587,,,,eval-val,round2,185,0
+7znz_A,#232 m2-p06 (decontaminated),frozen_baseline,all,R,0.4699570815450644,,,,eval-val,pilot,761,0
+7znz_A,#232 m2-p06 (decontaminated),frozen_baseline,all,AUC,0.9690506706270734,,,,eval-val,pilot,761,0
+7znz_A,#232 m2-p06 (decontaminated),frozen_baseline,long,R,0.4355555555555555,,,,eval-val,pilot,761,0
+7znz_A,#232 m2-p06 (decontaminated),frozen_baseline,long,AUC,0.9657503782507654,,,,eval-val,pilot,761,0
+8add_A,#232 m2-p06 (decontaminated),frozen_baseline,all,R,0.1857142857142857,,,,eval-val,pilot,213,0
+8add_A,#232 m2-p06 (decontaminated),frozen_baseline,all,AUC,0.8010452961672474,,,,eval-val,pilot,213,0
+8add_A,#232 m2-p06 (decontaminated),frozen_baseline,long,R,0.1388888888888889,,,,eval-val,pilot,213,0
+8add_A,#232 m2-p06 (decontaminated),frozen_baseline,long,AUC,0.7611158051848033,,,,eval-val,pilot,213,0
+8akh_A,#232 m2-p06 (decontaminated),frozen_baseline,all,R,0.6292834890965732,,,,eval-val,pilot,374,0
+8akh_A,#232 m2-p06 (decontaminated),frozen_baseline,all,AUC,0.991810940363428,,,,eval-val,pilot,374,0
+8akh_A,#232 m2-p06 (decontaminated),frozen_baseline,long,R,0.6506550218340611,,,,eval-val,pilot,374,0
+8akh_A,#232 m2-p06 (decontaminated),frozen_baseline,long,AUC,0.995220054642684,,,,eval-val,pilot,374,0
+8ak2_A,#232 m2-p06 (decontaminated),frozen_baseline,all,R,0.697452229299363,,,,eval-val,pilot,297,0
+8ak2_A,#232 m2-p06 (decontaminated),frozen_baseline,all,AUC,0.977909485512877,,,,eval-val,pilot,297,0
+8ak2_A,#232 m2-p06 (decontaminated),frozen_baseline,long,R,0.6681222707423581,,,,eval-val,pilot,297,0
+8ak2_A,#232 m2-p06 (decontaminated),frozen_baseline,long,AUC,0.9714182437373609,,,,eval-val,pilot,297,0
+8b2e_A,#232 m2-p06 (decontaminated),frozen_baseline,all,R,0.5923076923076923,,,,eval-val,pilot,143,0
+8b2e_A,#232 m2-p06 (decontaminated),frozen_baseline,all,AUC,0.9630841478963028,,,,eval-val,pilot,143,0
+8b2e_A,#232 m2-p06 (decontaminated),frozen_baseline,long,R,0.6266666666666667,,,,eval-val,pilot,143,0
+8b2e_A,#232 m2-p06 (decontaminated),frozen_baseline,long,AUC,0.9659490333919156,,,,eval-val,pilot,143,0
+8dge_A,#232 m2-p06 (decontaminated),frozen_baseline,all,R,0.5317286652078774,,,,eval-val,round2,738,0
+8dge_A,#232 m2-p06 (decontaminated),frozen_baseline,all,AUC,0.972403798330931,,,,eval-val,round2,738,0
+8dge_A,#232 m2-p06 (decontaminated),frozen_baseline,long,R,0.5479876160990712,,,,eval-val,round2,738,0
+8dge_A,#232 m2-p06 (decontaminated),frozen_baseline,long,AUC,0.968794072922428,,,,eval-val,round2,738,0
+8e0r_A,#232 m2-p06 (decontaminated),frozen_baseline,all,R,0.1975806451612903,,,,eval-val,round2,468,0
+8e0r_A,#232 m2-p06 (decontaminated),frozen_baseline,all,AUC,0.7859920352823295,,,,eval-val,round2,468,0
+8e0r_A,#232 m2-p06 (decontaminated),frozen_baseline,long,R,0.0990712074303405,,,,eval-val,round2,468,0
+8e0r_A,#232 m2-p06 (decontaminated),frozen_baseline,long,AUC,0.7138453895138923,,,,eval-val,round2,468,0
+8k7z_A,#232 m1-p02 (decontaminated),frozen_baseline,all,R,0.2087912087912088,,,,eval-denovo,round2,180,0
+8k7z_A,#232 m1-p02 (decontaminated),frozen_baseline,all,AUC,0.8738486277701965,,,,eval-denovo,round2,180,0
+8k7z_A,#232 m1-p02 (decontaminated),frozen_baseline,long,R,0.1866666666666666,,,,eval-denovo,round2,180,0
+8k7z_A,#232 m1-p02 (decontaminated),frozen_baseline,long,AUC,0.8522576324840958,,,,eval-denovo,round2,180,0
+8ka7_A,#232 m1-p02 (decontaminated),frozen_baseline,all,R,0.2873563218390804,,,,eval-denovo,pilot,124,0
+8ka7_A,#232 m1-p02 (decontaminated),frozen_baseline,all,AUC,0.9539286297947844,,,,eval-denovo,pilot,124,0
+8ka7_A,#232 m1-p02 (decontaminated),frozen_baseline,long,R,0.2941176470588235,,,,eval-denovo,pilot,124,0
+8ka7_A,#232 m1-p02 (decontaminated),frozen_baseline,long,AUC,0.9392393958792706,,,,eval-denovo,pilot,124,0
+8oys_A,#232 m1-p02 (decontaminated),frozen_baseline,all,R,0.7162162162162162,,,,eval-denovo,pilot,190,0
+8oys_A,#232 m1-p02 (decontaminated),frozen_baseline,all,AUC,0.993856965963118,,,,eval-denovo,pilot,190,0
+8oys_A,#232 m1-p02 (decontaminated),frozen_baseline,long,R,0.6966292134831461,,,,eval-denovo,pilot,190,0
+8oys_A,#232 m1-p02 (decontaminated),frozen_baseline,long,AUC,0.9976813400907883,,,,eval-denovo,pilot,190,0
+8qup_A,#232 m1-p02 (decontaminated),frozen_baseline,all,R,0.6129032258064516,,,,eval-denovo,round2,124,0
+8qup_A,#232 m1-p02 (decontaminated),frozen_baseline,all,AUC,0.9902026126366302,,,,eval-denovo,round2,124,0
+8qup_A,#232 m1-p02 (decontaminated),frozen_baseline,long,R,0.625,,,,eval-denovo,round2,124,0
+8qup_A,#232 m1-p02 (decontaminated),frozen_baseline,long,AUC,0.9904732831558438,,,,eval-denovo,round2,124,0
+7t9r_A,#232 m1-p02 (decontaminated),frozen_baseline,all,R,0.2916666666666667,,,,eval-val,pilot,38,0
+7t9r_A,#232 m1-p02 (decontaminated),frozen_baseline,all,AUC,0.7911706349206349,,,,eval-val,pilot,38,0
+7t9r_A,#232 m1-p02 (decontaminated),frozen_baseline,long,R,0.1428571428571428,,,,eval-val,pilot,38,0
+7t9r_A,#232 m1-p02 (decontaminated),frozen_baseline,long,AUC,0.5991253644314869,,,,eval-val,pilot,38,0
+7wz5_A,#232 m1-p02 (decontaminated),frozen_baseline,all,R,0.0530973451327433,,,,eval-val,round2,161,0
+7wz5_A,#232 m1-p02 (decontaminated),frozen_baseline,all,AUC,0.663812499030221,,,,eval-val,round2,161,0
+7wz5_A,#232 m1-p02 (decontaminated),frozen_baseline,long,R,0.0776699029126213,,,,eval-val,round2,161,0
+7wz5_A,#232 m1-p02 (decontaminated),frozen_baseline,long,AUC,0.6710279840091377,,,,eval-val,round2,161,0
+7x8l_A,#232 m1-p02 (decontaminated),frozen_baseline,all,R,0.5586206896551724,,,,eval-val,round2,514,0
+7x8l_A,#232 m1-p02 (decontaminated),frozen_baseline,all,AUC,0.9723060522735164,,,,eval-val,round2,514,0
+7x8l_A,#232 m1-p02 (decontaminated),frozen_baseline,long,R,0.5590909090909091,,,,eval-val,round2,514,0
+7x8l_A,#232 m1-p02 (decontaminated),frozen_baseline,long,AUC,0.9708922489282374,,,,eval-val,round2,514,0
+7y5m_A,#232 m1-p02 (decontaminated),frozen_baseline,all,R,0.5675675675675675,,,,eval-val,round2,170,1
+7y5m_A,#232 m1-p02 (decontaminated),frozen_baseline,all,AUC,0.9203916553717044,,,,eval-val,round2,170,1
+7y5m_A,#232 m1-p02 (decontaminated),frozen_baseline,long,R,0.5327102803738317,,,,eval-val,round2,170,1
+7y5m_A,#232 m1-p02 (decontaminated),frozen_baseline,long,AUC,0.9050141571437484,,,,eval-val,round2,170,1
+7yd4_A,#232 m1-p02 (decontaminated),frozen_baseline,all,R,0.1619718309859155,,,,eval-val,round2,185,0
+7yd4_A,#232 m1-p02 (decontaminated),frozen_baseline,all,AUC,0.835955279967453,,,,eval-val,round2,185,0
+7yd4_A,#232 m1-p02 (decontaminated),frozen_baseline,long,R,0.1881188118811881,,,,eval-val,round2,185,0
+7yd4_A,#232 m1-p02 (decontaminated),frozen_baseline,long,AUC,0.8331122618690736,,,,eval-val,round2,185,0
+7znz_A,#232 m1-p02 (decontaminated),frozen_baseline,all,R,0.4152360515021459,,,,eval-val,pilot,761,0
+7znz_A,#232 m1-p02 (decontaminated),frozen_baseline,all,AUC,0.9565582756328072,,,,eval-val,pilot,761,0
+7znz_A,#232 m1-p02 (decontaminated),frozen_baseline,long,R,0.3792592592592592,,,,eval-val,pilot,761,0
+7znz_A,#232 m1-p02 (decontaminated),frozen_baseline,long,AUC,0.95050042419243,,,,eval-val,pilot,761,0
+8add_A,#232 m1-p02 (decontaminated),frozen_baseline,all,R,0.1761904761904762,,,,eval-val,pilot,213,0
+8add_A,#232 m1-p02 (decontaminated),frozen_baseline,all,AUC,0.7716269271936418,,,,eval-val,pilot,213,0
+8add_A,#232 m1-p02 (decontaminated),frozen_baseline,long,R,0.0972222222222222,,,,eval-val,pilot,213,0
+8add_A,#232 m1-p02 (decontaminated),frozen_baseline,long,AUC,0.703126690662135,,,,eval-val,pilot,213,0
+8akh_A,#232 m1-p02 (decontaminated),frozen_baseline,all,R,0.616822429906542,,,,eval-val,pilot,374,0
+8akh_A,#232 m1-p02 (decontaminated),frozen_baseline,all,AUC,0.9913506971435814,,,,eval-val,pilot,374,0
+8akh_A,#232 m1-p02 (decontaminated),frozen_baseline,long,R,0.6462882096069869,,,,eval-val,pilot,374,0
+8akh_A,#232 m1-p02 (decontaminated),frozen_baseline,long,AUC,0.9927365442589076,,,,eval-val,pilot,374,0
+8ak2_A,#232 m1-p02 (decontaminated),frozen_baseline,all,R,0.697452229299363,,,,eval-val,pilot,297,0
+8ak2_A,#232 m1-p02 (decontaminated),frozen_baseline,all,AUC,0.9752836465223748,,,,eval-val,pilot,297,0
+8ak2_A,#232 m1-p02 (decontaminated),frozen_baseline,long,R,0.6637554585152838,,,,eval-val,pilot,297,0
+8ak2_A,#232 m1-p02 (decontaminated),frozen_baseline,long,AUC,0.9679674818648094,,,,eval-val,pilot,297,0
+8b2e_A,#232 m1-p02 (decontaminated),frozen_baseline,all,R,0.3307692307692307,,,,eval-val,pilot,143,0
+8b2e_A,#232 m1-p02 (decontaminated),frozen_baseline,all,AUC,0.9031878453038674,,,,eval-val,pilot,143,0
+8b2e_A,#232 m1-p02 (decontaminated),frozen_baseline,long,R,0.3866666666666666,,,,eval-val,pilot,143,0
+8b2e_A,#232 m1-p02 (decontaminated),frozen_baseline,long,AUC,0.906422573716071,,,,eval-val,pilot,143,0
+8dge_A,#232 m1-p02 (decontaminated),frozen_baseline,all,R,0.5415754923413567,,,,eval-val,round2,738,0
+8dge_A,#232 m1-p02 (decontaminated),frozen_baseline,all,AUC,0.9758386669369036,,,,eval-val,round2,738,0
+8dge_A,#232 m1-p02 (decontaminated),frozen_baseline,long,R,0.5619195046439629,,,,eval-val,round2,738,0
+8dge_A,#232 m1-p02 (decontaminated),frozen_baseline,long,AUC,0.971472024949304,,,,eval-val,round2,738,0
+8e0r_A,#232 m1-p02 (decontaminated),frozen_baseline,all,R,0.2096774193548387,,,,eval-val,round2,468,0
+8e0r_A,#232 m1-p02 (decontaminated),frozen_baseline,all,AUC,0.7644585638134411,,,,eval-val,round2,468,0
+8e0r_A,#232 m1-p02 (decontaminated),frozen_baseline,long,R,0.0990712074303405,,,,eval-val,round2,468,0
+8e0r_A,#232 m1-p02 (decontaminated),frozen_baseline,long,AUC,0.6825531633974075,,,,eval-val,round2,468,0
+8k7z_A,#199 cooldown (contaminated),frozen_baseline,all,R,0.2307692307692307,,,,eval-denovo,round2,180,0
+8k7z_A,#199 cooldown (contaminated),frozen_baseline,all,AUC,0.8551413727884316,,,,eval-denovo,round2,180,0
+8k7z_A,#199 cooldown (contaminated),frozen_baseline,long,R,0.1866666666666666,,,,eval-denovo,round2,180,0
+8k7z_A,#199 cooldown (contaminated),frozen_baseline,long,AUC,0.8355358719142849,,,,eval-denovo,round2,180,0
+8ka7_A,#199 cooldown (contaminated),frozen_baseline,all,R,0.425287356321839,,,,eval-denovo,pilot,124,0
+8ka7_A,#199 cooldown (contaminated),frozen_baseline,all,AUC,0.979046529544977,,,,eval-denovo,pilot,124,0
+8ka7_A,#199 cooldown (contaminated),frozen_baseline,long,R,0.2745098039215686,,,,eval-denovo,pilot,124,0
+8ka7_A,#199 cooldown (contaminated),frozen_baseline,long,AUC,0.9749318348863124,,,,eval-denovo,pilot,124,0
+8oys_A,#199 cooldown (contaminated),frozen_baseline,all,R,0.6959459459459459,,,,eval-denovo,pilot,190,0
+8oys_A,#199 cooldown (contaminated),frozen_baseline,all,AUC,0.9935285792549308,,,,eval-denovo,pilot,190,0
+8oys_A,#199 cooldown (contaminated),frozen_baseline,long,R,0.6853932584269663,,,,eval-denovo,pilot,190,0
+8oys_A,#199 cooldown (contaminated),frozen_baseline,long,AUC,0.9971954984384536,,,,eval-denovo,pilot,190,0
+8qup_A,#199 cooldown (contaminated),frozen_baseline,all,R,0.6881720430107527,,,,eval-denovo,round2,124,0
+8qup_A,#199 cooldown (contaminated),frozen_baseline,all,AUC,0.9920197206670812,,,,eval-denovo,round2,124,0
+8qup_A,#199 cooldown (contaminated),frozen_baseline,long,R,0.7083333333333334,,,,eval-denovo,round2,124,0
+8qup_A,#199 cooldown (contaminated),frozen_baseline,long,AUC,0.9914341286999226,,,,eval-denovo,round2,124,0
+7t9r_A,#199 cooldown (contaminated),frozen_baseline,all,R,0.75,,,,eval-val,pilot,38,0
+7t9r_A,#199 cooldown (contaminated),frozen_baseline,all,AUC,0.9832175925925926,,,,eval-val,pilot,38,0
+7t9r_A,#199 cooldown (contaminated),frozen_baseline,long,R,0.5714285714285714,,,,eval-val,pilot,38,0
+7t9r_A,#199 cooldown (contaminated),frozen_baseline,long,AUC,0.9497084548104956,,,,eval-val,pilot,38,0
+7wz5_A,#199 cooldown (contaminated),frozen_baseline,all,R,0.4336283185840708,,,,eval-val,round2,161,0
+7wz5_A,#199 cooldown (contaminated),frozen_baseline,all,AUC,0.9556495081649858,,,,eval-val,round2,161,0
+7wz5_A,#199 cooldown (contaminated),frozen_baseline,long,R,0.4368932038834951,,,,eval-val,round2,161,0
+7wz5_A,#199 cooldown (contaminated),frozen_baseline,long,AUC,0.9514049114791548,,,,eval-val,round2,161,0
+7x8l_A,#199 cooldown (contaminated),frozen_baseline,all,R,0.7482758620689656,,,,eval-val,round2,514,0
+7x8l_A,#199 cooldown (contaminated),frozen_baseline,all,AUC,0.9892287770829556,,,,eval-val,round2,514,0
+7x8l_A,#199 cooldown (contaminated),frozen_baseline,long,R,0.75,,,,eval-val,round2,514,0
+7x8l_A,#199 cooldown (contaminated),frozen_baseline,long,AUC,0.988634502538001,,,,eval-val,round2,514,0
+7y5m_A,#199 cooldown (contaminated),frozen_baseline,all,R,0.6013513513513513,,,,eval-val,round2,170,1
+7y5m_A,#199 cooldown (contaminated),frozen_baseline,all,AUC,0.920369902867409,,,,eval-val,round2,170,1
+7y5m_A,#199 cooldown (contaminated),frozen_baseline,long,R,0.5700934579439252,,,,eval-val,round2,170,1
+7y5m_A,#199 cooldown (contaminated),frozen_baseline,long,AUC,0.9001595756906464,,,,eval-val,round2,170,1
+7yd4_A,#199 cooldown (contaminated),frozen_baseline,all,R,0.2394366197183098,,,,eval-val,round2,185,0
+7yd4_A,#199 cooldown (contaminated),frozen_baseline,all,AUC,0.8719417571038456,,,,eval-val,round2,185,0
+7yd4_A,#199 cooldown (contaminated),frozen_baseline,long,R,0.2772277227722772,,,,eval-val,round2,185,0
+7yd4_A,#199 cooldown (contaminated),frozen_baseline,long,AUC,0.8645716209945341,,,,eval-val,round2,185,0
+7znz_A,#199 cooldown (contaminated),frozen_baseline,all,R,0.7103004291845494,,,,eval-val,pilot,761,0
+7znz_A,#199 cooldown (contaminated),frozen_baseline,all,AUC,0.9859086753704968,,,,eval-val,pilot,761,0
+7znz_A,#199 cooldown (contaminated),frozen_baseline,long,R,0.7037037037037037,,,,eval-val,pilot,761,0
+7znz_A,#199 cooldown (contaminated),frozen_baseline,long,AUC,0.98370301833325,,,,eval-val,pilot,761,0
+8add_A,#199 cooldown (contaminated),frozen_baseline,all,R,0.2428571428571428,,,,eval-val,pilot,213,0
+8add_A,#199 cooldown (contaminated),frozen_baseline,all,AUC,0.8119677301815034,,,,eval-val,pilot,213,0
+8add_A,#199 cooldown (contaminated),frozen_baseline,long,R,0.2152777777777778,,,,eval-val,pilot,213,0
+8add_A,#199 cooldown (contaminated),frozen_baseline,long,AUC,0.7594830233653485,,,,eval-val,pilot,213,0
+8akh_A,#199 cooldown (contaminated),frozen_baseline,all,R,0.6822429906542056,,,,eval-val,pilot,374,0
+8akh_A,#199 cooldown (contaminated),frozen_baseline,all,AUC,0.9940348875133568,,,,eval-val,pilot,374,0
+8akh_A,#199 cooldown (contaminated),frozen_baseline,long,R,0.6899563318777293,,,,eval-val,pilot,374,0
+8akh_A,#199 cooldown (contaminated),frozen_baseline,long,AUC,0.9978286456692538,,,,eval-val,pilot,374,0
+8ak2_A,#199 cooldown (contaminated),frozen_baseline,all,R,0.7802547770700637,,,,eval-val,pilot,297,0
+8ak2_A,#199 cooldown (contaminated),frozen_baseline,all,AUC,0.992075357705166,,,,eval-val,pilot,297,0
+8ak2_A,#199 cooldown (contaminated),frozen_baseline,long,R,0.7641921397379913,,,,eval-val,pilot,297,0
+8ak2_A,#199 cooldown (contaminated),frozen_baseline,long,AUC,0.989717738516042,,,,eval-val,pilot,297,0
+8b2e_A,#199 cooldown (contaminated),frozen_baseline,all,R,0.6923076923076923,,,,eval-val,pilot,143,0
+8b2e_A,#199 cooldown (contaminated),frozen_baseline,all,AUC,0.9724317892052698,,,,eval-val,pilot,143,0
+8b2e_A,#199 cooldown (contaminated),frozen_baseline,long,R,0.7066666666666667,,,,eval-val,pilot,143,0
+8b2e_A,#199 cooldown (contaminated),frozen_baseline,long,AUC,0.9705819175942196,,,,eval-val,pilot,143,0
+8dge_A,#199 cooldown (contaminated),frozen_baseline,all,R,0.6301969365426696,,,,eval-val,round2,738,0
+8dge_A,#199 cooldown (contaminated),frozen_baseline,all,AUC,0.9857600456044482,,,,eval-val,round2,738,0
+8dge_A,#199 cooldown (contaminated),frozen_baseline,long,R,0.6408668730650154,,,,eval-val,round2,738,0
+8dge_A,#199 cooldown (contaminated),frozen_baseline,long,AUC,0.9831859995248324,,,,eval-val,round2,738,0
+8e0r_A,#199 cooldown (contaminated),frozen_baseline,all,R,0.3669354838709677,,,,eval-val,round2,468,0
+8e0r_A,#199 cooldown (contaminated),frozen_baseline,all,AUC,0.8766005523325197,,,,eval-val,round2,468,0
+8e0r_A,#199 cooldown (contaminated),frozen_baseline,long,R,0.2755417956656347,,,,eval-val,round2,468,0
+8e0r_A,#199 cooldown (contaminated),frozen_baseline,long,AUC,0.8355632279595504,,,,eval-val,round2,468,0
+8k7z_A,ESMFold,frozen_baseline,all,R,0.2527472527472527,,,,eval-denovo,round2,180,0
+8k7z_A,ESMFold,frozen_baseline,long,R,0.1733333333333333,,,,eval-denovo,round2,180,0
+8k7z_A,ESMFold2,frozen_baseline,all,R,0.8131868131868132,,,,eval-denovo,round2,180,0
+8k7z_A,ESMFold2,frozen_baseline,long,R,0.8133333333333334,,,,eval-denovo,round2,180,0
+8ka7_A,ESMFold,frozen_baseline,all,R,0.896551724137931,,,,eval-denovo,pilot,124,0
+8ka7_A,ESMFold,frozen_baseline,long,R,0.9019607843137256,,,,eval-denovo,pilot,124,0
+8ka7_A,ESMFold2,frozen_baseline,all,R,0.8735632183908046,,,,eval-denovo,pilot,124,0
+8ka7_A,ESMFold2,frozen_baseline,long,R,0.8627450980392157,,,,eval-denovo,pilot,124,0
+8qup_A,ESMFold,frozen_baseline,all,R,0.4516129032258064,,,,eval-denovo,round2,124,0
+8qup_A,ESMFold,frozen_baseline,long,R,0.3888888888888889,,,,eval-denovo,round2,124,0
+8qup_A,ESMFold2,frozen_baseline,all,R,0.8064516129032258,,,,eval-denovo,round2,124,0
+8qup_A,ESMFold2,frozen_baseline,long,R,0.8055555555555556,,,,eval-denovo,round2,124,0
+8k7z_A,Protenix-v2 single-seq,frozen_baseline,all,R,0.8021978021978022,,,,eval-denovo,round2,180,0
+8k7z_A,Protenix-v2 single-seq,frozen_baseline,long,R,0.8266666666666667,,,,eval-denovo,round2,180,0
+8k7z_A,Protenix-v2 + MSA,frozen_baseline,all,R,0.8241758241758241,,,,eval-denovo,round2,180,0
+8k7z_A,Protenix-v2 + MSA,frozen_baseline,long,R,0.8266666666666667,,,,eval-denovo,round2,180,0
+8ka7_A,Protenix-v2 single-seq,frozen_baseline,all,R,0.7011494252873564,,,,eval-denovo,pilot,124,0
+8ka7_A,Protenix-v2 single-seq,frozen_baseline,long,R,0.7254901960784313,,,,eval-denovo,pilot,124,0
+8ka7_A,Protenix-v2 + MSA,frozen_baseline,all,R,0.6551724137931034,,,,eval-denovo,pilot,124,0
+8ka7_A,Protenix-v2 + MSA,frozen_baseline,long,R,0.6666666666666666,,,,eval-denovo,pilot,124,0
+8qup_A,Protenix-v2 single-seq,frozen_baseline,all,R,0.7419354838709677,,,,eval-denovo,round2,124,0
+8qup_A,Protenix-v2 single-seq,frozen_baseline,long,R,0.7361111111111112,,,,eval-denovo,round2,124,0
+8qup_A,Protenix-v2 + MSA,frozen_baseline,all,R,0.7849462365591398,,,,eval-denovo,round2,124,0
+8qup_A,Protenix-v2 + MSA,frozen_baseline,long,R,0.7638888888888888,,,,eval-denovo,round2,124,0
+8oys_A,ESMFold,frozen_baseline,all,AUC,0.9110913011161944,,,,eval-denovo,pilot,190,0
+8oys_A,ESMFold,frozen_baseline,all,R,0.7702702702702703,,,,eval-denovo,pilot,190,0
+8oys_A,ESMFold,frozen_baseline,long,AUC,0.9092818191608444,,,,eval-denovo,pilot,190,0
+8oys_A,ESMFold,frozen_baseline,long,R,0.7415730337078652,,,,eval-denovo,pilot,190,0
+7t9r_A,ESMFold,frozen_baseline,all,AUC,0.9539517195767196,,,,eval-val,pilot,38,0
+7t9r_A,ESMFold,frozen_baseline,all,R,0.7916666666666666,,,,eval-val,pilot,38,0
+7t9r_A,ESMFold,frozen_baseline,long,AUC,0.9263848396501456,,,,eval-val,pilot,38,0
+7t9r_A,ESMFold,frozen_baseline,long,R,0.8571428571428571,,,,eval-val,pilot,38,0
+7wz5_A,ESMFold,frozen_baseline,all,AUC,0.972411724241374,,,,eval-val,round2,161,0
+7wz5_A,ESMFold,frozen_baseline,all,R,0.8230088495575221,,,,eval-val,round2,161,0
+7wz5_A,ESMFold,frozen_baseline,long,AUC,0.9697450807330876,,,,eval-val,round2,161,0
+7wz5_A,ESMFold,frozen_baseline,long,R,0.8058252427184466,,,,eval-val,round2,161,0
+7x8l_A,ESMFold,frozen_baseline,all,AUC,0.9375140801141212,,,,eval-val,round2,514,0
+7x8l_A,ESMFold,frozen_baseline,all,R,0.8172413793103448,,,,eval-val,round2,514,0
+7x8l_A,ESMFold,frozen_baseline,long,AUC,0.9326085634316044,,,,eval-val,round2,514,0
+7x8l_A,ESMFold,frozen_baseline,long,R,0.8113636363636364,,,,eval-val,round2,514,0
+7y5m_A,ESMFold,frozen_baseline,all,AUC,0.829040634903517,,,,eval-val,round2,170,1
+7y5m_A,ESMFold,frozen_baseline,all,R,0.6486486486486487,,,,eval-val,round2,170,1
+7y5m_A,ESMFold,frozen_baseline,long,AUC,0.8164080584629293,,,,eval-val,round2,170,1
+7y5m_A,ESMFold,frozen_baseline,long,R,0.6355140186915887,,,,eval-val,round2,170,1
+7yd4_A,ESMFold,frozen_baseline,all,AUC,0.5837509474783154,,,,eval-val,round2,185,0
+7yd4_A,ESMFold,frozen_baseline,all,R,0.1478873239436619,,,,eval-val,round2,185,0
+7yd4_A,ESMFold,frozen_baseline,long,AUC,0.594767792830714,,,,eval-val,round2,185,0
+7yd4_A,ESMFold,frozen_baseline,long,R,0.1485148514851485,,,,eval-val,round2,185,0
+7znz_A,ESMFold,frozen_baseline,all,AUC,0.9525384612924144,,,,eval-val,pilot,761,0
+7znz_A,ESMFold,frozen_baseline,all,R,0.8444206008583691,,,,eval-val,pilot,761,0
+7znz_A,ESMFold,frozen_baseline,long,AUC,0.956843942786039,,,,eval-val,pilot,761,0
+7znz_A,ESMFold,frozen_baseline,long,R,0.837037037037037,,,,eval-val,pilot,761,0
+8add_A,ESMFold,frozen_baseline,all,AUC,0.9680315866183872,,,,eval-val,pilot,213,0
+8add_A,ESMFold,frozen_baseline,all,R,0.8380952380952381,,,,eval-val,pilot,213,0
+8add_A,ESMFold,frozen_baseline,long,AUC,0.9784522127386024,,,,eval-val,pilot,213,0
+8add_A,ESMFold,frozen_baseline,long,R,0.8541666666666666,,,,eval-val,pilot,213,0
+8ak2_A,ESMFold,frozen_baseline,all,AUC,0.9725611207456216,,,,eval-val,pilot,297,0
+8ak2_A,ESMFold,frozen_baseline,all,R,0.8821656050955414,,,,eval-val,pilot,297,0
+8ak2_A,ESMFold,frozen_baseline,long,AUC,0.9734998249084884,,,,eval-val,pilot,297,0
+8ak2_A,ESMFold,frozen_baseline,long,R,0.8908296943231441,,,,eval-val,pilot,297,0
+8akh_A,ESMFold,frozen_baseline,all,AUC,0.952820297749738,,,,eval-val,pilot,374,0
+8akh_A,ESMFold,frozen_baseline,all,R,0.8535825545171339,,,,eval-val,pilot,374,0
+8akh_A,ESMFold,frozen_baseline,long,AUC,0.9581788258409268,,,,eval-val,pilot,374,0
+8akh_A,ESMFold,frozen_baseline,long,R,0.8471615720524017,,,,eval-val,pilot,374,0
+8b2e_A,ESMFold,frozen_baseline,all,AUC,0.9764377390565238,,,,eval-val,pilot,143,0
+8b2e_A,ESMFold,frozen_baseline,all,R,0.9153846153846154,,,,eval-val,pilot,143,0
+8b2e_A,ESMFold,frozen_baseline,long,AUC,0.9663386057410662,,,,eval-val,pilot,143,0
+8b2e_A,ESMFold,frozen_baseline,long,R,0.92,,,,eval-val,pilot,143,0
+8dge_A,ESMFold,frozen_baseline,all,AUC,0.9427973538509674,,,,eval-val,round2,738,0
+8dge_A,ESMFold,frozen_baseline,all,R,0.8194748358862144,,,,eval-val,round2,738,0
+8dge_A,ESMFold,frozen_baseline,long,AUC,0.9425268170453897,,,,eval-val,round2,738,0
+8dge_A,ESMFold,frozen_baseline,long,R,0.8219814241486069,,,,eval-val,round2,738,0
+8e0r_A,ESMFold,frozen_baseline,all,AUC,0.9026207008501648,,,,eval-val,round2,468,0
+8e0r_A,ESMFold,frozen_baseline,all,R,0.7721774193548387,,,,eval-val,round2,468,0
+8e0r_A,ESMFold,frozen_baseline,long,AUC,0.874101587796716,,,,eval-val,round2,468,0
+8e0r_A,ESMFold,frozen_baseline,long,R,0.7213622291021672,,,,eval-val,round2,468,0
+8oys_A,ESMFold2,frozen_baseline,all,AUC,0.9245719759588892,,,,eval-denovo,pilot,190,0
+8oys_A,ESMFold2,frozen_baseline,all,R,0.777027027027027,,,,eval-denovo,pilot,190,0
+8oys_A,ESMFold2,frozen_baseline,long,AUC,0.926135343817614,,,,eval-denovo,pilot,190,0
+8oys_A,ESMFold2,frozen_baseline,long,R,0.7415730337078652,,,,eval-denovo,pilot,190,0
+7t9r_A,ESMFold2,frozen_baseline,all,AUC,0.9289021164021164,,,,eval-val,pilot,38,0
+7t9r_A,ESMFold2,frozen_baseline,all,R,0.75,,,,eval-val,pilot,38,0
+7t9r_A,ESMFold2,frozen_baseline,long,AUC,0.8411078717201167,,,,eval-val,pilot,38,0
+7t9r_A,ESMFold2,frozen_baseline,long,R,0.7142857142857143,,,,eval-val,pilot,38,0
+7wz5_A,ESMFold2,frozen_baseline,all,AUC,0.9816373713334038,,,,eval-val,round2,161,0
+7wz5_A,ESMFold2,frozen_baseline,all,R,0.8938053097345132,,,,eval-val,round2,161,0
+7wz5_A,ESMFold2,frozen_baseline,long,AUC,0.9797601370645344,,,,eval-val,round2,161,0
+7wz5_A,ESMFold2,frozen_baseline,long,R,0.883495145631068,,,,eval-val,round2,161,0
+7x8l_A,ESMFold2,frozen_baseline,all,AUC,0.9505730657278024,,,,eval-val,round2,514,0
+7x8l_A,ESMFold2,frozen_baseline,all,R,0.8551724137931035,,,,eval-val,round2,514,0
+7x8l_A,ESMFold2,frozen_baseline,long,AUC,0.9508986035238844,,,,eval-val,round2,514,0
+7x8l_A,ESMFold2,frozen_baseline,long,R,0.8545454545454545,,,,eval-val,round2,514,0
+7y5m_A,ESMFold2,frozen_baseline,all,AUC,0.788029504974277,,,,eval-val,round2,170,1
+7y5m_A,ESMFold2,frozen_baseline,all,R,0.581081081081081,,,,eval-val,round2,170,1
+7y5m_A,ESMFold2,frozen_baseline,long,AUC,0.7788475745698954,,,,eval-val,round2,170,1
+7y5m_A,ESMFold2,frozen_baseline,long,R,0.5700934579439252,,,,eval-val,round2,170,1
+7yd4_A,ESMFold2,frozen_baseline,all,AUC,0.7540282577443078,,,,eval-val,round2,185,0
+7yd4_A,ESMFold2,frozen_baseline,all,R,0.4859154929577465,,,,eval-val,round2,185,0
+7yd4_A,ESMFold2,frozen_baseline,long,AUC,0.7443212010956383,,,,eval-val,round2,185,0
+7yd4_A,ESMFold2,frozen_baseline,long,R,0.4356435643564356,,,,eval-val,round2,185,0
+7znz_A,ESMFold2,frozen_baseline,all,AUC,0.9627903311461352,,,,eval-val,pilot,761,0
+7znz_A,ESMFold2,frozen_baseline,all,R,0.8680257510729614,,,,eval-val,pilot,761,0
+7znz_A,ESMFold2,frozen_baseline,long,AUC,0.9650497466996408,,,,eval-val,pilot,761,0
+7znz_A,ESMFold2,frozen_baseline,long,R,0.8740740740740741,,,,eval-val,pilot,761,0
+8add_A,ESMFold2,frozen_baseline,all,AUC,0.9583756917401106,,,,eval-val,pilot,213,0
+8add_A,ESMFold2,frozen_baseline,all,R,0.8,,,,eval-val,pilot,213,0
+8add_A,ESMFold2,frozen_baseline,long,AUC,0.9677813500474182,,,,eval-val,pilot,213,0
+8add_A,ESMFold2,frozen_baseline,long,R,0.7986111111111112,,,,eval-val,pilot,213,0
+8ak2_A,ESMFold2,frozen_baseline,all,AUC,0.969341302997618,,,,eval-val,pilot,297,0
+8ak2_A,ESMFold2,frozen_baseline,all,R,0.8821656050955414,,,,eval-val,pilot,297,0
+8ak2_A,ESMFold2,frozen_baseline,long,AUC,0.9690743994261388,,,,eval-val,pilot,297,0
+8ak2_A,ESMFold2,frozen_baseline,long,R,0.8864628820960698,,,,eval-val,pilot,297,0
+8akh_A,ESMFold2,frozen_baseline,all,AUC,0.9606703883021426,,,,eval-val,pilot,374,0
+8akh_A,ESMFold2,frozen_baseline,all,R,0.8753894080996885,,,,eval-val,pilot,374,0
+8akh_A,ESMFold2,frozen_baseline,long,AUC,0.9735067097184782,,,,eval-val,pilot,374,0
+8akh_A,ESMFold2,frozen_baseline,long,R,0.8777292576419214,,,,eval-val,pilot,374,0
+8b2e_A,ESMFold2,frozen_baseline,all,AUC,0.9843110922226944,,,,eval-val,pilot,143,0
+8b2e_A,ESMFold2,frozen_baseline,all,R,0.9307692307692308,,,,eval-val,pilot,143,0
+8b2e_A,ESMFold2,frozen_baseline,long,AUC,0.9864049990236282,,,,eval-val,pilot,143,0
+8b2e_A,ESMFold2,frozen_baseline,long,R,0.9333333333333332,,,,eval-val,pilot,143,0
+8dge_A,ESMFold2,frozen_baseline,all,AUC,0.9598388625635562,,,,eval-val,round2,738,0
+8dge_A,ESMFold2,frozen_baseline,all,R,0.8588621444201313,,,,eval-val,round2,738,0
+8dge_A,ESMFold2,frozen_baseline,long,AUC,0.961135703828208,,,,eval-val,round2,738,0
+8dge_A,ESMFold2,frozen_baseline,long,R,0.8622291021671826,,,,eval-val,round2,738,0
+8e0r_A,ESMFold2,frozen_baseline,all,AUC,0.9553429063598784,,,,eval-val,round2,468,0
+8e0r_A,ESMFold2,frozen_baseline,all,R,0.8729838709677419,,,,eval-val,round2,468,0
+8e0r_A,ESMFold2,frozen_baseline,long,AUC,0.9440216245583056,,,,eval-val,round2,468,0
+8e0r_A,ESMFold2,frozen_baseline,long,R,0.8575851393188855,,,,eval-val,round2,468,0
+8oys_A,Protenix-v2 single-seq,frozen_baseline,all,AUC,0.9245952033114196,,,,eval-denovo,pilot,190,0
+8oys_A,Protenix-v2 single-seq,frozen_baseline,all,R,0.7702702702702703,,,,eval-denovo,pilot,190,0
+8oys_A,Protenix-v2 single-seq,frozen_baseline,long,AUC,0.9261333041801144,,,,eval-denovo,pilot,190,0
+8oys_A,Protenix-v2 single-seq,frozen_baseline,long,R,0.7640449438202247,,,,eval-denovo,pilot,190,0
+7t9r_A,Protenix-v2 single-seq,frozen_baseline,all,AUC,0.4899966931216931,,,,eval-val,pilot,38,0
+7t9r_A,Protenix-v2 single-seq,frozen_baseline,all,R,0.0,,,,eval-val,pilot,38,0
+7t9r_A,Protenix-v2 single-seq,frozen_baseline,long,AUC,0.4846938775510204,,,,eval-val,pilot,38,0
+7t9r_A,Protenix-v2 single-seq,frozen_baseline,long,R,0.0,,,,eval-val,pilot,38,0
+7wz5_A,Protenix-v2 single-seq,frozen_baseline,all,AUC,0.5644332315403934,,,,eval-val,round2,161,0
+7wz5_A,Protenix-v2 single-seq,frozen_baseline,all,R,0.0973451327433628,,,,eval-val,round2,161,0
+7wz5_A,Protenix-v2 single-seq,frozen_baseline,long,AUC,0.556488240485956,,,,eval-val,round2,161,0
+7wz5_A,Protenix-v2 single-seq,frozen_baseline,long,R,0.1067961165048543,,,,eval-val,round2,161,0
+7x8l_A,Protenix-v2 single-seq,frozen_baseline,all,AUC,0.5326762342312888,,,,eval-val,round2,514,0
+7x8l_A,Protenix-v2 single-seq,frozen_baseline,all,R,0.0551724137931034,,,,eval-val,round2,514,0
+7x8l_A,Protenix-v2 single-seq,frozen_baseline,long,AUC,0.519281593008103,,,,eval-val,round2,514,0
+7x8l_A,Protenix-v2 single-seq,frozen_baseline,long,R,0.0386363636363636,,,,eval-val,round2,514,0
+7y5m_A,Protenix-v2 single-seq,frozen_baseline,all,AUC,0.5399921323336575,,,,eval-val,round2,170,1
+7y5m_A,Protenix-v2 single-seq,frozen_baseline,all,R,0.0878378378378378,,,,eval-val,round2,170,1
+7y5m_A,Protenix-v2 single-seq,frozen_baseline,long,AUC,0.51346159950004,,,,eval-val,round2,170,1
+7y5m_A,Protenix-v2 single-seq,frozen_baseline,long,R,0.0560747663551401,,,,eval-val,round2,170,1
+7yd4_A,Protenix-v2 single-seq,frozen_baseline,all,AUC,0.5434509071721395,,,,eval-val,round2,185,0
+7yd4_A,Protenix-v2 single-seq,frozen_baseline,all,R,0.0774647887323943,,,,eval-val,round2,185,0
+7yd4_A,Protenix-v2 single-seq,frozen_baseline,long,AUC,0.5341364455815137,,,,eval-val,round2,185,0
+7yd4_A,Protenix-v2 single-seq,frozen_baseline,long,R,0.0693069306930693,,,,eval-val,round2,185,0
+7znz_A,Protenix-v2 single-seq,frozen_baseline,all,AUC,0.6575684992922465,,,,eval-val,pilot,761,0
+7znz_A,Protenix-v2 single-seq,frozen_baseline,all,R,0.259656652360515,,,,eval-val,pilot,761,0
+7znz_A,Protenix-v2 single-seq,frozen_baseline,long,AUC,0.6178277524791432,,,,eval-val,pilot,761,0
+7znz_A,Protenix-v2 single-seq,frozen_baseline,long,R,0.194074074074074,,,,eval-val,pilot,761,0
+8add_A,Protenix-v2 single-seq,frozen_baseline,all,AUC,0.5322233608890711,,,,eval-val,pilot,213,0
+8add_A,Protenix-v2 single-seq,frozen_baseline,all,R,0.0666666666666666,,,,eval-val,pilot,213,0
+8add_A,Protenix-v2 single-seq,frozen_baseline,long,AUC,0.4971948931660652,,,,eval-val,pilot,213,0
+8add_A,Protenix-v2 single-seq,frozen_baseline,long,R,0.0,,,,eval-val,pilot,213,0
+8ak2_A,Protenix-v2 single-seq,frozen_baseline,all,AUC,0.5250636830852359,,,,eval-val,pilot,297,0
+8ak2_A,Protenix-v2 single-seq,frozen_baseline,all,R,0.0573248407643312,,,,eval-val,pilot,297,0
+8ak2_A,Protenix-v2 single-seq,frozen_baseline,long,AUC,0.508477160285055,,,,eval-val,pilot,297,0
+8ak2_A,Protenix-v2 single-seq,frozen_baseline,long,R,0.0131004366812227,,,,eval-val,pilot,297,0
+8akh_A,Protenix-v2 single-seq,frozen_baseline,all,AUC,0.6011744124299625,,,,eval-val,pilot,374,0
+8akh_A,Protenix-v2 single-seq,frozen_baseline,all,R,0.190031152647975,,,,eval-val,pilot,374,0
+8akh_A,Protenix-v2 single-seq,frozen_baseline,long,AUC,0.5718134491150917,,,,eval-val,pilot,374,0
+8akh_A,Protenix-v2 single-seq,frozen_baseline,long,R,0.1441048034934497,,,,eval-val,pilot,374,0
+8b2e_A,Protenix-v2 single-seq,frozen_baseline,all,AUC,0.5734798130046749,,,,eval-val,pilot,143,0
+8b2e_A,Protenix-v2 single-seq,frozen_baseline,all,R,0.1538461538461538,,,,eval-val,pilot,143,0
+8b2e_A,Protenix-v2 single-seq,frozen_baseline,long,AUC,0.5655809412224175,,,,eval-val,pilot,143,0
+8b2e_A,Protenix-v2 single-seq,frozen_baseline,long,R,0.1066666666666666,,,,eval-val,pilot,143,0
+8dge_A,Protenix-v2 single-seq,frozen_baseline,all,AUC,0.5525818724050106,,,,eval-val,round2,738,0
+8dge_A,Protenix-v2 single-seq,frozen_baseline,all,R,0.0798687089715536,,,,eval-val,round2,738,0
+8dge_A,Protenix-v2 single-seq,frozen_baseline,long,AUC,0.537957433548457,,,,eval-val,round2,738,0
+8dge_A,Protenix-v2 single-seq,frozen_baseline,long,R,0.044891640866873,,,,eval-val,round2,738,0
+8e0r_A,Protenix-v2 single-seq,frozen_baseline,all,AUC,0.5364764915055974,,,,eval-val,round2,468,0
+8e0r_A,Protenix-v2 single-seq,frozen_baseline,all,R,0.0564516129032258,,,,eval-val,round2,468,0
+8e0r_A,Protenix-v2 single-seq,frozen_baseline,long,AUC,0.5093763992270334,,,,eval-val,round2,468,0
+8e0r_A,Protenix-v2 single-seq,frozen_baseline,long,R,0.0123839009287925,,,,eval-val,round2,468,0
+8oys_A,Protenix-v2 + MSA,frozen_baseline,all,AUC,0.9144850976509938,,,,eval-denovo,pilot,190,0
+8oys_A,Protenix-v2 + MSA,frozen_baseline,all,R,0.7567567567567568,,,,eval-denovo,pilot,190,0
+8oys_A,Protenix-v2 + MSA,frozen_baseline,long,AUC,0.9149254961214252,,,,eval-denovo,pilot,190,0
+8oys_A,Protenix-v2 + MSA,frozen_baseline,long,R,0.7528089887640449,,,,eval-denovo,pilot,190,0
+7t9r_A,Protenix-v2 + MSA,frozen_baseline,all,AUC,0.908399470899471,,,,eval-val,pilot,38,0
+7t9r_A,Protenix-v2 + MSA,frozen_baseline,all,R,0.75,,,,eval-val,pilot,38,0
+7t9r_A,Protenix-v2 + MSA,frozen_baseline,long,AUC,0.7755102040816326,,,,eval-val,pilot,38,0
+7t9r_A,Protenix-v2 + MSA,frozen_baseline,long,R,0.5714285714285714,,,,eval-val,pilot,38,0
+7wz5_A,Protenix-v2 + MSA,frozen_baseline,all,AUC,0.9639035289614828,,,,eval-val,round2,161,0
+7wz5_A,Protenix-v2 + MSA,frozen_baseline,all,R,0.8672566371681416,,,,eval-val,round2,161,0
+7wz5_A,Protenix-v2 + MSA,frozen_baseline,long,AUC,0.9603104719381133,,,,eval-val,round2,161,0
+7wz5_A,Protenix-v2 + MSA,frozen_baseline,long,R,0.8640776699029126,,,,eval-val,round2,161,0
+7x8l_A,Protenix-v2 + MSA,frozen_baseline,all,AUC,0.9731236816201206,,,,eval-val,round2,514,0
+7x8l_A,Protenix-v2 + MSA,frozen_baseline,all,R,0.9051724137931034,,,,eval-val,round2,514,0
+7x8l_A,Protenix-v2 + MSA,frozen_baseline,long,AUC,0.9782908631966072,,,,eval-val,round2,514,0
+7x8l_A,Protenix-v2 + MSA,frozen_baseline,long,R,0.9113636363636364,,,,eval-val,round2,514,0
+7y5m_A,Protenix-v2 + MSA,frozen_baseline,all,AUC,0.9383791381841624,,,,eval-val,round2,170,1
+7y5m_A,Protenix-v2 + MSA,frozen_baseline,all,R,0.831081081081081,,,,eval-val,round2,170,1
+7y5m_A,Protenix-v2 + MSA,frozen_baseline,long,AUC,0.9338822532787988,,,,eval-val,round2,170,1
+7y5m_A,Protenix-v2 + MSA,frozen_baseline,long,R,0.8317757009345794,,,,eval-val,round2,170,1
+7yd4_A,Protenix-v2 + MSA,frozen_baseline,all,AUC,0.9713299905322964,,,,eval-val,round2,185,0
+7yd4_A,Protenix-v2 + MSA,frozen_baseline,all,R,0.8732394366197183,,,,eval-val,round2,185,0
+7yd4_A,Protenix-v2 + MSA,frozen_baseline,long,AUC,0.974833991072272,,,,eval-val,round2,185,0
+7yd4_A,Protenix-v2 + MSA,frozen_baseline,long,R,0.8712871287128713,,,,eval-val,round2,185,0
+7znz_A,Protenix-v2 + MSA,frozen_baseline,all,AUC,0.9773281509354572,,,,eval-val,pilot,761,0
+7znz_A,Protenix-v2 + MSA,frozen_baseline,all,R,0.9012875536480688,,,,eval-val,pilot,761,0
+7znz_A,Protenix-v2 + MSA,frozen_baseline,long,AUC,0.9769323965329538,,,,eval-val,pilot,761,0
+7znz_A,Protenix-v2 + MSA,frozen_baseline,long,R,0.8977777777777778,,,,eval-val,pilot,761,0
+8add_A,Protenix-v2 + MSA,frozen_baseline,all,AUC,0.9678829905946118,,,,eval-val,pilot,213,0
+8add_A,Protenix-v2 + MSA,frozen_baseline,all,R,0.8047619047619048,,,,eval-val,pilot,213,0
+8add_A,Protenix-v2 + MSA,frozen_baseline,long,AUC,0.974750657170317,,,,eval-val,pilot,213,0
+8add_A,Protenix-v2 + MSA,frozen_baseline,long,R,0.7986111111111112,,,,eval-val,pilot,213,0
+8ak2_A,Protenix-v2 + MSA,frozen_baseline,all,AUC,0.9646420296541288,,,,eval-val,pilot,297,0
+8ak2_A,Protenix-v2 + MSA,frozen_baseline,all,R,0.8885350318471338,,,,eval-val,pilot,297,0
+8ak2_A,Protenix-v2 + MSA,frozen_baseline,long,AUC,0.9647840338490302,,,,eval-val,pilot,297,0
+8ak2_A,Protenix-v2 + MSA,frozen_baseline,long,R,0.8820960698689956,,,,eval-val,pilot,297,0
+8akh_A,Protenix-v2 + MSA,frozen_baseline,all,AUC,0.982603398485579,,,,eval-val,pilot,374,0
+8akh_A,Protenix-v2 + MSA,frozen_baseline,all,R,0.912772585669782,,,,eval-val,pilot,374,0
+8akh_A,Protenix-v2 + MSA,frozen_baseline,long,AUC,0.9888768492295192,,,,eval-val,pilot,374,0
+8akh_A,Protenix-v2 + MSA,frozen_baseline,long,R,0.9082969432314412,,,,eval-val,pilot,374,0
+8b2e_A,Protenix-v2 + MSA,frozen_baseline,all,AUC,0.9764972375690608,,,,eval-val,pilot,143,0
+8b2e_A,Protenix-v2 + MSA,frozen_baseline,all,R,0.9,,,,eval-val,pilot,143,0
+8b2e_A,Protenix-v2 + MSA,frozen_baseline,long,AUC,0.9662067955477446,,,,eval-val,pilot,143,0
+8b2e_A,Protenix-v2 + MSA,frozen_baseline,long,R,0.8933333333333333,,,,eval-val,pilot,143,0
+8dge_A,Protenix-v2 + MSA,frozen_baseline,all,AUC,0.9724820918338876,,,,eval-val,round2,738,0
+8dge_A,Protenix-v2 + MSA,frozen_baseline,all,R,0.887308533916849,,,,eval-val,round2,738,0
+8dge_A,Protenix-v2 + MSA,frozen_baseline,long,AUC,0.9712352746444338,,,,eval-val,round2,738,0
+8dge_A,Protenix-v2 + MSA,frozen_baseline,long,R,0.8839009287925697,,,,eval-val,round2,738,0
+8e0r_A,Protenix-v2 + MSA,frozen_baseline,all,AUC,0.9654191311262148,,,,eval-val,round2,468,0
+8e0r_A,Protenix-v2 + MSA,frozen_baseline,all,R,0.8629032258064516,,,,eval-val,round2,468,0
+8e0r_A,Protenix-v2 + MSA,frozen_baseline,long,AUC,0.961036584283503,,,,eval-val,round2,468,0
+8e0r_A,Protenix-v2 + MSA,frozen_baseline,long,R,0.848297213622291,,,,eval-val,round2,468,0
+8k7z_A,seq-KNN (unfiltered corpus),frozen_baseline,all,R,0.0109890109890109,,,,eval-denovo,round2,180,0
+8k7z_A,seq-KNN (unfiltered corpus),frozen_baseline,all,AUC,0.5,,,,eval-denovo,round2,180,0
+8k7z_A,seq-KNN (unfiltered corpus),frozen_baseline,long,R,0.0,,,,eval-denovo,round2,180,0
+8k7z_A,seq-KNN (unfiltered corpus),frozen_baseline,long,AUC,0.5,,,,eval-denovo,round2,180,0
+8ka7_A,seq-KNN (unfiltered corpus),frozen_baseline,all,R,0.0114942528735632,,,,eval-denovo,pilot,124,0
+8ka7_A,seq-KNN (unfiltered corpus),frozen_baseline,all,AUC,0.5027850411287248,,,,eval-denovo,pilot,124,0
+8ka7_A,seq-KNN (unfiltered corpus),frozen_baseline,long,R,0.0,,,,eval-denovo,pilot,124,0
+8ka7_A,seq-KNN (unfiltered corpus),frozen_baseline,long,AUC,0.4980652962515114,,,,eval-denovo,pilot,124,0
+8oys_A,seq-KNN (unfiltered corpus),frozen_baseline,all,R,0.0,,,,eval-denovo,pilot,190,0
+8oys_A,seq-KNN (unfiltered corpus),frozen_baseline,all,AUC,0.5,,,,eval-denovo,pilot,190,0
+8oys_A,seq-KNN (unfiltered corpus),frozen_baseline,long,R,0.0,,,,eval-denovo,pilot,190,0
+8oys_A,seq-KNN (unfiltered corpus),frozen_baseline,long,AUC,0.5,,,,eval-denovo,pilot,190,0
+8qup_A,seq-KNN (unfiltered corpus),frozen_baseline,all,R,0.3440860215053763,,,,eval-denovo,round2,124,0
+8qup_A,seq-KNN (unfiltered corpus),frozen_baseline,all,AUC,0.6685170991439321,,,,eval-denovo,round2,124,0
+8qup_A,seq-KNN (unfiltered corpus),frozen_baseline,long,R,0.3333333333333333,,,,eval-denovo,round2,124,0
+8qup_A,seq-KNN (unfiltered corpus),frozen_baseline,long,AUC,0.6628633197213547,,,,eval-denovo,round2,124,0
+7t9r_A,seq-KNN (unfiltered corpus),frozen_baseline,all,R,0.75,,,,eval-val,pilot,38,0
+7t9r_A,seq-KNN (unfiltered corpus),frozen_baseline,all,AUC,0.9320849867724867,,,,eval-val,pilot,38,0
+7t9r_A,seq-KNN (unfiltered corpus),frozen_baseline,long,R,0.5714285714285714,,,,eval-val,pilot,38,0
+7t9r_A,seq-KNN (unfiltered corpus),frozen_baseline,long,AUC,0.7857142857142857,,,,eval-val,pilot,38,0
+7wz5_A,seq-KNN (unfiltered corpus),frozen_baseline,all,R,0.6637168141592921,,,,eval-val,round2,161,0
+7wz5_A,seq-KNN (unfiltered corpus),frozen_baseline,all,AUC,0.9574013910141932,,,,eval-val,round2,161,0
+7wz5_A,seq-KNN (unfiltered corpus),frozen_baseline,long,R,0.6893203883495146,,,,eval-val,round2,161,0
+7wz5_A,seq-KNN (unfiltered corpus),frozen_baseline,long,AUC,0.9731753283837808,,,,eval-val,round2,161,0
+7x8l_A,seq-KNN (unfiltered corpus),frozen_baseline,all,R,0.593103448275862,,,,eval-val,round2,514,0
+7x8l_A,seq-KNN (unfiltered corpus),frozen_baseline,all,AUC,0.9073026554248054,,,,eval-val,round2,514,0
+7x8l_A,seq-KNN (unfiltered corpus),frozen_baseline,long,R,0.5795454545454546,,,,eval-val,round2,514,0
+7x8l_A,seq-KNN (unfiltered corpus),frozen_baseline,long,AUC,0.8970329487319206,,,,eval-val,round2,514,0
+7y5m_A,seq-KNN (unfiltered corpus),frozen_baseline,all,R,0.2567567567567567,,,,eval-val,round2,170,1
+7y5m_A,seq-KNN (unfiltered corpus),frozen_baseline,all,AUC,0.6697638964801385,,,,eval-val,round2,170,1
+7y5m_A,seq-KNN (unfiltered corpus),frozen_baseline,long,R,0.2429906542056074,,,,eval-val,round2,170,1
+7y5m_A,seq-KNN (unfiltered corpus),frozen_baseline,long,AUC,0.6392708332193245,,,,eval-val,round2,170,1
+7yd4_A,seq-KNN (unfiltered corpus),frozen_baseline,all,R,0.7394366197183099,,,,eval-val,round2,185,0
+7yd4_A,seq-KNN (unfiltered corpus),frozen_baseline,all,AUC,0.9349907163644018,,,,eval-val,round2,185,0
+7yd4_A,seq-KNN (unfiltered corpus),frozen_baseline,long,R,0.7227722772277227,,,,eval-val,round2,185,0
+7yd4_A,seq-KNN (unfiltered corpus),frozen_baseline,long,AUC,0.9341775114881874,,,,eval-val,round2,185,0
+7znz_A,seq-KNN (unfiltered corpus),frozen_baseline,all,R,0.6727467811158798,,,,eval-val,pilot,761,0
+7znz_A,seq-KNN (unfiltered corpus),frozen_baseline,all,AUC,0.9192400840034404,,,,eval-val,pilot,761,0
+7znz_A,seq-KNN (unfiltered corpus),frozen_baseline,long,R,0.6637037037037037,,,,eval-val,pilot,761,0
+7znz_A,seq-KNN (unfiltered corpus),frozen_baseline,long,AUC,0.917881159493896,,,,eval-val,pilot,761,0
+8add_A,seq-KNN (unfiltered corpus),frozen_baseline,all,R,0.5904761904761905,,,,eval-val,pilot,213,0
+8add_A,seq-KNN (unfiltered corpus),frozen_baseline,all,AUC,0.8489173555601104,,,,eval-val,pilot,213,0
+8add_A,seq-KNN (unfiltered corpus),frozen_baseline,long,R,0.5555555555555556,,,,eval-val,pilot,213,0
+8add_A,seq-KNN (unfiltered corpus),frozen_baseline,long,AUC,0.8306724300344338,,,,eval-val,pilot,213,0
+8akh_A,seq-KNN (unfiltered corpus),frozen_baseline,all,R,0.6292834890965732,,,,eval-val,pilot,374,0
+8akh_A,seq-KNN (unfiltered corpus),frozen_baseline,all,AUC,0.9380203172291992,,,,eval-val,pilot,374,0
+8akh_A,seq-KNN (unfiltered corpus),frozen_baseline,long,R,0.6375545851528385,,,,eval-val,pilot,374,0
+8akh_A,seq-KNN (unfiltered corpus),frozen_baseline,long,AUC,0.936827133592078,,,,eval-val,pilot,374,0
+8ak2_A,seq-KNN (unfiltered corpus),frozen_baseline,all,R,0.6210191082802548,,,,eval-val,pilot,297,0
+8ak2_A,seq-KNN (unfiltered corpus),frozen_baseline,all,AUC,0.9115755209664558,,,,eval-val,pilot,297,0
+8ak2_A,seq-KNN (unfiltered corpus),frozen_baseline,long,R,0.5982532751091703,,,,eval-val,pilot,297,0
+8ak2_A,seq-KNN (unfiltered corpus),frozen_baseline,long,AUC,0.9084464070323934,,,,eval-val,pilot,297,0
+8b2e_A,seq-KNN (unfiltered corpus),frozen_baseline,all,R,0.7230769230769231,,,,eval-val,pilot,143,0
+8b2e_A,seq-KNN (unfiltered corpus),frozen_baseline,all,AUC,0.9701869953251168,,,,eval-val,pilot,143,0
+8b2e_A,seq-KNN (unfiltered corpus),frozen_baseline,long,R,0.6933333333333334,,,,eval-val,pilot,143,0
+8b2e_A,seq-KNN (unfiltered corpus),frozen_baseline,long,AUC,0.9641612966217536,,,,eval-val,pilot,143,0
+8dge_A,seq-KNN (unfiltered corpus),frozen_baseline,all,R,0.6345733041575492,,,,eval-val,round2,738,0
+8dge_A,seq-KNN (unfiltered corpus),frozen_baseline,all,AUC,0.9095275262891052,,,,eval-val,round2,738,0
+8dge_A,seq-KNN (unfiltered corpus),frozen_baseline,long,R,0.6393188854489165,,,,eval-val,round2,738,0
+8dge_A,seq-KNN (unfiltered corpus),frozen_baseline,long,AUC,0.9046343085977212,,,,eval-val,round2,738,0
+8e0r_A,seq-KNN (unfiltered corpus),frozen_baseline,all,R,0.8306451612903226,,,,eval-val,round2,468,0
+8e0r_A,seq-KNN (unfiltered corpus),frozen_baseline,all,AUC,0.9723267310028344,,,,eval-val,round2,468,0
+8e0r_A,seq-KNN (unfiltered corpus),frozen_baseline,long,R,0.804953560371517,,,,eval-val,round2,468,0
+8e0r_A,seq-KNN (unfiltered corpus),frozen_baseline,long,AUC,0.968639962791655,,,,eval-val,round2,468,0
+8k7z_A,seq-KNN (decontaminated corpus),frozen_baseline,all,R,0.0109890109890109,,,,eval-denovo,round2,180,0
+8k7z_A,seq-KNN (decontaminated corpus),frozen_baseline,all,AUC,0.5,,,,eval-denovo,round2,180,0
+8k7z_A,seq-KNN (decontaminated corpus),frozen_baseline,long,R,0.0,,,,eval-denovo,round2,180,0
+8k7z_A,seq-KNN (decontaminated corpus),frozen_baseline,long,AUC,0.5,,,,eval-denovo,round2,180,0
+8ka7_A,seq-KNN (decontaminated corpus),frozen_baseline,all,R,0.0114942528735632,,,,eval-denovo,pilot,124,0
+8ka7_A,seq-KNN (decontaminated corpus),frozen_baseline,all,AUC,0.5027850411287248,,,,eval-denovo,pilot,124,0
+8ka7_A,seq-KNN (decontaminated corpus),frozen_baseline,long,R,0.0,,,,eval-denovo,pilot,124,0
+8ka7_A,seq-KNN (decontaminated corpus),frozen_baseline,long,AUC,0.4980652962515114,,,,eval-denovo,pilot,124,0
+8oys_A,seq-KNN (decontaminated corpus),frozen_baseline,all,R,0.0,,,,eval-denovo,pilot,190,0
+8oys_A,seq-KNN (decontaminated corpus),frozen_baseline,all,AUC,0.5,,,,eval-denovo,pilot,190,0
+8oys_A,seq-KNN (decontaminated corpus),frozen_baseline,long,R,0.0,,,,eval-denovo,pilot,190,0
+8oys_A,seq-KNN (decontaminated corpus),frozen_baseline,long,AUC,0.5,,,,eval-denovo,pilot,190,0
+8qup_A,seq-KNN (decontaminated corpus),frozen_baseline,all,R,0.1935483870967742,,,,eval-denovo,round2,124,0
+8qup_A,seq-KNN (decontaminated corpus),frozen_baseline,all,AUC,0.5927336043721674,,,,eval-denovo,round2,124,0
+8qup_A,seq-KNN (decontaminated corpus),frozen_baseline,long,R,0.1527777777777778,,,,eval-denovo,round2,124,0
+8qup_A,seq-KNN (decontaminated corpus),frozen_baseline,long,AUC,0.5671824538927589,,,,eval-denovo,round2,124,0
+7t9r_A,seq-KNN (decontaminated corpus),frozen_baseline,all,R,0.0,,,,eval-val,pilot,38,0
+7t9r_A,seq-KNN (decontaminated corpus),frozen_baseline,all,AUC,0.4950396825396825,,,,eval-val,pilot,38,0
+7t9r_A,seq-KNN (decontaminated corpus),frozen_baseline,long,R,0.0,,,,eval-val,pilot,38,0
+7t9r_A,seq-KNN (decontaminated corpus),frozen_baseline,long,AUC,0.5,,,,eval-val,pilot,38,0
+7wz5_A,seq-KNN (decontaminated corpus),frozen_baseline,all,R,0.4513274336283185,,,,eval-val,round2,161,0
+7wz5_A,seq-KNN (decontaminated corpus),frozen_baseline,all,AUC,0.8472814044026863,,,,eval-val,round2,161,0
+7wz5_A,seq-KNN (decontaminated corpus),frozen_baseline,long,R,0.4660194174757281,,,,eval-val,round2,161,0
+7wz5_A,seq-KNN (decontaminated corpus),frozen_baseline,long,AUC,0.8569217589948601,,,,eval-val,round2,161,0
+7x8l_A,seq-KNN (decontaminated corpus),frozen_baseline,all,R,0.5258620689655172,,,,eval-val,round2,514,0
+7x8l_A,seq-KNN (decontaminated corpus),frozen_baseline,all,AUC,0.8644376914116116,,,,eval-val,round2,514,0
+7x8l_A,seq-KNN (decontaminated corpus),frozen_baseline,long,R,0.5181818181818182,,,,eval-val,round2,514,0
+7x8l_A,seq-KNN (decontaminated corpus),frozen_baseline,long,AUC,0.8590786104924504,,,,eval-val,round2,514,0
+7y5m_A,seq-KNN (decontaminated corpus),frozen_baseline,all,R,0.2837837837837837,,,,eval-val,round2,170,1
+7y5m_A,seq-KNN (decontaminated corpus),frozen_baseline,all,AUC,0.6794538712104689,,,,eval-val,round2,170,1
+7y5m_A,seq-KNN (decontaminated corpus),frozen_baseline,long,R,0.2429906542056074,,,,eval-val,round2,170,1
+7y5m_A,seq-KNN (decontaminated corpus),frozen_baseline,long,AUC,0.6530066008298374,,,,eval-val,round2,170,1
+7yd4_A,seq-KNN (decontaminated corpus),frozen_baseline,all,R,0.0070422535211267,,,,eval-val,round2,185,0
+7yd4_A,seq-KNN (decontaminated corpus),frozen_baseline,all,AUC,0.502582615861377,,,,eval-val,round2,185,0
+7yd4_A,seq-KNN (decontaminated corpus),frozen_baseline,long,R,0.0099009900990099,,,,eval-val,round2,185,0
+7yd4_A,seq-KNN (decontaminated corpus),frozen_baseline,long,AUC,0.5045772059578417,,,,eval-val,round2,185,0
+7znz_A,seq-KNN (decontaminated corpus),frozen_baseline,all,R,0.5954935622317596,,,,eval-val,pilot,761,0
+7znz_A,seq-KNN (decontaminated corpus),frozen_baseline,all,AUC,0.8835093986585195,,,,eval-val,pilot,761,0
+7znz_A,seq-KNN (decontaminated corpus),frozen_baseline,long,R,0.5940740740740741,,,,eval-val,pilot,761,0
+7znz_A,seq-KNN (decontaminated corpus),frozen_baseline,long,AUC,0.8853796884049245,,,,eval-val,pilot,761,0
+8add_A,seq-KNN (decontaminated corpus),frozen_baseline,all,R,0.2571428571428571,,,,eval-val,pilot,213,0
+8add_A,seq-KNN (decontaminated corpus),frozen_baseline,all,AUC,0.6259954225592677,,,,eval-val,pilot,213,0
+8add_A,seq-KNN (decontaminated corpus),frozen_baseline,long,R,0.2083333333333333,,,,eval-val,pilot,213,0
+8add_A,seq-KNN (decontaminated corpus),frozen_baseline,long,AUC,0.602655811422352,,,,eval-val,pilot,213,0
+8akh_A,seq-KNN (decontaminated corpus),frozen_baseline,all,R,0.5887850467289719,,,,eval-val,pilot,374,0
+8akh_A,seq-KNN (decontaminated corpus),frozen_baseline,all,AUC,0.918775277388598,,,,eval-val,pilot,374,0
+8akh_A,seq-KNN (decontaminated corpus),frozen_baseline,long,R,0.5851528384279476,,,,eval-val,pilot,374,0
+8akh_A,seq-KNN (decontaminated corpus),frozen_baseline,long,AUC,0.9188589173670256,,,,eval-val,pilot,374,0
+8ak2_A,seq-KNN (decontaminated corpus),frozen_baseline,all,R,0.5414012738853503,,,,eval-val,pilot,297,0
+8ak2_A,seq-KNN (decontaminated corpus),frozen_baseline,all,AUC,0.8870909601808591,,,,eval-val,pilot,297,0
+8ak2_A,seq-KNN (decontaminated corpus),frozen_baseline,long,R,0.537117903930131,,,,eval-val,pilot,297,0
+8ak2_A,seq-KNN (decontaminated corpus),frozen_baseline,long,AUC,0.8752414367281133,,,,eval-val,pilot,297,0
+8b2e_A,seq-KNN (decontaminated corpus),frozen_baseline,all,R,0.6538461538461539,,,,eval-val,pilot,143,0
+8b2e_A,seq-KNN (decontaminated corpus),frozen_baseline,all,AUC,0.9190679983000426,,,,eval-val,pilot,143,0
+8b2e_A,seq-KNN (decontaminated corpus),frozen_baseline,long,R,0.6266666666666667,,,,eval-val,pilot,143,0
+8b2e_A,seq-KNN (decontaminated corpus),frozen_baseline,long,AUC,0.9102558094122242,,,,eval-val,pilot,143,0
+8dge_A,seq-KNN (decontaminated corpus),frozen_baseline,all,R,0.3862144420131291,,,,eval-val,round2,738,0
+8dge_A,seq-KNN (decontaminated corpus),frozen_baseline,all,AUC,0.7928226992750835,,,,eval-val,round2,738,0
+8dge_A,seq-KNN (decontaminated corpus),frozen_baseline,long,R,0.4102167182662539,,,,eval-val,round2,738,0
+8dge_A,seq-KNN (decontaminated corpus),frozen_baseline,long,AUC,0.7907804019032104,,,,eval-val,round2,738,0
+8e0r_A,seq-KNN (decontaminated corpus),frozen_baseline,all,R,0.2177419354838709,,,,eval-val,round2,468,0
+8e0r_A,seq-KNN (decontaminated corpus),frozen_baseline,all,AUC,0.6083820077200351,,,,eval-val,round2,468,0
+8e0r_A,seq-KNN (decontaminated corpus),frozen_baseline,long,R,0.1733746130030959,,,,eval-val,round2,468,0
+8e0r_A,seq-KNN (decontaminated corpus),frozen_baseline,long,AUC,0.5863355264903033,,,,eval-val,round2,468,0

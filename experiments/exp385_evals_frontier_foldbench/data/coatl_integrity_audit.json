@@ -1,0 +1,29 @@
+{
+  "additional_openrouter_charges": 0,
+  "checks": [
+    "frozen and regenerated request hashes",
+    "sequence-only inputs",
+    "no tools",
+    "model/tokenizer/engine file hashes",
+    "exact prompt and output token/text agreement",
+    "decoded coordinates and direct pair lists",
+    "per-input timing coverage and CSV agreement"
+  ],
+  "eval_test_requests": 0,
+  "frontier_contact_predictions_reparsed_unchanged": 137,
+  "model": "Recension/Coatl-1",
+  "n_direct_contact_requests": 110,
+  "n_requests": 165,
+  "n_structure_requests": 55,
+  "n_targets": 55,
+  "passed": true,
+  "revision": "f479fd5eee0bde941bcf6ba5b76d3cc308556dd4",
+  "statuses": {
+    "coatl/invalid_output": 1,
+    "coatl/valid": 54,
+    "coatl_direct_cb8/invalid_output": 49,
+    "coatl_direct_cb8/valid": 6,
+    "coatl_direct_native/invalid_output": 46,
+    "coatl_direct_native/valid": 9
+  }
+}

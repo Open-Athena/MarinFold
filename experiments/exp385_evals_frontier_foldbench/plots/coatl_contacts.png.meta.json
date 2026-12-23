@@ -1,0 +1,5 @@
+{
+  "script": "analyze_coatl.py",
+  "args": [],
+  "caption": "Coatl ranks predicted pseudo-CB distances from its generated backbone; other models retain their original contact rankings. Truth is actual observed CB (glycine CA) within 8 \u00c5, separation \u22656, with identical candidate pairs. No all-atom or calibration equivalence is claimed."
+}

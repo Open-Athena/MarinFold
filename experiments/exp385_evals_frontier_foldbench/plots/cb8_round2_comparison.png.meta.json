@@ -1,0 +1,5 @@
+{
+  "script": "analyze_variants.py",
+  "args": [],
+  "caption": "C\u03b28 within 8 \u00c5; glycine C\u03b1; separation \u22656. Same observed-residue pairs for every predictor. Native-prompt outputs used a smaller token ceiling; comparison is exploratory."
+}

@@ -1,0 +1,11 @@
+{
+  "completed_requests_at_definition": 74,
+  "extractor_sha256": "f592f611ab27ca4d93cf049533f919444f121e02ebf6fc5277d98ac9d51fff0b",
+  "input": "Final-channel text only; no reasoning text or reference structures",
+  "known_limitation": "Surrounding prose is not interpreted, so a bracketed pair mentioned as an example can be included; this is a permissive sensitivity, not the strict answer contract",
+  "metric": "Correct resolved returned pairs divided by min(floor(L/2), resolved candidates); all missing slots zero",
+  "new_inference_requests": 0,
+  "rule": "Find complete square-bracket integer pairs, keep first floor(L/2) matches before validation, remove invalid/duplicate pairs without refilling; do not repair incomplete pairs",
+  "stage": "Post-hoc analysis sensitivity; original strict protocol remains unchanged",
+  "timestamp_utc": "2026-12-03T15:55:39.912485+00:00"
+}

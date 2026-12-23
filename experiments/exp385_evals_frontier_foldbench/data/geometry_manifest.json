@@ -1,0 +1,146 @@
+{
+  "coverage": [
+    {
+      "L": 297,
+      "eval_set": "eval-val",
+      "n_ca": 289,
+      "n_cb_or_gly_ca": 289,
+      "stem": "8ak2_A"
+    },
+    {
+      "L": 143,
+      "eval_set": "eval-val",
+      "n_ca": 141,
+      "n_cb_or_gly_ca": 141,
+      "stem": "8b2e_A"
+    },
+    {
+      "L": 124,
+      "eval_set": "eval-denovo",
+      "n_ca": 115,
+      "n_cb_or_gly_ca": 115,
+      "stem": "8ka7_A"
+    },
+    {
+      "L": 190,
+      "eval_set": "eval-denovo",
+      "n_ca": 188,
+      "n_cb_or_gly_ca": 188,
+      "stem": "8oys_A"
+    },
+    {
+      "L": 374,
+      "eval_set": "eval-val",
+      "n_ca": 321,
+      "n_cb_or_gly_ca": 321,
+      "stem": "8akh_A"
+    },
+    {
+      "L": 38,
+      "eval_set": "eval-val",
+      "n_ca": 38,
+      "n_cb_or_gly_ca": 38,
+      "stem": "7t9r_A"
+    },
+    {
+      "L": 761,
+      "eval_set": "eval-val",
+      "n_ca": 761,
+      "n_cb_or_gly_ca": 761,
+      "stem": "7znz_A"
+    },
+    {
+      "L": 213,
+      "eval_set": "eval-val",
+      "n_ca": 212,
+      "n_cb_or_gly_ca": 212,
+      "stem": "8add_A"
+    }
+  ],
+  "definition": "CB distance <=8 A; CA for glycine; only observed atoms; separation >=6",
+  "files": [
+    {
+      "file": "artifacts/references/geometry/8ak2_A.cif.gz",
+      "sha256": "f7464fe99b605c1c596811c5475e8705dec0611dc04713ab18c1d35d71c95f61",
+      "uri": "hf://buckets/open-athena/MarinFold/data/exp311-helico-exp277-contact-count-sweep/inputs/gt/8ak2_A.cif.gz"
+    },
+    {
+      "file": "artifacts/references/geometry/8b2e_A.cif.gz",
+      "sha256": "40b506e1ad58d931a7f331d4fa0481ec63aef0971e2113a536aba9c9e88bccc8",
+      "uri": "hf://buckets/open-athena/MarinFold/data/exp311-helico-exp277-contact-count-sweep/inputs/gt/8b2e_A.cif.gz"
+    },
+    {
+      "file": "artifacts/references/geometry/8ka7_A.cif.gz",
+      "sha256": "e6a8aa07e8d1b878a8b84db4ef74864efd5d6ab4a125c85409a8aa388ee67496",
+      "uri": "hf://buckets/open-athena/MarinFold/data/exp311-helico-exp277-contact-count-sweep/inputs/gt/8ka7_A.cif.gz"
+    },
+    {
+      "file": "artifacts/references/geometry/8oys_A.cif.gz",
+      "sha256": "1324f6923307cc91b2509fea379adfacb997b9b59090339af9878b7109e0cce4",
+      "uri": "hf://buckets/open-athena/MarinFold/data/exp311-helico-exp277-contact-count-sweep/inputs/gt/8oys_A.cif.gz"
+    },
+    {
+      "file": "artifacts/references/geometry/8akh_A.cif.gz",
+      "sha256": "a188835e06e85f61ec14f1cf9e3a4e0dc7d6ce563249a45574fa7c6430403fd2",
+      "uri": "hf://buckets/open-athena/MarinFold/data/exp311-helico-exp277-contact-count-sweep/inputs/gt/8akh_A.cif.gz"
+    },
+    {
+      "file": "artifacts/references/geometry/7t9r_A.cif.gz",
+      "sha256": "45adc0b25428ab11fea8a26cd7e2591c80e6f4ec0b04694092e3c93f108018d0",
+      "uri": "hf://buckets/open-athena/MarinFold/data/exp311-helico-exp277-contact-count-sweep/inputs/gt/7t9r_A.cif.gz"
+    },
+    {
+      "file": "artifacts/references/geometry/7znz_A.cif.gz",
+      "sha256": "87fc29ade5d875b3c7ea28dab50a37eb7cc75d8e50841480d43f721aa0c4356d",
+      "uri": "hf://buckets/open-athena/MarinFold/data/exp311-helico-exp277-contact-count-sweep/inputs/gt/7znz_A.cif.gz"
+    },
+    {
+      "file": "artifacts/references/geometry/8add_A.cif.gz",
+      "sha256": "e65107800761328efe0bf4a2951775e3057620eda1f992d11e592083d7b3c3ff",
+      "uri": "hf://buckets/open-athena/MarinFold/data/exp311-helico-exp277-contact-count-sweep/inputs/gt/8add_A.cif.gz"
+    },
+    {
+      "file": "artifacts/references/geometry/foldbench_monomer__8ak2_A.npz",
+      "sha256": "32535009ec66fc3248f6ebf1385288f4505dc3ce7d559d0e3a0b99c0188283e6",
+      "uri": "hf://buckets/open-athena/MarinFold/data/exp311-helico-exp277-contact-count-sweep/inputs/scores/foldbench_monomer__8ak2_A.npz"
+    },
+    {
+      "file": "artifacts/references/geometry/foldbench_monomer__8b2e_A.npz",
+      "sha256": "f53252a52265a736c4044d988c801bb2367c914f4f7ce0cb791c66a965a0b395",
+      "uri": "hf://buckets/open-athena/MarinFold/data/exp311-helico-exp277-contact-count-sweep/inputs/scores/foldbench_monomer__8b2e_A.npz"
+    },
+    {
+      "file": "artifacts/references/geometry/foldbench_monomer__8ka7_A.npz",
+      "sha256": "51b410c5b8b851bcd42dfdac4d17a32e2b034b5a280d129ac28b757f6b707f5f",
+      "uri": "hf://buckets/open-athena/MarinFold/data/exp311-helico-exp277-contact-count-sweep/inputs/scores/foldbench_monomer__8ka7_A.npz"
+    },
+    {
+      "file": "artifacts/references/geometry/foldbench_monomer__8oys_A.npz",
+      "sha256": "2b77ad97b507979a8d98393404d05cfc1df7a820f1bac4901cbf5a2c22026812",
+      "uri": "hf://buckets/open-athena/MarinFold/data/exp311-helico-exp277-contact-count-sweep/inputs/scores/foldbench_monomer__8oys_A.npz"
+    },
+    {
+      "file": "artifacts/references/geometry/foldbench_monomer__8akh_A.npz",
+      "sha256": "343c5f5fea4c0d0ba7a0298cb502f2bfde4bf4bf695b25f2652b9e4df55e1674",
+      "uri": "hf://buckets/open-athena/MarinFold/data/exp311-helico-exp277-contact-count-sweep/inputs/scores/foldbench_monomer__8akh_A.npz"
+    },
+    {
+      "file": "artifacts/references/geometry/foldbench_monomer__7t9r_A.npz",
+      "sha256": "370817bba998a253ea33174b320ca65c9bb4ef3e4a5e1e0f92cc643c9e08cc1c",
+      "uri": "hf://buckets/open-athena/MarinFold/data/exp311-helico-exp277-contact-count-sweep/inputs/scores/foldbench_monomer__7t9r_A.npz"
+    },
+    {
+      "file": "artifacts/references/geometry/foldbench_monomer__7znz_A.npz",
+      "sha256": "d1abf7c06aaa32810ee73b0c011e5af7afd4e5e0f2d60bddcfcac095a7795e3e",
+      "uri": "hf://buckets/open-athena/MarinFold/data/exp311-helico-exp277-contact-count-sweep/inputs/scores/foldbench_monomer__7znz_A.npz"
+    },
+    {
+      "file": "artifacts/references/geometry/foldbench_monomer__8add_A.npz",
+      "sha256": "067161384975b797188a23b4d0ccdc35b62632367f9205d1b0f338193a0e5028",
+      "uri": "hf://buckets/open-athena/MarinFold/data/exp311-helico-exp277-contact-count-sweep/inputs/scores/foldbench_monomer__8add_A.npz"
+    }
+  ],
+  "held_out_scored": 0,
+  "input_manifest_sha256": "61ed657b8a556cbc11f04e1856be80d42ff0b228a2537e134a588b2f1c4577c3",
+  "mapping": "exact entity sequence match followed by label_seq_id - 1"
+}

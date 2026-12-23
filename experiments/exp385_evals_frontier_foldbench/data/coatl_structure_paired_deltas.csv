@@ -1,0 +1,49 @@
+cohort,eval_set,model,reference,delta,ci_low,ci_high,n,metric
+pilot,eval-denovo,Coatl-1,MarinFold+Helico confidence sweep,-0.6934555188024936,-0.7165110695036206,-0.6703999681013666,2,tm_score
+pilot,eval-denovo,Coatl-1,MarinFold+Helico top-L,-0.5273918669085962,-0.6495560833608656,-0.4052276504563269,2,tm_score
+pilot,eval-denovo,Coatl-1,anthropic/claude-fable-5.2,-0.31118969347602327,-0.46824757929402394,-0.15413180765802262,2,tm_score
+pilot,eval-denovo,Coatl-1,openai/gpt-6.2-astra,-0.21526437899036976,-0.38222157500792286,-0.04830718297281669,2,tm_score
+pilot,eval-val,Coatl-1,MarinFold+Helico confidence sweep,-0.4571979671316537,-0.6360578813558303,-0.22655922208222035,6,tm_score
+pilot,eval-val,Coatl-1,MarinFold+Helico top-L,-0.41779578410005586,-0.6203594330192402,-0.18077495719915992,6,tm_score
+pilot,eval-val,Coatl-1,anthropic/claude-fable-5.2,0.017379265240458058,-0.12743447604551794,0.16721201565424612,6,tm_score
+pilot,eval-val,Coatl-1,openai/gpt-6.2-astra,-0.08684569270690344,-0.12649936776120804,-0.045389416801251255,6,tm_score
+round2,eval-denovo,Coatl-1,MarinFold+Helico confidence sweep,-0.6379186193346688,-0.6794635126592715,-0.586086698530557,7,tm_score
+round2,eval-denovo,Coatl-1,MarinFold+Helico top-L,-0.6164682589732514,-0.6758483330454715,-0.5543991072582729,7,tm_score
+round2,eval-val,Coatl-1,MarinFold+Helico confidence sweep,-0.5008950595266086,-0.5687332369518298,-0.4264023227980814,31,tm_score
+round2,eval-val,Coatl-1,MarinFold+Helico top-L,-0.48637824526824497,-0.5613644691163597,-0.4057644937205458,31,tm_score
+pilot,eval-denovo,Coatl-1,MarinFold+Helico confidence sweep,-0.8842275670675301,-0.9173913043478261,-0.851063829787234,2,gdt_ts
+pilot,eval-denovo,Coatl-1,MarinFold+Helico top-L,-0.6235141073080481,-0.7992021276595745,-0.4478260869565217,2,gdt_ts
+pilot,eval-denovo,Coatl-1,anthropic/claude-fable-5.2,-0.23086262719703976,-0.3856382978723404,-0.07608695652173911,2,gdt_ts
+pilot,eval-denovo,Coatl-1,openai/gpt-6.2-astra,-0.1975890379278446,-0.3843085106382979,-0.010869565217391304,2,gdt_ts
+pilot,eval-val,Coatl-1,MarinFold+Helico confidence sweep,-0.3811384844640327,-0.5693771060406162,-0.1588398051083891,6,gdt_ts
+pilot,eval-val,Coatl-1,MarinFold+Helico top-L,-0.3922268243549964,-0.6186273150378635,-0.14303859356177728,6,gdt_ts
+pilot,eval-val,Coatl-1,anthropic/claude-fable-5.2,-0.005039727956025165,-0.061041517375323734,0.060358884070827255,6,gdt_ts
+pilot,eval-val,Coatl-1,openai/gpt-6.2-astra,-0.016638120769571784,-0.04544490486597721,0.009624965805485566,6,gdt_ts
+round2,eval-denovo,Coatl-1,MarinFold+Helico confidence sweep,-0.8634854235701214,-0.9116204320260091,-0.8057059858139687,7,gdt_ts
+round2,eval-denovo,Coatl-1,MarinFold+Helico top-L,-0.8098220173596082,-0.9103766952551338,-0.6866072257197541,7,gdt_ts
+round2,eval-val,Coatl-1,MarinFold+Helico confidence sweep,-0.5124915362712447,-0.6112332129396791,-0.4110901693957903,31,gdt_ts
+round2,eval-val,Coatl-1,MarinFold+Helico top-L,-0.4817319762947479,-0.5871815095408793,-0.37589393286918427,31,gdt_ts
+pilot,eval-denovo,Coatl-1,MarinFold+Helico confidence sweep,,,,0,ca_lddt
+pilot,eval-denovo,Coatl-1,MarinFold+Helico top-L,,,,0,ca_lddt
+pilot,eval-denovo,Coatl-1,anthropic/claude-fable-5.2,-0.12509848465774015,-0.157968687274187,-0.09222828204129332,2,ca_lddt
+pilot,eval-denovo,Coatl-1,openai/gpt-6.2-astra,-0.15475986242330586,-0.20443596949016452,-0.10508375535644723,2,ca_lddt
+pilot,eval-val,Coatl-1,MarinFold+Helico confidence sweep,,,,0,ca_lddt
+pilot,eval-val,Coatl-1,MarinFold+Helico top-L,,,,0,ca_lddt
+pilot,eval-val,Coatl-1,anthropic/claude-fable-5.2,0.09112476959428802,-0.03093255499545298,0.22545822079271502,6,ca_lddt
+pilot,eval-val,Coatl-1,openai/gpt-6.2-astra,0.01762275310463918,-0.02126071920358398,0.05070442362402048,6,ca_lddt
+round2,eval-denovo,Coatl-1,MarinFold+Helico confidence sweep,,,,0,ca_lddt
+round2,eval-denovo,Coatl-1,MarinFold+Helico top-L,,,,0,ca_lddt
+round2,eval-val,Coatl-1,MarinFold+Helico confidence sweep,,,,0,ca_lddt
+round2,eval-val,Coatl-1,MarinFold+Helico top-L,,,,0,ca_lddt
+pilot,eval-denovo,Coatl-1,MarinFold+Helico confidence sweep,15.184578318563803,14.380296556508586,15.98886008061902,2,ca_rmsd_angstrom
+pilot,eval-denovo,Coatl-1,MarinFold+Helico top-L,13.124011553854569,12.068475232271773,14.179547875437363,2,ca_rmsd_angstrom
+pilot,eval-denovo,Coatl-1,anthropic/claude-fable-5.2,7.121789212161644,2.7748407543762603,11.468737669947028,2,ca_rmsd_angstrom
+pilot,eval-denovo,Coatl-1,openai/gpt-6.2-astra,7.1113296639986805,2.9859051976591324,11.236754130338229,2,ca_rmsd_angstrom
+pilot,eval-val,Coatl-1,MarinFold+Helico confidence sweep,19.233088194791453,8.842317789967476,29.338457789134154,6,ca_rmsd_angstrom
+pilot,eval-val,Coatl-1,MarinFold+Helico top-L,18.761973391467276,8.587440903236567,28.93650587969798,6,ca_rmsd_angstrom
+pilot,eval-val,Coatl-1,anthropic/claude-fable-5.2,7.460508252203259,0.24087394271505236,13.283369958330159,4,ca_rmsd_angstrom
+pilot,eval-val,Coatl-1,openai/gpt-6.2-astra,6.116875058966919,2.126086227012318,9.731350806116868,5,ca_rmsd_angstrom
+round2,eval-denovo,Coatl-1,MarinFold+Helico confidence sweep,19.345195075713022,13.921726066523368,24.713844758517656,6,ca_rmsd_angstrom
+round2,eval-denovo,Coatl-1,MarinFold+Helico top-L,18.802070673722117,13.415480596626715,24.276894201350906,6,ca_rmsd_angstrom
+round2,eval-val,Coatl-1,MarinFold+Helico confidence sweep,21.859875254418043,18.543948548060893,25.271256692903496,31,ca_rmsd_angstrom
+round2,eval-val,Coatl-1,MarinFold+Helico top-L,21.2779501329335,17.836959074344637,24.79638674394144,31,ca_rmsd_angstrom

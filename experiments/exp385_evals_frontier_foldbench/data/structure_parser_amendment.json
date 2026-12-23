@@ -1,0 +1,9 @@
+{
+  "affects_prompts": false,
+  "applies_to": "All saved and future structure responses in this arm",
+  "original_parser_results": "Preserved in initial_parser_status / initial_parser_error",
+  "parser_version": "ca-v2",
+  "policy": "Interpret row i as residue i; keep first L rows, accept nonempty shorter arrays as fixed prefixes. Audit omitted tail and excess rows. No interpolation, coordinate repair, GT-based index shifting or model follow-up. Missing reference residues get zero GDT/lDDT contribution; TM-score normalizes to full reference.",
+  "recorded_utc": "2026-12-02T13:26:09.837121+00:00",
+  "trigger": "First GPT structure had 296 rows for 297 residues"
+}

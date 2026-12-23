@@ -1,0 +1,12 @@
+{
+  "attempts": 96,
+  "budget_pool_charged_or_reserved_usd": 95.36594,
+  "budget_stopped": true,
+  "cap_usd": 100,
+  "charged_or_reserved_usd": 62.88878,
+  "dispatch_stopped": true,
+  "infrastructure_blockers": [],
+  "stage": "cb8_round2",
+  "stop_reason": "budget",
+  "updated_utc": "2026-12-02T14:46:51.157055+00:00"
+}

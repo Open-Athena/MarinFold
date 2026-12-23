@@ -1,0 +1,26 @@
+[project]
+name = "exp385-frontier-foldbench"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+  "httpx>=0.28,<0.29",
+  "numpy>=2,<3",
+  "pandas>=2.2,<3",
+  "pyarrow>=18",
+  "scikit-learn>=1.6,<2",
+  "matplotlib>=3.9,<4",
+  "huggingface-hub>=1.5,<3",
+  "biopython>=1.84,<2",
+  "tmtools>=0.2,<1",
+  "scipy>=1.14,<2",
+]
+
+[project.optional-dependencies]
+coatl = [
+    "safetensors>=0.4,<1",
+    "tokenizers>=0.20,<1",
+    "torch==2.10.0",
+]
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.11", "pyrefly>=0.30"]

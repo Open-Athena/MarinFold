@@ -1,0 +1,77 @@
+{
+  "cb8_cap_usd": 100,
+  "definition": "CB distance <=8 angstrom; CA for glycine; sequence separation >=6",
+  "git_revision": "d37d402cfc2a8286d2175a240ed71e4f92e4bc0e",
+  "max_tokens": 65536,
+  "models": {
+    "anthropic/claude-fable-5.2": {
+      "provider": "Anthropic",
+      "route": "anthropic"
+    },
+    "openai/gpt-6.2-astra": {
+      "provider": "OpenAI",
+      "route": "openai"
+    }
+  },
+  "n_completions": 1,
+  "python_execution": false,
+  "reasoning_effort": "high",
+  "request_sha256": {
+    "7t9r_A": {
+      "anthropic/claude-fable-5.2": "a95f4c9fa8652c78adadd3aa10d683cb901b75a640f7c49778c6f542ca592317",
+      "openai/gpt-6.2-astra": "589bb29772cbcb6af317d4d60d0c50e81e6b74d191ad11c548cc40b6da2c7387"
+    },
+    "7znz_A": {
+      "anthropic/claude-fable-5.2": "d41613268c9cb8054cd5cb8debc16ac0710f0bdfc4499d1b2dfe3b5403ed0404",
+      "openai/gpt-6.2-astra": "6fb23a5a84e46d75c05be6fa76f63b74e719672d7143668f682ecc5a020c5e71"
+    },
+    "8add_A": {
+      "anthropic/claude-fable-5.2": "74844e8d12f89567f8757378770bfa39b0a40ac6fe63c4e772c32d91af2bfa6d",
+      "openai/gpt-6.2-astra": "0d32d3044ee1dd72f0721b6afb54f3a117788d2608e5c3147a00e4deedda0aa3"
+    },
+    "8ak2_A": {
+      "anthropic/claude-fable-5.2": "623b7bba0b4834f1b31507f846f70204936a233a4568b936e59debd7ea0e0813",
+      "openai/gpt-6.2-astra": "b7588c39fa65f3b6782812c2f87ee3250706b2cd36889932d458f10379620d3a"
+    },
+    "8akh_A": {
+      "anthropic/claude-fable-5.2": "df1f6eb63ff8e681342a058b97f1af5a9e7394103aa4e8c04fbfd72d4d940eaf",
+      "openai/gpt-6.2-astra": "84071d7b66172f0374276d74ab85410337eaeb155207bad8c13feadf9754cf2a"
+    },
+    "8b2e_A": {
+      "anthropic/claude-fable-5.2": "3a8719f4f7398da60834c5b22cbb98b4f1d2feb28cb734745540be145174db7e",
+      "openai/gpt-6.2-astra": "66e8549fe5c309975737f52954e95b43a682e1d1ac15ac39c75183f2f6661068"
+    },
+    "8ka7_A": {
+      "anthropic/claude-fable-5.2": "30dd2b33fd1f300f910f183ec0f598b9990786c3751db46cf30093b83bff1e57",
+      "openai/gpt-6.2-astra": "d07c9ed451fe57bc2004da5ef43786b4efcb5e54f578dbc457a1df6a2e3595fb"
+    },
+    "8oys_A": {
+      "anthropic/claude-fable-5.2": "51c0262ec83a19fd51ee7104edd999f6e3a2ae028116ef97b2861c109df61b98",
+      "openai/gpt-6.2-astra": "dd403abcbb828395aaee187492a327b7a828ad19fdb9b1ad6ddbe3a0703139cf"
+    }
+  },
+  "selection": "Original eight pilot targets, including failures; no score-based target selection",
+  "shared_budget": {
+    "cap_usd": 100,
+    "stages": [
+      "round2",
+      "cb8",
+      "structure"
+    ]
+  },
+  "stage": "cb8",
+  "system_prompt_sha256": "27b67a6985ffbb925f3b248c005467d171975c35c5e165b1245ed2ec3e7894d8",
+  "target_stems": [
+    "8ak2_A",
+    "8b2e_A",
+    "8ka7_A",
+    "8oys_A",
+    "8akh_A",
+    "7t9r_A",
+    "7znz_A",
+    "8add_A"
+  ],
+  "targets_sha256": "e252ce80a73bf9311a87ac4d2de441f7302b95b9b76b741460fc248f6ba55739",
+  "tools": false,
+  "version": 1
+}

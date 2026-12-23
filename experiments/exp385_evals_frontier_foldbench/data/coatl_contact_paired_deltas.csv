@@ -1,0 +1,257 @@
+cohort,eval_set,truth,range,cut,model,reference,delta,ci_low,ci_high,n
+pilot,eval-denovo,cb8,all,L,Coatl-1,Claude Fable 5.2 Cβ8 prompt,-0.23662988115449912,-0.3684210526315789,-0.10483870967741929,2
+pilot,eval-denovo,cb8,all,L,Coatl-1,GPT-6.2 Astra Cβ8 prompt,-0.2613752122241086,-0.4421052631578947,-0.08064516129032248,2
+pilot,eval-denovo,cb8,all,L,Coatl-1,MarinFold exp277 native-contact scores,-0.4225382003395586,-0.5789473684210527,-0.2661290322580645,2
+pilot,eval-denovo,cb8,all,L/2,Coatl-1,Claude Fable 5.2 Cβ8 prompt,-0.26485568760611206,-0.368421052631579,-0.16129032258064516,2
+pilot,eval-denovo,cb8,all,L/2,Coatl-1,GPT-6.2 Astra Cβ8 prompt,-0.37784380305602716,-0.6105263157894737,-0.14516129032258066,2
+pilot,eval-denovo,cb8,all,L/2,Coatl-1,MarinFold exp277 native-contact scores,-0.5700339558573854,-0.7368421052631579,-0.4032258064516129,2
+pilot,eval-denovo,cb8,all,L/5,Coatl-1,Claude Fable 5.2 Cβ8 prompt,-0.32236842105263164,-0.3947368421052632,-0.25,2
+pilot,eval-denovo,cb8,all,L/5,Coatl-1,GPT-6.2 Astra Cβ8 prompt,-0.48793859649122806,-0.6842105263157894,-0.2916666666666667,2
+pilot,eval-denovo,cb8,all,L/5,Coatl-1,MarinFold exp277 native-contact scores,-0.7072368421052632,-0.7894736842105263,-0.625,2
+pilot,eval-denovo,cb8,all,R,Coatl-1,Claude Fable 5.2 Cβ8 prompt,-0.1164832285115304,-0.20518867924528303,-0.027777777777777762,2
+pilot,eval-denovo,cb8,all,R,Coatl-1,GPT-6.2 Astra Cβ8 prompt,-0.15824348607367472,-0.2688679245283019,-0.04761904761904756,2
+pilot,eval-denovo,cb8,all,R,Coatl-1,MarinFold exp277 native-contact scores,-0.29544773884396525,-0.37264150943396235,-0.21825396825396817,2
+pilot,eval-denovo,cb8,long,L,Coatl-1,Claude Fable 5.2 Cβ8 prompt,-0.17067062818336162,-0.25263157894736843,-0.08870967741935482,2
+pilot,eval-denovo,cb8,long,L,Coatl-1,GPT-6.2 Astra Cβ8 prompt,-0.21328522920203732,-0.2894736842105263,-0.13709677419354832,2
+pilot,eval-denovo,cb8,long,L,Coatl-1,MarinFold exp277 native-contact scores,-0.39779286926994906,-0.5052631578947369,-0.29032258064516125,2
+pilot,eval-denovo,cb8,long,L/2,Coatl-1,Claude Fable 5.2 Cβ8 prompt,-0.35713073005093376,-0.5368421052631579,-0.1774193548387097,2
+pilot,eval-denovo,cb8,long,L/2,Coatl-1,GPT-6.2 Astra Cβ8 prompt,-0.4234295415959253,-0.6210526315789474,-0.2258064516129032,2
+pilot,eval-denovo,cb8,long,L/2,Coatl-1,MarinFold exp277 native-contact scores,-0.5247877758913413,-0.6947368421052632,-0.3548387096774194,2
+pilot,eval-denovo,cb8,long,L/5,Coatl-1,Claude Fable 5.2 Cβ8 prompt,-0.34978070175438597,-0.6578947368421053,-0.0416666666666666,2
+pilot,eval-denovo,cb8,long,L/5,Coatl-1,GPT-6.2 Astra Cβ8 prompt,-0.4495614035087719,-0.8157894736842105,-0.0833333333333333,2
+pilot,eval-denovo,cb8,long,L/5,Coatl-1,MarinFold exp277 native-contact scores,-0.6842105263157895,-0.868421052631579,-0.5,2
+pilot,eval-denovo,cb8,long,R,Coatl-1,Claude Fable 5.2 Cβ8 prompt,-0.1547053095824503,-0.2081447963800905,-0.1012658227848101,2
+pilot,eval-denovo,cb8,long,R,Coatl-1,GPT-6.2 Astra Cβ8 prompt,-0.17370697061687376,-0.23981900452488683,-0.10759493670886071,2
+pilot,eval-denovo,cb8,long,R,Coatl-1,MarinFold exp277 native-contact scores,-0.3772409645455066,-0.45701357466063347,-0.2974683544303797,2
+pilot,eval-denovo,cb8,medium,L,Coatl-1,Claude Fable 5.2 Cβ8 prompt,-0.043336162988115406,-0.09473684210526312,0.008064516129032306,2
+pilot,eval-denovo,cb8,medium,L,Coatl-1,GPT-6.2 Astra Cβ8 prompt,-0.06948217317487265,-0.1631578947368421,0.024193548387096808,2
+pilot,eval-denovo,cb8,medium,L,Coatl-1,MarinFold exp277 native-contact scores,-0.16294567062818333,-0.22105263157894733,-0.10483870967741929,2
+pilot,eval-denovo,cb8,medium,L/2,Coatl-1,Claude Fable 5.2 Cβ8 prompt,-0.03438030560271642,-0.05263157894736836,-0.016129032258064474,2
+pilot,eval-denovo,cb8,medium,L/2,Coatl-1,GPT-6.2 Astra Cβ8 prompt,-0.07860780984719863,-0.1894736842105263,0.03225806451612903,2
+pilot,eval-denovo,cb8,medium,L/2,Coatl-1,MarinFold exp277 native-contact scores,-0.20135823429541594,-0.2736842105263158,-0.1290322580645161,2
+pilot,eval-denovo,cb8,medium,L/5,Coatl-1,Claude Fable 5.2 Cβ8 prompt,-0.0679824561403509,-0.08333333333333331,-0.052631578947368474,2
+pilot,eval-denovo,cb8,medium,L/5,Coatl-1,GPT-6.2 Astra Cβ8 prompt,-0.13925438596491224,-0.23684210526315785,-0.04166666666666663,2
+pilot,eval-denovo,cb8,medium,L/5,Coatl-1,MarinFold exp277 native-contact scores,-0.2883771929824561,-0.368421052631579,-0.20833333333333331,2
+pilot,eval-denovo,cb8,medium,R,Coatl-1,Claude Fable 5.2 Cβ8 prompt,-0.030821917808219162,-0.061643835616438325,0.0,2
+pilot,eval-denovo,cb8,medium,R,Coatl-1,GPT-6.2 Astra Cβ8 prompt,-0.07155348294957736,-0.1643835616438356,0.021276595744680882,2
+pilot,eval-denovo,cb8,medium,R,Coatl-1,MarinFold exp277 native-contact scores,-0.1772078111337802,-0.2054794520547945,-0.1489361702127659,2
+pilot,eval-denovo,cb8,short,L,Coatl-1,Claude Fable 5.2 Cβ8 prompt,0.02962648556876067,-0.005263157894736775,0.06451612903225812,2
+pilot,eval-denovo,cb8,short,L,Coatl-1,GPT-6.2 Astra Cβ8 prompt,0.012436332767402414,-0.031578947368420984,0.05645161290322581,2
+pilot,eval-denovo,cb8,short,L,Coatl-1,MarinFold exp277 native-contact scores,-0.06277589134125633,-0.08870967741935479,-0.03684210526315787,2
+pilot,eval-denovo,cb8,short,L/2,Coatl-1,Claude Fable 5.2 Cβ8 prompt,0.005942275042444878,-0.05263157894736836,0.06451612903225812,2
+pilot,eval-denovo,cb8,short,L/2,Coatl-1,GPT-6.2 Astra Cβ8 prompt,-0.03896434634974527,-0.12631578947368416,0.048387096774193616,2
+pilot,eval-denovo,cb8,short,L/2,Coatl-1,MarinFold exp277 native-contact scores,-0.12487266553480472,-0.13684210526315788,-0.11290322580645157,2
+pilot,eval-denovo,cb8,short,L/5,Coatl-1,Claude Fable 5.2 Cβ8 prompt,-0.13157894736842105,-0.2631578947368421,0.0,2
+pilot,eval-denovo,cb8,short,L/5,Coatl-1,GPT-6.2 Astra Cβ8 prompt,-0.05263157894736839,-0.10526315789473678,0.0,2
+pilot,eval-denovo,cb8,short,L/5,Coatl-1,MarinFold exp277 native-contact scores,-0.32785087719298245,-0.4473684210526316,-0.20833333333333331,2
+pilot,eval-denovo,cb8,short,R,Coatl-1,Claude Fable 5.2 Cβ8 prompt,-0.04703247480403133,-0.1578947368421052,0.06382978723404253,2
+pilot,eval-denovo,cb8,short,R,Coatl-1,GPT-6.2 Astra Cβ8 prompt,0.03938036580813736,-0.07017543859649122,0.14893617021276595,2
+pilot,eval-denovo,cb8,short,R,Coatl-1,MarinFold exp277 native-contact scores,-0.2110862262038074,-0.31578947368421056,-0.10638297872340424,2
+pilot,eval-denovo,native,all,L,Coatl-1,MarinFold exp277 native-contact scores,-0.4856536502546689,-0.5842105263157894,-0.3870967741935484,2
+pilot,eval-denovo,native,all,L/2,Coatl-1,MarinFold exp277 native-contact scores,-0.6580645161290323,-0.8,-0.5161290322580645,2
+pilot,eval-denovo,native,all,L/5,Coatl-1,MarinFold exp277 native-contact scores,-0.8015350877192983,-0.8947368421052632,-0.7083333333333334,2
+pilot,eval-denovo,native,all,R,Coatl-1,MarinFold exp277 native-contact scores,-0.5413560111835974,-0.668918918918919,-0.41379310344827586,2
+pilot,eval-denovo,native,long,L,Coatl-1,MarinFold exp277 native-contact scores,-0.37164685908319184,-0.4368421052631579,-0.3064516129032258,2
+pilot,eval-denovo,native,long,L/2,Coatl-1,MarinFold exp277 native-contact scores,-0.5486417657045841,-0.7263157894736842,-0.3709677419354839,2
+pilot,eval-denovo,native,long,L/5,Coatl-1,MarinFold exp277 native-contact scores,-0.736842105263158,-0.9736842105263158,-0.5,2
+pilot,eval-denovo,native,long,R,Coatl-1,MarinFold exp277 native-contact scores,-0.5668649482264816,-0.7415730337078652,-0.39215686274509803,2
+pilot,eval-denovo,native,medium,L,Coatl-1,MarinFold exp277 native-contact scores,-0.10101867572156197,-0.10526315789473685,-0.09677419354838708,2
+pilot,eval-denovo,native,medium,L/2,Coatl-1,MarinFold exp277 native-contact scores,-0.22062818336162987,-0.23157894736842105,-0.2096774193548387,2
+pilot,eval-denovo,native,medium,L/5,Coatl-1,MarinFold exp277 native-contact scores,-0.42434210526315785,-0.47368421052631576,-0.375,2
+pilot,eval-denovo,native,medium,R,Coatl-1,MarinFold exp277 native-contact scores,-0.43333333333333335,-0.48571428571428577,-0.38095238095238093,2
+pilot,eval-denovo,native,short,L,Coatl-1,MarinFold exp277 native-contact scores,-0.0652376910016978,-0.07258064516129033,-0.05789473684210526,2
+pilot,eval-denovo,native,short,L/2,Coatl-1,MarinFold exp277 native-contact scores,-0.16239388794567064,-0.1774193548387097,-0.1473684210526316,2
+pilot,eval-denovo,native,short,L/5,Coatl-1,MarinFold exp277 native-contact scores,-0.4342105263157895,-0.5,-0.368421052631579,2
+pilot,eval-denovo,native,short,R,Coatl-1,MarinFold exp277 native-contact scores,-0.5375000000000001,-0.5416666666666667,-0.5333333333333333,2
+pilot,eval-val,cb8,all,L,Coatl-1,Claude Fable 5.2 Cβ8 prompt,-0.15253603511042635,-0.2166204726959322,-0.0981534805064217,6
+pilot,eval-val,cb8,all,L,Coatl-1,GPT-6.2 Astra Cβ8 prompt,-0.026917930532005474,-0.1139524341896469,0.04111625535265417,6
+pilot,eval-val,cb8,all,L,Coatl-1,MarinFold exp277 native-contact scores,-0.3231428435908525,-0.4192719045660222,-0.22616661633217106,6
+pilot,eval-val,cb8,all,L/2,Coatl-1,Claude Fable 5.2 Cβ8 prompt,-0.32106905072438796,-0.44616468504254003,-0.20142389330771568,6
+pilot,eval-val,cb8,all,L/2,Coatl-1,GPT-6.2 Astra Cβ8 prompt,-0.07850320206943144,-0.17139639639639634,0.006534384088563679,6
+pilot,eval-val,cb8,all,L/2,Coatl-1,MarinFold exp277 native-contact scores,-0.4600768798510539,-0.5845311537262001,-0.32595180393759454,6
+pilot,eval-val,cb8,all,L/5,Coatl-1,Claude Fable 5.2 Cβ8 prompt,-0.5414485786921113,-0.7228657228657229,-0.3179647565240786,6
+pilot,eval-val,cb8,all,L/5,Coatl-1,GPT-6.2 Astra Cβ8 prompt,-0.2150192916250008,-0.3650421958851932,-0.06081927792454101,6
+pilot,eval-val,cb8,all,L/5,Coatl-1,MarinFold exp277 native-contact scores,-0.5837011026573916,-0.7235843272863791,-0.42824290455869435,6
+pilot,eval-val,cb8,all,R,Coatl-1,Claude Fable 5.2 Cβ8 prompt,-0.04984773694523848,-0.08655167219963995,-0.014667471677431522,6
+pilot,eval-val,cb8,all,R,Coatl-1,GPT-6.2 Astra Cβ8 prompt,0.004079319328418399,-0.05640285601546322,0.05266013787576016,6
+pilot,eval-val,cb8,all,R,Coatl-1,MarinFold exp277 native-contact scores,-0.18358285387167406,-0.26589000305699095,-0.08107559280059007,6
+pilot,eval-val,cb8,long,L,Coatl-1,Claude Fable 5.2 Cβ8 prompt,-0.061373717831757914,-0.13152422053350843,0.011864669388761332,6
+pilot,eval-val,cb8,long,L,Coatl-1,GPT-6.2 Astra Cβ8 prompt,0.026033796830843798,-0.009950167680424898,0.061173286817061225,6
+pilot,eval-val,cb8,long,L,Coatl-1,MarinFold exp277 native-contact scores,-0.29635254778533854,-0.46481931500354107,-0.09180845602886618,6
+pilot,eval-val,cb8,long,L/2,Coatl-1,Claude Fable 5.2 Cβ8 prompt,-0.1498747894487452,-0.22673780546600275,-0.0801166482509755,6
+pilot,eval-val,cb8,long,L/2,Coatl-1,GPT-6.2 Astra Cβ8 prompt,-0.014493560334685676,-0.05302962128711294,0.022259969423445672,6
+pilot,eval-val,cb8,long,L/2,Coatl-1,MarinFold exp277 native-contact scores,-0.43546658873521626,-0.6505958192567011,-0.1890027870857661,6
+pilot,eval-val,cb8,long,L/5,Coatl-1,Claude Fable 5.2 Cβ8 prompt,-0.29231987818071664,-0.4061658670267055,-0.1871345029239766,6
+pilot,eval-val,cb8,long,L/5,Coatl-1,GPT-6.2 Astra Cβ8 prompt,-0.052312053036852296,-0.1166917522849726,0.0241609090293301,6
+pilot,eval-val,cb8,long,L/5,Coatl-1,MarinFold exp277 native-contact scores,-0.5240982667387662,-0.7714751836072087,-0.25,6
+pilot,eval-val,cb8,long,R,Coatl-1,Claude Fable 5.2 Cβ8 prompt,-0.06095398731702697,-0.10136033842376718,-0.020547636210286758,6
+pilot,eval-val,cb8,long,R,Coatl-1,GPT-6.2 Astra Cβ8 prompt,0.015429923460098664,-0.019579048795916248,0.049659434095231776,6
+pilot,eval-val,cb8,long,R,Coatl-1,MarinFold exp277 native-contact scores,-0.2519352634136022,-0.38120703334711115,-0.10171749268134807,6
+pilot,eval-val,cb8,medium,L,Coatl-1,Claude Fable 5.2 Cβ8 prompt,-0.028966056658726425,-0.0869775924137179,0.016911253442133897,6
+pilot,eval-val,cb8,medium,L,Coatl-1,GPT-6.2 Astra Cβ8 prompt,0.005096319572983887,-0.05804799458151938,0.062098498607169615,6
+pilot,eval-val,cb8,medium,L,Coatl-1,MarinFold exp277 native-contact scores,-0.08253733215397616,-0.1059180963794546,-0.05589407343793303,6
+pilot,eval-val,cb8,medium,L/2,Coatl-1,Claude Fable 5.2 Cβ8 prompt,-0.13001884549421713,-0.26085032560293964,-0.029362474353173216,6
+pilot,eval-val,cb8,medium,L/2,Coatl-1,GPT-6.2 Astra Cβ8 prompt,-0.027962759664871346,-0.11373183915484637,0.04838432955338731,6
+pilot,eval-val,cb8,medium,L/2,Coatl-1,MarinFold exp277 native-contact scores,-0.1831575129775013,-0.24873181296239769,-0.11906771241078974,6
+pilot,eval-val,cb8,medium,L/5,Coatl-1,Claude Fable 5.2 Cβ8 prompt,-0.2905040649799793,-0.4822290207883428,-0.10529767214646783,6
+pilot,eval-val,cb8,medium,L/5,Coatl-1,GPT-6.2 Astra Cβ8 prompt,-0.039440963838822896,-0.16447368421052633,0.09228307254623047,6
+pilot,eval-val,cb8,medium,L/5,Coatl-1,MarinFold exp277 native-contact scores,-0.3787187611340153,-0.46998860240385665,-0.29972087705138545,6
+pilot,eval-val,cb8,medium,R,Coatl-1,Claude Fable 5.2 Cβ8 prompt,-0.10155593569990408,-0.18751185958254266,-0.011613876319758604,6
+pilot,eval-val,cb8,medium,R,Coatl-1,GPT-6.2 Astra Cβ8 prompt,-0.0034692324776562137,-0.09051375404530744,0.07894341206734129,6
+pilot,eval-val,cb8,medium,R,Coatl-1,MarinFold exp277 native-contact scores,-0.16481115997181703,-0.248862420398789,-0.09987514765677245,6
+pilot,eval-val,cb8,short,L,Coatl-1,Claude Fable 5.2 Cβ8 prompt,0.03898337634061513,-0.005860707359411227,0.07751598938375888,6
+pilot,eval-val,cb8,short,L,Coatl-1,GPT-6.2 Astra Cβ8 prompt,0.046731569253001835,0.011632313358385557,0.08068659926245068,6
+pilot,eval-val,cb8,short,L,Coatl-1,MarinFold exp277 native-contact scores,-0.0028443358205231272,-0.06580795313189679,0.06924234623245623,6
+pilot,eval-val,cb8,short,L/2,Coatl-1,Claude Fable 5.2 Cβ8 prompt,0.05941143364182094,-0.013902681231380326,0.128723220828484,6
+pilot,eval-val,cb8,short,L/2,Coatl-1,GPT-6.2 Astra Cβ8 prompt,0.10405869795996413,0.034635019651174194,0.16743210726771537,6
+pilot,eval-val,cb8,short,L/2,Coatl-1,MarinFold exp277 native-contact scores,0.029563157564764433,-0.0979238112704428,0.19799019476278668,6
+pilot,eval-val,cb8,short,L/5,Coatl-1,Claude Fable 5.2 Cβ8 prompt,-0.027579924769933664,-0.21198830409356725,0.1568284545536999,6
+pilot,eval-val,cb8,short,L/5,Coatl-1,GPT-6.2 Astra Cβ8 prompt,0.09562411430163441,-0.08730158730158726,0.28631480499232514,6
+pilot,eval-val,cb8,short,L/5,Coatl-1,MarinFold exp277 native-contact scores,-0.0556626621524034,-0.2245815810713223,0.12468671679197996,6
+pilot,eval-val,cb8,short,R,Coatl-1,Claude Fable 5.2 Cβ8 prompt,0.05510446928550377,-0.03830229955229955,0.14901473315158648,6
+pilot,eval-val,cb8,short,R,Coatl-1,GPT-6.2 Astra Cβ8 prompt,0.1205765546713823,0.030277777777777803,0.20819333922782202,6
+pilot,eval-val,cb8,short,R,Coatl-1,MarinFold exp277 native-contact scores,0.0015769336027956955,-0.1427136752136752,0.1764975685234306,6
+pilot,eval-val,native,all,L,Coatl-1,MarinFold exp277 native-contact scores,-0.37469684748745996,-0.5160564578255439,-0.2317517005378944,6
+pilot,eval-val,native,all,L/2,Coatl-1,MarinFold exp277 native-contact scores,-0.5014068395363497,-0.6916873381073443,-0.3059955895585363,6
+pilot,eval-val,native,all,L/5,Coatl-1,MarinFold exp277 native-contact scores,-0.6327190418403621,-0.8336293952930885,-0.42387218045112784,6
+pilot,eval-val,native,all,R,Coatl-1,MarinFold exp277 native-contact scores,-0.37860276492171224,-0.5156970930988429,-0.2312455767869781,6
+pilot,eval-val,native,long,L,Coatl-1,MarinFold exp277 native-contact scores,-0.29733846864850605,-0.45088031158990427,-0.13055077009858332,6
+pilot,eval-val,native,long,L/2,Coatl-1,MarinFold exp277 native-contact scores,-0.4510996890112962,-0.6777816868374145,-0.1979890764647468,6
+pilot,eval-val,native,long,L/5,Coatl-1,MarinFold exp277 native-contact scores,-0.574948331471525,-0.8443933212554979,-0.2795264998654829,6
+pilot,eval-val,native,long,R,Coatl-1,MarinFold exp277 native-contact scores,-0.3915668634427732,-0.5797078009596205,-0.18837962962962962,6
+pilot,eval-val,native,medium,L,Coatl-1,MarinFold exp277 native-contact scores,-0.0890499684134789,-0.11750655790293224,-0.06317530993398375,6
+pilot,eval-val,native,medium,L/2,Coatl-1,MarinFold exp277 native-contact scores,-0.17231374353053255,-0.21489548231034297,-0.12717397138946293,6
+pilot,eval-val,native,medium,L/5,Coatl-1,MarinFold exp277 native-contact scores,-0.3839039354761924,-0.4551659870014018,-0.289553475994154,6
+pilot,eval-val,native,medium,R,Coatl-1,MarinFold exp277 native-contact scores,-0.4182508656545168,-0.5112574016022292,-0.3171420083184789,6
+pilot,eval-val,native,short,L,Coatl-1,MarinFold exp277 native-contact scores,-0.041534593561891694,-0.06708905792765059,-0.010885962640348607,6
+pilot,eval-val,native,short,L/2,Coatl-1,MarinFold exp277 native-contact scores,-0.0813004299562765,-0.12079158931509382,-0.024559121463146233,6
+pilot,eval-val,native,short,L/5,Coatl-1,MarinFold exp277 native-contact scores,-0.27452676488135896,-0.34491282891149083,-0.2001724468829732,6
+pilot,eval-val,native,short,R,Coatl-1,MarinFold exp277 native-contact scores,-0.3251623376623377,-0.4147727272727273,-0.22916666666666666,6
+round2,eval-denovo,cb8,all,L,Coatl-1,Claude Fable 5.2 Cβ8 prompt,-0.18116886466341803,-0.3200991462688841,-0.04559985531978055,7
+round2,eval-denovo,cb8,all,L,Coatl-1,GPT-6.2 Astra Cβ8 prompt,-0.19458876027402397,-0.34640281923094,-0.03520071320970471,7
+round2,eval-denovo,cb8,all,L,Coatl-1,MarinFold exp277 native-contact scores,-0.5374320788392046,-0.6587121913616822,-0.4077232715632804,7
+round2,eval-denovo,cb8,all,L/2,Coatl-1,Claude Fable 5.2 Cβ8 prompt,-0.23235733513113063,-0.38860479186123686,-0.07187213928033453,7
+round2,eval-denovo,cb8,all,L/2,Coatl-1,GPT-6.2 Astra Cβ8 prompt,-0.22895063381133599,-0.39470496093247437,-0.05054494916246063,7
+round2,eval-denovo,cb8,all,L/2,Coatl-1,MarinFold exp277 native-contact scores,-0.6540751440109258,-0.8138866006831676,-0.4816253456033587,7
+round2,eval-denovo,cb8,all,L/5,Coatl-1,Claude Fable 5.2 Cβ8 prompt,-0.37284002229654406,-0.6137820512820513,-0.1674657091097311,7
+round2,eval-denovo,cb8,all,L/5,Coatl-1,GPT-6.2 Astra Cβ8 prompt,-0.333823914181057,-0.4817176870748299,-0.19904500261643118,7
+round2,eval-denovo,cb8,all,L/5,Coatl-1,MarinFold exp277 native-contact scores,-0.7091253725570495,-0.859472049689441,-0.5363029827315542,7
+round2,eval-denovo,cb8,all,R,Coatl-1,Claude Fable 5.2 Cβ8 prompt,-0.11071220342957558,-0.23632927977377463,0.005037258500368509,7
+round2,eval-denovo,cb8,all,R,Coatl-1,GPT-6.2 Astra Cβ8 prompt,-0.14758571219951516,-0.27404018312642303,-0.02523161865371378,7
+round2,eval-denovo,cb8,all,R,Coatl-1,MarinFold exp277 native-contact scores,-0.40330246870744707,-0.5138794037019041,-0.29217063550407457,7
+round2,eval-denovo,cb8,long,L,Coatl-1,Claude Fable 5.2 Cβ8 prompt,-0.19148965377046942,-0.38886437033625576,-0.024968145990769457,7
+round2,eval-denovo,cb8,long,L,Coatl-1,GPT-6.2 Astra Cβ8 prompt,-0.1991861244413496,-0.3960335040841755,-0.03871051788971613,7
+round2,eval-denovo,cb8,long,L,Coatl-1,MarinFold exp277 native-contact scores,-0.4922007518078838,-0.5842781452421294,-0.3956653533087921,7
+round2,eval-denovo,cb8,long,L/2,Coatl-1,Claude Fable 5.2 Cβ8 prompt,-0.25648517798557,-0.4553322033299786,-0.058739814844312496,7
+round2,eval-denovo,cb8,long,L/2,Coatl-1,GPT-6.2 Astra Cβ8 prompt,-0.2769652019723549,-0.46826221664599293,-0.09928339378900299,7
+round2,eval-denovo,cb8,long,L/2,Coatl-1,MarinFold exp277 native-contact scores,-0.6332183631420513,-0.718582501595373,-0.5344934964241032,7
+round2,eval-denovo,cb8,long,L/5,Coatl-1,Claude Fable 5.2 Cβ8 prompt,-0.339293772135387,-0.5402247855664004,-0.11472310147581889,7
+round2,eval-denovo,cb8,long,L/5,Coatl-1,GPT-6.2 Astra Cβ8 prompt,-0.31168331323610826,-0.5038819875776397,-0.1260901796616082,7
+round2,eval-denovo,cb8,long,L/5,Coatl-1,MarinFold exp277 native-contact scores,-0.8046796198970112,-0.9313186813186813,-0.6650276052449966,7
+round2,eval-denovo,cb8,long,R,Coatl-1,Claude Fable 5.2 Cβ8 prompt,-0.18916696868139662,-0.39262656179588085,-0.018847889793007826,7
+round2,eval-denovo,cb8,long,R,Coatl-1,GPT-6.2 Astra Cβ8 prompt,-0.19734731009790535,-0.39616493846729633,-0.038141494004240536,7
+round2,eval-denovo,cb8,long,R,Coatl-1,MarinFold exp277 native-contact scores,-0.5145074132591155,-0.6625209558803011,-0.37848739054887837,7
+round2,eval-denovo,cb8,medium,L,Coatl-1,Claude Fable 5.2 Cβ8 prompt,-0.019315037558128873,-0.112429861386656,0.05777537176783095,7
+round2,eval-denovo,cb8,medium,L,Coatl-1,GPT-6.2 Astra Cβ8 prompt,-0.0582888892761551,-0.17146360690198817,0.02595928268926917,7
+round2,eval-denovo,cb8,medium,L,Coatl-1,MarinFold exp277 native-contact scores,-0.1426902903460929,-0.2580932283067564,-0.039964343604051496,7
+round2,eval-denovo,cb8,medium,L/2,Coatl-1,Claude Fable 5.2 Cβ8 prompt,-0.052346535736471016,-0.20500859229463148,0.05220777759091639,7
+round2,eval-denovo,cb8,medium,L/2,Coatl-1,GPT-6.2 Astra Cβ8 prompt,-0.10982956350026564,-0.2522130060058717,0.020751775339123476,7
+round2,eval-denovo,cb8,medium,L/2,Coatl-1,MarinFold exp277 native-contact scores,-0.2789415271056585,-0.4238581432052619,-0.14408154801954545,7
+round2,eval-denovo,cb8,medium,L/5,Coatl-1,Claude Fable 5.2 Cβ8 prompt,-0.1450507739327615,-0.3412698412698412,0.006876663708961885,7
+round2,eval-denovo,cb8,medium,L/5,Coatl-1,GPT-6.2 Astra Cβ8 prompt,-0.1983837849521079,-0.40865384615384615,0.01782443746729468,7
+round2,eval-denovo,cb8,medium,L/5,Coatl-1,MarinFold exp277 native-contact scores,-0.5430848482090719,-0.7575504658385094,-0.3223870526471458,7
+round2,eval-denovo,cb8,medium,R,Coatl-1,Claude Fable 5.2 Cβ8 prompt,-0.0976011971251283,-0.22198587128118188,0.023366749667533767,7
+round2,eval-denovo,cb8,medium,R,Coatl-1,GPT-6.2 Astra Cβ8 prompt,-0.13062974876540637,-0.27624741612220416,0.028588957529654298,7
+round2,eval-denovo,cb8,medium,R,Coatl-1,MarinFold exp277 native-contact scores,-0.38021636746144827,-0.49602160443560894,-0.2424643543674192,7
+round2,eval-denovo,cb8,short,L,Coatl-1,Claude Fable 5.2 Cβ8 prompt,-0.026221381426421806,-0.15050270685982095,0.06295360342669533,7
+round2,eval-denovo,cb8,short,L,Coatl-1,GPT-6.2 Astra Cβ8 prompt,-0.053198367796013654,-0.17240409862116207,0.03802592929111575,7
+round2,eval-denovo,cb8,short,L,Coatl-1,MarinFold exp277 native-contact scores,-0.05717676333230735,-0.19007062580042625,0.054775053183096785,7
+round2,eval-denovo,cb8,short,L/2,Coatl-1,Claude Fable 5.2 Cβ8 prompt,-0.025507808413638772,-0.22187969049980663,0.13512685464395857,7
+round2,eval-denovo,cb8,short,L/2,Coatl-1,GPT-6.2 Astra Cβ8 prompt,-0.05694567750999685,-0.2341489829762751,0.09963449577884091,7
+round2,eval-denovo,cb8,short,L/2,Coatl-1,MarinFold exp277 native-contact scores,-0.09424600115808777,-0.29926108374384236,0.093686210301695,7
+round2,eval-denovo,cb8,short,L/5,Coatl-1,Claude Fable 5.2 Cβ8 prompt,0.01679255871802458,-0.18940402247855662,0.18899733806566107,7
+round2,eval-denovo,cb8,short,L/5,Coatl-1,GPT-6.2 Astra Cβ8 prompt,0.03926495347302804,-0.17259444747798783,0.21177166518781426,7
+round2,eval-denovo,cb8,short,L/5,Coatl-1,MarinFold exp277 native-contact scores,-0.29634164145033715,-0.5731273557360514,-0.07656142167011734,7
+round2,eval-denovo,cb8,short,R,Coatl-1,Claude Fable 5.2 Cβ8 prompt,0.008272772978655335,-0.19155844155844154,0.17133520074696543,7
+round2,eval-denovo,cb8,short,R,Coatl-1,GPT-6.2 Astra Cβ8 prompt,-0.0175288355435414,-0.22313988095238096,0.1587709624933888,7
+round2,eval-denovo,cb8,short,R,Coatl-1,MarinFold exp277 native-contact scores,-0.13915761526055642,-0.34591722105508876,0.062016414957591436,7
+round2,eval-denovo,native,all,L,Coatl-1,MarinFold exp277 native-contact scores,-0.5281814316354269,-0.6079682282377351,-0.4281945498303631,7
+round2,eval-denovo,native,all,L/2,Coatl-1,MarinFold exp277 native-contact scores,-0.7399401314575418,-0.8459950617421645,-0.6190690833137664,7
+round2,eval-denovo,native,all,L/5,Coatl-1,MarinFold exp277 native-contact scores,-0.7755798807817442,-0.9163481446090141,-0.6178090801538009,7
+round2,eval-denovo,native,all,R,Coatl-1,MarinFold exp277 native-contact scores,-0.6304294085850478,-0.729266496292417,-0.5378017868167374,7
+round2,eval-denovo,native,long,L,Coatl-1,MarinFold exp277 native-contact scores,-0.3910674911592097,-0.48547815820543094,-0.28550106609808096,7
+round2,eval-denovo,native,long,L/2,Coatl-1,MarinFold exp277 native-contact scores,-0.5910797001854003,-0.7207703342600703,-0.43191186922530206,7
+round2,eval-denovo,native,long,L/5,Coatl-1,MarinFold exp277 native-contact scores,-0.7584109730848861,-0.8918219461697721,-0.6159970238095249,7
+round2,eval-denovo,native,long,R,Coatl-1,MarinFold exp277 native-contact scores,-0.6791781491765861,-0.8259769614019342,-0.5343764865760621,7
+round2,eval-denovo,native,medium,L,Coatl-1,MarinFold exp277 native-contact scores,-0.1164719568612463,-0.1889567742130515,-0.058073473089628194,7
+round2,eval-denovo,native,medium,L/2,Coatl-1,MarinFold exp277 native-contact scores,-0.26558757806280137,-0.40385040179761583,-0.14985142317888417,7
+round2,eval-denovo,native,medium,L/5,Coatl-1,MarinFold exp277 native-contact scores,-0.6146579869405956,-0.8140627488453577,-0.42028985507246375,7
+round2,eval-denovo,native,medium,R,Coatl-1,MarinFold exp277 native-contact scores,-0.7277571284924226,-0.8388682396035337,-0.618513431013431,7
+round2,eval-denovo,native,short,L,Coatl-1,MarinFold exp277 native-contact scores,-0.05013131387919561,-0.09200609460362198,-0.01184573002754821,7
+round2,eval-denovo,native,short,L/2,Coatl-1,MarinFold exp277 native-contact scores,-0.12300966950860082,-0.2106838047911899,-0.0481479674854709,7
+round2,eval-denovo,native,short,L/5,Coatl-1,MarinFold exp277 native-contact scores,-0.34612825063135627,-0.5261785316133142,-0.1877033422064478,7
+round2,eval-denovo,native,short,R,Coatl-1,MarinFold exp277 native-contact scores,-0.4653180153180153,-0.6109890109890109,-0.31298701298701304,7
+round2,eval-val,cb8,all,L,Coatl-1,Claude Fable 5.2 Cβ8 prompt,-0.14946518805820116,-0.19849305729269295,-0.09904443797949614,40
+round2,eval-val,cb8,all,L,Coatl-1,GPT-6.2 Astra Cβ8 prompt,-0.03761064068876072,-0.06595446441335025,-0.008637265757095914,40
+round2,eval-val,cb8,all,L,Coatl-1,MarinFold exp277 native-contact scores,-0.44217365278028053,-0.4934882868315644,-0.3880253682169091,40
+round2,eval-val,cb8,all,L/2,Coatl-1,Claude Fable 5.2 Cβ8 prompt,-0.22605697459367097,-0.2976085964410843,-0.15496256585879953,40
+round2,eval-val,cb8,all,L/2,Coatl-1,GPT-6.2 Astra Cβ8 prompt,-0.061795077058941605,-0.09948791508068418,-0.023515843150650154,40
+round2,eval-val,cb8,all,L/2,Coatl-1,MarinFold exp277 native-contact scores,-0.5760741250898113,-0.6356513549607201,-0.5104271756337034,40
+round2,eval-val,cb8,all,L/5,Coatl-1,Claude Fable 5.2 Cβ8 prompt,-0.28976711698252683,-0.3781075465009798,-0.20321697281286186,40
+round2,eval-val,cb8,all,L/5,Coatl-1,GPT-6.2 Astra Cβ8 prompt,-0.12332972689525015,-0.17852081783458582,-0.06861096106333464,40
+round2,eval-val,cb8,all,L/5,Coatl-1,MarinFold exp277 native-contact scores,-0.7025776194759599,-0.7662169479846963,-0.6335441377004654,40
+round2,eval-val,cb8,all,R,Coatl-1,Claude Fable 5.2 Cβ8 prompt,-0.07662796324158341,-0.10618990966996712,-0.04643376027152438,40
+round2,eval-val,cb8,all,R,Coatl-1,GPT-6.2 Astra Cβ8 prompt,-0.017880919443094435,-0.03770024583957714,0.0014279034027402905,40
+round2,eval-val,cb8,all,R,Coatl-1,MarinFold exp277 native-contact scores,-0.2975175160243637,-0.3292773853827498,-0.2632881653721583,40
+round2,eval-val,cb8,long,L,Coatl-1,Claude Fable 5.2 Cβ8 prompt,-0.13240302540965804,-0.1739951759894682,-0.09180019213587784,40
+round2,eval-val,cb8,long,L,Coatl-1,GPT-6.2 Astra Cβ8 prompt,-0.036810736167126906,-0.06611332354598637,-0.009215409338128535,40
+round2,eval-val,cb8,long,L,Coatl-1,MarinFold exp277 native-contact scores,-0.40536227004891073,-0.46112029816305067,-0.34834581562622896,40
+round2,eval-val,cb8,long,L/2,Coatl-1,Claude Fable 5.2 Cβ8 prompt,-0.2326545340238258,-0.294037076047366,-0.17292846700234676,40
+round2,eval-val,cb8,long,L/2,Coatl-1,GPT-6.2 Astra Cβ8 prompt,-0.07667279400948782,-0.11556311274765493,-0.04026941639951823,40
+round2,eval-val,cb8,long,L/2,Coatl-1,MarinFold exp277 native-contact scores,-0.5604947026961871,-0.6263974057770811,-0.49036379031194977,40
+round2,eval-val,cb8,long,L/5,Coatl-1,Claude Fable 5.2 Cβ8 prompt,-0.3334097771674224,-0.4161638411203298,-0.2523612021809635,40
+round2,eval-val,cb8,long,L/5,Coatl-1,GPT-6.2 Astra Cβ8 prompt,-0.09883690422346587,-0.15113699070086914,-0.048459131196815934,40
+round2,eval-val,cb8,long,L/5,Coatl-1,MarinFold exp277 native-contact scores,-0.6936629714944127,-0.7649846077587307,-0.6149775239423578,40
+round2,eval-val,cb8,long,R,Coatl-1,Claude Fable 5.2 Cβ8 prompt,-0.0998213055013343,-0.13533749328690536,-0.06819867390342615,40
+round2,eval-val,cb8,long,R,Coatl-1,GPT-6.2 Astra Cβ8 prompt,-0.023144575005532846,-0.046004899402352376,-0.001133447568232479,40
+round2,eval-val,cb8,long,R,Coatl-1,MarinFold exp277 native-contact scores,-0.33911321316709,-0.3780343048720743,-0.2975664059326362,40
+round2,eval-val,cb8,medium,L,Coatl-1,Claude Fable 5.2 Cβ8 prompt,-1.2776485161986039e-06,-0.023408105172171536,0.024023073189995154,40
+round2,eval-val,cb8,medium,L,Coatl-1,GPT-6.2 Astra Cβ8 prompt,0.02521795185469099,0.011133063705476273,0.04063871064707416,40
+round2,eval-val,cb8,medium,L,Coatl-1,MarinFold exp277 native-contact scores,-0.09989690189712475,-0.12144941539982221,-0.07945062431076104,40
+round2,eval-val,cb8,medium,L/2,Coatl-1,Claude Fable 5.2 Cβ8 prompt,-0.039307799498688414,-0.07809254201505389,-0.0002214932376229249,40
+round2,eval-val,cb8,medium,L/2,Coatl-1,GPT-6.2 Astra Cβ8 prompt,0.012110381907617516,-0.01072150220578185,0.03653873807086686,40
+round2,eval-val,cb8,medium,L/2,Coatl-1,MarinFold exp277 native-contact scores,-0.19207774331652883,-0.2297537415261929,-0.15632769837378663,40
+round2,eval-val,cb8,medium,L/5,Coatl-1,Claude Fable 5.2 Cβ8 prompt,-0.08259167190304721,-0.13936376172099368,-0.024258148702628556,40
+round2,eval-val,cb8,medium,L/5,Coatl-1,GPT-6.2 Astra Cβ8 prompt,0.007636042012694752,-0.025655228486535668,0.04221939538581774,40
+round2,eval-val,cb8,medium,L/5,Coatl-1,MarinFold exp277 native-contact scores,-0.36194201479650473,-0.41937421318957646,-0.305178818149986,40
+round2,eval-val,cb8,medium,R,Coatl-1,Claude Fable 5.2 Cβ8 prompt,-0.05718721723149241,-0.10371938907201252,-0.01001014329662213,40
+round2,eval-val,cb8,medium,R,Coatl-1,GPT-6.2 Astra Cβ8 prompt,0.011937481201815708,-0.014750717161226756,0.04054566833593108,40
+round2,eval-val,cb8,medium,R,Coatl-1,MarinFold exp277 native-contact scores,-0.2592792005347467,-0.29724606044802276,-0.22094253483017065,40
+round2,eval-val,cb8,short,L,Coatl-1,Claude Fable 5.2 Cβ8 prompt,0.025882034261871856,0.008259429900417984,0.04313656844663711,40
+round2,eval-val,cb8,short,L,Coatl-1,GPT-6.2 Astra Cβ8 prompt,0.023224219315733777,0.006082826287055496,0.03953299351617567,40
+round2,eval-val,cb8,short,L,Coatl-1,MarinFold exp277 native-contact scores,-0.05235634057282038,-0.06714118417194657,-0.03834894694310068,40
+round2,eval-val,cb8,short,L/2,Coatl-1,Claude Fable 5.2 Cβ8 prompt,0.0325640550462179,-0.0008943900524709412,0.06547034737709857,40
+round2,eval-val,cb8,short,L/2,Coatl-1,GPT-6.2 Astra Cβ8 prompt,0.05424556651981938,0.023948641744704693,0.08504484666895731,40
+round2,eval-val,cb8,short,L/2,Coatl-1,MarinFold exp277 native-contact scores,-0.09311354335053716,-0.12512670958785752,-0.06296661970324294,40
+round2,eval-val,cb8,short,L/5,Coatl-1,Claude Fable 5.2 Cβ8 prompt,0.04387666384369967,-0.013628026016812116,0.10077093760031908,40
+round2,eval-val,cb8,short,L/5,Coatl-1,GPT-6.2 Astra Cβ8 prompt,0.10688370789438133,0.0519641443742735,0.16350472039966177,40
+round2,eval-val,cb8,short,L/5,Coatl-1,MarinFold exp277 native-contact scores,-0.21043751586302628,-0.25508205810188883,-0.16584534564671766,40
+round2,eval-val,cb8,short,R,Coatl-1,Claude Fable 5.2 Cβ8 prompt,0.04386022205391662,-0.005105146413945752,0.09223253615216763,40
+round2,eval-val,cb8,short,R,Coatl-1,GPT-6.2 Astra Cβ8 prompt,0.08370994017319415,0.039468517898707,0.1298010730455092,40
+round2,eval-val,cb8,short,R,Coatl-1,MarinFold exp277 native-contact scores,-0.1522990087861284,-0.19139755904698372,-0.11239640406044021,40
+round2,eval-val,native,all,L,Coatl-1,MarinFold exp277 native-contact scores,-0.4611933030182861,-0.515268466717591,-0.4048052783144868,40
+round2,eval-val,native,all,L/2,Coatl-1,MarinFold exp277 native-contact scores,-0.6404139824479326,-0.7078318049086928,-0.5686607036837839,40
+round2,eval-val,native,all,L/5,Coatl-1,MarinFold exp277 native-contact scores,-0.7579246112266128,-0.8290825906852387,-0.6798393187243136,40
+round2,eval-val,native,all,R,Coatl-1,MarinFold exp277 native-contact scores,-0.49665620072199196,-0.5520371365799724,-0.43897861057681525,40
+round2,eval-val,native,long,L,Coatl-1,MarinFold exp277 native-contact scores,-0.3721258541892517,-0.42332180156462945,-0.3187278506794389,40
+round2,eval-val,native,long,L/2,Coatl-1,MarinFold exp277 native-contact scores,-0.5741819724859213,-0.6445693164428402,-0.49984548517114863,40
+round2,eval-val,native,long,L/5,Coatl-1,MarinFold exp277 native-contact scores,-0.7439300210881425,-0.8221094628728962,-0.6595997967557905,40
+round2,eval-val,native,long,R,Coatl-1,MarinFold exp277 native-contact scores,-0.5207093449407089,-0.5820950962821269,-0.455869809800338,40
+round2,eval-val,native,medium,L,Coatl-1,MarinFold exp277 native-contact scores,-0.08829275537687217,-0.10053665996581426,-0.07641016292331194,40
+round2,eval-val,native,medium,L/2,Coatl-1,MarinFold exp277 native-contact scores,-0.18239599340266238,-0.2101907244976452,-0.15590233170085419,40
+round2,eval-val,native,medium,L/5,Coatl-1,MarinFold exp277 native-contact scores,-0.39401617628269425,-0.45166685013896907,-0.3367761588036151,40
+round2,eval-val,native,medium,R,Coatl-1,MarinFold exp277 native-contact scores,-0.4614713442496031,-0.5209864830451358,-0.399100153819796,40
+round2,eval-val,native,short,L,Coatl-1,MarinFold exp277 native-contact scores,-0.05417216934966074,-0.06269461364459797,-0.046254555413139976,40
+round2,eval-val,native,short,L/2,Coatl-1,MarinFold exp277 native-contact scores,-0.11675251975409069,-0.13658634947884893,-0.09915588545610603,40
+round2,eval-val,native,short,L/5,Coatl-1,MarinFold exp277 native-contact scores,-0.2866500214886339,-0.3323298493056009,-0.24359503837520444,40
+round2,eval-val,native,short,R,Coatl-1,MarinFold exp277 native-contact scores,-0.422929505195423,-0.47245946630272484,-0.37299274015389766,40

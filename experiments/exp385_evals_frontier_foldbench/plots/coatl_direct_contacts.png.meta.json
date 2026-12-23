@@ -1,0 +1,5 @@
+{
+  "script": "analyze_coatl_contacts.py",
+  "args": [],
+  "caption": "Separate prompts for CB8 and native packing contacts, same frozen cohorts and resolved candidate pairs. Canonical precision uses the existing stable zero-score tie break; the extra Coatl series gives no credit for unfilled or unresolved slots. The post-hoc permissive series extracts complete integer pairs from final text even when JSON is malformed or truncated, with missing slots zero. MarinFold uses its original frozen exp277 scores, not a new CB-trained model. Failures count as zero; 95% protein bootstrap intervals. This transfers the frontier contact-list prompt and is separate from Coatl's native folding interface; no prompt/budget optimization is claimed."
+}

@@ -1,0 +1,5 @@
+{
+  "script": "analyze_coatl.py",
+  "args": [],
+  "caption": "Coatl native torsion predictions reconstructed with fixed bond lengths; GPT/Claude Cartesian traces; frozen MarinFold+Helico. Exact exp311 scorer and reference parser; TM-align normalized to reference length. Full sequence versus parsed reference-chain input caveat applies. No GPT/Claude 3D predictions were run on the expansion."
+}
