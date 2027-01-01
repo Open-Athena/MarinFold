@@ -60,3 +60,42 @@ def test_sample_minimum_suppresses_preferred_eos_only_for_new_tokens(tmp_path) -
     assert all(stop_id not in row for row in constrained)
     with pytest.raises(ValueError, match="min_new_tokens"):
         backend.sample_completions(prompts, min_new_tokens=9, **common)
+
+
+@pytest.mark.parametrize("top_k", [0, -1])
+def test_sample_completions_disables_top_k_filtering_when_non_positive(
+    tmp_path, top_k: int
+) -> None:
+    """``top_k <= 0`` must disable top-k filtering instead of falling back to
+    transformers' default ``top_k=50`` warper."""
+    tokens = ["<start>", "<end>"] + [f"<t{i}>" for i in range(53)]
+    tokenizer = build_tokenizer(tokens)
+    stop_id = tokenizer.convert_tokens_to_ids("<end>")
+    model = GPT2LMHeadModel(GPT2Config(
+        vocab_size=len(tokenizer), n_positions=32, n_embd=32, n_layer=1, n_head=1,
+        eos_token_id=stop_id, bos_token_id=None,
+    ))
+    # Give exactly 50 tokens slightly higher logits than the remaining tail
+    # tokens so top_k=50 masks the tail completely, while top_k<=0 leaves it
+    # reachable.
+    tail_ids = {tokenizer.convert_tokens_to_ids(f"<t{i}>") for i in range(48, 53)}
+    with torch.no_grad():
+        for parameter in model.parameters():
+            parameter.zero_()
+        model.transformer.ln_f.bias.fill_(1.0)
+        for tid in tail_ids:
+            model.lm_head.weight[tid].fill_(-0.01)
+    model.save_pretrained(tmp_path)
+    tokenizer.save_pretrained(tmp_path)
+    backend = TransformersBackend(tmp_path, device="cpu", dtype="float32")
+
+    prompts = [[tokenizer.convert_tokens_to_ids("<start>")]] * 64
+    filtered = backend.sample_completions(
+        prompts, max_new_tokens=1, temperature=1.0, top_p=1.0, top_k=50, seed=0
+    )
+    unfiltered = backend.sample_completions(
+        prompts, max_new_tokens=1, temperature=1.0, top_p=1.0, top_k=top_k, seed=0
+    )
+
+    assert all(row[0] not in tail_ids for row in filtered)
+    assert any(row[0] in tail_ids for row in unfiltered)
