@@ -290,11 +290,10 @@ class TransformersBackend:
             do_sample=True,
             temperature=temperature,
             top_p=top_p,
+            top_k=top_k if (top_k and top_k > 0) else 0,
             max_new_tokens=max_new_tokens,
             pad_token_id=pad_id,
         )
-        if top_k and top_k > 0:
-            gen_kwargs["top_k"] = top_k
         if stop_token_id is not None:
             gen_kwargs["eos_token_id"] = stop_token_id
         if min_new_tokens:

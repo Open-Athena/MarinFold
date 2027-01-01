@@ -60,3 +60,38 @@ def test_sample_minimum_suppresses_preferred_eos_only_for_new_tokens(tmp_path) -
     assert all(stop_id not in row for row in constrained)
     with pytest.raises(ValueError, match="min_new_tokens"):
         backend.sample_completions(prompts, min_new_tokens=9, **common)
+
+
+@pytest.mark.parametrize("top_k", [0, -1])
+def test_sample_completions_disables_top_k_filtering_when_non_positive(
+    tmp_path, monkeypatch, top_k: int
+) -> None:
+    """``top_k <= 0`` must pass ``top_k=0`` to ``generate()`` so transformers
+    does not fall back to its default ``top_k=50`` warper."""
+    tokenizer = build_tokenizer(["<start>", "<end>", "<other>"])
+    stop_id = tokenizer.convert_tokens_to_ids("<end>")
+    model = GPT2LMHeadModel(GPT2Config(
+        vocab_size=len(tokenizer), n_positions=32, n_embd=32, n_layer=1, n_head=1,
+        eos_token_id=stop_id, bos_token_id=None,
+    ))
+    model.save_pretrained(tmp_path)
+    tokenizer.save_pretrained(tmp_path)
+    backend = TransformersBackend(tmp_path, device="cpu", dtype="float32")
+
+    captured: dict = {}
+    orig_get_logits_processor = backend._model._get_logits_processor
+
+    def spy_get_logits_processor(*args, **kwargs):
+        processors = orig_get_logits_processor(*args, **kwargs)
+        captured["generation_config_top_k"] = kwargs["generation_config"].top_k
+        captured["processor_names"] = [type(p).__name__ for p in processors]
+        return processors
+
+    monkeypatch.setattr(backend._model, "_get_logits_processor", spy_get_logits_processor)
+    prompts = [[tokenizer.convert_tokens_to_ids("<start>")]]
+    backend.sample_completions(
+        prompts, max_new_tokens=2, temperature=1.0, top_p=1.0, top_k=top_k, seed=0
+    )
+
+    assert captured["generation_config_top_k"] == 0
+    assert "TopKLogitsWarper" not in captured["processor_names"]
